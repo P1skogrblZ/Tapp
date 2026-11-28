@@ -1,12 +1,12 @@
 /* Офлайн-режим для T/app.
    Страница: сначала сеть (чтобы обновления приходили сами), при отсутствии связи берётся копия из памяти.
    Остальные файлы приложения и шрифты Google: из памяти, обновляются в фоне. */
-const SHELL_CACHE = 'trainlog-shell-v31';
+const SHELL_CACHE = 'trainlog-shell-v28';
 const FONT_CACHE = 'trainlog-fonts-v1';
 const CATALOG_CACHE = 'trainlog-exercise-catalog-v1';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'favicon.svg',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/hero-athlete.png'
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'assets/hero-athlete.png', 'assets/muscle-front-back.png', 'assets/muscle-chest.png', 'assets/food-bowl.png'
 ];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
