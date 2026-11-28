@@ -1,8 +1,9 @@
 /* Офлайн-режим для T/app.
    Страница: сначала сеть (чтобы обновления приходили сами), при отсутствии связи берётся копия из памяти.
    Остальные файлы приложения и шрифты Google: из памяти, обновляются в фоне. */
-const SHELL_CACHE = 'trainlog-shell-v14';
+const SHELL_CACHE = 'trainlog-shell-v27';
 const FONT_CACHE = 'trainlog-fonts-v1';
+const CATALOG_CACHE = 'trainlog-exercise-catalog-v1';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'favicon.svg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
@@ -16,7 +17,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys()
-      .then(function (keys) { return Promise.all(keys.filter(function (k) { return k !== SHELL_CACHE && k !== FONT_CACHE; }).map(function (k) { return caches.delete(k); })); })
+      .then(function (keys) { return Promise.all(keys.filter(function (k) { return k !== SHELL_CACHE && k !== FONT_CACHE && k !== CATALOG_CACHE; }).map(function (k) { return caches.delete(k); })); })
       .then(function () { return self.clients.claim(); })
   );
 });
