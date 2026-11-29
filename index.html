@@ -1265,7 +1265,30 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .mmleg .mu1 { background: var(--muscle-low); }
 .mmleg .mu2 { background: var(--red); }
 .mmleg .mu3 { background: var(--red-hi); }
-:root[data-theme] .mmfig7 .mu.on, :root[data-theme] .mhero .mu.on { stroke: var(--ink); stroke-width: 1.7; }
+/* Restore the original compact muscle map; retain the newer theme palettes. */
+.mmfig7 { grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 0 2px; background: radial-gradient(55% 55% at 50% 42%, rgba(255, 106, 26, .09), transparent 72%); }
+.fcol { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0; border: 0; border-radius: 0; background: none; opacity: .72; transition: opacity .2s; }
+.fcol.on { opacity: 1; border: 0; box-shadow: none; }
+.fcol svg { width: 100%; max-width: 168px; height: auto; display: block; filter: none; }
+.vpill { width: auto; min-height: 46px; height: auto; padding: 0 26px; border-radius: 999px; background: rgba(255, 255, 255, .04); border: 1px solid var(--stroke7); color: #bcbcc2; font: 600 17px var(--text); }
+.vpill[aria-pressed="true"] { color: #fff; border-color: #FF6A1A; background: rgba(255,255,255,.04); box-shadow: 0 0 18px rgba(255, 106, 26, .3); }
+.mmfig7 .bd, .mhero .bd { fill: #323237; stroke: #45454b; stroke-width: .4; }
+.mmfig7 .jt, .mhero .jt { fill: #3d3d43; }
+.mmfig7 .mu, .mhero .mu { stroke: #101012; stroke-width: .5; cursor: pointer; }
+.mmfig7 .mu0, .mhero .mu0 { fill: #2b2b30; }
+.mmfig7 .mu1, .mhero .mu1 { fill: #F8C79B; }
+.mmfig7 .mu2, .mhero .mu2 { fill: #FF6A1A; }
+.mmfig7 .mu3, .mhero .mu3 { fill: #FF5A0A; filter: drop-shadow(0 0 2.5px rgba(255, 106, 26, .8)); }
+.mmleg .mu0 { background: #35353c; } .mmleg .mu1 { background: #F8C79B; } .mmleg .mu2 { background: #FF6A1A; } .mmleg .mu3 { background: #FF5A0A; }
+:root[data-theme] .mmfig7 { background: radial-gradient(55% 55% at 50% 42%, var(--red-soft), transparent 72%); }
+:root[data-theme] .mmfig7 .bd, :root[data-theme] .mhero .bd { fill: var(--raise); stroke: var(--line); }
+:root[data-theme] .mmfig7 .jt, :root[data-theme] .mhero .jt { fill: var(--surface); }
+:root[data-theme] .mmfig7 .mu, :root[data-theme] .mhero .mu { stroke: var(--bg); }
+:root[data-theme] .mmfig7 .mu0, :root[data-theme] .mhero .mu0 { fill: var(--line); }
+:root[data-theme] .mmfig7 .mu1, :root[data-theme] .mhero .mu1 { fill: color-mix(in srgb, var(--red) 36%, var(--surface)); }
+:root[data-theme] .mmfig7 .mu2, :root[data-theme] .mhero .mu2 { fill: var(--red); }
+:root[data-theme] .mmfig7 .mu3, :root[data-theme] .mhero .mu3 { fill: var(--red-hi); filter: drop-shadow(0 0 2.5px var(--red-soft)); }
+:root[data-theme] .vpill[aria-pressed="true"] { color: var(--red); border-color: var(--red); box-shadow: 0 0 18px var(--red-soft); }
 </style>
 </head>
 <body>
@@ -4432,7 +4455,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     ['glutes', 'M34 95 Q31 108 38 117 Q44 119 49.2 116 L49.2 95 Z'], ['hamstrings', 'M34 120 Q32 134 34 148 L47 148 Q49.2 134 49.2 119 Z'],
     ['calves', 'M34 151 Q31 172 36 194 L45 194 Q48 172 46.5 151 Z']];
   function mmFigure(view, lv, sel) {
-    var base = '<path class="bd" d="M45 24 Q50 21 55 24 L56 30 Q64 29 69 36 L77 48 Q80 52 76 57 L72 58 L64 44 L62 61 Q62 70 66 82 L68 90 Q68 96 62 98 L57 94 L54 72 L54 98 L64 117 Q66 122 61 125 L57 122 L50 108 L43 122 L39 125 Q34 122 36 117 L46 98 L46 72 L43 94 L38 98 Q32 96 32 90 L34 82 Q38 70 38 61 L36 44 L28 58 L24 57 Q20 52 23 48 L31 36 Q36 29 44 30 Z"/><path class="bd" d="M39 122 Q36 137 35 156 L36 182 L33 197 Q31 203 36 205 L43 205 L46 197 L45 181 L46 155 Q47 136 44 122 Z"/>';
+    var base = '<path class="bd" d="M45 25 L50 25 L50 33 L44 33 Z M33 37 L50 35 L50 94 L38 94 Q36 70 34 56 Z M13.5 111 Q14 119 18 119 Q22 118 22 110 Z M34 146 Q32 170 36 197 L44 197 Q46 170 46 146 Z M35 199 L45 199 L46 206 L32 206 Z"/>';
     var list = view === 'front' ? MM_FRONT : MM_BACK, defs = '', n = 0;
     var half = base + list.map(function (m) {
       var cls = 'mu mu' + lv[m[0]];
