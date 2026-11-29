@@ -1201,6 +1201,10 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 :root[data-theme="blue"] .card, :root[data-theme="blue"] .statcard, :root[data-theme="blue"] .pcard {
   box-shadow: 0 12px 30px rgba(0,0,0,.22), inset 0 1px rgba(231,234,237,.06);
 }
+:root[data-theme] .nav > div { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 0; }
+:root[data-theme] .nav button { min-height: 56px; height: 56px; justify-content: center; gap: 3px; border-radius: 16px; }
+:root:not([data-theme]) .nav > div { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 0; }
+:root:not([data-theme]) .nav button { min-height: 56px; height: 56px; justify-content: center; gap: 3px; border-radius: 16px; }
 </style>
 </head>
 <body>
@@ -2670,7 +2674,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   }
   function avatarPicker() {
     var current = selectedAvatar(), out = '<div class="setg avatar-set"><p class="sub">Персонаж TrainLog</p><p class="fnote">Выбери рыцаря. Один и тот же образ будет использоваться в профиле и на главной странице.</p>';
-    ['Мужские · гравюра', 'Женские · гравюра', 'Мужские', 'Женские'].forEach(function (group) {
+    ['Мужские · гравюра', 'Женские · гравюра'].forEach(function (group) {
       out += '<p class="avgroup">' + group + '</p><div class="avatar-grid">';
       AVATARS.filter(function (a) { return a.group === group; }).forEach(function (a) {
         out += '<button type="button" class="avatar-option' + (current.id === a.id ? ' selected' : '') + '" data-act="avatarselect" data-avatar="' + a.id + '" aria-pressed="' + (current.id === a.id) + '"><img src="' + a.file + '" alt=""><span>' + a.name + '</span>' + (current.id === a.id ? '<i>✓</i>' : '') + '</button>';
@@ -3647,17 +3651,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     { id: 'q-crimson', name: 'Багровая', group: 'Женские · гравюра', file: './assets/avatars/q-crimson.jpg' },
     { id: 'q-silver', name: 'Серебряная', group: 'Женские · гравюра', file: './assets/avatars/q-silver.jpg' },
     { id: 'q-blood', name: 'Кровавая', group: 'Женские · гравюра', file: './assets/avatars/q-blood.jpg' },
-    { id: 'q-flame', name: 'Пламенная', group: 'Женские · гравюра', file: './assets/avatars/q-flame.jpg' },
-    { id: 'm-lean', name: 'Лёгкий силуэт', group: 'Мужские', file: './assets/avatars/m-lean.jpg' },
-    { id: 'm-balanced', name: 'Сбалансированный', group: 'Мужские', file: './assets/avatars/m-balanced.jpg' },
-    { id: 'm-defined', name: 'Рельефный', group: 'Мужские', file: './assets/avatars/m-defined.jpg' },
-    { id: 'm-heavy', name: 'Тяжёлый', group: 'Мужские', file: './assets/avatars/m-heavy.jpg' },
-    { id: 'm-titan', name: 'Титан', group: 'Мужские', file: './assets/avatars/m-titan.jpg' },
-    { id: 'f-lean', name: 'Лёгкий силуэт', group: 'Женские', file: './assets/avatars/f-lean.jpg' },
-    { id: 'f-balanced', name: 'Сбалансированный', group: 'Женские', file: './assets/avatars/f-balanced.jpg' },
-    { id: 'f-defined', name: 'Рельефный', group: 'Женские', file: './assets/avatars/f-defined.jpg' },
-    { id: 'f-heavy', name: 'Бронированный', group: 'Женские', file: './assets/avatars/f-heavy.jpg' },
-    { id: 'f-titan', name: 'Титан', group: 'Женские', file: './assets/avatars/f-titan.jpg' }
+    { id: 'q-flame', name: 'Пламенная', group: 'Женские · гравюра', file: './assets/avatars/q-flame.jpg' }
   ];
   function selectedAvatar() { var id = state.prof && state.prof.avatar; return AVATARS.find(function (x) { return x.id === id; }) || AVATARS.find(function (x) { return x.id === 'k-steel'; }); }
   var IMG = { hero: './assets/hero-home.jpg', av: './assets/avatar.png' };
