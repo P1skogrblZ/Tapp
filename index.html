@@ -3414,19 +3414,19 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 
   /* ---------- v7: дизайн TrainLog по макету ---------- */
   var AVATARS = [
-    { id: 'm-lean', name: 'Лёгкий силуэт', group: 'Мужские', file: 'assets/avatars/m-lean.jpg' },
-    { id: 'm-balanced', name: 'Сбалансированный', group: 'Мужские', file: 'assets/avatars/m-balanced.jpg' },
-    { id: 'm-defined', name: 'Рельефный', group: 'Мужские', file: 'assets/avatars/m-defined.jpg' },
-    { id: 'm-heavy', name: 'Тяжёлый', group: 'Мужские', file: 'assets/avatars/m-heavy.jpg' },
-    { id: 'm-titan', name: 'Титан', group: 'Мужские', file: 'assets/avatars/m-titan.jpg' },
-    { id: 'f-lean', name: 'Лёгкий силуэт', group: 'Женские', file: 'assets/avatars/f-lean.jpg' },
-    { id: 'f-balanced', name: 'Сбалансированный', group: 'Женские', file: 'assets/avatars/f-balanced.jpg' },
-    { id: 'f-defined', name: 'Рельефный', group: 'Женские', file: 'assets/avatars/f-defined.jpg' },
-    { id: 'f-heavy', name: 'Бронированный', group: 'Женские', file: 'assets/avatars/f-heavy.jpg' },
-    { id: 'f-titan', name: 'Титан', group: 'Женские', file: 'assets/avatars/f-titan.jpg' }
+    { id: 'm-lean', name: 'Лёгкий силуэт', group: 'Мужские', file: './assets/avatars/m-lean.jpg' },
+    { id: 'm-balanced', name: 'Сбалансированный', group: 'Мужские', file: './assets/avatars/m-balanced.jpg' },
+    { id: 'm-defined', name: 'Рельефный', group: 'Мужские', file: './assets/avatars/m-defined.jpg' },
+    { id: 'm-heavy', name: 'Тяжёлый', group: 'Мужские', file: './assets/avatars/m-heavy.jpg' },
+    { id: 'm-titan', name: 'Титан', group: 'Мужские', file: './assets/avatars/m-titan.jpg' },
+    { id: 'f-lean', name: 'Лёгкий силуэт', group: 'Женские', file: './assets/avatars/f-lean.jpg' },
+    { id: 'f-balanced', name: 'Сбалансированный', group: 'Женские', file: './assets/avatars/f-balanced.jpg' },
+    { id: 'f-defined', name: 'Рельефный', group: 'Женские', file: './assets/avatars/f-defined.jpg' },
+    { id: 'f-heavy', name: 'Бронированный', group: 'Женские', file: './assets/avatars/f-heavy.jpg' },
+    { id: 'f-titan', name: 'Титан', group: 'Женские', file: './assets/avatars/f-titan.jpg' }
   ];
   function selectedAvatar() { var id = state.prof && state.prof.avatar; return AVATARS.find(function (x) { return x.id === id; }) || AVATARS[2]; }
-  var IMG = { hero: 'assets/hero-home.jpg', av: 'assets/avatar.png' };
+  var IMG = { hero: './assets/hero-home.jpg', av: './assets/avatar.png' };
   var EX_IMG = [
     [/на наклонн|наклонн[а-я]* скамь|incline/, 'incline_db'], [/жим[а-я ]*гантел[а-я]* сидя|жим[а-я ]*гантел[а-я]* стоя|арнольд|dumbbell shoulder/, 'sh_db'], [/жим[а-я ]*гантел|dumbbell (bench )?press/, 'db_press'],
     [/жим[а-я ]*леж|bench/, 'bench_bb'], [/брусь|dip/, 'dips'], [/отжиман|push.?up/, 'pushup'],
@@ -3716,7 +3716,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       '<section class="card menu">' + row('programs', 'prog2', 'Программа тренировок', state.programs.length ? 'моих: ' + state.programs.length : '') + row('foods', 'basket', 'База продуктов', '') + row('settings', 'gear', 'Настройки', '') + row('support', 'chat', 'Поддержка', '') + '</section>' +
       '<section class="card menu">' + row('history', 'clock', 'История тренировок', done ? done + ' шт.' : '') + row('awards', 'trophy', 'Награды', earned + ' из ' + AWARDS.length) +
       row('cycles', 'repeat', 'Циклы', state.cycle ? (function () { var i = cyInfo(todayStr()); return i && i.wk ? 'неделя ' + i.wk + ' из ' + i.total : i && i.over ? 'закончился' : 'скоро'; })() : state.cycles.length ? 'прошлых: ' + state.cycles.length : '') +
-      row('plan', 'calendar', 'Расписание недели', '') + (hasData() ? row('data', 'download', 'Резервная копия', lb ? 'копия ' + fmtShort(lb) : 'копий нет') : '') + '</section><p class="fnote" style="text-align:center;margin:14px 0 4px">TrainLog · версия 7.1 (дизайн по макету)</p>';
+      row('plan', 'calendar', 'Расписание недели', '') + (hasData() ? row('data', 'download', 'Резервная копия', lb ? 'копия ' + fmtShort(lb) : 'копий нет') : '') + '</section><p class="fnote" style="text-align:center;margin:14px 0 4px">TrainLog · версия 7.3.1</p>';
   }
   function goalsPage() {
     var lv = lvInfo(totalXP()), st = streakInfo(), aw = allStats(), earned = AWARDS.filter(function (w) { return w.v(aw) >= w.g; }).length, done = 0;
