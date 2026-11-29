@@ -35,6 +35,10 @@ img { max-width: 100%; }
   --red-hi: #FF8A3D;
   --red-soft: rgba(255, 106, 26, .16);
   --on-red: #1A0E05;
+  --muscle-base: #24262C;
+  --muscle-none: #34363E;
+  --muscle-outline: #5B5D66;
+  --muscle-low: #805033;
   --display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
   --text: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: dark;
@@ -1100,19 +1104,36 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   --bg: #E9DDC9; --surface: #FFF8EB; --raise: #D5C4A8; --line: #B8A486; --field: #FFFDF8;
   --ink: #25201A; --muted: #6D604F; --dim: #83745F; --red: #C64F24; --red-hi: #E66B3A;
   --red-soft: rgba(198,79,36,.16); --on-red: #FFFFFF; --stroke7: rgba(37,32,26,.16); --muted7: #6D604F;
+  --muscle-base: #D3C2A5; --muscle-none: #B6A587; --muscle-outline: #82705A; --muscle-low: #AD7652;
   color-scheme: light;
 }
 :root[data-theme="graphite"] {
   --bg: #151719; --surface: #24282A; --raise: #343A3B; --line: #5B5142; --field: #1C2021;
   --ink: #FFF8EA; --muted: #C8B99F; --dim: #A99C88; --red: #E0B66E; --red-hi: #F1CC90;
   --red-soft: rgba(224,182,110,.18); --on-red: #211A10; --stroke7: rgba(255,248,234,.14); --muted7: #C8B99F;
+  --muscle-base: #2B302F; --muscle-none: #424645; --muscle-outline: #82735D; --muscle-low: #806D50;
   color-scheme: dark;
 }
 :root[data-theme="blue"] {
   --bg: #171C22; --surface: #222A33; --raise: #2D3741; --line: #36414C; --field: #1D242B;
   --ink: #E7EAED; --muted: #A0AAB4; --dim: #7F8993; --red: #91A4B8; --red-hi: #B1C0D0;
   --red-soft: rgba(145,164,184,.18); --on-red: #1A2027; --stroke7: rgba(231,234,237,.12); --muted7: #A0AAB4;
+  --muscle-base: #26303A; --muscle-none: #3B4753; --muscle-outline: #65788B; --muscle-low: #657F97;
   color-scheme: dark;
+}
+:root[data-theme="greyred"] {
+  --bg: #8B5354; --surface: #171516; --raise: #282426; --line: #593E40; --field: #201C1E;
+  --ink: #F7F0F0; --muted: #C6B8B8; --dim: #9E898B; --red: #B94D57; --red-hi: #D77A82;
+  --red-soft: rgba(185,77,87,.22); --on-red: #FFFFFF; --stroke7: rgba(255,245,245,.14); --muted7: #C6B8B8;
+  --muscle-base: #252124; --muscle-none: #3D383D; --muscle-outline: #8A7478; --muscle-low: #755257;
+  color-scheme: dark;
+}
+:root[data-theme="stone"] {
+  --bg: #A5A3A2; --surface: #302E31; --raise: #403D41; --line: #655E5C; --field: #29272A;
+  --ink: #FFF7EF; --muted: #C7BDB9; --dim: #A99C98; --red: #E58D76; --red-hi: #F5AB94;
+  --red-soft: rgba(229,141,118,.2); --on-red: #2A1915; --stroke7: rgba(255,247,239,.16); --muted7: #C7BDB9;
+  --muscle-base: #383438; --muscle-none: #4A454A; --muscle-outline: #D0C6C0; --muscle-low: #82645D;
+  color-scheme: light;
 }
 :root[data-theme] { background: var(--bg); }
 :root[data-theme] body {
@@ -1162,12 +1183,12 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 :root[data-theme] .nav .qai { background: var(--raise); color: var(--ink); }
 :root[data-theme] .nav .qai .ic { color: var(--red); }
 :root[data-theme] .nav .qai:active { background: var(--red-soft); }
-:root[data-theme] .mmfig7 { background: radial-gradient(55% 55% at 50% 42%, var(--red-soft), transparent 72%); }
-:root[data-theme] .mmfig7 .bd, :root[data-theme] .mhero .bd { fill: var(--raise); stroke: var(--line); }
+:root[data-theme] .mmfig7 { background: none; }
+:root[data-theme] .mmfig7 .bd, :root[data-theme] .mhero .bd { fill: var(--muscle-base); stroke: var(--muscle-outline); }
 :root[data-theme] .mmfig7 .jt, :root[data-theme] .mhero .jt { fill: var(--surface); }
-:root[data-theme] .mmfig7 .mu, :root[data-theme] .mhero .mu { stroke: var(--bg); }
-:root[data-theme] .mmfig7 .mu0, :root[data-theme] .mhero .mu0 { fill: var(--line); }
-:root[data-theme] .mmfig7 .mu1, :root[data-theme] .mhero .mu1 { fill: color-mix(in srgb, var(--red) 36%, var(--surface)); }
+:root[data-theme] .mmfig7 .mu, :root[data-theme] .mhero .mu { stroke: var(--muscle-outline); }
+:root[data-theme] .mmfig7 .mu0, :root[data-theme] .mhero .mu0 { fill: var(--muscle-none); }
+:root[data-theme] .mmfig7 .mu1, :root[data-theme] .mhero .mu1 { fill: var(--muscle-low); }
 :root[data-theme] .mmfig7 .mu2, :root[data-theme] .mhero .mu2 { fill: var(--red); }
 :root[data-theme] .mmfig7 .mu3, :root[data-theme] .mhero .mu3 { fill: var(--red-hi); filter: drop-shadow(0 0 2.5px var(--red-soft)); }
 :root[data-theme] .mstats span, :root[data-theme] .mhint p, :root[data-theme] .mcard p,
@@ -1205,6 +1226,46 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 :root[data-theme] .nav button { min-height: 56px; height: 56px; justify-content: center; gap: 3px; border-radius: 16px; }
 :root:not([data-theme]) .nav > div { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 0; }
 :root:not([data-theme]) .nav button { min-height: 56px; height: 56px; justify-content: center; gap: 3px; border-radius: 16px; }
+
+/* Theme picker: compact, readable swatches that stay distinct from legacy chips. */
+.theme-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.theme-choice { display: flex; align-items: center; justify-content: flex-start; gap: 9px; width: 100%; min-width: 0; min-height: 48px; height: auto; padding: 7px 9px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-align: left; font: 600 12px/1.2 var(--text); }
+.theme-choice[aria-pressed="true"] { border-color: var(--red); background: var(--red-soft); box-shadow: 0 0 0 1px var(--red-soft); }
+.theme-choice span { min-width: 0; }
+.theme-swatch { display: block; position: relative; width: 28px; height: 28px; flex: none; overflow: hidden; border-radius: 9px; border: 1px solid var(--line); background: #0A0A0B; }
+.theme-swatch::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 1px rgba(255,255,255,.55); }
+.theme-swatch.beige { background: #E9DDC9; }
+.theme-swatch.graphite { background: #202325; }
+.theme-swatch.blue { background: #222B35; }
+.theme-swatch.greyred { background: linear-gradient(135deg,#8B5354 0 52%,#171516 52%); }
+.theme-swatch.stone { background: linear-gradient(135deg,#A5A3A2 0 52%,#302E31 52%); }
+.theme-swatch.beige::after { background: #C64F24; }
+.theme-swatch.graphite::after { background: #E0B66E; }
+.theme-swatch.blue::after { background: #91A4B8; }
+.theme-swatch.greyred::after { background: #B94D57; }
+.theme-swatch.stone::after { background: #E58D76; }
+
+/* Muscle map: framed view cards, anatomical underlay and palette-safe activity levels. */
+.mmfig7 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; background: none; }
+.fcol { min-width: 0; gap: 8px; padding: 12px 8px 9px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); opacity: 1; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.fcol.on { border-color: var(--red); box-shadow: 0 8px 22px var(--red-soft); }
+.fcol svg { width: 100%; max-width: 170px; filter: drop-shadow(0 5px 10px rgba(0,0,0,.14)); }
+.vpill { width: 100%; min-height: 38px; height: 38px; padding: 0 8px; border-radius: 12px; background: var(--raise); border-color: transparent; color: var(--muted); font-size: 13px; }
+.vpill[aria-pressed="true"] { color: var(--red-hi); border-color: var(--red); background: var(--red-soft); box-shadow: none; }
+.mmfig7 .bd, .mhero .bd { fill: var(--muscle-base); stroke: var(--muscle-outline); stroke-width: 1; stroke-linejoin: round; }
+.mmfig7 .mu, .mhero .mu { stroke: var(--bg); stroke-width: .85; stroke-linejoin: round; stroke-linecap: round; transition: fill .2s, opacity .2s; }
+.mmfig7 .mu0, .mhero .mu0 { fill: var(--muscle-none); }
+.mmfig7 .mu1, .mhero .mu1 { fill: var(--muscle-low); }
+.mmfig7 .mu2, .mhero .mu2 { fill: var(--red); }
+.mmfig7 .mu3, .mhero .mu3 { fill: var(--red-hi); filter: drop-shadow(0 0 2.5px var(--red-soft)); }
+.mmfig7 .mu.on, .mhero .mu.on { stroke: var(--ink); stroke-width: 1.7; }
+.mmleg { display: flex; gap: 8px 14px; padding: 12px 2px 2px; border-top: 1px solid var(--line); color: var(--muted); }
+.mmleg i { width: 10px; height: 10px; border-radius: 3px; }
+.mmleg .mu0 { background: var(--muscle-none); }
+.mmleg .mu1 { background: var(--muscle-low); }
+.mmleg .mu2 { background: var(--red); }
+.mmleg .mu3 { background: var(--red-hi); }
+:root[data-theme] .mmfig7 .mu.on, :root[data-theme] .mhero .mu.on { stroke: var(--ink); stroke-width: 1.7; }
 </style>
 </head>
 <body>
@@ -2684,7 +2745,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     return out + '</div>';
   }
   var THEME_KEY = 'trainlog-theme-v1';
-  var THEMES = [['dark', 'Чёрный · оранжевый'], ['beige', 'Бежевый'], ['graphite', 'Графит · бежевый'], ['blue', 'Пыльно-синий']];
+  var THEMES = [['dark', 'Чёрный · оранжевый'], ['beige', 'Бежевый'], ['graphite', 'Графит · бежевый'], ['blue', 'Пыльно-синий'], ['greyred', 'Серо-красный'], ['stone', 'Серый графит']];
   function currentTheme() {
     try { var t = localStorage.getItem(THEME_KEY); return THEMES.some(function (x) { return x[0] === t; }) ? t : 'dark'; }
     catch (e) { return 'dark'; }
@@ -2693,17 +2754,17 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     if (!THEMES.some(function (x) { return x[0] === t; })) t = 'dark';
     if (t === 'dark') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', t);
-    var colors = { dark: '#0A0A0B', beige: '#E9DDC9', graphite: '#151719', blue: '#171C22' };
+    var colors = { dark: '#0A0A0B', beige: '#E9DDC9', graphite: '#151719', blue: '#171C22', greyred: '#8B5354', stone: '#A5A3A2' };
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', colors[t]);
     var scheme = document.querySelector('meta[name="color-scheme"]');
-    if (scheme) scheme.setAttribute('content', t === 'beige' ? 'light' : 'dark');
+    if (scheme) scheme.setAttribute('content', t === 'beige' || t === 'stone' ? 'light' : 'dark');
   }
   function settingsPage() {
     var g = state.goals, opts = [[45, '45 с'], [60, '60 с'], [90, '90 с'], [120, '2 мин'], [180, '3 мин'], [0, 'выкл']];
     return '<section class="card">' + '<div class="setg"><p class="sub">Имя</p><div class="inline"><div class="f"><input id="name-in" autocomplete="off" maxlength="24" aria-label="Имя" placeholder="Как к тебе обращаться" value="' + esc(userName()) + '"></div>' +
       '<button class="pri" data-act="namesave">Сохранить</button></div></div>' +
-      '<div class="setg"><p class="sub">Оформление</p><div class="chips">' + THEMES.map(function (t) { return '<button class="chip' + (currentTheme() === t[0] ? ' on' : '') + '" data-act="theme" data-v="' + t[0] + '" aria-pressed="' + (currentTheme() === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div><p class="fnote">Тема сохраняется на этом устройстве.</p></div>' +
+      '<div class="setg"><p class="sub">Оформление</p><div class="theme-choices" role="group" aria-label="Цветовая тема">' + THEMES.map(function (t) { return '<button class="theme-choice" data-act="theme" data-v="' + t[0] + '" aria-pressed="' + (currentTheme() === t[0]) + '"><i class="theme-swatch ' + t[0] + '" aria-hidden="true"></i><span>' + t[1] + '</span></button>'; }).join('') + '</div><p class="fnote">Тема сохраняется на этом устройстве.</p></div>' +
       avatarPicker() + profFields() + '<div class="setg"><p class="sub">Таймер отдыха между подходами</p><div class="chips">' + opts.map(function (o) {
         return '<button class="chip' + (restSec === o[0] ? ' on' : '') + '" data-act="restset" data-s="' + o[0] + '" aria-pressed="' + (restSec === o[0]) + '">' + o[1] + '</button>';
       }).join('') + '</div></div>' +
@@ -4371,7 +4432,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     ['glutes', 'M34 95 Q31 108 38 117 Q44 119 49.2 116 L49.2 95 Z'], ['hamstrings', 'M34 120 Q32 134 34 148 L47 148 Q49.2 134 49.2 119 Z'],
     ['calves', 'M34 151 Q31 172 36 194 L45 194 Q48 172 46.5 151 Z']];
   function mmFigure(view, lv, sel) {
-    var base = '<path class="bd" d="M45 25 L50 25 L50 33 L44 33 Z M33 37 L50 35 L50 94 L38 94 Q36 70 34 56 Z M13.5 111 Q14 119 18 119 Q22 118 22 110 Z M34 146 Q32 170 36 197 L44 197 Q46 170 46 146 Z M35 199 L45 199 L46 206 L32 206 Z"/>';
+    var base = '<path class="bd" d="M45 24 Q50 21 55 24 L56 30 Q64 29 69 36 L77 48 Q80 52 76 57 L72 58 L64 44 L62 61 Q62 70 66 82 L68 90 Q68 96 62 98 L57 94 L54 72 L54 98 L64 117 Q66 122 61 125 L57 122 L50 108 L43 122 L39 125 Q34 122 36 117 L46 98 L46 72 L43 94 L38 98 Q32 96 32 90 L34 82 Q38 70 38 61 L36 44 L28 58 L24 57 Q20 52 23 48 L31 36 Q36 29 44 30 Z"/><path class="bd" d="M39 122 Q36 137 35 156 L36 182 L33 197 Q31 203 36 205 L43 205 L46 197 L45 181 L46 155 Q47 136 44 122 Z"/>';
     var list = view === 'front' ? MM_FRONT : MM_BACK, defs = '', n = 0;
     var half = base + list.map(function (m) {
       var cls = 'mu mu' + lv[m[0]];
