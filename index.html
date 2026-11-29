@@ -35,10 +35,10 @@ img { max-width: 100%; }
   --red-hi: #FF8A3D;
   --red-soft: rgba(255, 106, 26, .16);
   --on-red: #1A0E05;
-  --muscle-base: #24262C;
-  --muscle-none: #34363E;
-  --muscle-outline: #5B5D66;
-  --muscle-low: #805033;
+  --muscle-base: #555C66;
+  --muscle-none: #77818E;
+  --muscle-outline: #A0A8B2;
+  --muscle-low: #B6764D;
   --display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
   --text: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: dark;
@@ -1104,35 +1104,35 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   --bg: #E9DDC9; --surface: #FFF8EB; --raise: #D5C4A8; --line: #B8A486; --field: #FFFDF8;
   --ink: #25201A; --muted: #6D604F; --dim: #83745F; --red: #C64F24; --red-hi: #E66B3A;
   --red-soft: rgba(198,79,36,.16); --on-red: #FFFFFF; --stroke7: rgba(37,32,26,.16); --muted7: #6D604F;
-  --muscle-base: #D3C2A5; --muscle-none: #B6A587; --muscle-outline: #82705A; --muscle-low: #AD7652;
+  --muscle-base: #CDBB9D; --muscle-none: #9A805C; --muscle-outline: #6E5940; --muscle-low: #A96038;
   color-scheme: light;
 }
 :root[data-theme="graphite"] {
   --bg: #151719; --surface: #24282A; --raise: #343A3B; --line: #5B5142; --field: #1C2021;
   --ink: #FFF8EA; --muted: #C8B99F; --dim: #A99C88; --red: #E0B66E; --red-hi: #F1CC90;
   --red-soft: rgba(224,182,110,.18); --on-red: #211A10; --stroke7: rgba(255,248,234,.14); --muted7: #C8B99F;
-  --muscle-base: #2B302F; --muscle-none: #424645; --muscle-outline: #82735D; --muscle-low: #806D50;
+  --muscle-base: #3A4140; --muscle-none: #65706D; --muscle-outline: #A39071; --muscle-low: #927647;
   color-scheme: dark;
 }
 :root[data-theme="blue"] {
   --bg: #171C22; --surface: #222A33; --raise: #2D3741; --line: #36414C; --field: #1D242B;
   --ink: #E7EAED; --muted: #A0AAB4; --dim: #7F8993; --red: #91A4B8; --red-hi: #B1C0D0;
   --red-soft: rgba(145,164,184,.18); --on-red: #1A2027; --stroke7: rgba(231,234,237,.12); --muted7: #A0AAB4;
-  --muscle-base: #26303A; --muscle-none: #3B4753; --muscle-outline: #65788B; --muscle-low: #657F97;
+  --muscle-base: #34414C; --muscle-none: #67798A; --muscle-outline: #91A0AE; --muscle-low: #7892AB;
   color-scheme: dark;
 }
 :root[data-theme="greyred"] {
   --bg: #8B5354; --surface: #171516; --raise: #282426; --line: #593E40; --field: #201C1E;
   --ink: #F7F0F0; --muted: #C6B8B8; --dim: #9E898B; --red: #B94D57; --red-hi: #D77A82;
   --red-soft: rgba(185,77,87,.22); --on-red: #FFFFFF; --stroke7: rgba(255,245,245,.14); --muted7: #C6B8B8;
-  --muscle-base: #252124; --muscle-none: #3D383D; --muscle-outline: #8A7478; --muscle-low: #755257;
+  --muscle-base: #43393D; --muscle-none: #756067; --muscle-outline: #B48A90; --muscle-low: #9B6670;
   color-scheme: dark;
 }
 :root[data-theme="stone"] {
   --bg: #A5A3A2; --surface: #302E31; --raise: #403D41; --line: #655E5C; --field: #29272A;
   --ink: #FFF7EF; --muted: #C7BDB9; --dim: #A99C98; --red: #E58D76; --red-hi: #F5AB94;
   --red-soft: rgba(229,141,118,.2); --on-red: #2A1915; --stroke7: rgba(255,247,239,.16); --muted7: #C7BDB9;
-  --muscle-base: #383438; --muscle-none: #4A454A; --muscle-outline: #D0C6C0; --muscle-low: #82645D;
+  --muscle-base: #625D62; --muscle-none: #827B82; --muscle-outline: #D0C6C0; --muscle-low: #A06F62;
   color-scheme: light;
 }
 :root[data-theme] { background: var(--bg); }
@@ -1252,8 +1252,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .fcol svg { width: 100%; max-width: 170px; filter: drop-shadow(0 5px 10px rgba(0,0,0,.14)); }
 .vpill { width: 100%; min-height: 38px; height: 38px; padding: 0 8px; border-radius: 12px; background: var(--raise); border-color: transparent; color: var(--muted); font-size: 13px; }
 .vpill[aria-pressed="true"] { color: var(--red-hi); border-color: var(--red); background: var(--red-soft); box-shadow: none; }
-.mmfig7 .bd, .mhero .bd { fill: var(--muscle-base); stroke: var(--muscle-outline); stroke-width: 1; stroke-linejoin: round; }
-.mmfig7 .mu, .mhero .mu { stroke: var(--bg); stroke-width: .85; stroke-linejoin: round; stroke-linecap: round; transition: fill .2s, opacity .2s; }
+.mmfig7 .bd, .mhero .bd { fill: var(--muscle-base); stroke: var(--muscle-outline); stroke-width: 1.8; stroke-linejoin: round; }
+.mmfig7 .mu, .mhero .mu { stroke: var(--bg); stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; transition: fill .2s, opacity .2s; }
 .mmfig7 .mu0, .mhero .mu0 { fill: var(--muscle-none); }
 .mmfig7 .mu1, .mhero .mu1 { fill: var(--muscle-low); }
 .mmfig7 .mu2, .mhero .mu2 { fill: var(--red); }
