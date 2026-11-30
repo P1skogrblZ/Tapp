@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="TrainLog">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1291,14 +1291,14 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 :root[data-theme] .vpill[aria-pressed="true"] { color: var(--red); border-color: var(--red); box-shadow: 0 0 18px var(--red-soft); }
 
 /* Knight anatomy model. The SVG hit map remains active above the themed artwork. */
-:root { --knight-filter: url(#knight-cutout) hue-rotate(18deg) saturate(1.35) contrast(1.18); --knight-panel:#151416; --knight-glow:rgba(255,106,26,.14); --knight-outline:#FFB16E; }
-:root[data-theme="beige"] { --knight-filter: url(#knight-cutout) hue-rotate(12deg) saturate(1.4) contrast(1.2); --knight-panel:#D5C4A8; --knight-glow:rgba(198,79,36,.12); --knight-outline:#453027; }
-:root[data-theme="graphite"] { --knight-filter: url(#knight-cutout) hue-rotate(34deg) saturate(1.28) contrast(1.18); --knight-panel:#252724; --knight-glow:rgba(224,182,110,.2); --knight-outline:#E3D0A7; }
-:root[data-theme="blue"] { --knight-filter: url(#knight-cutout) hue-rotate(205deg) saturate(1.15) contrast(1.18); --knight-panel:#202a34; --knight-glow:rgba(145,164,184,.2); --knight-outline:#C7DFF0; }
-:root[data-theme="greyred"] { --knight-filter: url(#knight-cutout) hue-rotate(-5deg) saturate(1.22) contrast(1.2); --knight-panel:#2b1d20; --knight-glow:rgba(185,77,87,.24); --knight-outline:#F0ACAE; }
-:root[data-theme="stone"] { --knight-filter: url(#knight-cutout) hue-rotate(10deg) saturate(1.35) contrast(1.22); --knight-panel:#494647; --knight-glow:rgba(229,141,118,.2); --knight-outline:#F5D1C3; }
-.knightcut { position: relative; width: 100%; aspect-ratio: 100 / 208; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: radial-gradient(ellipse at 50% 42%, var(--knight-glow), transparent 72%), var(--knight-panel); }
-.knight-img { position: absolute; top: 0; left: 0; bottom: auto; display: block; width: 200%; max-width: none; height: auto; object-fit: initial; object-position: center; filter: var(--knight-filter) drop-shadow(0 0 1px var(--knight-outline)) drop-shadow(0 0 2.5px var(--knight-outline)); transition: filter .28s ease; }
+:root { --knight-filter: url(#knight-cutout) hue-rotate(18deg) saturate(1.35) contrast(1.18); --knight-panel:#151416; --knight-glow:#302019; --knight-outline:#FFB16E; }
+:root[data-theme="beige"] { --knight-filter: url(#knight-cutout) hue-rotate(12deg) saturate(1.4) contrast(1.2); --knight-panel:#C8B99F; --knight-glow:#D8C8AE; --knight-outline:#453027; }
+:root[data-theme="graphite"] { --knight-filter: url(#knight-cutout) hue-rotate(34deg) saturate(1.28) contrast(1.18); --knight-panel:#252724; --knight-glow:#36352E; --knight-outline:#E3D0A7; }
+:root[data-theme="blue"] { --knight-filter: url(#knight-cutout) hue-rotate(205deg) saturate(1.15) contrast(1.18); --knight-panel:#202a34; --knight-glow:#2B3744; --knight-outline:#C7DFF0; }
+:root[data-theme="greyred"] { --knight-filter: url(#knight-cutout) hue-rotate(-5deg) saturate(1.22) contrast(1.2); --knight-panel:#2b1d20; --knight-glow:#3B2529; --knight-outline:#F0ACAE; }
+:root[data-theme="stone"] { --knight-filter: url(#knight-cutout) hue-rotate(10deg) saturate(1.35) contrast(1.22); --knight-panel:#494647; --knight-glow:#524C4B; --knight-outline:#F5D1C3; }
+.knightcut { position: relative; width: 100%; aspect-ratio: 100 / 208; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: radial-gradient(ellipse at 50% 42%, var(--knight-glow), var(--knight-panel) 72%); }
+.knight-img { position: absolute; top: 0; left: 0; bottom: auto; display: block; width: 200%; max-width: none; height: auto; object-fit: initial; object-position: center; filter: var(--knight-filter); transition: filter .28s ease; }
 .knight-img.back { transform: translateX(-50%); }
 .fcol { opacity: 1; }
 .fcol.on { opacity: 1; }
@@ -2306,7 +2306,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     ms.slice(0, lim).forEach(function (n) {
       var ce = catalogExercise(n), extra = ce ? (ce.category + (ce.difficulty ? ' · ' + ce.difficulty : '') + (ce.met ? ' · MET ' + ce.met : '')) : '';
       var imagePath = ce && ce.images ? (ce.images.main || ce.images.start || '') : '';
-      var imageUrl = exImg(n) || (imagePath ? (imagePath.indexOf('http') === 0 ? imagePath : 'https://exercise-dataset.com/' + imagePath.replace(/^\//,'')) : exFallbackImg(n));
+      var imageUrl = state.mmap[n] ? 'assets/ex-own.png' : (exImg(n) || (imagePath ? (imagePath.indexOf('http') === 0 ? imagePath : 'https://exercise-dataset.com/' + imagePath.replace(/^\//,'')) : exFallbackImg(n));
       h += '<button class="arow" data-act="addquick" data-n="' + esc(n) + '"><img class="ex-thumb" loading="lazy" src="' + esc(imageUrl) + '" alt="Иллюстрация: ' + esc(n) + '" onerror="this.onerror=null;this.src=\'assets/ex-generic.svg\'">' + '<span class="an">' + esc(n) + '<small>' + mmText(musclesFor(n)) + (extra ? ' · ' + esc(extra) : '') + '</small></span>' + ic('plus') + '</button>';
     });
     if (ms.length > lim) h += '<button class="linkbtn" data-act="addmore">Показать ещё ' + (ms.length - lim) + '</button>';
@@ -3943,7 +3943,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 
   /* ----- Мышцы: карточка группы ----- */
   function exThumb(name) {
-    var src = exImg(name);
+    var src = state.mmap[name] ? 'assets/ex-own.png' : exImg(name);
     if (!src) {
       var ce = catalogExercise(name), p = ce && ce.images ? (ce.images.main || ce.images.start || '') : '';
       if (p) src = p.indexOf('http') === 0 ? p : 'https://exercise-dataset.com/' + p.replace(/^\//, '');
