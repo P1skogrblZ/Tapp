@@ -887,7 +887,7 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .hb .ic { width: 26px; height: 26px; stroke-width: 1.8; }
 .hb.ghost { pointer-events: none; }
 .hlogo { display: grid; place-items: center; width: 70px; height: 54px; margin-left: -6px; background: radial-gradient(closest-side, rgba(255, 106, 26, .3), transparent); }
-.logo7 { width: 48px; height: 34px; display: block; }
+.logo7 { width: 46px; height: 46px; display: block; object-fit: contain; border-radius: 11px; }
 .bdot { position: absolute; top: 9px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #FF5A1A; box-shadow: 0 0 0 2px #0b0b0d; }
 .sect7 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 2px 0; }
 .sect7 h2 { font: 600 21px var(--text); letter-spacing: 0; text-transform: none; }
@@ -3832,7 +3832,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   function dotK(v) { return v >= 1000 ? String(Math.round(v / 100) / 10) + 'k' : String(Math.round(v)); }
   function hms(min) { var s = Math.round(min * 60); return Math.floor(s / 3600) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60); }
   function fmtDMY(s) { var d = pd(s); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); }
-  function logoMark() { return '<svg class="logo7" viewBox="0 0 120 84" role="img" aria-label="TrainLog"><use href="#logo-t"/></svg>'; }
+  function logoMark() { return '<img class="logo7" src="icons/icon-192.png" alt="TrainLog" width="46" height="46">'; }
 
   /* ----- header (changes per screen) ----- */
   function topBar() {
