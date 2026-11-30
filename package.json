@@ -1,0 +1,10 @@
+{
+  "name": "trainlog-static-app",
+  "private": true,
+  "scripts": {
+    "lint": "node scripts/lint-inline.mjs"
+  },
+  "devDependencies": {
+    "eslint": "10.16.0"
+  }
+}
