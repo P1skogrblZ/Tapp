@@ -95,7 +95,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--red-hi); ou
 .week, .plan { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 14px; }
 .plan { margin-top: 12px; }
 .cell { flex-direction: column; gap: 3px; min-height: 66px; padding: 6px 0; border-radius: 10px; background: var(--raise); border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
-.cell .w { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.cell .w { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 .cell .n { font-family: var(--display); font-size: 20px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
 .cell .ic { width: 16px; height: 16px; }
 .cell.train .ic { color: var(--red-hi); }
@@ -154,7 +154,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--red-hi); ou
 .exv b { color: var(--ink); font-weight: 600; }
 .tonrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 10px; }
 .tonrow > div { padding: 9px 10px; border-radius: 14px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); min-width: 0; }
-.tonrow span { display: block; font-size: 11px; line-height: 1.25; color: var(--muted); min-height: 27px; }
+.tonrow span { display: block; font-size: 12px; line-height: 1.25; color: var(--muted); min-height: 27px; }
 .tonrow b { display: block; margin-top: 2px; font-size: 15px; color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
 .tonrow .tdl.up b, .tonlist em.up { color: #6fd08c; }
 .tonlist em.dn { color: #ff7a6b; }
@@ -195,7 +195,7 @@ input::placeholder { color: var(--dim); }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .tile .ic { color: var(--red-hi); width: 18px; height: 18px; }
-.tile span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.tile span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .tile b { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .chartbox { padding: 12px 8px 6px; }
 .chartbox svg { display: block; width: 100%; height: auto; }
@@ -248,7 +248,7 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
   .daybig .wd { font-size: 34px; }
   .daybig .dm { font-size: 20px; }
   .tile b, .stat b { font-size: 20px; }
-  .tile span { letter-spacing: .02em; font-size: 10px; }
+  .tile span { letter-spacing: .02em; font-size: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   button { transition: background-color .12s, border-color .12s, color .12s; }
@@ -362,7 +362,7 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .fin .st { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 420px; }
 .fin .st div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 6px; }
 .fin .st b { display: block; font-family: var(--display); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.fin .st span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.fin .st span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .fin .st .hot b { color: var(--red-hi); }
 .fin .lvbox { width: 100%; max-width: 420px; text-align: left; }
 .fin .lvbox b { display: flex; justify-content: space-between; font-size: 15px; }
@@ -415,7 +415,7 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .mmfig { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: var(--raise); border-radius: 12px; padding: 12px 8px 8px; }
 .mmfig figure { margin: 0; text-align: center; }
 .mmfig svg { width: 100%; max-width: 170px; height: auto; display: block; margin: 0 auto; }
-.mmfig figcaption { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+.mmfig figcaption { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
 .mmfig .bd { fill: #25252a; }
 .mmfig .mu { stroke: var(--raise); stroke-width: .7; }
 .mmfig .mu0 { fill: #34343a; }
@@ -438,7 +438,7 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .mrow .ib { grid-column: 1 / -1; width: 100%; gap: 8px; font-weight: 600; }
 .macs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .mac { background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.mac span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.mac span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .mac b { font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .mac i { font-style: normal; font-size: 12px; color: var(--muted); }
 .mac .bar { height: 5px; margin-top: 6px; }
@@ -470,7 +470,7 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .purp { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
 .pend { display: flex; flex-direction: column; gap: 12px; border-color: var(--red); }
 .mmex .mn { margin: 2px 0 0; }
-.grp { margin: 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.grp { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .pend .chips { margin-top: -6px; }
 /* insights */
 .insights { display: flex; flex-direction: column; }
@@ -485,7 +485,7 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .ins p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .ins .act { color: var(--ink); background: var(--raise); border-left: 3px solid var(--red); border-radius: 4px 10px 10px 4px; padding: 8px 10px; }
 .ins .hide { margin: 0; }
-.ins .act b { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.ins .act b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
 .tip { display: flex; gap: 8px; align-items: flex-start; margin: 2px 0 8px; padding: 8px 10px; border-left: 3px solid var(--red); background: var(--raise); border-radius: 4px 10px 10px 4px; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .tip .ic { width: 18px; height: 18px; flex: none; color: var(--red-hi); margin-top: 1px; }
 .tip b { color: var(--ink); }
@@ -534,7 +534,7 @@ div.daybtn { display: flex; align-items: center; justify-content: center; }
 .ring .rp { fill: none; stroke: url(#g-or); stroke-width: 9; stroke-linecap: round; }
 .ring .rc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 14px; }
 .ring .rc b { font-family: var(--display); font-size: 30px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
-.ring .rc span { margin-top: 4px; font-size: 11px; color: var(--muted); line-height: 1.2; }
+.ring .rc span { margin-top: 4px; font-size: 12px; color: var(--muted); line-height: 1.2; }
 .nutring { display: flex; align-items: center; gap: 16px; }
 .macl { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .mr .mh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 14px; }
@@ -570,7 +570,7 @@ div.daybtn { display: flex; align-items: center; justify-content: center; }
 .ptile { background: linear-gradient(170deg, #1B1B1E, #121214); border: 1px solid #27272B; border-radius: 16px; padding: 14px 6px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .ptile .ic { color: var(--red-hi); width: 22px; height: 22px; }
 .ptile b { font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.ptile span { font-size: 11px; color: var(--muted); }
+.ptile span { font-size: 12px; color: var(--muted); }
 .menu { padding: 0; overflow: hidden; }
 .mi { width: 100%; min-height: 58px; justify-content: flex-start; gap: 14px; padding: 0 14px; border-radius: 0; border: 0; border-top: 1px solid #26262A; font-weight: 500; font-size: 16px; text-align: left; }
 .mi:first-child { border-top: 0; }
@@ -634,7 +634,7 @@ input, select { border-radius: 14px; }
 .gv { position: absolute; left: 0; right: 0; top: 34%; text-align: center; font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .gi { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); display: flex; color: var(--muted); }
 .gi .ic { width: 22px; height: 22px; }
-.gcap { font-size: 11px; color: var(--muted); }
+.gcap { font-size: 12px; color: var(--muted); }
 
 .nutw { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 10px; }
 .wcard { background: var(--card2); border-radius: 26px; padding: 14px; min-width: 0; }
@@ -664,7 +664,7 @@ input, select { border-radius: 14px; }
 .meal.sel .mp { background: var(--red); color: var(--on-red); }
 .meal b { font-family: var(--display); font-size: 17px; font-weight: 500; margin-top: 10px; font-variant-numeric: tabular-nums; }
 .meal b i { font: 500 11px var(--text); color: var(--muted); font-style: normal; margin-left: 3px; }
-.meal span.mn2 { font-size: 11px; color: var(--muted); }
+.meal span.mn2 { font-size: 12px; color: var(--muted); }
 .mealban { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 18px; background: var(--red-soft); font-size: 14px; }
 .mealban b { color: var(--red-hi); }
 .mealban button { min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--pill); border: 0; font-size: 13px; }
@@ -689,7 +689,7 @@ input, select { border-radius: 14px; }
   .wcard { padding: 12px; }
   .wcard .mr .mh { font-size: 12px; }
   .wcard .mr .mh b { font-size: 14px; }
-  .wcard .mr .mh em { font-size: 11px; }
+  .wcard .mr .mh em { font-size: 12px; }
 }
 
 /* v3.2 muscle map */
@@ -703,11 +703,11 @@ input, select { border-radius: 14px; }
 .mmfig .mu3 { fill: #FFC68A; filter: drop-shadow(0 0 3px rgba(255,170,90,.8)); }
 .mmfig svg.dim .mu:not(.on) { opacity: .35; }
 .mmfig .mu.on { stroke: #fff; stroke-width: 1; }
-.mmfig figcaption { font-size: 11px; letter-spacing: .14em; color: var(--dim); margin-top: 6px; }
+.mmfig figcaption { font-size: 12px; letter-spacing: .14em; color: var(--dim); margin-top: 6px; }
 .mmstat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .mmstat div { background: var(--raise); border: 1px solid var(--line); border-radius: 16px; padding: 10px 8px; text-align: center; min-width: 0; }
 .mmstat b { display: block; font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.1; }
-.mmstat span { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mmstat span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mmpick { min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; text-align: center; font-size: 14px; color: var(--muted); background: var(--raise); border-radius: 14px; padding: 8px 12px; }
 .mmpick b { color: var(--ink); font-weight: 600; }
 .mmpick em { font-style: normal; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #35353c; color: var(--ink); }
@@ -723,7 +723,7 @@ input, select { border-radius: 14px; }
 .mmrow .meter span { border-radius: 3px; background: linear-gradient(90deg, #A8501C, #FF6A1A); }
 .mmrow.l3 .meter span { background: linear-gradient(90deg, #FF6A1A, #FFC68A); }
 .mmrow.on { background: rgba(255,106,26,.08); border-radius: 12px; padding-left: 8px; padding-right: 8px; }
-.mmrow b small { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #35353c; color: var(--ink); font-size: 11px; }
+.mmrow b small { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #35353c; color: var(--ink); font-size: 12px; }
 .mmrow.l1 b small { background: #A8501C; } .mmrow.l2 b small { background: #FF6A1A; color: #1a0d04; } .mmrow.l3 b small { background: #FFC68A; color: #2a1405; }
 .mmrow { cursor: pointer; }
 .mmstat, .mmfig, .mmpick, .mmleg, .mmwarn { margin-top: 12px; }
@@ -1012,7 +1012,7 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .eb h3 { font: 600 19px/1.25 var(--text); letter-spacing: 0; overflow-wrap: anywhere; }
 .eb h3 small { font: 400 15px var(--text); color: var(--muted7); }
 .eb p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted7); }
-.eb p i { font-style: normal; margin: 0 6px; font-size: 11px; color: #6c6c72; }
+.eb p i { font-style: normal; margin: 0 6px; font-size: 12px; color: #6c6c72; }
 .edots { align-self: start; width: 36px; min-height: 32px; height: 32px; padding: 0; color: #fff; border-radius: 50%; }
 .edots .ic { width: 24px; height: 24px; }
 .edel { position: absolute; right: 12px; top: 46px; z-index: 2; min-height: 40px; padding: 0 14px; border-radius: 14px; background: #3a1a17; color: #ff8a7a; border: 1px solid rgba(255, 90, 70, .4); font-size: 14px; }
@@ -1091,7 +1091,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .avatar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 .avatar-option { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 6px; min-width: 0; border-radius: 15px; border: 1px solid var(--line); background: #111113; color: var(--ink); text-align: left; }
 .avatar-option img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 22%; border-radius: 10px; background: #080809; }
-.avatar-option span { display: block; font-size: 11px; line-height: 1.25; color: var(--muted); min-height: 27px; }
+.avatar-option span { display: block; font-size: 12px; line-height: 1.25; color: var(--muted); min-height: 27px; }
 .avatar-option.selected { border-color: var(--red); box-shadow: 0 0 0 1px rgba(255,106,26,.28), 0 0 18px rgba(255,106,26,.12); }
 .avatar-option.selected span { color: var(--red-hi); }
 .avatar-option i { position: absolute; right: 9px; top: 9px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: #111; font-style: normal; font-size: 12px; font-weight: 800; }
@@ -1432,10 +1432,11 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     return out.join(' · ');
   }
 
-  var state = { sessions: {}, body: [], cal: {}, plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' } };
-  var ui = { meal: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, repHide: {}, mealPhoto: null };
+  var state = { sessions: {}, body: [], measurements: [], cal: {}, plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' } };
+  var ui = { plateOpen: false, plateTotal: '60', barWeight: '20', wakeOn: false, measureDraft: {}, meal: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, repHide: {}, mealPhoto: null };
   var msgTimer = null;
   var installEvt = null;
+  var screenWakeLock = null;
 
   /* ---------- messages ---------- */
   function setMsg(t, lvl) {
@@ -1469,7 +1470,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     } catch (e) { end(null); }
   }
   function snapPut(id, json) { idbRun('readwrite', function (os) { os.put({ id: id, t: Date.now(), json: json }); }, null); }
-  function stateHasData() { return Object.keys(state.sessions).length > 0 || state.body.length > 0 || Object.keys(state.cal).length > 0; }
+  function stateHasData() { return Object.keys(state.sessions).length > 0 || state.body.length > 0 || state.measurements.length > 0 || Object.keys(state.cal).length > 0; }
   function scheduleSnap() { clearTimeout(snapTimer); snapTimer = setTimeout(snapNow, 2000); }
   function snapNow() {
     clearTimeout(snapTimer); snapTimer = 0;
@@ -1484,7 +1485,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       });
     }
   }
-  document.addEventListener('visibilitychange', function () { if (document.hidden && snapTimer) snapNow(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && snapTimer) snapNow(); if (document.visibilityState === 'visible' && ui.wakeOn && !screenWakeLock) toggleWakeLock(true); });
   window.addEventListener('pagehide', function () { if (snapTimer) snapNow(); });
   function loadSnaps(cb) {
     idbRun('readonly', function (os) { return os.getAll(); }, function (rows) {
@@ -1513,7 +1514,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     try {
       var v = JSON.parse(raw);
       if (!v || !v.sessions || typeof v.sessions !== 'object') throw new Error('shape');
-      state = { sessions: v.sessions, body: v.body || [], cal: v.cal || {}, plan: cleanPlan(v.plan), goals: cleanGoals(v.goals), foods: cleanFoods(v.foods), recipes: cleanRecipes(v.recipes), programs: cleanPrograms(v.programs), mmap: cleanMmap(v.mmap), exset: cleanExset(v.exset), checkins: cleanCheckins(v.checkins), cycle: cleanCycle(v.cycle), cycles: cleanCycles(v.cycles), prof: cleanProf(v.prof) };
+      state = { sessions: v.sessions, body: v.body || [], measurements: cleanMeasurements(v.measurements), cal: v.cal || {}, plan: cleanPlan(v.plan), goals: cleanGoals(v.goals), foods: cleanFoods(v.foods), recipes: cleanRecipes(v.recipes), programs: cleanPrograms(v.programs), mmap: cleanMmap(v.mmap), exset: cleanExset(v.exset), checkins: cleanCheckins(v.checkins), cycle: cleanCycle(v.cycle), cycles: cleanCycles(v.cycles), prof: cleanProf(v.prof) };
     } catch (e) {
       loadProblem = 'corrupt'; noSave = true;
       try { localStorage.setItem('trainlog-corrupt', raw); } catch (e2) { /* no room */ }
@@ -1940,6 +1941,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       '<div class="lv"><b>Ур. ' + lv.l + ' · ' + lv.rank + '<span>' + lv.into + ' / ' + lv.span + ' XP</span></b><div class="bar" role="img" aria-label="До следующего уровня ' + lv.pct + '%"><span style="width:' + lv.pct + '%"></span></div></div></section>';
   }
   function finishView() {
+    if (screenWakeLock) { screenWakeLock.release().catch(function(){}); screenWakeLock = null; ui.wakeOn = false; }
     var s = cur(); if (!s || !setCount(s)) return;
     var st = streakInfo(), lv = lvInfo(totalXP()), recs = 0;
     s.exercises.forEach(function (ex) { var p = exProgress(ex, ui.date); if (p && p.lvl === 'beast') recs++; });
@@ -3037,13 +3039,29 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     if (!st) return '<button class="sec wide cibtn" data-act="cistart">' + ic('trend') + 'Самочувствие: 10 секунд</button>';
     return '<section class="card ci ' + st.k + '"><div class="cihd"><b>' + st.t + '</b><button class="linkbtn" data-act="cistart">изменить</button></div><p class="fnote">' + st.why.join(', ') + '. ' + st.tip + '</p></section>';
   }
+  function platesText() {
+    var total = num(ui.plateTotal), bar = num(ui.barWeight), per = (total - bar) / 2;
+    if (!(total > 0) || !(bar > 0) || per < 0) return 'Проверь общий вес и вес грифа.';
+    var stock = [25,20,15,10,5,2.5,1.25], left = per, parts = [];
+    stock.forEach(function(w){var n=Math.floor((left+0.0001)/w);if(n){parts.push((n>1?n+' × ':'')+fmtNum(w)+' кг');left=Math.round((left-n*w)*100)/100;}});
+    return Math.abs(left) > 0.01 ? 'На одну сторону: ' + parts.join(' + ') + (parts.length?' · ':'') + 'не хватает дисков ' + fmtNum(left) + ' кг.' : 'На каждую сторону: ' + (parts.join(' + ') || 'без дисков');
+  }
+  function platesCard() {
+    if (!ui.plateOpen) return '';
+    return '<section class="card"><div class="kc"><h3>Калькулятор дисков</h3><button class="ib ghost" data-act="platesopen" aria-label="Закрыть калькулятор">' + ic('x') + '</button></div><div class="entry"><label class="f">Целевой вес, кг<input id="plate-total" inputmode="decimal" value="' + esc(ui.plateTotal) + '"></label><label class="f">Вес грифа, кг<input id="plate-bar" inputmode="decimal" value="' + esc(ui.barWeight) + '"></label></div><p id="plate-result" class="fnote">' + platesText() + '</p></section>';
+  }
+  function toggleWakeLock(on) {
+    if (!on) { ui.wakeOn = false; if (screenWakeLock) screenWakeLock.release().catch(function(){}); screenWakeLock = null; render(); return; }
+    if (!navigator.wakeLock || !navigator.wakeLock.request) { setMsg('В этом браузере режим «не гасить экран» недоступен.'); ui.wakeOn = false; return; }
+    navigator.wakeLock.request('screen').then(function(lock){screenWakeLock=lock;ui.wakeOn=true;lock.addEventListener('release',function(){if(screenWakeLock===lock)screenWakeLock=null;});render();}).catch(function(){ui.wakeOn=false;setMsg('Не удалось удержать экран включённым.');});
+  }
   function viewToday() {
     var s = cur(), exs = s ? s.exercises : [];
     var d = pd(ui.date), isToday = ui.date === todayStr(), rest = dayType(ui.date) === 'rest', rest0 = rest;
     var h = pendCard() + heroCard() + homeStats() + progressCard() + '<div class="sect7"><h2>Тренировка</h2></div>' + dayStrip() + '<section class="card day">' +
-      weekStrip() + dayLine(s) + '<div class="links">' + typeLink() + (rest0 ? '' : '<button class="linkbtn" data-act="qago" data-v="ex">+ Добавить упражнение</button><button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button>') + '</div></section>';
+      weekStrip() + dayLine(s) + '<div class="links">' + typeLink() + (rest0 ? '' : '<button class="linkbtn" data-act="qago" data-v="ex">+ Добавить упражнение</button><button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="platesopen">Калькулятор дисков</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
 
-    h += undoBar() + cyCard();
+    h += platesCard() + undoBar() + cyCard();
     if (!rest) h += ciCard() + (ui.dlHide ? '' : deloadHint());
     if (rest) h += restCard();
     else if (!exs.length) {
@@ -3579,6 +3597,10 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
           return '<li><span>' + fmtShort(e.date) + '</span><b class="num">' + fmtNum(e.kg) + ' кг</b><button class="ib ghost" data-act="bwdel" data-k="' + k + '" aria-label="Удалить запись от ' + fmtShort(e.date) + '">' + ic('trash') + '</button></li>';
         }).join('') + '</ul>' : '<p class="fnote">Записи веса появятся здесь в виде графика.</p>');
     h += fold('bw', false, 'scale', 'Вес тела', lastB ? fmtNum(lastB.kg) + ' кг' + (chg !== null ? ' · ' + (chg > 0 ? '+' : chg < 0 ? '−' : '') + fmtNum(Math.abs(Math.round(chg * 10) / 10)) : '') : '', bwBody);
+    var md = ui.measureDraft || {}, todayM = state.measurements.filter(function (x) { return x.date === todayStr(); })[0] || {};
+    var mfields = [['waist','Талия'],['chest','Грудь'],['hips','Бёдра'],['arm','Рука'],['thigh','Бедро']];
+    var mhtml = '<p class="fnote">Записывай замеры в сантиметрах раз в несколько недель; они сохранятся в резервной копии.</p><div class="entry">' + mfields.map(function (q) { var v = md[q[0]] !== undefined ? md[q[0]] : todayM[q[0]]; return '<label class="f">' + q[1] + ', см<input id="measure-' + q[0] + '" inputmode="decimal" autocomplete="off" value="' + esc(v === undefined ? '' : fmtNum(v)) + '" placeholder="—"></label>'; }).join('') + '</div><button class="pri" data-act="mesave">Сохранить замеры</button>' + (state.measurements.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,5).map(function(x){return '<p class="note0">' + fmtShort(x.date) + ': ' + mfields.filter(function(q){return x[q[0]]!==undefined;}).map(function(q){return q[1].toLowerCase()+' '+fmtNum(x[q[0]])+' см';}).join(' · ') + ' <button class="linkbtn" data-act="medel" data-d="'+x.date+'">Удалить</button></p>';}).join(''));
+    h += fold('measurements', false, 'scale', 'Замеры тела', state.measurements.length ? state.measurements.length + ' записей' : '', mhtml);
     return h;
   }
 
@@ -3587,7 +3609,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     var n = 0;
     Object.keys(st.sessions).forEach(function (d) { if (setCount(st.sessions[d]) > 0) n++; });
     var sc = 0; Object.keys(st.sessions).forEach(function (d) { sc += setCount(st.sessions[d]); });
-    return 'тренировок: ' + n + ', подходов: ' + sc + ', записей веса: ' + st.body.length + ', дней с калориями: ' + Object.keys(st.cal).length;
+    return 'тренировок: ' + n + ', подходов: ' + sc + ', записей веса: ' + st.body.length + ', замеров тела: ' + (st.measurements || []).length + ', дней с калориями: ' + Object.keys(st.cal).length;
   }
   function isStandalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
@@ -3619,7 +3641,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   }
   function sanitize(o) {
     if (!o || typeof o !== 'object' || !o.sessions || typeof o.sessions !== 'object') throw new Error('bad file');
-    var out = { sessions: {}, body: [], cal: {}, plan: cleanPlan(o.plan), goals: cleanGoals(o.goals), foods: cleanFoods(o.foods), recipes: cleanRecipes(o.recipes), programs: cleanPrograms(o.programs), mmap: cleanMmap(o.mmap), exset: cleanExset(o.exset), checkins: cleanCheckins(o.checkins), cycle: cleanCycle(o.cycle), cycles: cleanCycles(o.cycles), prof: cleanProf(o.prof) };
+    var out = { sessions: {}, body: [], measurements: cleanMeasurements(o.measurements), cal: {}, plan: cleanPlan(o.plan), goals: cleanGoals(o.goals), foods: cleanFoods(o.foods), recipes: cleanRecipes(o.recipes), programs: cleanPrograms(o.programs), mmap: cleanMmap(o.mmap), exset: cleanExset(o.exset), checkins: cleanCheckins(o.checkins), cycle: cleanCycle(o.cycle), cycles: cleanCycles(o.cycles), prof: cleanProf(o.prof) };
     Object.keys(o.sessions).forEach(function (d) {
       var s = o.sessions[d];
       if (!DATE_RE.test(d) || !s || !Array.isArray(s.exercises)) return;
@@ -4134,6 +4156,15 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       p.g = { t: t, kg: t === 'keep' ? 0 : kg, date: dt, start: old.t === t && isFinite(old.start) ? old.start : (w === null ? null : w) };
     }
     ui.pgT = undefined; ui.pgDraft = null; saveLocal(); setMsg('Профиль сохранён'); render();
+  }
+  function cleanMeasurements(a) {
+    if (!Array.isArray(a)) return [];
+    var out = [], seen = {};
+    a.forEach(function (x) { if (!x || !DATE_RE.test(x.date)) return; var row = { date: x.date };
+      ['waist','chest','hips','arm','thigh'].forEach(function (k) { var v = +x[k]; if (isFinite(v) && v >= 10 && v <= 250) row[k] = Math.round(v * 10) / 10; });
+      if (Object.keys(row).length > 1) seen[row.date] = row;
+    });
+    Object.keys(seen).sort().slice(-365).forEach(function (d) { out.push(seen[d]); }); return out;
   }
   function cleanProf(o) {
     o = o && typeof o === 'object' ? o : {};
@@ -5280,7 +5311,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
         applyTheme(theme); render();
       }
     }
-    else if (a === 'tab') { ui.tab = b.dataset.t; ui.sub = ''; ui.confirmDel = null; render(); window.scrollTo(0, 0); }
+    else if (a === 'tab') { if (b.dataset.t !== 'today' && screenWakeLock) { screenWakeLock.release().catch(function(){}); screenWakeLock=null; ui.wakeOn=false; } ui.tab = b.dataset.t; ui.sub = ''; ui.confirmDel = null; render(); window.scrollTo(0, 0); }
     else if (a === 'sub') { if (b.dataset.t) ui.tab = b.dataset.t; ui.sub = b.dataset.s || ''; ui.confirmDel = null; render(); window.scrollTo(0, 0); }
     else if (a === 'range') { ui.range = b.dataset.r; render(); }
     else if (a === 'namesave') {
@@ -5454,6 +5485,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       render();
     }
     else if (a === 'bwdel') { state.body.splice(+b.dataset.k, 1); persistBody(); render(); }
+    else if (a === 'mesave') { var row = { date: todayStr() }, labels = ['waist','chest','hips','arm','thigh'], badM = false; labels.forEach(function(k){var el=document.getElementById('measure-'+k), raw=el?String(el.value).trim():''; if(!raw)return; var v=num(raw); if(!isFinite(v)||v<10||v>250)badM=true; else row[k]=Math.round(v*10)/10;}); if(badM){setMsg('Замеры должны быть в диапазоне 10–250 см.');return;} if(Object.keys(row).length===1){setMsg('Заполни хотя бы один замер.');return;} state.measurements=state.measurements.filter(function(x){return x.date!==row.date;}); state.measurements.push(row); ui.measureDraft={}; saveLocal(); render(); setMsg('Замеры сохранены.'); }
+    else if (a === 'medel') { state.measurements=state.measurements.filter(function(x){return x.date!==b.dataset.d;}); saveLocal(); render(); }
     else if (a === 'kadd') {
       function nv(t) { return t.trim() === '' ? 0 : num(t); }
       var kk = nv(ui.kcalIn), pp = nv(ui.protIn), ff = nv(ui.fatIn), cc = nv(ui.carbIn);
@@ -5604,6 +5637,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     else if (a === 'mmfallback') { if (e.target === b) mmFallback(e, b); }
     else if (a === 'mmsel') { ui.mmSel = b.dataset.m; if (ui.tab === 'progress') ui.tab = 'muscle'; render(); window.scrollTo(0, 0); }
     else if (a === 'mmdays') { ui.mmDays = [30, 90].indexOf(+b.dataset.d) >= 0 ? +b.dataset.d : 7; render(); }
+    else if (a === 'platesopen') { ui.plateOpen = !ui.plateOpen; render(); }
+    else if (a === 'waketoggle') toggleWakeLock(!ui.wakeOn);
     else if (a === 'restcycle') cycleRest();
     else if (a === 'restskip') restStop();
     else if (a === 'restadd') restAdd(+b.dataset.n);
@@ -5681,6 +5716,9 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     if (id.indexOf('kg-') === 0 || id.indexOf('rp-') === 0) updateDraft(+id.slice(3));
     else if (id === 'new-ex') { ui.newEx = e.target.value; ui.addAll = false; var al2 = document.getElementById('add-list'); if (al2) al2.innerHTML = addRows(); var gc = document.querySelectorAll('.gchips .chip'); for (var gi = 0; gi < gc.length; gi++) gc[gi].classList.toggle('on', !ui.newEx && (ui.addG || '') === gc[gi].dataset.g); }
     else if (id === 'bw-kg') ui.bwKg = e.target.value;
+    else if (id === 'plate-total') { ui.plateTotal=e.target.value; var pr=document.getElementById('plate-result'); if(pr)pr.textContent=platesText(); }
+    else if (id === 'plate-bar') { ui.barWeight=e.target.value; var pr2=document.getElementById('plate-result'); if(pr2)pr2.textContent=platesText(); }
+    else if (id.indexOf('measure-') === 0) ui.measureDraft[id.slice(8)] = e.target.value;
     else if (id === 'kcal-in') ui.kcalIn = e.target.value;
     else if (id === 'prot-in') ui.protIn = e.target.value;
     else if (id === 'fat-in') ui.fatIn = e.target.value;
