@@ -4491,6 +4491,30 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   function mmFigure(view, lv, sel) {
     var base = '<path class="bd" d="M45 25 L50 25 L50 33 L44 33 Z M33 37 L50 35 L50 94 L38 94 Q36 70 34 56 Z M13.5 111 Q14 119 18 119 Q22 118 22 110 Z M34 146 Q32 170 36 197 L44 197 Q46 170 46 146 Z M35 199 L45 199 L46 206 L32 206 Z"/>';
     var list = view === 'front' ? MM_FRONT : MM_BACK, defs = '', n = 0;
+    var hitZones = view === 'front' ? [
+      ['delt_side', 'M10 28 H35 V57 H10 Z M65 28 H90 V57 H65 Z'],
+      ['chest_mid', 'M28 34 H72 V63 H28 Z'],
+      ['biceps', 'M15 52 H32 V84 H15 Z M68 52 H85 V84 H68 Z'],
+      ['forearms', 'M10 78 H26 V113 H10 Z M74 78 H90 V113 H74 Z'],
+      ['abs_up', 'M37 56 H63 V96 H37 Z'],
+      ['obliques', 'M27 56 H41 V96 H27 Z M59 56 H73 V96 H59 Z'],
+      ['quads', 'M28 94 H49 V149 H28 Z M51 94 H72 V149 H51 Z'],
+      ['adductors', 'M42 96 H58 V141 H42 Z'],
+      ['calves', 'M30 148 H47 V198 H30 Z M53 148 H70 V198 H53 Z']
+    ] : [
+      ['traps', 'M34 27 H66 V54 H34 Z'],
+      ['delt_side', 'M11 29 H29 V58 H11 Z M71 29 H89 V58 H71 Z'],
+      ['delt_rear', 'M25 31 H43 V58 H25 Z M57 31 H75 V58 H57 Z'],
+      ['triceps', 'M15 52 H32 V84 H15 Z M68 52 H85 V84 H68 Z'],
+      ['forearms', 'M10 78 H26 V113 H10 Z M74 78 H90 V113 H74 Z'],
+      ['lats', 'M28 43 H44 V97 H28 Z M56 43 H72 V97 H56 Z'],
+      ['midback', 'M41 48 H59 V76 H41 Z'],
+      ['lowback', 'M38 74 H62 V98 H38 Z'],
+      ['glutes', 'M30 94 H70 V121 H30 Z'],
+      ['hamstrings', 'M29 119 H49 V151 H29 Z M51 119 H71 V151 H51 Z'],
+      ['calves', 'M30 149 H47 V198 H30 Z M53 149 H70 V198 H53 Z']
+    ];
+    var catchAll = hitZones.map(function (z) { return '<path class="mu" data-act="mmsel" data-m="' + z[0] + '" d="' + z[1] + '"/>'; }).join('');
     var half = base + list.map(function (m) {
       var cls = 'mu mu' + lv[m[0]];
       if (!m[2]) return '<path class="' + cls + (sel === m[0] ? ' on' : '') + '" data-act="mmsel" data-m="' + m[0] + '" d="' + m[1] + '"/>';
@@ -4499,7 +4523,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       return '<path class="' + cls + (sel === m[0] ? ' on' : '') + '" data-act="mmsel" data-m="' + m[0] + '" clip-path="url(#' + id + ')" d="' + m[1] + '"/>';
     }).join('');
     return '<svg' + (sel ? ' class="dim"' : '') + ' viewBox="0 0 100 208" preserveAspectRatio="none" role="img" aria-label="' + (view === 'front' ? 'Вид спереди' : 'Вид сзади') + '"><defs>' + defs + '</defs>' +
-      '<ellipse class="bd" cx="50" cy="14" rx="9" ry="11"/><g transform="translate(50 0) scale(1.12 1.04) translate(-50 0)"><g>' + half + '</g><g transform="translate(100 0) scale(-1 1)">' + half + '</g></g></svg>';
+      '<ellipse class="bd" cx="50" cy="14" rx="9" ry="11"/><g transform="translate(50 0) scale(1.12 1.04) translate(-50 0)">' + catchAll + '<g>' + half + '</g><g transform="translate(100 0) scale(-1 1)">' + half + '</g></g></svg>';
   }
   function mmWarn(id) { return !MM.filter(function (m) { return m.id === id; })[0].nw; }
   function lowList(L) { return MM_IDS.filter(function (id) { return mmWarn(id) && mmLevel(L.week[id]) <= 1; }); }
