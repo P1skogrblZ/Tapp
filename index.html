@@ -3782,11 +3782,12 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     for (var i = 0; i < EX_IMG.length; i++) if (EX_IMG[i][0].test(n)) return 'assets/ex-' + EX_IMG[i][1] + (refEx[EX_IMG[i][1]] ? '-sheet.png' : '.jpg');
     return '';
   }
-  var FD_IMG = [[/курин|индейк|грудк|chicken/, 'chicken'], [/лосос|семг|форел|рыб|salmon/, 'steak'], [/яйц|яичн|омлет|авокадо|egg/, 'eggbowl'], [/овсян|каша|гранол|мюсли|oat/, 'oat'],
+  var FD_IMG = [[/курин|индейк|грудк|chicken/, 'chicken'], [/лосос|семг|форел|рыб|salmon/, 'salmon'], [/яйц|яичн|омлет|авокадо|egg/, 'eggbowl'], [/овсян|каша|гранол|мюсли|oat/, 'oat'],
     [/протеин|шейк|коктейл|whey|shake/, 'shaker'], [/батончик|шоколад|bar/, 'bar'], [/яблок|apple/, 'apple'], [/банан|banana/, 'banana'], [/брокколи|овощ|капуст|broccoli/, 'broc']];
   function fdImg(name) {
     var n = String(name).toLowerCase().replace(/ё/g, 'е');
-    for (var i = 0; i < FD_IMG.length; i++) if (FD_IMG[i][0].test(n)) return 'assets/fd-' + FD_IMG[i][1] + '-sheet.png';
+    var refFood = { chicken: 1, eggbowl: 1, oat: 1, shaker: 1, bar: 1, apple: 1, banana: 1, broc: 1 };
+    for (var i = 0; i < FD_IMG.length; i++) if (FD_IMG[i][0].test(n)) return 'assets/fd-' + FD_IMG[i][1] + (refFood[FD_IMG[i][1]] ? '-sheet.png' : '.jpg');
     return '';
   }
   var GR_IMG = { chest: 'chest', shoulders: 'shoulders', back: 'back', abs: 'abs', arms: 'biceps', legs: 'quads', triceps: 'triceps', forearms: 'biceps', hamstrings: 'ham', glutes: 'glutes', calves: 'calves', adductors: 'quads' };

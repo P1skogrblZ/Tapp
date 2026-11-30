@@ -1,7 +1,7 @@
 /* Офлайн-режим для T/app.
    Страница: сначала сеть (чтобы обновления приходили сами), при отсутствии связи берётся копия из памяти.
    Остальные файлы приложения и шрифты Google: из памяти, обновляются в фоне. */
-const SHELL_CACHE = 'trainlog-shell-v49';
+const SHELL_CACHE = 'trainlog-shell-v50';
 const FONT_CACHE = 'trainlog-fonts-v1';
 const CATALOG_CACHE = 'trainlog-exercise-catalog-v1';
 const SHELL = [
