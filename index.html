@@ -2306,7 +2306,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     ms.slice(0, lim).forEach(function (n) {
       var ce = catalogExercise(n), extra = ce ? (ce.category + (ce.difficulty ? ' · ' + ce.difficulty : '') + (ce.met ? ' · MET ' + ce.met : '')) : '';
       var imagePath = ce && ce.images ? (ce.images.main || ce.images.start || '') : '';
-      var imageUrl = state.mmap[n] ? 'assets/ex-own.png' : (exImg(n) || (imagePath ? (imagePath.indexOf('http') === 0 ? imagePath : 'https://exercise-dataset.com/' + imagePath.replace(/^\//,'')) : exFallbackImg(n));
+      var imageUrl = state.mmap[n] ? 'assets/ex-own.png' : (exImg(n) || (imagePath ? (imagePath.indexOf('http') === 0 ? imagePath : 'https://exercise-dataset.com/' + imagePath.replace(/^\//,'')) : exFallbackImg(n)));
       h += '<button class="arow" data-act="addquick" data-n="' + esc(n) + '"><img class="ex-thumb" loading="lazy" src="' + esc(imageUrl) + '" alt="Иллюстрация: ' + esc(n) + '" onerror="this.onerror=null;this.src=\'assets/ex-generic.svg\'">' + '<span class="an">' + esc(n) + '<small>' + mmText(musclesFor(n)) + (extra ? ' · ' + esc(extra) : '') + '</small></span>' + ic('plus') + '</button>';
     });
     if (ms.length > lim) h += '<button class="linkbtn" data-act="addmore">Показать ещё ' + (ms.length - lim) + '</button>';
