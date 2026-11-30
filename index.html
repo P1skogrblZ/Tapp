@@ -887,7 +887,7 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .hb .ic { width: 26px; height: 26px; stroke-width: 1.8; }
 .hb.ghost { pointer-events: none; }
 .hlogo { display: grid; place-items: center; width: 70px; height: 54px; margin-left: -6px; background: radial-gradient(closest-side, rgba(255, 106, 26, .3), transparent); }
-.logo7 { width: 46px; height: 46px; display: block; object-fit: contain; border-radius: 11px; }
+.logo7 { width: 46px; height: 46px; display: block; object-fit: contain; border-radius: 11px; filter: var(--logo-filter, none); transition: filter .22s ease; }
 .bdot { position: absolute; top: 9px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #FF5A1A; box-shadow: 0 0 0 2px #0b0b0d; }
 .sect7 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 2px 0; }
 .sect7 h2 { font: 600 21px var(--text); letter-spacing: 0; text-transform: none; }
@@ -1102,35 +1102,35 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   --bg: #E9DDC9; --surface: #FFF8EB; --raise: #D5C4A8; --line: #B8A486; --field: #FFFDF8;
   --ink: #25201A; --muted: #6D604F; --dim: #83745F; --red: #C64F24; --red-hi: #E66B3A;
   --red-soft: rgba(198,79,36,.16); --on-red: #FFFFFF; --stroke7: rgba(37,32,26,.16); --muted7: #6D604F;
-  --muscle-base: #CDBB9D; --muscle-none: #9A805C; --muscle-outline: #6E5940; --muscle-low: #A96038;
+  --muscle-base: #CDBB9D; --muscle-none: #9A805C; --muscle-outline: #6E5940; --muscle-low: #A96038; --logo-filter: sepia(.9) saturate(1.6) hue-rotate(338deg) contrast(1.08);
   color-scheme: light;
 }
 :root[data-theme="graphite"] {
   --bg: #151719; --surface: #24282A; --raise: #343A3B; --line: #5B5142; --field: #1C2021;
   --ink: #FFF8EA; --muted: #C8B99F; --dim: #A99C88; --red: #E0B66E; --red-hi: #F1CC90;
   --red-soft: rgba(224,182,110,.18); --on-red: #211A10; --stroke7: rgba(255,248,234,.14); --muted7: #C8B99F;
-  --muscle-base: #3A4140; --muscle-none: #65706D; --muscle-outline: #A39071; --muscle-low: #927647;
+  --muscle-base: #3A4140; --muscle-none: #65706D; --muscle-outline: #A39071; --muscle-low: #927647; --logo-filter: sepia(1) saturate(1.5) hue-rotate(350deg) contrast(1.1);
   color-scheme: dark;
 }
 :root[data-theme="blue"] {
   --bg: #171C22; --surface: #222A33; --raise: #2D3741; --line: #36414C; --field: #1D242B;
   --ink: #E7EAED; --muted: #A0AAB4; --dim: #7F8993; --red: #91A4B8; --red-hi: #B1C0D0;
   --red-soft: rgba(145,164,184,.18); --on-red: #1A2027; --stroke7: rgba(231,234,237,.12); --muted7: #A0AAB4;
-  --muscle-base: #34414C; --muscle-none: #67798A; --muscle-outline: #91A0AE; --muscle-low: #7892AB;
+  --muscle-base: #34414C; --muscle-none: #67798A; --muscle-outline: #91A0AE; --muscle-low: #7892AB; --logo-filter: hue-rotate(178deg) saturate(1.5) contrast(1.08);
   color-scheme: dark;
 }
 :root[data-theme="greyred"] {
   --bg: #49383B; --surface: #211B1E; --raise: #30272B; --line: #69585B; --field: #292124;
   --ink: #FFF5F5; --muted: #E0CBCC; --dim: #D0B6B9; --red: #FFC4A8; --red-hi: #FFE0CB;
   --red-soft: rgba(255,196,168,.16); --on-red: #29191A; --stroke7: rgba(255,245,245,.18); --muted7: #E0CBCC;
-  --muscle-base: #43393D; --muscle-none: #756067; --muscle-outline: #B48A90; --muscle-low: #9B6670;
+  --muscle-base: #43393D; --muscle-none: #756067; --muscle-outline: #B48A90; --muscle-low: #9B6670; --logo-filter: sepia(.95) saturate(1.45) hue-rotate(322deg) contrast(1.08);
   color-scheme: dark;
 }
 :root[data-theme="stone"] {
   --bg: #A5A3A2; --surface: #FFF9F0; --raise: #F0E9DF; --line: #D0C7BB; --field: #FFFCF7;
   --ink: #282525; --muted: #393433; --dim: #393433; --red: #5E1B15; --red-hi: #5E1B15;
   --red-soft: rgba(94,27,21,.10); --on-red: #FFFFFF; --stroke7: rgba(40,37,37,.16); --muted7: #393433;
-  --muscle-base: #625D62; --muscle-none: #827B82; --muscle-outline: #D0C6C0; --muscle-low: #A06F62;
+  --muscle-base: #625D62; --muscle-none: #827B82; --muscle-outline: #D0C6C0; --muscle-low: #A06F62; --logo-filter: sepia(.95) saturate(1.2) hue-rotate(330deg) contrast(1.1);
   color-scheme: light;
 }
 :root[data-theme] { background: var(--bg); }
@@ -1307,6 +1307,10 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .knight-overlay .mu { -webkit-tap-highlight-color: transparent; outline: none; }
 .knight-overlay .mu:active { fill: rgba(255, 255, 255, .22) !important; }
 @media (hover: hover) { .knight-overlay .mu:hover { fill: rgba(255, 255, 255, .14) !important; } }
+
+/* Theme-specific controls: override the legacy dark chip colors in light palettes. */
+:root[data-theme] .chips > .chip, :root[data-theme] .chiprow > .chip { background-color: var(--raise); border-color: var(--line); color: var(--ink); }
+:root[data-theme] .chips > .chip[aria-pressed="true"], :root[data-theme] .chiprow > .chip[aria-pressed="true"] { background-color: var(--red-soft); border-color: var(--red); color: var(--ink); }
 </style>
 </head>
 <body>
