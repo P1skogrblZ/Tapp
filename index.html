@@ -13,9 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+
 <style>
 html { -webkit-text-size-adjust: 100%; background: #0A0A0B; }
 body { margin: 0; }
@@ -39,8 +37,8 @@ img { max-width: 100%; }
   --muscle-none: #77818E;
   --muscle-outline: #A0A8B2;
   --muscle-low: #B6764D;
-  --display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
-  --text: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text: system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -1122,16 +1120,16 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   color-scheme: dark;
 }
 :root[data-theme="greyred"] {
-  --bg: #8B5354; --surface: #171516; --raise: #282426; --line: #593E40; --field: #201C1E;
-  --ink: #F7F0F0; --muted: #C6B8B8; --dim: #9E898B; --red: #B94D57; --red-hi: #D77A82;
-  --red-soft: rgba(185,77,87,.22); --on-red: #FFFFFF; --stroke7: rgba(255,245,245,.14); --muted7: #C6B8B8;
+  --bg: #49383B; --surface: #211B1E; --raise: #30272B; --line: #69585B; --field: #292124;
+  --ink: #FFF5F5; --muted: #E0CBCC; --dim: #D0B6B9; --red: #FFC4A8; --red-hi: #FFE0CB;
+  --red-soft: rgba(255,196,168,.16); --on-red: #29191A; --stroke7: rgba(255,245,245,.18); --muted7: #E0CBCC;
   --muscle-base: #43393D; --muscle-none: #756067; --muscle-outline: #B48A90; --muscle-low: #9B6670;
   color-scheme: dark;
 }
 :root[data-theme="stone"] {
-  --bg: #A5A3A2; --surface: #302E31; --raise: #403D41; --line: #655E5C; --field: #29272A;
-  --ink: #FFF7EF; --muted: #C7BDB9; --dim: #A99C98; --red: #E58D76; --red-hi: #F5AB94;
-  --red-soft: rgba(229,141,118,.2); --on-red: #2A1915; --stroke7: rgba(255,247,239,.16); --muted7: #C7BDB9;
+  --bg: #A5A3A2; --surface: #FFF9F0; --raise: #F0E9DF; --line: #D0C7BB; --field: #FFFCF7;
+  --ink: #282525; --muted: #393433; --dim: #393433; --red: #5E1B15; --red-hi: #5E1B15;
+  --red-soft: rgba(94,27,21,.10); --on-red: #FFFFFF; --stroke7: rgba(40,37,37,.16); --muted7: #393433;
   --muscle-base: #625D62; --muscle-none: #827B82; --muscle-outline: #D0C6C0; --muscle-low: #A06F62;
   color-scheme: light;
 }
@@ -1303,9 +1301,12 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .fcol { opacity: 1; }
 .fcol.on { opacity: 1; }
 .knight-overlay { position: absolute; inset: 0; z-index: 2; }
-.knight-overlay svg { width: 100%; height: 100%; display: block; opacity: .78; }
+.knight-overlay svg { width: 100%; height: 100%; max-width: none; display: block; opacity: .78; }
 .knight-overlay .bd, .knight-overlay .jt { fill: transparent !important; stroke: transparent !important; pointer-events: none; }
-.knight-overlay .mu { fill: transparent !important; stroke: transparent !important; stroke-width: 0; pointer-events: all; cursor: pointer; }
+.knight-overlay .mu { fill: transparent !important; stroke: transparent !important; stroke-width: 5px; stroke-linejoin: round; pointer-events: all; cursor: pointer; }
+.knight-overlay .mu { -webkit-tap-highlight-color: transparent; outline: none; }
+.knight-overlay .mu:active { fill: rgba(255, 255, 255, .22) !important; }
+@media (hover: hover) { .knight-overlay .mu:hover { fill: rgba(255, 255, 255, .14) !important; } }
 </style>
 </head>
 <body>
@@ -1397,6 +1398,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 
 <script>
 (function () {
+  'use strict';
   var PRESETS = ['Подтягивания с весом', 'Жим лёжа', 'Жим гантелей на наклонной скамье', 'Жим стоя', 'Махи гантелей в стороны', 'Тяга штанги в наклоне', 'Приседания', 'Становая тяга'];
   var WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
   var MON = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
@@ -1416,7 +1418,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   function fmtNum(n) { return Number.isInteger(n) ? String(n) : String(Math.round(n * 10) / 10).replace('.', ','); }
   function fmtInt(n) { return Math.round(n).toLocaleString('ru-RU'); }
   function num(s) { return parseFloat(String(s).replace(',', '.')); }
-  function e1rm(kg, reps) { return reps <= 1 ? kg : kg * (1 + reps / 30); }
+  function e1rm(kg, reps) { if (!(kg > 0) || !(reps > 0) || reps > 12) return 0; return reps <= 1 ? kg : kg * (1 + reps / 30); }
+  function hardSetCount(sets) { return sets.filter(function (st) { return st.rir === undefined || st.rir === null || st.rir <= 4; }).length; }
   function fmtSet(st) { return fmtNum(st.kg) + ' × ' + st.reps; }
   function fmtSets(sets) {
     var out = [], i = 0;
@@ -1429,7 +1432,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     return out.join(' · ');
   }
 
-  var state = { sessions: {}, body: [], cal: {}, plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, g: null, avatar: 'k-steel' } };
+  var state = { sessions: {}, body: [], cal: {}, plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' } };
   var ui = { meal: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, repHide: {}, mealPhoto: null };
   var msgTimer = null;
   var installEvt = null;
@@ -1838,7 +1841,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   function proteinGoal() {
     if (state.goals.protein > 0) return state.goals.protein;
     var bw = state.body.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).pop();
-    return bw ? Math.max(20, Math.round(bw.kg * 2 / 5) * 5) : 140;
+    var goalKg = state.prof.g && state.prof.g.t === 'cut' && state.prof.g.kg > 0 ? state.prof.g.kg : (bw && bw.kg);
+    return goalKg ? Math.max(20, Math.round(goalKg * 2 / 5) * 5) : 140;
   }
   function protLevel(p, goal) {
     if (!(p > 0)) return 'sleep';
@@ -2162,6 +2166,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       h += '<section class="card warnb"><p><b>Записи на телефоне не читаются.</b> Исходный текст сохранён отдельно, ничего не стёрто. Загрузи копию из файла (Профиль, Резервная копия) или начни с чистого журнала.</p><div class="acts"><button class="sec" data-act="startclean">Начать с чистого</button></div></section>';
     }
     if (saveInfo.ok === false) h += '<section class="card warnb"><p><b>Не удалось сохранить на телефон.</b> Пока приложение открыто, записи держатся в памяти. Сохрани копию в Профиле, в разделе «Резервная копия».</p></section>';
+    var bk = lastBackup(), snooze = ''; try { snooze = localStorage.getItem('trainlog-backup-snooze') || ''; } catch (e) { /* storage unavailable */ }
+    if (ui.loaded && stateHasData() && (!bk || dayDiff(bk, todayStr()) >= 7) && snooze !== todayStr()) h += '<section class="card warnb"><p><b>Пора сохранить резервную копию.</b> Скопируй журнал раз в неделю, чтобы записи не потерялись.</p><div class="acts"><button class="pri" data-act="export">Сохранить копию</button><button class="sec" data-act="backuplater">Напомнить завтра</button></div></section>';
     return h;
   }
   function stepper(kind, i, val, label, step) {
@@ -2459,7 +2465,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       return '<div class="frow"><button class="fpick" data-act="ringpick" data-id="' + esc(f.id) + '">' + esc(f.n) + '<span>на 100 г: ' + macTxt(f) + '</span></button></div>';
     }).join('');
   }
-  function recList() {
+  function recipeList() {
     var h = '<div><button class="chip" data-act="recback">' + ic('left') + 'К продуктам</button></div><h3>Мои рецепты</h3>';
     if (!state.recipes.length) h += '<p class="fnote">Рецептов пока нет. Собери блюдо из ингредиентов, и приложение посчитает калории и БЖУ на порцию.</p>';
     else h += '<div class="fl">' + state.recipes.map(function (r) {
@@ -2501,7 +2507,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     if (ui.lbl) {
       h += lblHtml();
     } else if (ui.recMode === 'list') {
-      h += recList();
+      h += recipeList();
     } else if (ui.recMode === 'edit' && ui.rec) {
       h += recEdit();
     } else if (ui.foodNew) {
@@ -2563,9 +2569,9 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     var d = ui.gd;
     function fld(id, label, v) { return '<div class="f"><span>' + label + '</span><input id="goal-' + id + '" inputmode="numeric" autocomplete="off" value="' + esc(v) + '"></div>'; }
     return '<div class="goaled"><p class="sub">Цели на день</p><div class="entry" style="margin:0">' + fld('k', 'Ккал', d.k) + fld('p', 'Белок, г', d.p) + fld('f', 'Жиры, г', d.f) + fld('c', 'Углеводы, г', d.c) + '</div>' +
-      '<p class="fnote">Пустое поле: для белка цель считается сама (2 г на кг веса), для остальных цели не будет.</p>' +
+      '<p class="fnote">Пустое поле: белок рассчитывается по весу или целевому весу. Для расчёта калорий нужны рост, возраст и пол в профиле; для возраста до 18 лет калькулятор калорий не даёт рекомендаций.</p>' +
       '<p class="sub">Рассчитать по весу тела</p><div class="chips"><button class="chip" data-act="goalcalc" data-m="-1">Сушка</button><button class="chip" data-act="goalcalc" data-m="0">Поддержка</button><button class="chip" data-act="goalcalc" data-m="1">Набор</button></div>' +
-      '<p class="fnote">Это ориентир: ккал = вес × 33, для сушки на 15% меньше, для набора на 10% больше. Белок 2 г и жиры 1 г на кг, остальное в углеводы. Подправь под себя.</p>' +
+      '<p class="fnote">Калории рассчитываются по Миффлину — Сан-Жеору с уровнем активности и целью из профиля. Это приблизительная оценка, не медицинская рекомендация.</p>' +
       '<div class="acts"><button class="pri" data-act="goalsave">Сохранить</button><button class="sec" data-act="goalno">Отмена</button><button class="linkbtn" data-act="goalreset">Сбросить</button></div></div>';
   }
   /* ---------- v3.1: pill style ---------- */
@@ -2742,7 +2748,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     Object.keys(state.sessions).forEach(function (d) {
       state.sessions[d].exercises.forEach(function (ex) {
         ex.sets.forEach(function (st) {
-          if (!(st.kg > 0)) return;
+          if (!(st.kg > 0) || st.reps > 12) return;
           var e = e1rm(st.kg, st.reps), key = ex.name + '\u0001' + ctxOf(ex), b = best[key];
           if (!b || e > b.e) best[key] = { n: ex.name, c: ctxOf(ex), kg: st.kg, reps: st.reps, e: e, d: d };
         });
@@ -3155,8 +3161,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     for (i = 0; i < days; i++) {
       var ss = state.sessions[addDays(t, -i)]; if (!ss) continue;
       ss.exercises.forEach(function (ex) {
-        if (!ex.sets.length) return; var m = musclesFor(ex.name), w = m.p.indexOf(id) >= 0 ? 1 : m.s.indexOf(id) >= 0 ? 0.5 : 0;
-        if (w) per[ex.name] = (per[ex.name] || 0) + ex.sets.length * w;
+        var n = hardSetCount(ex.sets); if (!n) return; var m = musclesFor(ex.name), w = m.p.indexOf(id) >= 0 ? 1 : m.s.indexOf(id) >= 0 ? 0.5 : 0;
+        if (w) per[ex.name] = (per[ex.name] || 0) + n * w;
       });
     }
     var names = Object.keys(per).sort(function (a, b) { return per[b] - per[a]; }).slice(0, 6);
@@ -3279,7 +3285,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     }
     return null;
   }
-  var MM_NEED = { chest_up: 4, chest_mid: 6, chest_low: 3, delt_front: 3, delt_side: 6, delt_rear: 5, lats: 8, midback: 6, biceps: 6, triceps: 6, abs_up: 4, abs_low: 4, quads: 8, hamstrings: 6, glutes: 6, calves: 5 };
+  var MM_NEED = { chest_up: 10, chest_mid: 10, chest_low: 10, delt_front: 10, delt_side: 10, delt_rear: 10, lats: 10, midback: 10, biceps: 10, triceps: 10, abs_up: 10, abs_low: 10, quads: 10, hamstrings: 10, glutes: 10, calves: 10 };
   var MM_SUGGEST = { chest_up: 'Жим гантелей на наклонной скамье', chest_mid: 'Жим лёжа', chest_low: 'Отжимания на брусьях', delt_front: 'Жим стоя', delt_side: 'Махи гантелей в стороны', delt_rear: 'Махи в наклоне', lats: 'Тяга верхнего блока', midback: 'Тяга штанги в наклоне', biceps: 'Подъём штанги на бицепс', triceps: 'Разгибание рук на блоке', abs_up: 'Скручивания', abs_low: 'Подъём ног в висе', quads: 'Приседания', hamstrings: 'Румынская тяга', glutes: 'Ягодичный мост', calves: 'Подъём на носки стоя' };
   var MM_JOINT = { triceps: 'локтях', biceps: 'локтях', delt_front: 'плечах', delt_side: 'плечах', delt_rear: 'плечах', chest_up: 'плечах', chest_mid: 'плечах', chest_low: 'плечах', lowback: 'пояснице', quads: 'коленях' };
   function mmGroupOf(id) { return MM.filter(function (m) { return m.id === id; })[0].g; }
@@ -3292,9 +3298,9 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       ss.exercises.forEach(function (ex) {
         if (!ex.sets.length) return;
         any = true;
-        var m = musclesFor(ex.name);
-        m.p.forEach(function (g) { load[g] += ex.sets.length; prim[g] += ex.sets.length; by[g][ex.name] = (by[g][ex.name] || 0) + ex.sets.length; });
-        m.s.forEach(function (g) { load[g] += ex.sets.length * 0.5; });
+        var m = musclesFor(ex.name), n = hardSetCount(ex.sets); if (!n) return;
+        m.p.forEach(function (g) { load[g] += n; prim[g] += n; by[g][ex.name] = (by[g][ex.name] || 0) + n; });
+        m.s.forEach(function (g) { load[g] += n * 0.5; });
       });
       if (any) cnt++;
     }
@@ -3325,7 +3331,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       if (need) {
         if (wk < need * 0.6) under.push({ id: id, wk: wk, need: need, def: (need - wk) / need });
         else if (wk >= need) good.push({ id: id, wk: wk });
-        if (wk >= 22) out.push({ kind: 'info', type: 'excess', mid: id, pri: 40, t: mmName(id) + ': очень большой объём', x: fmtNum(Math.round(wk)) + ' ' + plural(Math.round(wk)) + ' в неделю в среднем за 4 недели.', a: 'Обычно хватает 10–16. Можешь убрать 3–4 подхода без потери прогресса, и восстановление будет легче.' });
+        if (wk > 20) out.push({ kind: 'info', type: 'excess', mid: id, pri: 40, t: mmName(id) + ': очень большой объём', x: fmtNum(Math.round(wk)) + ' ' + plural(Math.round(wk)) + ' в неделю в среднем за 4 недели.', a: 'Ориентир карты — 10–20 жёстких подходов на мышцу за неделю. Если восстановление ухудшилось, снизь объём и оцени самочувствие.' });
       }
       var base = w3.prim[id] / 3, now = w0.prim[id];
       if (base >= 3 && now >= base * 1.4 && now - base >= 4) {
@@ -3414,20 +3420,19 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
         out.push({ kind: 'good', type: 'protein', pri: 20, t: 'Белок в норме', x: 'В среднем ' + fmtInt(avg) + ' г в день при цели ' + fmtInt(goal) + ' г.', a: '' });
       }
     }
-    var bw = state.body.filter(function (b) { return dayDiff(b.date, today) <= 28 && dayDiff(b.date, today) >= 0; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    if (bw.length >= 3 && dayDiff(bw[0].date, bw[bw.length - 1].date) >= 10) {
-      var x0 = bw[0].date, mx = 0, my = 0;
-      bw.forEach(function (b) { mx += dayDiff(x0, b.date); my += b.kg; });
-      mx /= bw.length; my /= bw.length;
-      var sxy = 0, sxx = 0;
-      bw.forEach(function (b) { var dx = dayDiff(x0, b.date) - mx; sxy += dx * (b.kg - my); sxx += dx * dx; });
-      var rate = sxx ? sxy / sxx * 7 : 0;
-      if (Math.abs(rate) >= 0.15) {
-        out.push({ kind: 'info', type: 'weight', pri: 25,
-          t: 'Вес ' + (rate > 0 ? 'растёт' : 'снижается') + ': ' + fmtNum(r1(Math.abs(rate))) + ' кг в неделю',
-          x: 'По ' + bw.length + ' ' + pl(bw.length, 'записи', 'записям', 'записям') + ' веса за последние 4 недели.',
-          a: rate > 0.7 ? 'Если цель набрать мышцы, комфортно 0,25–0,5 кг в неделю. Сейчас быстрее: убери около 200 ккал в день, и набор будет чище.' : rate < -0.8 ? 'Если цель сохранить силу, это слишком быстро: добавь около 200 ккал в день.' : '' });
+    var logs = state.body.filter(function (b) { var age = dayDiff(b.date, today); return age >= 0 && age < 14; });
+    var cur = logs.filter(function (b) { return dayDiff(b.date, today) < 7; }), prev = logs.filter(function (b) { var age = dayDiff(b.date, today); return age >= 7 && age < 14; });
+    if (cur.length && prev.length) {
+      var avgCur = cur.reduce(function (a,b) { return a + b.kg; }, 0) / cur.length, avgPrev = prev.reduce(function (a,b) { return a + b.kg; }, 0) / prev.length;
+      var rate = avgCur - avgPrev, pctRate = Math.abs(rate) / avgPrev * 100, profileGoal = state.prof.g;
+      var direction = rate > 0 ? 'растёт' : rate < 0 ? 'снижается' : 'почти не меняется';
+      var detail = 'Сравнение средних за две соседние недели (' + cur.length + ' и ' + prev.length + ' ' + pl(cur.length, 'замер', 'замера', 'замеров') + '), изменение ' + fmtNum(r1(pctRate)) + '% массы тела за неделю.';
+      var advice = '';
+      if (state.prof.age >= 18 && profileGoal && (profileGoal.t === 'cut' || profileGoal.t === 'mass')) {
+        var desired = profileGoal.t === 'cut' ? (rate > 0 ? 'Вес движется вверх, хотя в профиле задано снижение. Проверь регулярность замеров и обсуди план с квалифицированным специалистом.' : pctRate > 1 ? 'Темп выше ориентира 0,5–1% массы тела в неделю; ориентируйся на самочувствие и корректируй план постепенно.' : pctRate < 0.5 ? 'Темп ниже ориентира 0,5–1% массы тела в неделю.' : 'Темп находится в ориентире 0,5–1% массы тела в неделю.') : (rate < 0 ? 'Вес снижается, хотя в профиле задан набор. Проверь регулярность замеров и питание.' : pctRate > 0.5 ? 'Темп выше ориентира 0,25–0,5% массы тела в неделю.' : pctRate < 0.25 ? 'Темп ниже ориентира 0,25–0,5% массы тела в неделю.' : 'Темп находится в ориентире 0,25–0,5% массы тела в неделю.');
+        if (profileGoal.kg > 0) desired += ' Цель профиля — ' + fmtNum(profileGoal.kg) + ' кг.'; advice = desired;
       }
+      out.push({ kind: 'info', type: 'weight', pri: 25, t: 'Вес ' + direction + ': ' + (rate > 0 ? '+' : rate < 0 ? '−' : '') + fmtNum(r1(Math.abs(rate))) + ' кг в неделю', x: detail, a: advice });
     }
   }
   var insCache = null;
@@ -3538,7 +3543,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
           if (ex.name !== ui.exercise) return;
           ex.sets.forEach(function (st) {
             var e = e1rm(st.kg, st.reps);
-            if (!bestSet || e > bestE || (e === bestE && st.kg > bestKg)) { bestSet = st; bestE = e; bestKg = st.kg; }
+            if (e > 0 && (!bestSet || e > bestE || (e === bestE && st.kg > bestKg))) { bestSet = st; bestE = e; bestKg = st.kg; }
           });
         });
       });
@@ -4108,6 +4113,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     function pick(a, b) { return a !== undefined ? a : b; }
     return '<div class="setg"><p class="sub">Профиль</p><div class="entry" style="margin:0"><div class="f"><span>Рост, см</span><input id="prof-h" inputmode="numeric" autocomplete="off" value="' + esc(pick(dr.h, p.h || '')) + '"></div>' +
       '<div class="f"><span>Возраст, лет</span><input id="prof-age" inputmode="numeric" autocomplete="off" value="' + esc(pick(dr.age, p.age || '')) + '"></div></div>' +
+      '<div class="entry" style="margin:0"><label class="f"><span>Пол для формулы</span><select id="prof-sex"><option value="" ' + (!p.sex ? 'selected' : '') + '>Не указан</option><option value="m" ' + (p.sex === 'm' ? 'selected' : '') + '>Мужской</option><option value="f" ' + (p.sex === 'f' ? 'selected' : '') + '>Женский</option></select></label><label class="f"><span>Активность</span><select id="prof-activity">' + [[1.2,'Низкая'],[1.375,'Лёгкая'],[1.55,'Средняя'],[1.725,'Высокая'],[1.9,'Очень высокая']].map(function(x){return '<option value="'+x[0]+'" '+(+p.activity===x[0]?'selected':'')+'>'+x[1]+'</option>';}).join('') + '</select></label></div>' +
       '<p class="sub">Цель</p><div class="chips">' + [['mass', 'Набор массы'], ['cut', 'Снижение веса'], ['keep', 'Поддержание'], ['', 'Без цели']].map(function (o) {
         return '<button class="chip' + (t === o[0] ? ' on' : '') + '" data-act="pgt" data-v="' + o[0] + '" aria-pressed="' + (t === o[0]) + '">' + o[1] + '</button>';
       }).join('') + '</div>' +
@@ -4119,6 +4125,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     function iv(id, lo, hi) { var el = document.getElementById(id), x = el ? num(el.value) : NaN; return isFinite(x) && x >= lo && x <= hi ? Math.round(x) : 0; }
     var p = state.prof, t = ui.pgT !== undefined ? ui.pgT : ((p.g && p.g.t) || '');
     p.h = iv('prof-h', 100, 250); p.age = iv('prof-age', 10, 100);
+    var sx = document.getElementById('prof-sex'), ac = document.getElementById('prof-activity'); p.sex = sx && ['m','f'].indexOf(sx.value) >= 0 ? sx.value : ''; p.activity = ac && [1.2,1.375,1.55,1.725,1.9].indexOf(+ac.value) >= 0 ? +ac.value : 1.375;
     if (!t) p.g = null;
     else {
       var kgEl = document.getElementById('prof-gkg'), dEl = document.getElementById('prof-gdate'), kg = kgEl ? num(kgEl.value) : NaN, old = p.g || {};
@@ -4132,7 +4139,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     o = o && typeof o === 'object' ? o : {};
     function iv(x, lo, hi) { x = isFinite(x) && x !== null && x !== '' ? Math.round(+x) : 0; return x >= lo && x <= hi ? x : 0; }
     var g = o.g && typeof o.g === 'object' && GT[o.g.t] ? { t: o.g.t, kg: isFinite(o.g.kg) && +o.g.kg > 0 && +o.g.kg <= 100 ? Math.round(+o.g.kg * 10) / 10 : 0, date: typeof o.g.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.g.date) ? o.g.date : '', start: o.g.start !== null && o.g.start !== undefined && isFinite(o.g.start) ? +o.g.start : null } : null;
-    return { h: iv(o.h, 100, 250), age: iv(o.age, 10, 100), g: g, avatar: AVATARS && AVATARS.some(function (a) { return a.id === o.avatar; }) ? o.avatar : 'k-steel' };
+    return { h: iv(o.h, 100, 250), age: iv(o.age, 10, 100), sex: o.sex === 'f' || o.sex === 'm' ? o.sex : '', activity: [1.2, 1.375, 1.55, 1.725, 1.9].indexOf(+o.activity) >= 0 ? +o.activity : 1.375, g: g, avatar: AVATARS && AVATARS.some(function (a) { return a.id === o.avatar; }) ? o.avatar : 'k-steel' };
   }
 
   /* ----- меню «+» и нижняя панель ----- */
@@ -4435,10 +4442,11 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       if (!ss) continue;
       ss.exercises.forEach(function (ex) {
         if (!ex.sets.length) return;
-        var m = musclesFor(ex.name), n = ex.sets.length;
+        var m = musclesFor(ex.name), n = hardSetCount(ex.sets);
+        if (!n) return;
         if (cur_) used[ex.name] = 1;
         var near = 0, easy = 0, known = 0;
-        ex.sets.forEach(function (st) { if (st.rir !== undefined && st.rir !== null) { known++; if (st.rir <= 3) near++; else easy++; } });
+        ex.sets.forEach(function (st) { if (st.rir !== undefined && st.rir !== null) { known++; if (st.rir <= 4) near++; else easy++; } });
         m.p.forEach(function (g) {
           if (!cur_) { prev[g] += n; return; }
           load[g] += n; nf[g] += near; lw[g] += easy; rn[g] += known;
@@ -4458,72 +4466,31 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     var out = [], f = L.freq[id], d = Math.round((L.raw[id] - L.prev[id]) * 10) / 10;
     if (f) out.push(f + ' ' + (f === 1 ? 'тренировка' : f < 5 ? 'тренировки' : 'тренировок'));
     if (L.prev[id] > 0 || L.raw[id] > 0) out.push((d > 0 ? '+' : '') + fmtNum(d) + ' к прошлому периоду');
-    if (L.rn[id]) out.push('RIR 0–3: ' + L.nf[id] + ' из ' + L.rn[id]);
+    if (L.rn[id]) out.push('жёсткие подходы (RIR ≤4): ' + L.nf[id] + ' из ' + L.rn[id]);
     if (L.lw[id]) out.push('лёгких: ' + L.lw[id]);
     if (L.since[id] !== null) out.push(L.since[id] === 0 ? 'нагрузка сегодня' : 'пауза ' + L.since[id] + ' дн.');
     return out.join(' · ');
   }
-  function mmLevel(w) { return w <= 0 ? 0 : w < 4 ? 1 : w < 10 ? 2 : 3; }
+  function mmLevel(w) { return w <= 0 ? 0 : w < 10 ? 1 : w <= 20 ? 2 : 3; }
   var MM_LV = ['нет нагрузки', 'низкая', 'средняя', 'высокая'];
-  var ARM = 'M20 61 Q17 71 18.5 81 L26 81 Q28 71 30 59 Z';
-  var FARM = 'M18 83 Q15 96 14.5 108 L21 109 Q25 97 26.5 83 Z';
-  var DELT = 'M33 36 Q23 36 20 47 Q19 55 23 60 L30 56 Q30 46 36 41 Z';
-  var CHEST_P = 'M36 40 Q43 37 49.2 41 L49.2 57 Q41 60 33 55 Q32 46 36 40 Z';
-  var ABS_P = 'M40.5 59 L49.2 59 L49.2 93 Q43 93 40 87 Q39 72 40.5 59 Z';
-  var QUAD_P = 'M34 97 Q31 122 33.5 143 L47 143 Q49.2 120 49.2 97 Z';
-  var BACK_P = 'M36.5 46 Q36 66 38.5 82 Q42 94 49.2 92 L49.2 58 Q42 56 36.5 46 Z';
-  var TRAP_P = 'M49.2 28 Q43 33 36 38 Q41 45 45 51 L49.2 55 Z';
-  function box(x1, y1, x2, y2) { var e = 0.35; return 'M' + (x1 + e) + ' ' + (y1 + e) + ' H' + (x2 - e) + ' V' + (y2 - e) + ' H' + (x1 + e) + ' Z'; }
-  /* [id, shape, optional clip region that cuts the shape into parts] */
-  var MM_FRONT = [
-    ['delt_side', DELT, box(14, 30, 27, 64)], ['delt_front', DELT, box(27, 30, 40, 64)],
-    ['chest_up', CHEST_P, box(28, 34, 50, 46)], ['chest_mid', CHEST_P, box(28, 46, 50, 53)], ['chest_low', CHEST_P, box(28, 53, 50, 62)],
-    ['abs_up', ABS_P, box(38, 56, 50, 73)], ['abs_low', ABS_P, box(38, 73, 50, 96)],
-    ['obliques', 'M36.5 58 L40 59 Q38.6 72 39.6 87 Q40.6 93 38 94 Q36 76 36.5 58 Z'],
-    ['biceps', ARM], ['forearms', FARM],
-    ['quads', QUAD_P], ['adductors', QUAD_P, 'M43.5 96 H50 V138 H46 Q43.5 120 43.5 96 Z']];
-  var MM_BACK = [
-    ['delt_side', DELT, box(14, 30, 27, 64)], ['delt_rear', DELT, box(27, 30, 40, 64)],
-    ['lats', BACK_P, 'M30 40 L43.4 50 L42.6 73.6 L39.6 73.6 L39.6 96 L30 96 Z'], ['midback', BACK_P, box(43, 50, 50, 74)], ['lowback', BACK_P, box(40, 74, 50, 96)],
-    ['traps', TRAP_P], ['triceps', ARM], ['forearms', FARM],
-    ['glutes', 'M34 95 Q31 108 38 117 Q44 119 49.2 116 L49.2 95 Z'], ['hamstrings', 'M34 120 Q32 134 34 148 L47 148 Q49.2 134 49.2 119 Z'],
-    ['calves', 'M34 151 Q31 172 36 194 L45 194 Q48 172 46.5 151 Z']];
+  /* Зоны нажатия обведены по самой картинке assets/muscle-knight.webp (две фигуры 603×1305 px в одном файле).
+     Координаты в системе viewBox 0 0 100 208 слоя .knight-overlay: x и y умножены на 200/1206 от пикселей картинки. */
+  var MM_HIT = {"front":[["chest_up","M35.8 47.8 36.2 48.4 71.8 48.4 72.0 48.1 70.5 45.8 67.3 41.8 67.3 41.1 67.2 41.0 67.2 41.3 66.8 41.5 66.8 40.8 66.0 41.0 65.3 40.6 64.8 41.1 62.9 41.5 57.0 43.6 55.1 44.8 54.1 45.8 53.7 45.8 52.1 44.3 49.3 43.0 44.9 41.5 42.5 41.1 42.3 40.6 41.1 40.8 41.0 41.5 40.8 40.8 40.3 42.1Z"],["chest_mid","M33.5 50.6 34.0 50.7 34.5 51.2 34.7 51.9 38.3 55.1 38.8 54.6 69.0 54.6 69.3 55.1 73.0 52.1 73.3 51.1 74.1 50.6 73.5 50.1 72.1 48.1 71.8 48.6 36.2 48.6 35.7 47.9 34.5 49.8Z"],["chest_low","M38.6 54.9 38.6 55.2 39.6 56.4 39.6 56.9 39.1 57.4 39.8 57.0 41.5 57.9 43.1 59.2 44.8 59.7 48.6 59.4 52.9 57.5 54.7 57.5 60.2 59.7 61.5 59.9 64.3 59.2 67.3 57.4 67.8 57.7 67.7 56.7 69.2 55.2 69.0 54.7Z"],["delt_front","M67.0 40.8 67.5 41.1 67.5 41.8 70.6 45.8 73.6 50.1 75.0 50.7 75.8 51.7 75.8 40.3 76.3 39.8 73.0 39.6 70.3 39.0 69.8 39.8ZM37.5 38.8 34.8 39.6 31.3 39.8 31.8 40.3 31.8 51.6 34.3 49.8 40.3 41.8 40.6 40.8 38.0 39.6Z"],["delt_side","M76.5 39.8 76.0 40.3 76.0 52.7 75.5 53.2 76.5 53.4 77.9 54.6 81.4 58.4 82.8 58.4 82.4 57.9 82.4 56.4 83.4 52.6 83.4 49.1 82.8 46.3 80.6 42.3 78.3 40.5ZM31.2 39.8 28.5 41.0 26.7 42.8 25.2 45.4 24.2 49.1 24.2 52.4 25.2 56.1 25.0 58.0 26.7 58.0 30.2 54.2 31.0 53.6 32.0 53.2 31.5 52.7 31.7 40.3Z"],["traps","M58.5 31.0 58.4 32.5 59.0 35.3 62.9 39.0 66.0 40.8 68.0 40.5 70.1 39.3 70.1 38.8 69.3 38.1 61.5 33.7 60.7 32.8 59.4 30.7 58.9 30.7ZM49.1 31.3 48.4 30.7 48.1 30.8 47.3 32.5 45.6 34.2 39.1 37.6 37.6 38.8 37.8 39.3 40.6 40.6 41.8 40.6 44.1 39.5 45.8 38.1 48.9 34.8 49.3 33.7Z"],["biceps","M74.3 53.2 73.8 53.7 73.3 56.7 73.5 56.4 73.8 56.4 74.3 57.0 73.6 57.9 73.3 57.4 73.1 58.0 73.1 60.7 73.5 62.9 74.3 65.5 76.1 69.5 78.6 72.1 79.9 72.8 81.3 71.6 81.8 71.6 82.3 71.1 82.4 70.1 83.1 69.7 82.6 68.7 82.4 65.8 82.1 64.8 82.1 62.0 81.6 59.5 81.8 58.5 81.4 58.5 79.8 56.6 76.5 53.6ZM33.3 53.2 31.7 53.4 31.0 53.7 27.9 56.7 26.7 58.2 26.0 58.4 25.5 65.2 25.2 66.0 25.0 69.0 24.7 69.7 27.7 72.6 29.5 71.6 31.5 69.5 34.2 63.2 34.7 60.9 34.7 57.5 34.0 53.9Z"],["triceps","M82.1 58.4 81.8 59.5 82.3 62.0 82.3 64.8 82.6 65.8 82.8 68.7 83.1 69.5 83.9 70.0 84.4 69.3 84.7 67.3 84.7 63.3 82.9 58.7 82.6 58.4ZM25.5 58.0 24.9 58.2 23.7 60.5 22.7 63.5 22.9 67.3 23.5 69.7 23.9 70.0 24.5 69.7 24.9 69.0 25.9 59.9 25.9 58.4Z"],["forearms","M84.6 71.6 84.1 72.1 84.1 73.8 83.4 76.8 82.9 77.3 81.4 77.1 80.1 78.8 78.4 78.1 77.9 78.4 77.8 80.1 78.1 81.9 79.4 85.4 80.6 87.2 82.4 89.1 84.4 93.2 85.6 96.5 85.7 98.7 86.1 99.3 86.9 100.0 88.2 100.0 88.9 99.7 91.0 100.0 92.0 99.2 92.0 98.7 90.7 95.4 90.7 93.5 90.2 90.5 90.2 81.6 89.4 78.8 87.4 74.3 85.4 72.0ZM23.4 71.3 22.9 71.3 20.4 73.8 17.7 79.9 17.4 81.6 17.4 88.7 16.7 94.9 15.4 98.5 15.6 99.2 16.1 99.7 17.2 99.7 17.9 99.3 20.6 99.7 21.4 99.0 22.7 94.0 24.9 89.4 28.2 85.4 29.7 81.9 30.2 79.3 30.0 78.3 29.4 77.9 28.5 78.4 27.5 78.6 26.2 76.9 24.9 76.9 24.4 76.5 23.7 73.5 23.7 71.8Z"],["abs_up","M46.4 59.7 47.1 60.0 46.6 61.0 46.8 62.5 46.4 63.3 47.8 65.3 46.8 68.3 47.6 69.3 47.4 70.5 48.3 71.6 49.4 71.6 52.2 71.0 55.6 71.0 59.0 71.8 60.2 71.8 60.7 71.5 61.0 69.3 61.5 68.7 60.9 65.2 61.7 63.7 61.7 63.0 61.2 62.2 61.4 60.2 61.7 59.9 60.7 60.0 54.7 57.7 52.9 57.7 48.6 59.5Z"],["abs_low","M47.9 71.5 47.9 72.1 46.8 73.8 47.9 75.0 47.8 77.4 48.1 78.1 47.9 80.8 48.3 82.9 48.1 83.4 47.1 84.2 47.6 84.7 48.4 88.1 50.4 90.4 51.9 91.2 54.1 91.2 54.7 91.5 55.7 91.4 57.2 90.5 58.7 89.2 59.5 87.7 60.4 84.2 61.0 83.7 60.5 83.3 60.7 75.0 61.0 74.3 60.7 71.6 60.2 72.0 59.0 72.0 55.6 71.1 52.2 71.1 49.4 71.8 48.3 71.8Z"],["obliques","M67.3 57.5 64.3 59.4 62.2 59.7 61.5 60.2 61.4 62.2 61.9 63.0 61.9 63.7 61.2 64.7 61.0 66.0 61.7 67.8 61.7 68.7 61.2 69.3 60.9 71.3 61.2 74.3 60.9 75.0 60.7 83.3 61.7 84.1 63.2 84.1 63.5 84.7 62.7 85.4 62.4 86.1 61.7 91.0 60.5 95.5 59.9 97.0 60.2 97.7 61.5 97.7 63.2 96.5 65.5 92.0 66.8 90.9 67.2 90.0 68.0 89.2 68.5 89.2 68.8 89.6 68.2 88.1 67.5 83.6 66.7 82.3 66.0 77.4 66.0 75.3 66.3 73.6 66.2 73.3 65.2 73.5 64.5 72.8 65.2 70.5 66.0 69.7 67.3 69.2 69.2 67.0 69.2 64.2 69.5 63.5 69.5 62.5 69.0 61.7 69.0 60.9 69.3 60.2 69.3 59.0 68.8 58.2ZM39.8 57.2 38.5 57.7 38.1 58.7 38.1 59.9 38.6 60.5 38.6 61.5 38.1 62.4 38.1 63.2 39.0 64.7 38.8 67.3 40.8 69.7 42.5 70.5 42.8 71.1 42.8 72.3 41.5 73.3 41.8 75.1 41.8 78.9 41.3 82.3 40.6 83.4 40.0 87.7 39.3 89.2 40.0 88.9 41.0 89.9 41.6 91.2 42.6 92.2 44.9 97.0 45.6 97.7 46.9 97.3 47.4 97.7 47.8 96.5 46.3 91.7 45.4 86.1 44.4 84.7 44.8 84.1 47.3 84.1 48.1 82.9 47.8 80.8 47.9 78.1 47.6 77.4 47.8 75.0 46.6 73.8 47.8 72.1 47.8 71.3 47.3 70.5 47.4 69.3 46.6 68.3 46.6 67.8 47.6 65.8 47.1 64.3 46.3 63.3 46.6 62.5 46.4 61.0 46.9 60.0 46.3 59.7 44.8 59.9 43.4 59.5 41.5 58.0Z"],["quads","M68.5 89.4 68.0 89.4 67.3 90.0 67.0 90.9 65.7 92.0 63.3 96.5 62.9 97.0 63.3 97.7 63.0 99.8 62.2 101.7 61.9 103.5 59.4 111.3 57.9 118.2 57.4 118.7 56.9 118.6 57.4 120.1 57.4 122.4 56.4 123.4 56.4 124.0 57.2 125.2 57.2 127.4 57.7 130.7 58.4 132.7 59.7 135.0 59.9 136.3 61.5 135.3 62.7 135.2 63.3 134.5 64.0 132.7 63.3 133.0 63.0 132.5 63.5 132.0 64.0 132.3 64.5 130.8 65.2 131.2 65.2 132.5 65.5 133.5 66.7 135.2 67.2 135.5 68.5 135.5 69.0 135.2 71.3 132.5 71.8 130.7 71.8 129.4 73.0 126.7 74.1 122.6 74.5 120.2 74.5 115.8 73.3 109.6 72.5 107.3 72.1 103.6 71.1 98.2 69.3 91.0ZM39.6 89.1 39.0 89.9 37.1 95.9 36.2 100.5 36.3 101.0 35.8 102.2 35.2 107.6 33.7 112.9 33.2 117.1 33.2 120.2 33.5 122.7 34.8 127.4 35.8 129.5 35.8 131.2 36.2 132.3 38.5 135.0 39.5 135.5 40.8 135.2 42.1 133.2 42.5 130.8 43.1 130.7 43.9 133.7 44.8 135.2 45.9 135.5 48.1 135.5 48.6 134.7 48.6 133.3 50.2 128.9 50.4 125.2 51.2 124.0 51.2 122.2 50.9 121.7 50.9 120.7 50.6 120.9 50.1 120.2 50.2 119.6 49.1 113.4 46.1 103.6 45.3 98.3 45.8 97.8 44.8 97.0 42.5 92.2 41.5 91.2 40.8 89.9 40.0 89.1Z"],["adductors","M46.9 97.5 45.9 97.8 45.4 98.3 45.8 101.3 49.3 113.4 50.4 119.6 50.2 120.2 50.7 120.7 51.7 119.1 51.7 117.1 51.2 115.4 51.2 113.3 50.1 109.0 50.2 106.6 49.9 104.1 47.6 99.0 47.4 97.8ZM62.7 97.2 61.5 97.8 60.4 97.7 60.4 99.5 57.9 104.0 57.9 105.0 57.5 105.6 57.7 109.1 56.4 114.3 56.7 117.9 57.2 118.6 57.7 118.2 59.2 111.3 61.7 103.5 62.0 101.7 62.9 99.8 63.2 97.7ZM50.6 96.8 50.4 97.7 50.7 98.5 51.2 98.8 51.6 98.5 51.6 97.5 50.9 96.8Z"],["calves","M70.5 145.9 69.8 146.3 69.2 147.1 66.5 153.1 65.8 152.7 64.7 150.2 63.2 148.3 61.7 147.8 61.2 148.1 60.9 151.2 59.7 155.7 59.2 158.9 59.2 163.0 59.5 164.8 60.4 167.0 61.9 169.3 63.3 168.2 64.2 168.3 64.5 168.8 64.3 173.5 63.2 174.5 62.9 176.3 62.7 179.4 63.0 181.3 63.5 182.1 63.5 183.3 62.5 188.4 63.0 188.9 63.8 189.1 66.3 187.6 68.2 188.7 69.7 190.2 70.1 190.2 70.5 189.9 69.5 185.7 69.5 184.2 69.8 183.4 69.7 179.9 70.3 178.8 71.6 170.6 73.5 166.0 74.5 160.9 74.5 158.2 73.8 154.1 72.8 150.9 71.3 147.9 71.0 146.4ZM36.5 145.8 33.2 153.7 32.5 156.9 32.3 161.0 33.3 166.5 35.3 171.8 37.5 184.6 37.5 186.1 36.7 189.7 37.0 190.0 37.5 190.0 39.0 188.7 40.6 187.7 41.3 187.7 43.1 188.9 44.1 188.9 44.6 188.4 43.8 182.9 43.8 181.4 44.3 180.6 44.4 176.1 43.9 170.5 44.6 170.0 45.8 169.8 46.4 169.0 46.4 167.8 47.3 166.3 48.1 163.0 48.1 159.2 46.4 151.1 46.3 147.9 45.9 147.6 44.6 147.8 43.0 149.8 41.5 152.7 40.8 152.9 37.8 146.6 37.0 145.8Z"]],"back":[["delt_side","M67.8 39.6 68.3 40.1 68.2 51.4 74.8 57.9 75.8 58.4 75.6 56.1 76.5 53.2 76.6 49.4 75.6 45.4 73.8 42.3 72.3 41.0 69.7 39.8ZM26.7 39.6 24.9 39.8 22.2 41.0 20.2 43.0 18.7 45.6 17.7 49.9 17.9 52.9 18.9 56.4 18.7 58.4 26.4 51.4 26.2 40.1Z"],["delt_rear","M31.0 39.0 28.0 39.6 26.9 39.6 26.4 40.1 26.4 51.7 28.0 50.9 30.2 48.6 34.8 44.9 35.3 44.1 34.7 42.8 31.0 39.6ZM63.3 38.8 63.5 39.6 60.2 42.6 59.4 43.8 59.4 44.4 64.8 48.9 66.7 50.9 68.3 51.9 68.0 51.4 68.2 40.1 67.7 39.6 63.7 39.1Z"],["traps","M48.6 26.5 45.3 26.9 43.4 29.2 41.5 31.0 40.5 32.8 39.1 34.2 31.2 38.8 31.2 39.6 34.8 42.8 35.5 44.1 35.2 44.6 36.0 44.6 37.1 45.8 40.1 51.2 42.1 55.9 43.3 59.7 43.3 60.9 43.8 62.2 43.8 64.0 43.3 65.0 43.6 65.0 44.1 65.7 45.3 70.6 45.3 71.3 44.9 71.6 46.9 72.8 48.3 72.6 49.9 71.6 49.6 71.3 49.6 70.6 49.9 70.0 50.1 68.3 50.7 65.5 51.4 65.0 51.1 64.2 51.4 60.0 52.9 55.6 55.4 49.6 57.7 45.6 58.7 44.6 59.4 44.6 59.4 43.4 63.3 39.6 63.3 39.0 62.5 38.1 54.9 33.8 53.4 32.3 52.6 30.8 50.7 29.2 49.3 27.0Z"],["lats","M29.9 53.7 29.5 55.4 29.5 62.5 29.2 63.0 30.2 63.5 33.0 69.8 35.5 73.6 35.7 75.0 37.1 74.3 38.0 72.8 40.3 71.6 40.0 71.1 43.4 64.5 43.6 62.2 43.3 61.0 42.1 61.4 37.5 59.9 34.5 57.4 31.7 54.4 30.5 53.7ZM64.8 53.6 63.7 53.9 61.0 56.7 57.4 59.9 53.4 61.2 52.1 61.4 51.6 60.9 51.2 62.0 51.2 64.2 53.7 69.5 54.7 71.0 54.6 71.6 56.7 72.6 57.7 73.8 57.4 74.3 58.0 74.6 58.9 74.5 61.0 71.0 64.5 63.7 65.2 63.2 65.8 63.3 65.3 62.7 65.2 61.7 65.3 56.2Z"],["midback","M35.2 44.8 30.2 48.8 28.2 51.1 29.0 51.7 29.7 53.9 29.9 53.6 30.5 53.6 31.7 54.2 37.0 59.4 40.1 60.7 42.8 61.2 43.1 60.9 42.8 58.4 40.0 51.2 37.0 45.8 36.0 44.8ZM59.5 44.8 59.0 44.6 57.9 45.6 55.6 49.6 51.9 58.9 51.6 60.7 52.1 61.2 54.7 60.7 57.9 59.4 63.7 53.7 64.3 53.4 65.0 53.6 65.8 51.6 66.3 51.1 66.8 51.1 64.8 49.1Z"],["lowback","M35.7 75.1 35.8 79.9 35.5 81.3 35.5 83.1 33.8 87.9 34.5 87.2 37.0 86.2 42.5 87.9 43.6 88.7 43.9 88.2 45.9 88.1 51.1 88.2 51.4 88.7 52.6 87.9 57.2 86.4 58.4 86.4 61.2 87.7 59.4 82.4 58.9 79.6 58.9 77.3 58.5 77.1 57.5 77.9 56.9 77.9 56.2 77.3 56.4 74.8 57.5 73.8 56.7 72.8 54.9 71.8 49.8 71.8 47.8 73.0 46.9 73.0 45.1 71.8 40.0 71.8 38.0 73.0 37.1 74.5Z"],["triceps","M66.3 51.2 65.2 53.6 65.5 56.2 65.3 61.7 65.5 62.7 66.5 64.0 67.2 66.3 68.3 68.8 70.0 71.0 71.1 71.6 71.8 71.6 72.5 71.1 73.8 67.2 74.5 66.8 75.5 68.2 76.5 70.8 77.1 71.5 77.4 71.5 77.8 71.1 78.4 68.2 78.6 65.2 77.9 62.7 76.3 60.0 75.8 58.5 74.8 58.0 70.0 53.2 67.2 51.2ZM28.4 51.2 27.4 51.2 25.2 52.6 19.7 57.9 18.7 58.5 18.4 59.7 16.7 62.4 16.1 65.0 16.4 68.8 16.9 70.5 17.4 71.1 17.7 71.1 18.4 70.5 18.7 69.3 20.2 66.7 21.1 67.2 22.1 70.3 22.9 71.5 24.2 71.3 25.2 70.6 26.4 69.0 27.5 66.5 28.4 63.7 29.4 62.5 29.5 53.4 28.9 51.7Z"],["forearms","M17.1 72.5 15.8 72.8 14.4 74.3 12.9 76.8 11.3 80.9 10.8 83.7 11.1 88.6 10.0 96.2 8.6 99.2 8.6 100.5 9.1 101.0 12.4 100.2 13.9 101.7 14.4 101.7 14.9 101.2 14.9 99.2 16.4 94.9 18.7 90.7 21.7 87.1 23.4 83.3 23.7 78.9 22.6 75.6 21.6 75.5 19.2 76.8 18.7 76.8 18.2 76.1 17.7 73.6ZM77.9 72.3 77.4 72.8 76.8 76.3 76.0 77.1 74.1 75.8 72.5 76.3 72.0 76.8 71.5 78.8 71.5 81.1 72.3 84.7 74.3 88.2 76.8 91.0 79.4 96.7 80.1 98.7 80.3 101.2 80.8 101.7 81.3 101.7 82.9 100.2 84.1 100.7 85.9 100.5 86.4 100.0 86.4 99.2 85.2 96.5 83.9 88.7 84.1 83.1 83.7 81.3 81.3 75.6 80.3 74.1 78.8 72.6Z"],["hamstrings","M63.3 102.5 62.7 102.5 61.9 103.3 60.5 105.8 58.5 108.6 56.4 109.0 56.6 109.6 55.2 112.8 53.1 119.6 52.1 123.5 51.2 130.5 52.4 132.2 52.6 136.5 53.6 140.6 53.9 140.6 54.7 139.6 54.9 137.6 56.2 136.5 56.7 133.5 57.5 132.7 58.2 132.7 58.9 133.2 58.9 135.3 59.9 136.0 60.4 138.6 62.0 140.6 63.0 140.6 63.7 140.0 64.7 136.8 64.7 133.5 66.7 128.2 67.7 124.0 68.0 118.9 67.7 115.4 66.8 111.6 64.7 106.3 64.7 105.3 65.3 104.0 65.0 104.3 64.5 104.1ZM31.8 102.5 30.5 104.1 30.0 104.0 30.5 105.5 30.5 106.5 28.2 112.9 27.7 114.9 27.2 119.4 27.5 124.0 28.2 127.0 30.2 132.2 30.3 136.3 31.2 139.6 32.0 140.6 33.0 140.6 34.7 138.6 36.5 134.8 36.8 134.5 37.3 134.5 38.3 136.2 39.8 139.8 41.6 141.0 42.5 137.3 42.8 132.2 43.8 131.0 43.6 127.4 42.6 122.2 40.1 113.9 38.3 109.5 38.6 109.0 36.5 108.6 33.8 104.6 33.2 103.2 32.5 102.5Z"],["glutes","M29.9 103.6 30.5 104.0 31.8 102.3 32.5 102.3 33.3 103.2 36.3 108.3 38.0 108.8 39.5 108.8 41.8 108.3 43.0 106.8 45.6 105.6 47.3 103.8 48.1 104.0 49.6 105.6 52.2 106.8 53.4 108.3 56.1 108.8 58.2 108.6 58.9 108.1 61.7 103.3 62.7 102.3 63.3 102.3 64.5 104.0 65.0 104.1 65.3 103.8 64.7 99.2 63.7 96.2 63.3 94.0 61.7 92.0 61.7 89.2 61.4 88.1 60.9 87.6 58.4 86.6 56.6 86.7 51.9 88.4 49.4 91.0 47.8 94.2 47.1 94.0 45.4 90.9 43.1 88.4 37.0 86.4 34.5 87.4 33.8 88.1 33.3 89.6 33.3 91.9 31.8 93.9 31.5 96.0 30.5 98.8Z"],["calves","M61.4 145.8 59.7 146.8 58.7 148.9 58.0 148.6 57.0 147.1 56.1 146.6 55.4 147.1 55.4 147.8 54.6 149.1 54.4 150.9 52.7 157.4 52.4 162.5 52.9 165.5 53.4 167.0 54.7 169.3 54.9 171.0 56.7 172.8 57.2 183.4 58.0 189.2 58.7 190.0 59.4 190.4 60.7 190.4 62.5 193.2 63.2 193.7 63.7 193.7 64.0 193.4 64.2 190.7 63.5 188.6 63.7 183.4 65.0 175.5 65.7 173.1 65.7 171.8 67.3 167.0 68.0 164.0 68.2 158.2 67.2 154.1 64.8 149.4 64.5 147.4 62.7 145.9ZM33.8 145.8 32.2 146.1 30.5 147.6 29.9 150.1 27.9 153.9 26.7 158.7 26.7 163.2 27.5 167.3 28.4 169.2 28.9 171.1 30.7 172.3 30.3 173.0 29.7 173.0 29.4 173.3 29.4 174.0 30.5 179.1 31.5 185.6 31.5 187.9 30.7 191.0 31.0 193.4 31.5 193.9 32.7 193.0 34.5 190.4 35.8 190.4 36.8 189.4 37.5 186.7 38.3 173.0 40.3 171.0 40.3 169.8 42.1 165.8 42.6 162.4 42.5 158.4 40.6 150.6 40.1 146.9 39.6 146.6 38.6 146.8 37.5 147.8 36.8 148.9 36.3 148.9 36.0 148.6 35.5 146.8Z"]]};
   function mmFigure(view, lv, sel) {
-    var base = '<path class="bd" d="M45 25 L50 25 L50 33 L44 33 Z M33 37 L50 35 L50 94 L38 94 Q36 70 34 56 Z M13.5 111 Q14 119 18 119 Q22 118 22 110 Z M34 146 Q32 170 36 197 L44 197 Q46 170 46 146 Z M35 199 L45 199 L46 206 L32 206 Z"/>';
-    var list = view === 'front' ? MM_FRONT : MM_BACK, defs = '', n = 0;
-    var hitZones = view === 'front' ? [
-      ['delt_side', 'M10 28 H35 V57 H10 Z M65 28 H90 V57 H65 Z'],
-      ['chest_mid', 'M28 34 H72 V63 H28 Z'],
-      ['biceps', 'M15 52 H32 V84 H15 Z M68 52 H85 V84 H68 Z'],
-      ['forearms', 'M10 78 H26 V113 H10 Z M74 78 H90 V113 H74 Z'],
-      ['abs_up', 'M37 56 H63 V96 H37 Z'],
-      ['obliques', 'M27 56 H41 V96 H27 Z M59 56 H73 V96 H59 Z'],
-      ['quads', 'M28 94 H49 V149 H28 Z M51 94 H72 V149 H51 Z'],
-      ['adductors', 'M42 96 H58 V141 H42 Z'],
-      ['calves', 'M30 148 H47 V198 H30 Z M53 148 H70 V198 H53 Z']
-    ] : [
-      ['traps', 'M34 27 H66 V54 H34 Z'],
-      ['delt_side', 'M11 29 H29 V58 H11 Z M71 29 H89 V58 H71 Z'],
-      ['delt_rear', 'M25 31 H43 V58 H25 Z M57 31 H75 V58 H57 Z'],
-      ['triceps', 'M15 52 H32 V84 H15 Z M68 52 H85 V84 H68 Z'],
-      ['forearms', 'M10 78 H26 V113 H10 Z M74 78 H90 V113 H74 Z'],
-      ['lats', 'M28 43 H44 V97 H28 Z M56 43 H72 V97 H56 Z'],
-      ['midback', 'M41 48 H59 V76 H41 Z'],
-      ['lowback', 'M38 74 H62 V98 H38 Z'],
-      ['glutes', 'M30 94 H70 V121 H30 Z'],
-      ['hamstrings', 'M29 119 H49 V151 H29 Z M51 119 H71 V151 H51 Z'],
-      ['calves', 'M30 149 H47 V198 H30 Z M53 149 H70 V198 H53 Z']
-    ];
-    var catchAll = hitZones.map(function (z) { return '<path class="mu" data-act="mmsel" data-m="' + z[0] + '" d="' + z[1] + '"/>'; }).join('');
-    var half = base + list.map(function (m) {
-      var cls = 'mu mu' + lv[m[0]];
-      if (!m[2]) return '<path class="' + cls + (sel === m[0] ? ' on' : '') + '" data-act="mmsel" data-m="' + m[0] + '" d="' + m[1] + '"/>';
-      var id = 'cp' + view.charAt(0) + (n++);
-      defs += '<clipPath id="' + id + '"><path d="' + m[2] + '"/></clipPath>';
-      return '<path class="' + cls + (sel === m[0] ? ' on' : '') + '" data-act="mmsel" data-m="' + m[0] + '" clip-path="url(#' + id + ')" d="' + m[1] + '"/>';
+    var paths = (view === 'front' ? MM_HIT.front : MM_HIT.back).map(function (z) {
+      return '<path class="mu mu' + lv[z[0]] + (sel === z[0] ? ' on' : '') + '" data-act="mmsel" data-m="' + z[0] + '" d="' + z[1] + '"/>';
     }).join('');
-    return '<svg' + (sel ? ' class="dim"' : '') + ' viewBox="0 0 100 208" preserveAspectRatio="none" role="img" aria-label="' + (view === 'front' ? 'Вид спереди' : 'Вид сзади') + '"><defs>' + defs + '</defs>' +
-      '<ellipse class="bd" cx="50" cy="14" rx="9" ry="11"/><g transform="translate(50 0) scale(1.12 1.04) translate(-50 0)">' + catchAll + '<g>' + half + '</g><g transform="translate(100 0) scale(-1 1)">' + half + '</g></g></svg>';
+    return '<svg' + (sel ? ' class="dim"' : '') + ' data-act="mmfallback" data-view="' + view + '" viewBox="0 0 100 208" preserveAspectRatio="none" role="group" aria-label="' + (view === 'front' ? 'Вид спереди' : 'Вид сзади') + '">' + paths + '</svg>';
+  }
+  function mmFallback(e, svg) {
+    var pt = svg.createSVGPoint(), ctm = svg.getScreenCTM();
+    if (!ctm) return; pt.x = e.clientX; pt.y = e.clientY; pt = pt.matrixTransform(ctm.inverse());
+    var paths = svg.querySelectorAll('.mu'), best = null, dist = Infinity;
+    for (var q = 0; q < paths.length; q++) {
+      var box = paths[q].getBBox(), dx = pt.x - (box.x + box.width / 2), dy = pt.y - (box.y + box.height / 2), d = dx * dx + dy * dy;
+      if (d < dist) { dist = d; best = paths[q]; }
+    }
+    if (best) { ui.mmSel = best.dataset.m; if (ui.tab === 'progress') ui.tab = 'muscle'; render(); window.scrollTo(0, 0); }
   }
   function mmWarn(id) { return !MM.filter(function (m) { return m.id === id; })[0].nw; }
   function lowList(L) { return MM_IDS.filter(function (id) { return mmWarn(id) && mmLevel(L.week[id]) <= 1; }); }
@@ -5505,8 +5472,16 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
     else if (a === 'goalcalc') {
       var lw = state.body.slice().sort(function (x, y) { return x.date < y.date ? -1 : 1; }).pop();
       if (!lw) { setMsg('Сначала запиши свой вес на вкладке «Прогресс».'); return; }
-      var gm = +b.dataset.m, bw = lw.kg, k0 = bw * 33 * (gm < 0 ? 0.85 : gm > 0 ? 1.1 : 1);
-      var gk = Math.round(k0 / 50) * 50, gp = Math.round(bw * 2 / 5) * 5, gf = Math.round(bw / 5) * 5, gc = Math.max(0, Math.round((gk - 4 * gp - 9 * gf) / 20) * 5);
+      var gm = +b.dataset.m, bw = lw.kg, pr = state.prof;
+      if (pr.age < 18) { setMsg('Для пользователей младше 18 лет приложение не рассчитывает калорийность для набора или снижения веса.'); return; }
+      if (!pr.h || !pr.age || !pr.sex) { setMsg('Заполни рост, возраст и пол в профиле.'); return; }
+      var pg = pr.g, goalMode = pg ? (pg.t === 'cut' ? -1 : pg.t === 'mass' ? 1 : 0) : gm;
+      if (pg && goalMode !== gm) { setMsg('Выбранная цель не совпадает с целью профиля.'); return; }
+      var bmr = 10 * bw + 6.25 * pr.h - 5 * pr.age + (pr.sex === 'm' ? 5 : -161), tdee = bmr * pr.activity;
+      var ratePct = goalMode < 0 ? 0.0075 : goalMode > 0 ? 0.00375 : 0, weeklyKg = bw * ratePct;
+      if (pg && pg.kg > 0 && pg.date) { var daysLeft = Math.max(1, dayDiff(todayStr(), pg.date)); var requested = Math.abs(pg.kg - bw) * 7 / daysLeft; var minRate = bw * (goalMode < 0 ? 0.005 : 0.0025), maxRate = bw * (goalMode < 0 ? 0.01 : 0.005); weeklyKg = Math.max(minRate, Math.min(maxRate, requested)); }
+      var shift = goalMode < 0 ? -1 : goalMode > 0 ? 1 : 0, adjust = Math.min(500, Math.max(0, weeklyKg * 7700 / 7)) * shift;
+      var gk = Math.round((tdee + adjust) / 50) * 50, proteinKg = pg && goalMode < 0 && pg.kg > 0 ? pg.kg : bw, gp = Math.round(proteinKg * 1.8 / 5) * 5, gf = Math.round(bw * 0.8 / 5) * 5, gc = Math.max(0, Math.round((gk - 4 * gp - 9 * gf) / 20) * 5);
       ui.gd = { k: String(gk), p: String(gp), f: String(gf), c: String(gc) };
       render();
     }
@@ -5625,6 +5600,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       var sn2 = snapCache.filter(function (x) { return x.id === b.dataset.id; })[0];
       if (sn2) { try { ui.importPending = sanitize(JSON.parse(sn2.json)); ui.importNote = 'Это автокопия приложения.'; ui.tab = 'profile'; ui.sub = 'data'; render(); window.scrollTo(0, document.body.scrollHeight); } catch (e) { setMsg('Автокопия повреждена.'); } }
     }
+    else if (a === 'backuplater') { try { localStorage.setItem('trainlog-backup-snooze', todayStr()); } catch (e) { /* reminder can reappear */ } render(); }
+    else if (a === 'mmfallback') { if (e.target === b) mmFallback(e, b); }
     else if (a === 'mmsel') { ui.mmSel = b.dataset.m; if (ui.tab === 'progress') ui.tab = 'muscle'; render(); window.scrollTo(0, 0); }
     else if (a === 'mmdays') { ui.mmDays = [30, 90].indexOf(+b.dataset.d) >= 0 ? +b.dataset.d : 7; render(); }
     else if (a === 'restcycle') cycleRest();
