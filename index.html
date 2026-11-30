@@ -4498,8 +4498,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
       defs += '<clipPath id="' + id + '"><path d="' + m[2] + '"/></clipPath>';
       return '<path class="' + cls + (sel === m[0] ? ' on' : '') + '" data-act="mmsel" data-m="' + m[0] + '" clip-path="url(#' + id + ')" d="' + m[1] + '"/>';
     }).join('');
-    return '<svg' + (sel ? ' class="dim"' : '') + ' viewBox="0 0 100 208" role="img" aria-label="' + (view === 'front' ? 'Вид спереди' : 'Вид сзади') + '"><defs>' + defs + '</defs>' +
-      '<ellipse class="bd" cx="50" cy="14" rx="9" ry="11"/><g>' + half + '</g><g transform="translate(100 0) scale(-1 1)">' + half + '</g></svg>';
+    return '<svg' + (sel ? ' class="dim"' : '') + ' viewBox="0 0 100 208" preserveAspectRatio="none" role="img" aria-label="' + (view === 'front' ? 'Вид спереди' : 'Вид сзади') + '"><defs>' + defs + '</defs>' +
+      '<ellipse class="bd" cx="50" cy="14" rx="9" ry="11"/><g transform="translate(50 0) scale(1.12 1.04) translate(-50 0)"><g>' + half + '</g><g transform="translate(100 0) scale(-1 1)">' + half + '</g></g></svg>';
   }
   function mmWarn(id) { return !MM.filter(function (m) { return m.id === id; })[0].nw; }
   function lowList(L) { return MM_IDS.filter(function (id) { return mmWarn(id) && mmLevel(L.week[id]) <= 1; }); }
