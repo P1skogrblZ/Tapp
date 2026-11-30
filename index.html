@@ -1291,13 +1291,13 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 :root[data-theme] .vpill[aria-pressed="true"] { color: var(--red); border-color: var(--red); box-shadow: 0 0 18px var(--red-soft); }
 
 /* Knight anatomy model. The SVG hit map remains active above the themed artwork. */
-:root { --knight-filter: url(#knight-cutout) hue-rotate(18deg) saturate(1.35) contrast(1.18); }
-:root[data-theme="beige"] { --knight-filter: url(#knight-cutout) hue-rotate(12deg) saturate(1.4) contrast(1.2); }
-:root[data-theme="graphite"] { --knight-filter: url(#knight-cutout) hue-rotate(34deg) saturate(1.28) contrast(1.18); }
-:root[data-theme="blue"] { --knight-filter: url(#knight-cutout) hue-rotate(205deg) saturate(1.15) contrast(1.18); }
-:root[data-theme="greyred"] { --knight-filter: url(#knight-cutout) hue-rotate(-5deg) saturate(1.22) contrast(1.2); }
-:root[data-theme="stone"] { --knight-filter: url(#knight-cutout) hue-rotate(10deg) saturate(1.35) contrast(1.22); }
-.knightcut { position: relative; width: 100%; aspect-ratio: 100 / 208; overflow: hidden; border-radius: 15px; background: transparent; }
+:root { --knight-filter: url(#knight-cutout) hue-rotate(18deg) saturate(1.35) contrast(1.18); --knight-panel:#151416; --knight-glow:rgba(255,106,26,.14); }
+:root[data-theme="beige"] { --knight-filter: url(#knight-cutout) hue-rotate(12deg) saturate(1.4) contrast(1.2); --knight-panel:#40332C; --knight-glow:rgba(198,79,36,.26); }
+:root[data-theme="graphite"] { --knight-filter: url(#knight-cutout) hue-rotate(34deg) saturate(1.28) contrast(1.18); --knight-panel:#252724; --knight-glow:rgba(224,182,110,.2); }
+:root[data-theme="blue"] { --knight-filter: url(#knight-cutout) hue-rotate(205deg) saturate(1.15) contrast(1.18); --knight-panel:#202a34; --knight-glow:rgba(145,164,184,.2); }
+:root[data-theme="greyred"] { --knight-filter: url(#knight-cutout) hue-rotate(-5deg) saturate(1.22) contrast(1.2); --knight-panel:#2b1d20; --knight-glow:rgba(185,77,87,.24); }
+:root[data-theme="stone"] { --knight-filter: url(#knight-cutout) hue-rotate(10deg) saturate(1.35) contrast(1.22); --knight-panel:#494647; --knight-glow:rgba(229,141,118,.2); }
+.knightcut { position: relative; width: 100%; aspect-ratio: 100 / 208; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: radial-gradient(ellipse at 50% 42%, var(--knight-glow), transparent 72%), var(--knight-panel); }
 .knight-img { position: absolute; top: 0; left: 0; bottom: auto; display: block; width: 200%; max-width: none; height: auto; object-fit: initial; object-position: center; filter: var(--knight-filter); transition: filter .28s ease; }
 .knight-img.back { transform: translateX(-50%); }
 .fcol { opacity: 1; }
