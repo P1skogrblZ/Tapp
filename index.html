@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TrainLog</title>
+<title>Дневник тренировок</title>
 <meta name="theme-color" content="#0A0A0B">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TrainLog">
+<meta name="apple-mobile-web-app-title" content="Тренировки">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="drive-sync.js"></script>
 
 <style>
 html { -webkit-text-size-adjust: 100%; background: #0A0A0B; }
@@ -932,6 +933,10 @@ textarea.note, #fin-note { width: 100%; box-sizing: border-box; background: var(
   .lbl-crop-wrap{display:flex;justify-content:center;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#080809;padding:6px}
   #lbl-crop{display:block;width:auto;height:auto;max-width:100%;max-height:52vh;touch-action:none;cursor:crosshair}
   .lbl-crop-note{font-size:12px;color:var(--muted);margin:0}
+  .lbl-raw{margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .lbl-raw summary{padding:12px 14px;color:var(--muted);font-size:13px;cursor:pointer}
+  .lbl-raw[open] summary{border-bottom:1px solid var(--line)}
+  .lbl-raw .f{margin:0;padding:12px}
   textarea{width:100%;box-sizing:border-box;font:inherit;border-radius:12px;padding:10px;background:transparent;color:inherit;border:1px solid rgba(128,128,128,.35)}
 
 /* ===== v6.0: new look (glow, glass cards, centre action) ===== */
@@ -1494,7 +1499,7 @@ button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow
 .infocard { margin-top: 12px; padding: 16px; }
 .infocard p { margin: 0 0 8px; line-height: 1.45; }
 .infocard .pethead h2 { font-size: 17px; }
-/* иконки из листа и рыцарь-тамагочи */
+/* иконки из листа и боевой дух-тамагочи */
 .icn { display: inline-block; object-fit: contain; flex: none; }
 .ic.hic { width: 1.1em; height: 1.1em; margin-right: .4em; vertical-align: -.2em; stroke-width: 2; }
 .ic.mac { width: 1em; height: 1em; margin-right: .1em; vertical-align: -.15em; stroke-width: 2.2; }
@@ -1526,6 +1531,33 @@ button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow
 .ppick { flex: none; width: 52px; height: 58px; padding: 0; border-radius: 12px; overflow: hidden; border: 2px solid transparent; background: #101012; }
 .ppick.on { border-color: #FF7A2E; }
 .ppick img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.petcard { position:relative; overflow:hidden; padding:16px; margin-top:14px; background:radial-gradient(120% 90% at 100% 0,rgba(255,106,26,.14),transparent 72%),var(--surface); }
+.pethead { align-items:flex-start; margin-bottom:14px; }
+.pethead h2 { font-size:19px; }
+.pet-kicker { margin:3px 0 0; color:var(--muted); font-size:12px; }
+.pet-scene { display:grid; grid-template-columns:minmax(108px,.82fr) minmax(0,1fr); align-items:center; gap:13px; padding:12px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(145deg,var(--raise),var(--surface)); }
+.pet-figure { display:flex; min-width:0; flex-direction:column; align-items:center; gap:7px; }
+.pet-health { display:grid; width:100%; gap:5px; }
+.pet-healthline { display:flex; justify-content:space-between; align-items:baseline; gap:4px; color:var(--muted); font-size:11px; }
+.pet-healthline b { color:var(--ink); font-size:12px; font-variant-numeric:tabular-nums; }
+.pet-health .hpbar { height:7px; background:rgba(127,127,127,.22); }
+.pet-avatar { display:grid; width:100%; justify-items:center; gap:5px; padding:0; border:0; background:transparent; color:inherit; cursor:pointer; }
+.pet-avatar-frame { position:relative; display:block; width:min(100%,132px); height:152px; overflow:hidden; border:1px solid var(--line); border-radius:19px 19px 29px 19px; background:#101012; box-shadow:0 7px 18px rgba(0,0,0,.24); }
+.pet-avatar-frame::after { position:absolute; inset:auto 0 0; height:36%; content:''; background:linear-gradient(transparent,rgba(0,0,0,.28)); pointer-events:none; }
+.pet-avatar-frame img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 20%; }
+.pet-tap-label { color:var(--muted); font-size:10px; }
+.pet-avatar:focus-visible { outline:2px solid var(--red); outline-offset:3px; border-radius:16px; }
+.pet-material { color:var(--ink); font-size:11px; font-weight:600; text-align:center; }
+.pet-dialog { position:relative; min-width:0; align-self:center; padding:13px 14px; border:2px solid #302c31; border-radius:20px 20px 20px 6px; background:#fff; color:#27232a; box-shadow:3px 5px 0 rgba(0,0,0,.2); transform:rotate(-1deg); }
+.pet-dialog::after { position:absolute; left:-8px; bottom:14px; width:12px; height:12px; content:''; border-left:2px solid #302c31; border-bottom:2px solid #302c31; background:#fff; transform:rotate(45deg); }
+.pet-dialog > span { display:block; margin-bottom:6px; color:#765548; font-size:9px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.pet-dialog p { margin:0; font-size:14px; font-weight:600; line-height:1.42; }
+.pet-hint { display:grid; gap:4px; margin-top:12px; padding:12px 14px; border-left:3px solid var(--red); border-radius:8px 14px 14px 8px; background:var(--raise); color:var(--ink); font-size:13px; line-height:1.45; animation:qain .18s ease-out; }
+.pet-hint b { font-size:12px; }
+.avatar-material { display:block; margin-top:3px; color:var(--muted); font-size:10px; font-weight:500; }
+@media (max-width:380px) { .petcard { padding:13px; } .pet-scene { grid-template-columns:minmax(100px,.78fr) minmax(0,1fr); gap:9px; padding:10px; } .pet-avatar-frame { height:138px; } .pet-dialog { padding:11px; } .pet-dialog p { font-size:13px; } }
+
 /* нижнее меню: без квадратной подложки за скруглённой плашкой */
 .nav > div, :root[data-theme] .nav > div, :root:not([data-theme]) .nav > div { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: inherit; }
 .nav button { -webkit-appearance: none; appearance: none; outline: none; -webkit-tap-highlight-color: transparent; }
@@ -1585,6 +1617,73 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   .ci-edit .ci-pain .chip { min-width: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .ci-edit .chip { transition: none; } }
+
+/* Питание: приёмы без времени */
+.meal-list { display:flex; flex-direction:column; gap:12px; }
+.meal-card { min-width:0; padding:14px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(165deg,var(--card),var(--surface)); box-shadow:inset 0 1px 0 rgba(255,255,255,.035); }
+.meal-card.active { border-color:var(--red); }
+.meal-card-head { display:flex; align-items:center; gap:12px; min-width:0; }
+.meal-card-icon { flex:none; width:44px; height:44px; display:grid; place-items:center; border-radius:14px; color:var(--red-hi); background:var(--raise); }
+.meal-card-icon .ic { width:24px; height:24px; }
+.meal-card-title { flex:1; min-width:0; }
+.meal-card-title small { display:block; margin-bottom:3px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.1em; }
+.meal-card-title h3 { margin:0; color:var(--ink); font-size:17px; line-height:1.2; overflow-wrap:anywhere; }
+.meal-card-title > span { display:block; margin-top:4px; color:var(--muted); font-size:12px; }
+.meal-card-total { flex:none; display:flex; align-items:baseline; gap:4px; color:var(--ink); font-variant-numeric:tabular-nums; }
+.meal-card-total b { font:600 20px/1 var(--display); }
+.meal-card-total span { color:var(--muted); font-size:11px; }
+.meal-foods { margin-top:12px; border-top:1px solid var(--line); }
+.meal-food { position:relative; display:grid; grid-template-columns:34px minmax(0,1fr) 30px; gap:10px; align-items:center; min-height:58px; padding:8px 0; border-bottom:1px solid var(--line); }
+.meal-food:last-child { border-bottom:0; }
+.meal-food-icon { width:32px; height:32px; display:grid; place-items:center; border-radius:11px; color:var(--muted); background:var(--raise); }
+.meal-food-icon .ic { width:18px; height:18px; }
+.meal-food-copy { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.meal-food-copy b { font-size:14px; font-weight:600; overflow-wrap:anywhere; }
+.meal-food-copy b small { color:var(--muted); font-size:12px; font-weight:400; }
+.meal-food-copy > span { color:var(--muted); font-size:11px; line-height:1.35; }
+.meal-food-copy > span i, .meal-card-macros i { font-style:normal; color:var(--dim); }
+.meal-food .edots { position:static; width:30px; height:34px; padding:0; border:0; background:transparent; color:var(--muted); }
+.meal-food .edel { top:38px; right:0; z-index:2; }
+.meal-card-macros { margin:10px 0 0; color:var(--muted); font-size:12px; }
+.meal-add { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; min-height:42px; border-radius:13px; }
+.meal-add .ic { width:17px; height:17px; }
+.meal-unassigned { border-style:dashed; }
+.meal-create-open { display:flex; justify-content:center; align-items:center; gap:9px; width:100%; min-height:48px; margin:12px 0; border:1px dashed var(--line); border-radius:16px; background:transparent; color:var(--ink); font-weight:600; }
+.meal-create-open .ic { width:18px; height:18px; color:var(--red-hi); }
+.meal-create { display:flex; flex-direction:column; gap:12px; margin:12px 0; padding:15px; border:1px solid var(--line); border-radius:18px; background:var(--card); }
+.meal-create > div:first-child { display:flex; flex-direction:column; gap:3px; }
+.meal-create > div:first-child b { font-size:16px; }
+.meal-create > div:first-child span { color:var(--muted); font-size:12px; }
+.meal-create input { width:100%; min-height:46px; padding:0 13px; border:1px solid var(--line); border-radius:13px; background:var(--surface); color:var(--ink); font:inherit; }
+.meal-create .acts { margin:0; }
+.food-day-title { align-items:baseline; }
+.food-day-title > span { color:var(--muted); font-size:12px; }
+.food-open-btn { margin:12px 0; }
+.meal-target { display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:13px; background:var(--raise); color:var(--muted); font-size:13px; }
+.meal-target > .ic { flex:none; width:18px; height:18px; color:var(--red-hi); }
+.meal-target span { flex:1; }
+.meal-target b { color:var(--ink); }
+.meal-target button { width:30px; height:30px; padding:0; display:grid; place-items:center; border:0; border-radius:50%; background:var(--surface); color:var(--muted); }
+.meal-target button .ic { width:16px; height:16px; }
+
+/* Награды за подходы — герб маленького боевого духа */
+.ic.face { width:44px; height:44px; stroke-width:1.65; }
+.prog { gap:12px; padding:11px 13px; border:1px solid var(--line); border-left:3px solid var(--muted); border-radius:15px; background:var(--raise); }
+.prog .ic.face { flex:none; width:42px; height:42px; padding:7px; border-radius:13px; background:var(--surface); }
+.prog b { font-size:14px; }
+.prog span { display:block; margin-top:2px; line-height:1.4; }
+.prog-ok { border-left-color:var(--muted); }
+.prog-ok .ic.face { color:var(--ink); }
+.prog-beast { border-color:rgba(255,106,26,.38); border-left-color:var(--red-hi); background:linear-gradient(115deg,rgba(255,106,26,.11),var(--raise) 72%); }
+.prog-beast .ic.face, .fl-beast { color:var(--red-hi); }
+.prog-beast .ic.face { background:rgba(255,106,26,.1); }
+.prog-strong .ic.face, .fl-strong { color:var(--red-hi); }
+@media (max-width:380px) {
+  .meal-card { padding:12px; }
+  .meal-card-title h3 { font-size:16px; }
+  .meal-card-total b { font-size:18px; }
+  .meal-food { grid-template-columns:30px minmax(0,1fr) 28px; gap:8px; }
+}
 </style>
 </head>
 <body>
@@ -1598,8 +1697,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       <feComponentTransfer in="lum" result="mask"><feFuncA type="linear" slope="12" intercept="-.52"/></feComponentTransfer>
       <feComposite in="SourceGraphic" in2="mask" operator="in"/>
     </filter>
-  
-    <!-- Exercise symbols stay available without an external SVG request. -->
+
+ stay available without an external SVG request. -->
     <style>
     .tile{fill:url(#exercise-tile);stroke:#302e31;stroke-width:1}.line{fill:none;stroke:#111215;stroke-width:6.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#exercise-rim)}.soft{fill:none;stroke:#77777f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.hot{fill:none;stroke:#ff6a1a;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.dot{fill:#151619;stroke:#ff6a1a;stroke-width:1.1;filter:url(#exercise-rim)}.visor{fill:none;stroke:#d6c9bf;stroke-width:.9;stroke-linecap:round;opacity:.9}.white{fill:#f4f2ef}
   </style>
@@ -1667,12 +1766,12 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6"/></symbol>
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></symbol>
-  <symbol id="i-f-sleep" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M7.5 12q1.5 1.3 3 0M13.5 12q1.5 1.3 3 0M10.5 16.8h3M18.5 2.5h3l-3 3.2h3"/></symbol>
-  <symbol id="i-f-low" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M9 12.2h.01M15 12.2h.01M10 16.5h4"/><path d="M21 3.5c-1 1.4-1.6 2.2-1.6 3a1.6 1.6 0 0 0 3.2 0c0-.8-.6-1.6-1.6-3z"/></symbol>
-  <symbol id="i-f-ok" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M9 12h.01M15 12h.01M9.5 16q2.5 2 5 0"/></symbol>
-  <symbol id="i-f-good" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M4.6 9.4Q12 6.4 19.4 9.4M9 13h.01M15 13h.01M8.5 16.3q3.5 3.2 7 0"/></symbol>
-  <symbol id="i-f-strong" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M6.4 10.5h4.9v3.2H6.4zM12.7 10.5h4.9v3.2h-4.9zM11.3 11.8h1.4M9.5 17q3 2.2 5.5-.4"/></symbol>
-  <symbol id="i-f-beast" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M5 2.4h14M6.6 1v2.8M17.4 1v2.8M7 9.4l3 1.4M17 9.4l-3 1.4M9 12.8h.01M15 12.8h.01M8.6 15.8h6.8q-.4 3.6-3.4 3.6t-3.4-3.6z"/></symbol>
+  <symbol id="i-f-sleep" viewBox="0 0 24 24"><path d="M12 2.8 18.6 6.4v5.1c0 3.8-2.7 6.7-6.6 9.4-3.9-2.7-6.6-5.6-6.6-9.4V6.4z"/><path d="M6.1 11.2h11.8M12 11.2v7.1"/><path d="M18.5 2.5h4l-4 3.8h4"/></symbol>
+  <symbol id="i-f-low" viewBox="0 0 24 24"><path d="M12 2.8 18.6 6.4v5.1c0 3.8-2.7 6.7-6.6 9.4-3.9-2.7-6.6-5.6-6.6-9.4V6.4z"/><path d="M6.1 11.2h11.8M12 11.2v7.1"/><path d="m18.7 5.2 2.4-2.4m-1 4.3 2.6-.4"/></symbol>
+  <symbol id="i-f-ok" viewBox="0 0 24 24"><path d="M12 2.8 18.6 6.4v5.1c0 3.8-2.7 6.7-6.6 9.4-3.9-2.7-6.6-5.6-6.6-9.4V6.4z"/><path d="M6.1 11.2h11.8M12 11.2v7.1M8.2 8.1h7.6"/></symbol>
+  <symbol id="i-f-good" viewBox="0 0 24 24"><path d="M12 2.8 18.6 6.4v5.1c0 3.8-2.7 6.7-6.6 9.4-3.9-2.7-6.6-5.6-6.6-9.4V6.4z"/><path d="M6.1 11.2h11.8M12 11.2v7.1M9 8.1l3-3 3 3"/></symbol>
+  <symbol id="i-f-strong" viewBox="0 0 24 24"><path d="M12 2.8 18.6 6.4v5.1c0 3.8-2.7 6.7-6.6 9.4-3.9-2.7-6.6-5.6-6.6-9.4V6.4z"/><path d="M6.1 11.2h11.8M12 11.2v7.1M12 4.2v4.3m-2.8-2.2h5.6"/></symbol>
+  <symbol id="i-f-beast" viewBox="0 0 24 24"><path d="M12 4.3 18.6 7.6v3.9c0 3.8-2.7 6.7-6.6 9.4-3.9-2.7-6.6-5.6-6.6-9.4V7.6z"/><path d="M6.1 12h11.8M12 12v6.8M12 1.5l1.2 2.3 2.6.4-1.9 1.8.5 2.6L12 7.3 9.6 8.6l.5-2.6-1.9-1.8 2.6-.4z" stroke="#FF6A1A"/><path d="M3.3 7.5 2 6.4m18.7 1.1L22 6.4"/></symbol>
   <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></symbol>
   <symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.3"/><path d="M6.5 9.5h11l-1.2 5.3h-2.1L13.6 21h-3.2l-.6-6.2H7.7z"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
@@ -1742,10 +1841,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 <input type="file" id="meal-photo-file" accept="image/*" capture="environment" hidden>
 <input type="file" id="cat-file" accept=".json,.csv,application/json,text/csv" hidden>
 
-<script type="application/json" id="prog-db">{"schema_version":"1.1.0","programs":[{"id":"tl_pdf_sibam_01","display_name":"Сплит на 5 дней (сибам)","subtitle":"Пятидневный сплит с акцентом на отдельные мышечные группы","source_name":"Программа из файла «сибам.pdf»","source_creator":"Не указан в исходном файле","source_type":"user_provided_pdf","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":5,"duration_weeks":null,"split":["Спина","Грудь и бицепс","Задняя поверхность бедра","Плечи и трицепс","Квадрицепсы"],"content_status":"ready_from_user_source","available_to_start":true,"notes":["Перенесено по исходному PDF без изменения назначенных подходов и повторений.","Высокий объём в день спины; перед публикацией желательно проверить переносимость объёма."],"workouts":[{"day":1,"name":"Спина","exercises":[{"name":"Становая тяга","sets":4,"reps":[10,8,8,"макс"]},{"name":"Тяга штанги в наклоне","sets":4,"reps":[12,10,10,8]},{"name":"Тяга верхнего блока","sets":4,"reps":"12-15"},{"name":"Пуловер","sets":4,"reps":"12-15"},{"name":"Тяга гантели","sets":4,"reps":[15,12,10,10]},{"name":"Тяга в тренажёре","sets":3,"reps":20},{"name":"Гиперэкстензия","sets":2,"reps":"до отказа"}]},{"day":2,"name":"Грудь и бицепс","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":5,"reps":[15,15,12,12,10]},{"name":"Жим в Смите","sets":4,"reps":[12,10,8,8]},{"name":"Разведение гантелей на наклонной скамье","sets":3,"reps":[15,12,12]},{"name":"Сведение рук в кроссовере","sets":3,"reps":"12-15"},{"name":"Отжимания","sets":3,"reps":"до отказа"},{"name":"Сгибание рук со штангой","sets":3,"reps":15},{"name":"Сгибание рук со штангой обратным хватом","sets":3,"reps":"до отказа"},{"name":"Сгибание рук в тренажёре","sets":3,"reps":"10-12"},{"name":"Молотки","sets":2,"reps":"8-10"}]},{"day":3,"name":"Задняя поверхность бедра","exercises":[{"name":"Сгибание ног лёжа","sets":4,"reps":15},{"name":"Тяга на прямых ногах","sets":4,"reps":"15-20"},{"name":"Сгибание ног сидя","sets":2,"reps":"4-6"},{"name":"Жим ногами","sets":4,"reps":"15-20"}]},{"day":4,"name":"Плечи и трицепс","exercises":[{"name":"Махи на средние дельты","sets":3,"reps":15},{"name":"Армейский жим","sets":3,"reps":12},{"name":"Махи на передние дельты","sets":3,"reps":12},{"name":"Тяга каната на задние дельты","sets":3,"reps":[15,12,12]},{"name":"Брусья","sets":4,"reps":"12-15"},{"name":"Французский жим","sets":4,"reps":"12-15"},{"name":"Разгибание на трицепс в блоке одной рукой","sets":3,"reps":[12,10,8]}]},{"day":5,"name":"Квадрицепсы","exercises":[{"name":"Разгибания ног","sets":3,"reps":15},{"name":"Приседания","sets":2,"reps":8},{"name":"Жим ногами","sets":4,"reps":[40,30,20,10]},{"name":"Разгибания ног","sets":4,"reps":15}]}],"source_file":"сибам.pdf","source_page":1},{"id":"tl_pdf_david_02","display_name":"Сплит на 5 дней (Дэвид)","subtitle":"Сплит с приоритетом верхней части тела","source_name":"Программа из файла «Дэвид.pdf»","source_creator":"Не указан в исходном файле","source_type":"user_provided_pdf","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":5,"duration_weeks":null,"split":["Грудь и трицепс","Спина и бицепс","Rest Day","Плечи","Ноги","Грудь и спина","Rest Day"],"content_status":"ready_from_user_clarification","available_to_start":true,"notes":["Третий и седьмой дни — дни отдыха (Rest Day), подтверждено пользователем.","Пять тренировочных дней сохранены по исходному PDF без изменения состава упражнений."],"workouts":[{"day":1,"name":"Грудь и трицепс","exercises":[{"name":"Жим лёжа","sets":4,"reps":"8-12"},{"name":"Жим гантелей на наклонной скамье","sets":4,"reps":"8-12"},{"name":"Сведение рук в кроссовере","sets":3,"reps":"12-15"},{"name":"Брусья","sets":3,"reps":"до отказа"},{"name":"Французский жим","sets":4,"reps":"10-12"},{"name":"Разгибание рук на трицепс","sets":3,"reps":"12-15"}]},{"day":2,"name":"Спина и бицепс","exercises":[{"name":"Становая тяга","sets":4,"reps":"6-10"},{"name":"Подтягивания","sets":4,"reps":"до отказа"},{"name":"Тяга штанги в наклоне","sets":4,"reps":"8-12"},{"name":"Тяга горизонтального блока","sets":3,"reps":"12-15"},{"name":"Сгибание рук со штангой","sets":4,"reps":"10-12"},{"name":"Молоток с гантелями","sets":3,"reps":"12-15"}]},{"day":3,"name":"Rest Day","type":"rest","exercises":[]},{"day":4,"name":"Плечи","exercises":[{"name":"Армейский жим","sets":4,"reps":"8-12"},{"name":"Махи в стороны","sets":4,"reps":"12-15"},{"name":"Подъём гантелей перед собой","sets":3,"reps":"12-15"},{"name":"Разведение на задние дельты","sets":3,"reps":"12-15"},{"name":"Шраги","sets":4,"reps":"10-12"}]},{"day":5,"name":"Ноги","exercises":[{"name":"Приседания","sets":4,"reps":"6-10"},{"name":"Жим ногами","sets":4,"reps":"12-15"},{"name":"Сгибание ног","sets":3,"reps":"12-15"},{"name":"Разгибание ног","sets":3,"reps":"12-15"},{"name":"Подъёмы на икры","sets":4,"reps":"15-20"}]},{"day":6,"name":"Грудь и спина","exercises":[{"name":"Жим штанги на наклонной скамье","sets":4,"reps":"8-12"},{"name":"Подтягивания с весом","sets":4,"reps":"до отказа"},{"name":"Жим гантелей лёжа","sets":4,"reps":"8-12"},{"name":"Тяга Т-образного грифа","sets":4,"reps":"8-12"},{"name":"Суперсет: отжимания на брусьях + подтягивания","sets":4,"reps":"до отказа","superset":true}]},{"day":7,"name":"Rest Day","type":"rest","exercises":[]}],"source_file":"Дэвид.pdf","source_page":1},{"id":"tl_phul_03","display_name":"PHUL","subtitle":"Сила и гипертрофия в четырёхдневном цикле","source_name":"PHUL — Power Hypertrophy Upper Lower","source_creator":"Brandon Campbell","source_type":"published_program","difficulty":{"rank":2,"label":"Средний"},"goal":["сила","гипертрофия"],"days_per_week":4,"duration_weeks":8,"split":["Верх — сила","Низ — сила","Верх — гипертрофия","Низ — гипертрофия"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Структура PHUL сохранена; конкретный набор упражнений — адаптация для TrainLog, а не утверждение о единственной авторской версии."],"source_url":"https://www.muscleandstrength.com/workouts/phul-workout","workouts":[{"day":1,"name":"Верх тела — силовой","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим штанги стоя","sets":3,"reps":"5-7","rest_seconds":150,"rir":2},{"name":"Подтягивания с отягощением","sets":3,"reps":"5-7","rest_seconds":150,"rir":2},{"name":"Французский жим","sets":2,"reps":"8-10","rest_seconds":90,"rir":2},{"name":"Сгибание рук со штангой","sets":2,"reps":"8-10","rest_seconds":90,"rir":2}]},{"day":2,"name":"Низ тела — силовой","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Становая тяга","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим ногами","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"6-8","rest_seconds":90,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"6-10","rest_seconds":90,"rir":2}]},{"day":3,"name":"Верх тела — гипертрофия","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга горизонтального блока","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук с гантелями","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Низ тела — гипертрофия","exercises":[{"name":"Приседания с паузой или фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Выпады с гантелями","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание ног сидя","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]}],"progression":"В силовых упражнениях повышать вес после выполнения верхней границы повторений во всех подходах с заданным RIR; в гипертрофийных — двойная прогрессия."},{"id":"tl_phat_04","display_name":"PHAT","subtitle":"Два силовых дня и три дня гипертрофии","source_name":"PHAT — Power Hypertrophy Adaptive Training","source_creator":"Layne Norton","source_type":"published_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["сила","гипертрофия"],"days_per_week":5,"duration_weeks":8,"split":["Верх — сила","Низ — сила","Плечи и руки — гипертрофия","Ноги — гипертрофия","Грудь и спина — гипертрофия"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Пятидневная схема PHAT; упражнения и объём адаптированы для TrainLog."],"source_url":"https://www.strengthprogression.com/programs","workouts":[{"day":1,"name":"Верх тела — силовой","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим штанги стоя","sets":3,"reps":"5-8","rest_seconds":150,"rir":2},{"name":"Подтягивания с отягощением","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Сгибание рук со штангой","sets":2,"reps":"8-10","rest_seconds":90,"rir":2},{"name":"Разгибание рук на блоке","sets":2,"reps":"8-10","rest_seconds":90,"rir":2}]},{"day":2,"name":"Низ тела — силовой","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Становая тяга","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим ногами","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"6-8","rest_seconds":90,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"6-10","rest_seconds":90,"rir":2}]},{"day":3,"name":"Спина и плечи — гипертрофия","exercises":[{"name":"Тяга верхнего блока","sets":3,"reps":"8-12","rest_seconds":90,"rir":2},{"name":"Тяга гантели одной рукой","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Тяга горизонтального блока","sets":2,"reps":"12-15","rest_seconds":75,"rir":1},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Обратная бабочка","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Шраги с гантелями","sets":2,"reps":"10-15","rest_seconds":75,"rir":1}]},{"day":4,"name":"Ноги — гипертрофия","exercises":[{"name":"Приседания фронтальные","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-15","rest_seconds":120,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":4,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Грудь и руки — гипертрофия","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Сведение рук в кроссовере","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук на скамье Скотта","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Молотки","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Французский жим с гантелью","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]}],"progression":"Силовые дни: прибавлять вес при устойчивом выполнении диапазона. Гипертрофийные дни: сначала наращивать повторения, затем вес."},{"id":"tl_ppl_05","display_name":"Push / Pull / Legs","subtitle":"Жим, тяга и ноги — 3- или 6-дневная схема","source_name":"Metallicadpa 6 Day PPL / Reddit PPL","source_creator":"Metallicadpa","source_type":"published_program","difficulty":{"rank":2,"label":"Средний"},"goal":["гипертрофия"],"days_per_week":6,"duration_weeks":8,"split":["Жимовые мышцы","Тяговые мышцы","Ноги"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шестидневный PPL — адаптированная схема; предусмотрен один день отдыха после цикла из шести тренировок."],"source_url":"https://liftvault.com/programs/bodybuilding/","workouts":[{"day":1,"name":"Толкающие — тяжёлый акцент","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"5-8","rest_seconds":150,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-10","rest_seconds":120,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":3,"reps":"10-12","rest_seconds":60,"rir":1}]},{"day":2,"name":"Тяговые — тяжёлый акцент","exercises":[{"name":"Становая тяга","sets":2,"reps":"4-6","rest_seconds":180,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Обратная бабочка","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук со штангой","sets":3,"reps":"8-12","rest_seconds":75,"rir":1}]},{"day":3,"name":"Ноги — тяжёлый акцент","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"5-8","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":4,"reps":"8-12","rest_seconds":60,"rir":1}]},{"day":4,"name":"Толкающие — объём","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Жим Арнольда","sets":2,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Махи в стороны на блоке","sets":3,"reps":"15-20","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы на блоке","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Тяговые — объём","exercises":[{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Пуловер на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разведение на заднюю дельту","sets":3,"reps":"15-20","rest_seconds":60,"rir":1},{"name":"Сгибание рук на наклонной скамье","sets":3,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":6,"name":"Ноги — объём","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Болгарские сплит-приседания","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":4,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия: достигнуть верхней границы повторений во всех рабочих подходах при заданном RIR, затем увеличить нагрузку."},{"id":"tl_arnold_07","display_name":"Arnold Split","subtitle":"Классический высокообъёмный шестидневный сплит","source_name":"Arnold Split","source_creator":"Arnold Schwarzenegger","source_type":"published_training_split","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":6,"duration_weeks":8,"split":["Грудь и спина","Плечи и руки","Ноги","Грудь и спина","Плечи и руки","Ноги"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шестидневная схема по принципу Arnold split; это тренировочная адаптация, а не дословная реконструкция конкретной исторической программы."],"source_url":"https://liftvault.com/programs/bodybuilding/","workouts":[{"day":1,"name":"Грудь и спина I","exercises":[{"name":"Жим штанги лёжа","sets":4,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Подтягивания","sets":4,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Сведение рук в кроссовере","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Пуловер","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Плечи и руки I","exercises":[{"name":"Жим штанги стоя","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Обратная бабочка","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук со штангой","sets":3,"reps":"8-12","rest_seconds":75,"rir":1},{"name":"Французский жим","sets":3,"reps":"8-12","rest_seconds":75,"rir":1},{"name":"Молотки","sets":2,"reps":"10-12","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Ноги I","exercises":[{"name":"Приседания со штангой","sets":4,"reps":"6-10","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":4,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Грудь и спина II","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"8-12","rest_seconds":90,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Разведение гантелей","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Пуловер на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Плечи и руки II","exercises":[{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Махи в стороны на блоке","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Разведение на заднюю дельту","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Сгибание рук на скамье Скотта","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Сгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":6,"name":"Ноги II","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Становая тяга на прямых ногах","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Болгарские сплит-приседания","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":4,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия; при снижении результатов и накоплении усталости уменьшить число рабочих подходов на 30–40% на одну неделю."},{"id":"tl_gvt_08","display_name":"German Volume Training 10×10","subtitle":"Высокообъёмный метод 10×10","source_name":"German Volume Training (GVT)","source_creator":"Историческая система; авторство зависит от версии","source_type":"training_method","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":3,"duration_weeks":6,"split":["Вариант сплита зависит от выбранной версии GVT"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Упрощённая трёхтренировочная адаптация GVT с двумя движениями 10×10 за занятие. Не смешивать с любыми вариантами GVT, имеющими иные пары упражнений."],"workouts":[{"day":1,"name":"Грудь и спина","exercises":[{"name":"Жим штанги лёжа","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок GVT: один рабочий вес на все 10 подходов."},{"name":"Тяга штанги в наклоне","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок GVT."},{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2}]},{"day":2,"name":"Ноги и пресс","exercises":[{"name":"Приседания со штангой","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок GVT."},{"name":"Сгибание ног лёжа","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок GVT."},{"name":"Подъём на носки стоя","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Скручивания","sets":3,"reps":"12-20","rest_seconds":45,"rir":2}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Руки и плечи","exercises":[{"name":"Жим узким хватом","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок GVT."},{"name":"Сгибание рук со штангой","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок GVT."},{"name":"Разведение гантелей в стороны","sets":3,"reps":"10-15","rest_seconds":60,"rir":2},{"name":"Разведение на заднюю дельту","sets":3,"reps":"10-15","rest_seconds":60,"rir":2}]},{"day":5,"name":"Отдых","exercises":[]}],"progression":"Использовать консервативный вес, позволяющий завершить 10×10 с заданным запасом. Когда выполнены все 100 повторений, увеличить вес на 2,5–5%. Не доводить каждый подход до отказа."},{"id":"tl_blood_guts_09","display_name":"Blood & Guts","subtitle":"Низкий объём и высокая интенсивность","source_name":"Blood & Guts","source_creator":"Dorian Yates","source_type":"published_training_system","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":6,"split":["Сплит зависит от конкретной версии тренировочного цикла"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Высокоинтенсивная TrainLog-адаптация с небольшим числом рабочих подходов. Не является точной копией конкретного цикла Blood & Guts."],"workouts":[{"day":1,"name":"Грудь и бицепс","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Жим в тренажёре","sets":1,"reps":"6-10","rest_seconds":150,"rir":0,"note":"Один тяжёлый рабочий подход после разминки."},{"name":"Сведение рук в кроссовере","sets":1,"reps":"8-12","rest_seconds":90,"rir":0},{"name":"Сгибание рук со штангой","sets":2,"reps":"6-10","rest_seconds":120,"rir":1},{"name":"Сгибание рук на блоке","sets":1,"reps":"8-12","rest_seconds":90,"rir":0}]},{"day":2,"name":"Ноги","exercises":[{"name":"Жим ногами","sets":2,"reps":"8-12","rest_seconds":180,"rir":1},{"name":"Разгибание ног","sets":1,"reps":"10-15","rest_seconds":90,"rir":0},{"name":"Сгибание ног лёжа","sets":2,"reps":"8-12","rest_seconds":90,"rir":1},{"name":"Румынская тяга","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Подъём на носки стоя","sets":2,"reps":"10-15","rest_seconds":60,"rir":0}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Спина и трицепс","exercises":[{"name":"Тяга верхнего блока","sets":2,"reps":"6-10","rest_seconds":120,"rir":1},{"name":"Тяга с упором грудью","sets":2,"reps":"8-12","rest_seconds":120,"rir":1},{"name":"Пуловер на блоке","sets":1,"reps":"10-12","rest_seconds":90,"rir":0},{"name":"Жим узким хватом","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Разгибание рук на блоке","sets":1,"reps":"8-12","rest_seconds":90,"rir":0}]},{"day":5,"name":"Плечи и пресс","exercises":[{"name":"Жим гантелей сидя","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Разведение гантелей в стороны","sets":2,"reps":"10-15","rest_seconds":60,"rir":0},{"name":"Обратная бабочка","sets":2,"reps":"10-15","rest_seconds":60,"rir":0},{"name":"Подъём ног в висе","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]}],"progression":"Добавлять повторения или минимальный вес при сохранении техники. Отказ допустим только в безопасных изолирующих упражнениях; тяжёлые базовые движения выполнять с запасом."},{"id":"tl_joe_ul_10","display_name":"Верх / низ, 6 дней","subtitle":"Шестидневное чередование верха и низа","source_name":"Joe Delaney 6 Day Upper/Lower Split","source_creator":"Joe Delaney","source_type":"published_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["гипертрофия"],"days_per_week":6,"duration_weeks":8,"split":["Верх","Низ","Верх","Низ","Верх","Низ"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шестидневная upper/lower-адаптация, собранная для каталога TrainLog. Не выдаётся за точный официальный план Джо Делани."],"source_url":"https://liftvault.com/programs/bodybuilding/","workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Сгибание рук с гантелями","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-10","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Верх тела B","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга горизонтального блока","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Сгибание рук на скамье Скотта","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Французский жим","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Болгарские сплит-приседания","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]},{"day":5,"name":"Верх тела C","exercises":[{"name":"Жим в тренажёре","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Тяга гантели одной рукой","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Жим Арнольда","sets":2,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Обратная бабочка","sets":2,"reps":"15-20","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":6,"name":"Низ тела C","exercises":[{"name":"Жим ногами","sets":3,"reps":"12-15","rest_seconds":120,"rir":2},{"name":"Гиперэкстензия","sets":3,"reps":"10-15","rest_seconds":90,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"12-15","rest_seconds":75,"rir":1},{"name":"Выпады с гантелями","sets":2,"reps":"12 на ногу","rest_seconds":90,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия. При шести тренировках в неделю следить за восстановлением; при устойчивом падении рабочих показателей добавить день отдыха."},{"id":"tl_ripped_11","display_name":"Intermediate Bodybuilding","subtitle":"Пятидневная программа с силовым началом недели","source_name":"The Intermediate Bodybuilding Program","source_creator":"Andy Morgan / Ripped Body","source_type":"published_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":8,"split":["Низ — силовой акцент","Верх — силовой акцент","Низ — гипертрофия","Жимовые мышцы","Тяговые мышцы"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Четырёхдневная программа среднего уровня в стиле рекомендаций RippedBody; это самостоятельная адаптация, не конкретный авторский шаблон."],"source_url":"https://rippedbody.com/intermediate-bodybuilding-program/","workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"8-10","rest_seconds":120,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Разведение гантелей в стороны","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук со штангой","sets":2,"reps":"10-12","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-12","rest_seconds":60,"rir":1}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-8","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Сгибание ног лёжа","sets":2,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Верх тела B","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"8-12","rest_seconds":90,"rir":2},{"name":"Жим в тренажёре","sets":2,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Обратная бабочка","sets":2,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Французский жим","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Болгарские сплит-приседания","sets":2,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Работать в заданном RIR. Сначала повышать повторения внутри диапазона; затем увеличивать вес. При необходимости проводить разгрузочную неделю."},{"id":"tl_israetel_12","display_name":"Гипертрофия RP","subtitle":"Управление объёмом и утомлением по мезоциклам","source_name":"Mike Israetel Hypertrophy Program / RP methodology","source_creator":"Mike Israetel / Renaissance Periodization","source_type":"training_methodology","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":5,"split":["Сплит выбирается отдельно; единого фиксированного расписания нет"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Это пример TrainLog-мезоцикла, построенный на принципах RP: управление объёмом, RIR и разгрузка. Не является единственной официальной программой Майка Исрателя."],"workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-10","rest_seconds":150,"rir":3},{"name":"Тяга с упором грудью","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Жим гантелей сидя","sets":2,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Тяга верхнего блока","sets":3,"reps":"10-15","rest_seconds":90,"rir":3},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":3},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":3},{"name":"Сгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":3}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-10","rest_seconds":180,"rir":3},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":150,"rir":3},{"name":"Жим ногами","sets":2,"reps":"10-15","rest_seconds":120,"rir":3},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":3},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":3}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Верх тела B","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Тяга горизонтального блока","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Жим в тренажёре","sets":2,"reps":"10-15","rest_seconds":90,"rir":3},{"name":"Подтягивания или верхний блок","sets":3,"reps":"8-12","rest_seconds":90,"rir":3},{"name":"Обратная бабочка","sets":3,"reps":"12-20","rest_seconds":60,"rir":3},{"name":"Французский жим на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":3},{"name":"Сгибание рук с гантелями","sets":2,"reps":"10-15","rest_seconds":60,"rir":3}]},{"day":5,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-12","rest_seconds":150,"rir":3},{"name":"Ягодичный мост","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":3},{"name":"Сгибание ног лёжа","sets":3,"reps":"10-15","rest_seconds":75,"rir":3},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":3}]}],"progression":"Неделя 1 начать примерно с 3 RIR; каждую следующую неделю постепенно приближаться к 1 RIR, добавляя подходы только при хорошем восстановлении. Неделя 5 — разгрузка: сократить подходы примерно вдвое и держать 4–5 RIR."},{"id":"tl_531_bbb_13","display_name":"5/3/1 Boring But Big","subtitle":"Силовая прогрессия с дополнительным объёмом 5×10","source_name":"5/3/1 Boring But Big","source_creator":"Jim Wendler","source_type":"published_strength_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["сила","гипертрофия"],"days_per_week":4,"duration_weeks":4,"split":["Присед","Жим лёжа","Становая тяга","Жим стоя"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шаблон 5/3/1 BBB. Для корректного расчёта рабочих весов приложению необходимо хранить Training Max и таблицу процентов выбранного цикла. BBB 5×10 — отдельный объёмный блок."],"workouts":[{"day":1,"name":"Жим лёжа","exercises":[{"name":"Жим штанги лёжа — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":180,"rir":2,"note":"Проценты рассчитываются от Training Max; требуется отдельная таблица недельных процентов."},{"name":"Жим штанги лёжа","sets":5,"reps":"10","rest_seconds":120,"rir":3,"note":"BBB: ориентир 50– F?% TM; точный процент выбирается по уровню восстановления."},{"name":"Тяга гантели одной рукой","sets":5,"reps":"10","rest_seconds":90,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Приседания","exercises":[{"name":"Приседания со штангой — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":180,"rir":2,"note":"Проценты от Training Max."},{"name":"Приседания со штангой","sets":5,"reps":"10","rest_seconds":120,"rir":3,"note":"BBB back-off."},{"name":"Сгибание ног лёжа","sets":5,"reps":"10","rest_seconds":75,"rir":2},{"name":"Подъём на пресс","sets":3,"reps":"12-20","rest_seconds":45,"rir":2}]},{"day":3,"name":"Жим стоя","exercises":[{"name":"Жим штанги стоя — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":180,"rir":2,"note":"Проценты от Training Max."},{"name":"Жим штанги стоя","sets":5,"reps":"10","rest_seconds":120,"rir":3,"note":"BBB back-off."},{"name":"Подтягивания","sets":5,"reps":"10","rest_seconds":90,"rir":2},{"name":"Разгибание рук на блоке","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Становая тяга","exercises":[{"name":"Становая тяга — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":210,"rir":2,"note":"Проценты от Training Max."},{"name":"Становая тяга","sets":5,"reps":"10","rest_seconds":150,"rir":3,"note":"BBB back-off; при чрезмерной усталости использовать облегчённый вариант."},{"name":"Тяга верхнего блока","sets":5,"reps":"10","rest_seconds":90,"rir":2},{"name":"Подъём на носки","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]}],"progression":"Training Max обычно задаётся консервативно относительно 1ПМ. Основные проценты и прибавки веса выполнять по выбранной редакции 5/3/1; не смешивать таблицы разных редакций."},{"id":"tl_alberto_ul_14","display_name":"Верх / низ, 4 дня","subtitle":"Четырёхдневный верх/низ","source_name":"Alberto Nuñez Upper/Lower (название из предыдущего подбора)","source_creator":"Alberto Nuñez","source_type":"unverified_reference","difficulty":{"rank":2,"label":"Средний"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":8,"split":["Верх","Низ","Верх","Низ"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Четырёхдневная upper/lower-адаптация для TrainLog на основе общих принципов гипертрофийного тренинга; не заявляется как точная программа Альберто Нуньеса."],"workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Тяга с упором грудью","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим гантелей на наклонной скамье","sets":2,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Сгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-10","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":2,"reps":"10-15","rest_seconds":120,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Верх тела B","exercises":[{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Обратная бабочка","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Ягодичный мост","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Болгарские сплит-приседания","sets":2,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание ног лёжа","sets":2,"reps":"12-15","rest_seconds":75,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия с контролем RIR. Добавлять объём постепенно, если рабочие показатели растут и восстановление достаточное."}]}</script>
+<script type="application/json" id="prog-db">{"schema_version":"1.1.0","programs":[{"id":"tl_pdf_sibam_01","display_name":"Сплит на 5 дней (сибам)","subtitle":"Пятидневный сплит с акцентом на отдельные мышечные группы","source_name":"Программа из файла «сибам.pdf»","source_creator":"Не указан в исходном файле","source_type":"user_provided_pdf","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":5,"duration_weeks":null,"split":["Спина","Грудь и бицепс","Задняя поверхность бедра","Плечи и трицепс","Квадрицепсы"],"content_status":"ready_from_user_source","available_to_start":true,"notes":["Перенесено по исходному PDF без изменения назначенных подходов и повторений.","Высокий объём в день спины; перед публикацией желательно проверить переносимость объёма."],"workouts":[{"day":1,"name":"Спина","exercises":[{"name":"Становая тяга","sets":4,"reps":[10,8,8,"макс"]},{"name":"Тяга штанги в наклоне","sets":4,"reps":[12,10,10,8]},{"name":"Тяга верхнего блока","sets":4,"reps":"12-15"},{"name":"Пуловер","sets":4,"reps":"12-15"},{"name":"Тяга гантели","sets":4,"reps":[15,12,10,10]},{"name":"Тяга в тренажёре","sets":3,"reps":20},{"name":"Гиперэкстензия","sets":2,"reps":"до отказа"}]},{"day":2,"name":"Грудь и бицепс","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":5,"reps":[15,15,12,12,10]},{"name":"Жим в Смите","sets":4,"reps":[12,10,8,8]},{"name":"Разведение гантелей на наклонной скамье","sets":3,"reps":[15,12,12]},{"name":"Сведение рук в кроссовере","sets":3,"reps":"12-15"},{"name":"Отжимания","sets":3,"reps":"до отказа"},{"name":"Сгибание рук со штангой","sets":3,"reps":15},{"name":"Сгибание рук со штангой обратным хватом","sets":3,"reps":"до отказа"},{"name":"Сгибание рук в тренажёре","sets":3,"reps":"10-12"},{"name":"Молотки","sets":2,"reps":"8-10"}]},{"day":3,"name":"Задняя поверхность бедра","exercises":[{"name":"Сгибание ног лёжа","sets":4,"reps":15},{"name":"Тяга на прямых ногах","sets":4,"reps":"15-20"},{"name":"Сгибание ног сидя","sets":2,"reps":"4-6"},{"name":"Жим ногами","sets":4,"reps":"15-20"}]},{"day":4,"name":"Плечи и трицепс","exercises":[{"name":"Махи на средние дельты","sets":3,"reps":15},{"name":"Армейский жим","sets":3,"reps":12},{"name":"Махи на передние дельты","sets":3,"reps":12},{"name":"Тяга каната на задние дельты","sets":3,"reps":[15,12,12]},{"name":"Брусья","sets":4,"reps":"12-15"},{"name":"Французский жим","sets":4,"reps":"12-15"},{"name":"Разгибание на трицепс в блоке одной рукой","sets":3,"reps":[12,10,8]}]},{"day":5,"name":"Квадрицепсы","exercises":[{"name":"Разгибания ног","sets":3,"reps":15},{"name":"Приседания","sets":2,"reps":8},{"name":"Жим ногами","sets":4,"reps":[40,30,20,10]},{"name":"Разгибания ног","sets":4,"reps":15}]}],"source_file":"сибам.pdf","source_page":1},{"id":"tl_pdf_david_02","display_name":"Сплит на 5 дней (Дэвид)","subtitle":"Сплит с приоритетом верхней части тела","source_name":"Программа из файла «Дэвид.pdf»","source_creator":"Не указан в исходном файле","source_type":"user_provided_pdf","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":5,"duration_weeks":null,"split":["Грудь и трицепс","Спина и бицепс","Отдых","Плечи","Ноги","Грудь и спина","Отдых"],"content_status":"ready_from_user_clarification","available_to_start":true,"notes":["Третий и седьмой дни — дни отдыха (Отдых), подтверждено пользователем.","Пять тренировочных дней сохранены по исходному PDF без изменения состава упражнений."],"workouts":[{"day":1,"name":"Грудь и трицепс","exercises":[{"name":"Жим лёжа","sets":4,"reps":"8-12"},{"name":"Жим гантелей на наклонной скамье","sets":4,"reps":"8-12"},{"name":"Сведение рук в кроссовере","sets":3,"reps":"12-15"},{"name":"Брусья","sets":3,"reps":"до отказа"},{"name":"Французский жим","sets":4,"reps":"10-12"},{"name":"Разгибание рук на трицепс","sets":3,"reps":"12-15"}]},{"day":2,"name":"Спина и бицепс","exercises":[{"name":"Становая тяга","sets":4,"reps":"6-10"},{"name":"Подтягивания","sets":4,"reps":"до отказа"},{"name":"Тяга штанги в наклоне","sets":4,"reps":"8-12"},{"name":"Тяга горизонтального блока","sets":3,"reps":"12-15"},{"name":"Сгибание рук со штангой","sets":4,"reps":"10-12"},{"name":"Молоток с гантелями","sets":3,"reps":"12-15"}]},{"day":3,"name":"Отдых","type":"rest","exercises":[]},{"day":4,"name":"Плечи","exercises":[{"name":"Армейский жим","sets":4,"reps":"8-12"},{"name":"Махи в стороны","sets":4,"reps":"12-15"},{"name":"Подъём гантелей перед собой","sets":3,"reps":"12-15"},{"name":"Разведение на задние дельты","sets":3,"reps":"12-15"},{"name":"Шраги","sets":4,"reps":"10-12"}]},{"day":5,"name":"Ноги","exercises":[{"name":"Приседания","sets":4,"reps":"6-10"},{"name":"Жим ногами","sets":4,"reps":"12-15"},{"name":"Сгибание ног","sets":3,"reps":"12-15"},{"name":"Разгибание ног","sets":3,"reps":"12-15"},{"name":"Подъёмы на икры","sets":4,"reps":"15-20"}]},{"day":6,"name":"Грудь и спина","exercises":[{"name":"Жим штанги на наклонной скамье","sets":4,"reps":"8-12"},{"name":"Подтягивания с весом","sets":4,"reps":"до отказа"},{"name":"Жим гантелей лёжа","sets":4,"reps":"8-12"},{"name":"Тяга Т-образного грифа","sets":4,"reps":"8-12"},{"name":"Суперсет: отжимания на брусьях + подтягивания","sets":4,"reps":"до отказа","superset":true}]},{"day":7,"name":"Отдых","type":"rest","exercises":[]}],"source_file":"Дэвид.pdf","source_page":1},{"id":"tl_phul_03","display_name":"Сила и гипертрофия: верх и низ","subtitle":"Сила и гипертрофия в четырёхдневном цикле","source_name":"Силовая программа «Верх/низ»","source_creator":"Brandon Campbell","source_type":"published_program","difficulty":{"rank":2,"label":"Средний"},"goal":["сила","гипертрофия"],"days_per_week":4,"duration_weeks":8,"split":["Верх — сила","Низ — сила","Верх — гипертрофия","Низ — гипертрофия"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Структура сплит «верх/низ» сохранена; конкретный набор упражнений — адаптация для TrainLog, а не утверждение о единственной авторской версии."],"source_url":"https://www.muscleandstrength.com/workouts/phul-workout","workouts":[{"day":1,"name":"Верх тела — силовой","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим штанги стоя","sets":3,"reps":"5-7","rest_seconds":150,"rir":2},{"name":"Подтягивания с отягощением","sets":3,"reps":"5-7","rest_seconds":150,"rir":2},{"name":"Французский жим","sets":2,"reps":"8-10","rest_seconds":90,"rir":2},{"name":"Сгибание рук со штангой","sets":2,"reps":"8-10","rest_seconds":90,"rir":2}]},{"day":2,"name":"Низ тела — силовой","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Становая тяга","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим ногами","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"6-8","rest_seconds":90,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"6-10","rest_seconds":90,"rir":2}]},{"day":3,"name":"Верх тела — гипертрофия","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга горизонтального блока","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук с гантелями","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Низ тела — гипертрофия","exercises":[{"name":"Приседания с паузой или фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Выпады с гантелями","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание ног сидя","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]}],"progression":"В силовых упражнениях повышать вес после выполнения верхней границы повторений во всех подходах с заданным повторов в запасе; в гипертрофийных — двойная прогрессия."},{"id":"tl_phat_04","display_name":"Сила и гипертрофия по дням","subtitle":"Два силовых дня и три дня гипертрофии","source_name":"Сплит с чередованием силы и объёма","source_creator":"Layne Norton","source_type":"published_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["сила","гипертрофия"],"days_per_week":5,"duration_weeks":8,"split":["Верх — сила","Низ — сила","Плечи и руки — гипертрофия","Ноги — гипертрофия","Грудь и спина — гипертрофия"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Пятидневная схема силовой сплит с объёмной работой; упражнения и объём адаптированы для TrainLog."],"source_url":"https://www.strengthprogression.com/programs","workouts":[{"day":1,"name":"Верх тела — силовой","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим штанги стоя","sets":3,"reps":"5-8","rest_seconds":150,"rir":2},{"name":"Подтягивания с отягощением","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Сгибание рук со штангой","sets":2,"reps":"8-10","rest_seconds":90,"rir":2},{"name":"Разгибание рук на блоке","sets":2,"reps":"8-10","rest_seconds":90,"rir":2}]},{"day":2,"name":"Низ тела — силовой","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Становая тяга","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим ногами","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"6-8","rest_seconds":90,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"6-10","rest_seconds":90,"rir":2}]},{"day":3,"name":"Спина и плечи — гипертрофия","exercises":[{"name":"Тяга верхнего блока","sets":3,"reps":"8-12","rest_seconds":90,"rir":2},{"name":"Тяга гантели одной рукой","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Тяга горизонтального блока","sets":2,"reps":"12-15","rest_seconds":75,"rir":1},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Обратная бабочка","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Шраги с гантелями","sets":2,"reps":"10-15","rest_seconds":75,"rir":1}]},{"day":4,"name":"Ноги — гипертрофия","exercises":[{"name":"Приседания фронтальные","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-15","rest_seconds":120,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":4,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Грудь и руки — гипертрофия","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Сведение рук в кроссовере","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук на скамье Скотта","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Молотки","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Французский жим с гантелью","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]}],"progression":"Силовые дни: прибавлять вес при устойчивом выполнении диапазона. Гипертрофийные дни: сначала наращивать повторения, затем вес."},{"id":"tl_ppl_05","display_name":"Жимы, тяги и ноги · 6 дней","subtitle":"Жим, тяга и ноги — 3- или 6-дневная схема","source_name":"Шестидневный сплит: жимы, тяги и ноги","source_creator":"Metallicadpa","source_type":"published_program","difficulty":{"rank":2,"label":"Средний"},"goal":["гипертрофия"],"days_per_week":6,"duration_weeks":8,"split":["Жимовые мышцы","Тяговые мышцы","Ноги"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шестидневный жимы, тяги и ноги — адаптированная схема; предусмотрен один день отдыха после цикла из шести тренировок."],"source_url":"https://liftvault.com/programs/bodybuilding/","workouts":[{"day":1,"name":"Толкающие — тяжёлый акцент","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"5-8","rest_seconds":150,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-10","rest_seconds":120,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":3,"reps":"10-12","rest_seconds":60,"rir":1}]},{"day":2,"name":"Тяговые — тяжёлый акцент","exercises":[{"name":"Становая тяга","sets":2,"reps":"4-6","rest_seconds":180,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Обратная бабочка","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук со штангой","sets":3,"reps":"8-12","rest_seconds":75,"rir":1}]},{"day":3,"name":"Ноги — тяжёлый акцент","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"5-8","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":4,"reps":"8-12","rest_seconds":60,"rir":1}]},{"day":4,"name":"Толкающие — объём","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Жим Арнольда","sets":2,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Махи в стороны на блоке","sets":3,"reps":"15-20","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы на блоке","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Тяговые — объём","exercises":[{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Пуловер на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разведение на заднюю дельту","sets":3,"reps":"15-20","rest_seconds":60,"rir":1},{"name":"Сгибание рук на наклонной скамье","sets":3,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":6,"name":"Ноги — объём","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Болгарские сплит-приседания","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":4,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия: достигнуть верхней границы повторений во всех рабочих подходах при заданном повторов в запасе, затем увеличить нагрузку."},{"id":"tl_arnold_07","display_name":"Сплит Арнольда","subtitle":"Классический высокообъёмный шестидневный сплит","source_name":"Сплит Арнольда","source_creator":"Arnold Schwarzenegger","source_type":"published_training_split","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":6,"duration_weeks":8,"split":["Грудь и спина","Плечи и руки","Ноги","Грудь и спина","Плечи и руки","Ноги"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шестидневная схема по принципу Arnold split; это тренировочная адаптация, а не дословная реконструкция конкретной исторической программы."],"source_url":"https://liftvault.com/programs/bodybuilding/","workouts":[{"day":1,"name":"Грудь и спина I","exercises":[{"name":"Жим штанги лёжа","sets":4,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Подтягивания","sets":4,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Сведение рук в кроссовере","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Пуловер","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Плечи и руки I","exercises":[{"name":"Жим штанги стоя","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Обратная бабочка","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук со штангой","sets":3,"reps":"8-12","rest_seconds":75,"rir":1},{"name":"Французский жим","sets":3,"reps":"8-12","rest_seconds":75,"rir":1},{"name":"Молотки","sets":2,"reps":"10-12","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Ноги I","exercises":[{"name":"Приседания со штангой","sets":4,"reps":"6-10","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":4,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Грудь и спина II","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"8-12","rest_seconds":90,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Разведение гантелей","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Пуловер на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Плечи и руки II","exercises":[{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Махи в стороны на блоке","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Разведение на заднюю дельту","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Сгибание рук на скамье Скотта","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Сгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":6,"name":"Ноги II","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Становая тяга на прямых ногах","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Болгарские сплит-приседания","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":4,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия; при снижении результатов и накоплении усталости уменьшить число рабочих подходов на 30–40% на одну неделю."},{"id":"tl_gvt_08","display_name":"Немецкая объёмная тренировка 10×10","subtitle":"Высокообъёмный метод 10×10","source_name":"Немецкая объёмная тренировка","source_creator":"Историческая система; авторство зависит от версии","source_type":"training_method","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":3,"duration_weeks":6,"split":["Вариант сплита зависит от выбранной версии немецкая объёмная система"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Упрощённая трёхтренировочная адаптация немецкая объёмная система с двумя движениями 10×10 за занятие. Не смешивать с любыми вариантами немецкая объёмная система, имеющими иные пары упражнений."],"workouts":[{"day":1,"name":"Грудь и спина","exercises":[{"name":"Жим штанги лёжа","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система: один рабочий вес на все 10 подходов."},{"name":"Тяга штанги в наклоне","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система."},{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2}]},{"day":2,"name":"Ноги и пресс","exercises":[{"name":"Приседания со штангой","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система."},{"name":"Сгибание ног лёжа","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система."},{"name":"Подъём на носки стоя","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Скручивания","sets":3,"reps":"12-20","rest_seconds":45,"rir":2}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Руки и плечи","exercises":[{"name":"Жим узким хватом","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система."},{"name":"Сгибание рук со штангой","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система."},{"name":"Разведение гантелей в стороны","sets":3,"reps":"10-15","rest_seconds":60,"rir":2},{"name":"Разведение на заднюю дельту","sets":3,"reps":"10-15","rest_seconds":60,"rir":2}]},{"day":5,"name":"Отдых","exercises":[]}],"progression":"Использовать консервативный вес, позволяющий завершить 10×10 с заданным запасом. Когда выполнены все 100 повторений, увеличить вес на 2,5–5%. Не доводить каждый подход до отказа."},{"id":"tl_blood_guts_09","display_name":"Сила и объём Дориана Йейтса","subtitle":"Низкий объём и высокая интенсивность","source_name":"Программа Дориана Йейтса: сила и объём","source_creator":"Dorian Yates","source_type":"published_training_system","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":6,"split":["Сплит зависит от конкретной версии тренировочного цикла"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Высокоинтенсивная TrainLog-адаптация с небольшим числом рабочих подходов. Не является точной копией конкретного цикла сила и объём."],"workouts":[{"day":1,"name":"Грудь и бицепс","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Жим в тренажёре","sets":1,"reps":"6-10","rest_seconds":150,"rir":0,"note":"Один тяжёлый рабочий подход после разминки."},{"name":"Сведение рук в кроссовере","sets":1,"reps":"8-12","rest_seconds":90,"rir":0},{"name":"Сгибание рук со штангой","sets":2,"reps":"6-10","rest_seconds":120,"rir":1},{"name":"Сгибание рук на блоке","sets":1,"reps":"8-12","rest_seconds":90,"rir":0}]},{"day":2,"name":"Ноги","exercises":[{"name":"Жим ногами","sets":2,"reps":"8-12","rest_seconds":180,"rir":1},{"name":"Разгибание ног","sets":1,"reps":"10-15","rest_seconds":90,"rir":0},{"name":"Сгибание ног лёжа","sets":2,"reps":"8-12","rest_seconds":90,"rir":1},{"name":"Румынская тяга","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Подъём на носки стоя","sets":2,"reps":"10-15","rest_seconds":60,"rir":0}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Спина и трицепс","exercises":[{"name":"Тяга верхнего блока","sets":2,"reps":"6-10","rest_seconds":120,"rir":1},{"name":"Тяга с упором грудью","sets":2,"reps":"8-12","rest_seconds":120,"rir":1},{"name":"Пуловер на блоке","sets":1,"reps":"10-12","rest_seconds":90,"rir":0},{"name":"Жим узким хватом","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Разгибание рук на блоке","sets":1,"reps":"8-12","rest_seconds":90,"rir":0}]},{"day":5,"name":"Плечи и пресс","exercises":[{"name":"Жим гантелей сидя","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Разведение гантелей в стороны","sets":2,"reps":"10-15","rest_seconds":60,"rir":0},{"name":"Обратная бабочка","sets":2,"reps":"10-15","rest_seconds":60,"rir":0},{"name":"Подъём ног в висе","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]}],"progression":"Добавлять повторения или минимальный вес при сохранении техники. Отказ допустим только в безопасных изолирующих упражнениях; тяжёлые базовые движения выполнять с запасом."},{"id":"tl_joe_ul_10","display_name":"Верх и низ · 6 дней","subtitle":"Шестидневное чередование верха и низа","source_name":"Шестидневный сплит: верх и низ","source_creator":"Joe Delaney","source_type":"published_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["гипертрофия"],"days_per_week":6,"duration_weeks":8,"split":["Верх","Низ","Верх","Низ","Верх","Низ"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шестидневная upper/lower-адаптация, собранная для каталога TrainLog. Не выдаётся за точный официальный план Джо Делани."],"source_url":"https://liftvault.com/programs/bodybuilding/","workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Сгибание рук с гантелями","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-10","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Верх тела B","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга горизонтального блока","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Сгибание рук на скамье Скотта","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Французский жим","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Болгарские сплит-приседания","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]},{"day":5,"name":"Верх тела C","exercises":[{"name":"Жим в тренажёре","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Тяга гантели одной рукой","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Жим Арнольда","sets":2,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Обратная бабочка","sets":2,"reps":"15-20","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":6,"name":"Низ тела C","exercises":[{"name":"Жим ногами","sets":3,"reps":"12-15","rest_seconds":120,"rir":2},{"name":"Гиперэкстензия","sets":3,"reps":"10-15","rest_seconds":90,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"12-15","rest_seconds":75,"rir":1},{"name":"Выпады с гантелями","sets":2,"reps":"12 на ногу","rest_seconds":90,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия. При шести тренировках в неделю следить за восстановлением; при устойчивом падении рабочих показателей добавить день отдыха."},{"id":"tl_ripped_11","display_name":"Бодибилдинг · средний уровень","subtitle":"Пятидневная программа с силовым началом недели","source_name":"Программа бодибилдинга среднего уровня","source_creator":"Andy Morgan / Ripped Body","source_type":"published_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":8,"split":["Низ — силовой акцент","Верх — силовой акцент","Низ — гипертрофия","Жимовые мышцы","Тяговые мышцы"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Четырёхдневная программа среднего уровня в стиле рекомендаций RippedBody; это самостоятельная адаптация, не конкретный авторский шаблон."],"source_url":"https://rippedbody.com/intermediate-bodybuilding-program/","workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"8-10","rest_seconds":120,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Разведение гантелей в стороны","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук со штангой","sets":2,"reps":"10-12","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-12","rest_seconds":60,"rir":1}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-8","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Сгибание ног лёжа","sets":2,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Верх тела B","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"8-12","rest_seconds":90,"rir":2},{"name":"Жим в тренажёре","sets":2,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Обратная бабочка","sets":2,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Французский жим","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Болгарские сплит-приседания","sets":2,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Работать в заданном повторов в запасе. Сначала повышать повторения внутри диапазона; затем увеличивать вес. При необходимости проводить разгрузочную неделю."},{"id":"tl_israetel_12","display_name":"Гипертрофия RP","subtitle":"Управление объёмом и утомлением по мезоциклам","source_name":"Программа Майка Исраэля по набору мышц / методика RP","source_creator":"Mike Israetel / Renaissance Periodization","source_type":"training_methodology","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":5,"split":["Сплит выбирается отдельно; единого фиксированного расписания нет"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Это пример TrainLog-мезоцикла, построенный на принципах RP: управление объёмом, повторов в запасе: и разгрузка. Не является единственной официальной программой Майка Исрателя."],"workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-10","rest_seconds":150,"rir":3},{"name":"Тяга с упором грудью","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Жим гантелей сидя","sets":2,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Тяга верхнего блока","sets":3,"reps":"10-15","rest_seconds":90,"rir":3},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":3},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":3},{"name":"Сгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":3}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-10","rest_seconds":180,"rir":3},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":150,"rir":3},{"name":"Жим ногами","sets":2,"reps":"10-15","rest_seconds":120,"rir":3},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":3},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":3}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Верх тела B","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Тяга горизонтального блока","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Жим в тренажёре","sets":2,"reps":"10-15","rest_seconds":90,"rir":3},{"name":"Подтягивания или верхний блок","sets":3,"reps":"8-12","rest_seconds":90,"rir":3},{"name":"Обратная бабочка","sets":3,"reps":"12-20","rest_seconds":60,"rir":3},{"name":"Французский жим на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":3},{"name":"Сгибание рук с гантелями","sets":2,"reps":"10-15","rest_seconds":60,"rir":3}]},{"day":5,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-12","rest_seconds":150,"rir":3},{"name":"Ягодичный мост","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":3},{"name":"Сгибание ног лёжа","sets":3,"reps":"10-15","rest_seconds":75,"rir":3},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":3}]}],"progression":"Неделя 1 начать примерно с 3 повторов в запасе; каждую следующую неделю постепенно приближаться к 1 повторов в запасе, добавляя подходы только при хорошем восстановлении. Неделя 5 — разгрузка: сократить подходы примерно вдвое и держать 4–5 повторов в запасе."},{"id":"tl_531_bbb_13","display_name":"5/3/1: сила и объём","subtitle":"Силовая прогрессия с дополнительным объёмом 5×10","source_name":"Силовая программа 5/3/1: базовое движение и объём","source_creator":"Jim Wendler","source_type":"published_strength_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["сила","гипертрофия"],"days_per_week":4,"duration_weeks":4,"split":["Присед","Жим лёжа","Становая тяга","Жим стоя"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шаблон 5/3/1 объёмный блок. Для корректного расчёта рабочих весов приложению необходимо хранить тренировочный максимум и таблицу процентов выбранного цикла. объёмный блок 5×10 — отдельный объёмный блок."],"workouts":[{"day":1,"name":"Жим лёжа","exercises":[{"name":"Жим штанги лёжа — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":180,"rir":2,"note":"Проценты рассчитываются от тренировочный максимум; требуется отдельная таблица недельных процентов."},{"name":"Жим штанги лёжа","sets":5,"reps":"10","rest_seconds":120,"rir":3,"note":"объёмный блок: ориентир 50– F?% TM; точный процент выбирается по уровню восстановления."},{"name":"Тяга гантели одной рукой","sets":5,"reps":"10","rest_seconds":90,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Приседания","exercises":[{"name":"Приседания со штангой — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":180,"rir":2,"note":"Проценты от тренировочный максимум."},{"name":"Приседания со штангой","sets":5,"reps":"10","rest_seconds":120,"rir":3,"note":"объёмный блок back-off."},{"name":"Сгибание ног лёжа","sets":5,"reps":"10","rest_seconds":75,"rir":2},{"name":"Подъём на пресс","sets":3,"reps":"12-20","rest_seconds":45,"rir":2}]},{"day":3,"name":"Жим стоя","exercises":[{"name":"Жим штанги стоя — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":180,"rir":2,"note":"Проценты от тренировочный максимум."},{"name":"Жим штанги стоя","sets":5,"reps":"10","rest_seconds":120,"rir":3,"note":"объёмный блок back-off."},{"name":"Подтягивания","sets":5,"reps":"10","rest_seconds":90,"rir":2},{"name":"Разгибание рук на блоке","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Становая тяга","exercises":[{"name":"Становая тяга — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":210,"rir":2,"note":"Проценты от тренировочный максимум."},{"name":"Становая тяга","sets":5,"reps":"10","rest_seconds":150,"rir":3,"note":"объёмный блок back-off; при чрезмерной усталости использовать облегчённый вариант."},{"name":"Тяга верхнего блока","sets":5,"reps":"10","rest_seconds":90,"rir":2},{"name":"Подъём на носки","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]}],"progression":"тренировочный максимум обычно задаётся консервативно относительно 1ПМ. Основные проценты и прибавки веса выполнять по выбранной редакции 5/3/1; не смешивать таблицы разных редакций."},{"id":"tl_alberto_ul_14","display_name":"Верх и низ · 4 дня","subtitle":"Четырёхдневный верх/низ","source_name":"Четырёхдневный план верх/низ","source_creator":"Alberto Nuñez","source_type":"unverified_reference","difficulty":{"rank":2,"label":"Средний"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":8,"split":["Верх","Низ","Верх","Низ"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Четырёхдневная upper/lower-адаптация для TrainLog на основе общих принципов гипертрофийного тренинга; не заявляется как точная программа Альберто Нуньеса."],"workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Тяга с упором грудью","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим гантелей на наклонной скамье","sets":2,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Сгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-10","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":2,"reps":"10-15","rest_seconds":120,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Верх тела B","exercises":[{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Обратная бабочка","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Ягодичный мост","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Болгарские сплит-приседания","sets":2,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание ног лёжа","sets":2,"reps":"12-15","rest_seconds":75,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия с контролем повторов в запасе. Добавлять объём постепенно, если рабочие показатели растут и восстановление достаточное."}]}</script>
 <script>
 (function () {
   'use strict';
+  var TappDrive = window.TappDrive || null;
   var PRESETS = ['Подтягивания с весом', 'Жим лёжа', 'Жим гантелей на наклонной скамье', 'Жим стоя', 'Махи гантелей в стороны', 'Тяга штанги в наклоне', 'Приседания', 'Становая тяга'];
   var WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
   var MON = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
@@ -1780,9 +1880,13 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     return out.join(' · ');
   }
 
-  var state = { sessions: {}, body: [], measurements: [], cal: {}, plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange' } };
-  var ui = { addLimit: 40, info: '', plateOpen: false, plateTotal: '60', barWeight: '20', wakeOn: false, measureDraft: {}, meal: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, repHide: {}, mealPhoto: null };
+  var state = { sessions: {}, body: [], measurements: [], cal: {}, mealSlots: {}, plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange' } };
+  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, repHide: {}, mealPhoto: null, petHint: false };
   var msgTimer = null;
+  var DRIVE_ENABLED_KEY = 'trainlog-drive-enabled';
+  var DRIVE_SYNC_TIME_KEY = 'trainlog-drive-sync-time';
+  var driveUi = { enabled: false, ready: false, busy: false, status: '', pending: null };
+  try { driveUi.enabled = localStorage.getItem(DRIVE_ENABLED_KEY) === '1'; } catch (e) { /* local-only remains available */ }
   var installEvt = null;
   var screenWakeLock = null;
 
@@ -1828,7 +1932,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function stateHasData(s) {
     var x = s || state, hasKeys = function (o) { return !!o && typeof o === 'object' && Object.keys(o).length > 0; }, hasItems = function (a) { return Array.isArray(a) && a.length > 0; };
     var goals = x.goals || {}, prof = x.prof || {}, pet = x.pet || {}, plan = x.plan || defaultPlan(), basePlan = defaultPlan();
-    return hasKeys(x.sessions) || hasItems(x.body) || hasItems(x.measurements) || hasKeys(x.cal) ||
+    return hasKeys(x.sessions) || hasItems(x.body) || hasItems(x.measurements) || hasKeys(x.cal) || hasKeys(x.mealSlots) ||
       hasItems(x.foods) || hasItems(x.recipes) || hasItems(x.programs) || !!x.prog || hasKeys(x.mmap) || hasKeys(x.exset) ||
       hasKeys(x.checkins) || !!x.cycle || hasItems(x.cycles) ||
       ['protein', 'kcal', 'fat', 'carbs'].some(function (k) { return +goals[k] > 0; }) ||
@@ -1883,7 +1987,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     try {
       var v = JSON.parse(raw);
       if (!v || !v.sessions || typeof v.sessions !== 'object') throw new Error('shape');
-      state = { sessions: v.sessions, body: v.body || [], measurements: cleanMeasurements(v.measurements), cal: v.cal || {}, plan: cleanPlan(v.plan), goals: cleanGoals(v.goals), foods: cleanFoods(v.foods), recipes: cleanRecipes(v.recipes), programs: cleanPrograms(v.programs), prog: cleanProg(v.prog), mmap: cleanMmap(v.mmap), exset: cleanExset(v.exset), checkins: cleanCheckins(v.checkins), cycle: cleanCycle(v.cycle), cycles: cleanCycles(v.cycles), prof: cleanProf(v.prof), pet: cleanPet(v.pet) };
+      state = { sessions: v.sessions, body: v.body || [], measurements: cleanMeasurements(v.measurements), cal: v.cal || {}, mealSlots: cleanMealSlots(v.mealSlots), plan: cleanPlan(v.plan), goals: cleanGoals(v.goals), foods: cleanFoods(v.foods), recipes: cleanRecipes(v.recipes), programs: cleanPrograms(v.programs), prog: cleanProg(v.prog), mmap: cleanMmap(v.mmap), exset: cleanExset(v.exset), checkins: cleanCheckins(v.checkins), cycle: cleanCycle(v.cycle), cycles: cleanCycles(v.cycles), prof: cleanProf(v.prof), pet: cleanPet(v.pet) };
     } catch (e) {
       loadProblem = 'corrupt'; noSave = true;
       try { localStorage.setItem('trainlog-corrupt', raw); } catch (e2) { /* no room */ }
@@ -2113,7 +2217,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (!r.length) return null;
     return r.reduce(function (a, st) { return a + st.rir; }, 0) / r.length;
   }
-  function rirTxt(sets) { var a = avgRir(sets); return a === null ? '' : ' · RIR ≈ ' + fmtNum(Math.round(a * 10) / 10); }
+  function rirTxt(sets) { var a = avgRir(sets); return a === null ? '' : ' · повторов в запасе: ≈ ' + fmtNum(Math.round(a * 10) / 10); }
   function targetFor(name, date) {
     if (date >= todayStr() && ui.loaded) {
       var it = insights().items.filter(function (q) { return q.ex === name && q.tgt; })[0];
@@ -2137,8 +2241,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       if (p.sets.some(function (st) { return st.pain; })) return mk(top, Math.min(rg.hi, minR), 'В прошлый раз был дискомфорт: вес не повышаем, работай осторожно');
       if (minR < rg.lo) return mk(top, rg.lo, 'Прошлый раз ниже ' + rg.lo + ' повт.: держи вес и добирай до ' + rg.lo);
       if (topSets.length >= (tt.length ? 1 : Math.min(2, n)) && minR >= rg.hi) {
-        if (ar !== null && ar < 1) return mk(top, rg.hi, 'Диапазон закрыт, но запас был мал (RIR ' + fmtNum(Math.round(ar * 10) / 10) + '): повтори этот вес ещё раз');
-        return mk(Math.round((top + step) * 100) / 100, rg.lo, 'Повысь вес: все подходы по ' + minR + ' (верх диапазона ' + rg.hi + ')' + (ar !== null ? ', запас RIR ≈ ' + fmtNum(Math.round(ar * 10) / 10) : ''));
+        if (ar !== null && ar < 1) return mk(top, rg.hi, 'Диапазон закрыт, но запас был мал (повторов в запасе: ' + fmtNum(Math.round(ar * 10) / 10) + '): повтори этот вес ещё раз');
+        return mk(Math.round((top + step) * 100) / 100, rg.lo, 'Повысь вес: все подходы по ' + minR + ' (верх диапазона ' + rg.hi + ')' + (ar !== null ? ', запас повторов в запасе: ≈ ' + fmtNum(Math.round(ar * 10) / 10) : ''));
       }
       return mk(top, Math.min(rg.hi, minR + 1), minR >= rg.hi ? 'Держи вес и повтори результат' : 'Держи вес и добавь один повтор (диапазон ' + rg.lo + '–' + rg.hi + ')');
     }
@@ -2461,7 +2565,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (st.t === 'top') t += '<b class="tg r">топ-сет</b>';
     if (st.t === 'bo') t += '<b class="tg">бэк-офф</b>';
     if (st.d) t += '<b class="tg">дроп</b>';
-    if (st.rir !== undefined && st.rir !== null) t += '<b class="tg r">RIR ' + (st.rir >= 4 ? '4+' : st.rir) + '</b>';
+    if (st.rir !== undefined && st.rir !== null) t += '<b class="tg r">повторов в запасе: ' + (st.rir >= 4 ? '4+' : st.rir) + '</b>';
     if (st.pain) t += '<b class="tg p">дискомфорт</b>';
     if (st.rs) t += '<b class="tg">отдых ' + Math.floor(st.rs / 60) + ':' + pad(st.rs % 60) + '</b>';
     return t;
@@ -2515,7 +2619,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     [['', 'Рабочий'], ['w', 'Разминка'], ['d', 'Дроп']].forEach(function (o) { h += chipBtn('stype', 'data-n="' + esc(ex.name) + '" data-t="' + o[0] + '"', o[1], m.t === o[0]); });
     h += chipBtn('spain', 'data-n="' + esc(ex.name) + '"', 'Дискомфорт', m.pain) + '</div>';
     if (m.t !== 'w') {
-      h += '<div class="chiprow" role="group" aria-label="Запас повторов, RIR"><span class="lbl">RIR</span>';
+      h += '<div class="chiprow" role="group" aria-label="Запас повторов"><span class="lbl">Запас</span>';
       [[null, '—'], [0, '0'], [1, '1'], [2, '2'], [3, '3'], [4, '4+']].forEach(function (o) { h += chipBtn('srir', 'data-n="' + esc(ex.name) + '" data-v="' + (o[0] === null ? '' : o[0]) + '"', o[1], m.rir === o[0]); });
       h += '</div>';
     }
@@ -2812,7 +2916,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var p = exProgress(ex, ui.date);
     var mq = '';
     if (p && p.lvl === 'beast') { var mk = 0; ex.sets.forEach(function (st) { if (!st.d) mk = Math.max(mk, st.kg); }); mq = '<span class="mvq">' + esc(motivPick('record', ex.name + ui.date, { exercise: ex.name, kg: fmtNum(mk) })) + '</span>'; }
-    return p ? '<div class="prog">' + face(p.lvl) + '<div><b>' + p.title + '</b><span>' + p.sub + '</span>' + mq + '</div></div>' : '';
+    return p ? '<div class="prog prog-' + p.lvl + '">' + face(p.lvl) + '<div><b>' + p.title + '</b><span>' + p.sub + '</span>' + mq + '</div></div>' : '';
   }
 
 
@@ -2922,8 +3026,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     return h;
   }
   function foodPanel() {
-    if (!ui.foodOpen) return '<div class="chips"><button class="chip" data-act="foodtoggle">' + ic('list') + 'Выбрать из базы продуктов</button></div>';
-    var h = '<div class="food"><div class="kc"><h3>База продуктов</h3><button class="ib ghost" data-act="foodtoggle" aria-label="Закрыть базу продуктов">' + ic('minus') + '</button></div>';
+    if (!ui.foodOpen) return '<button class="sec wide food-open-btn" data-act="foodtoggle">' + ic('list') + 'Выбрать продукт из базы</button>';
+    var dest = ui.meal !== null ? mealById(ui.date, ui.meal) : null;
+    var h = '<div class="food" id="food-picker"><div class="kc"><h3>База продуктов</h3><button class="ib ghost" data-act="foodtoggle" aria-label="Закрыть базу продуктов">' + ic('minus') + '</button></div>' +
+      (dest ? '<div class="meal-target">' + ic(dest.i) + '<span>Добавляем в <b>' + esc(dest.n) + '</b></span><button data-act="mealsel" data-m="-1" aria-label="Сменить приём пищи">' + ic('x') + '</button></div>' : '');
     var f = ui.foodSel ? findFood(ui.foodSel) : null;
     if (ui.lbl) {
       h += lblHtml();
@@ -2996,12 +3102,29 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       '<div class="acts"><button class="pri" data-act="goalsave">Сохранить</button><button class="sec" data-act="goalno">Отмена</button><button class="linkbtn" data-act="goalreset">Сбросить</button></div></div>';
   }
   /* ---------- v3.1: pill style ---------- */
-  var MEALS = [{ n: 'Завтрак', i: 'cup' }, { n: 'Обед', i: 'bowl' }, { n: 'Ужин', i: 'steak' }, { n: 'Перекус', i: 'apple' }];
-  function autoMeal() {
-    if (ui.date !== todayStr()) return null;
-    var hr = new Date().getHours();
-    return hr < 11 ? 0 : hr < 16 ? 1 : hr < 21 ? 2 : 3;
+  var MEALS = [{ id: '0', n: 'Завтрак', i: 'cup' }, { id: '1', n: 'Обед', i: 'bowl' }, { id: '2', n: 'Ужин', i: 'steak' }, { id: '3', n: 'Перекус', i: 'apple' }];
+  function mealId(v) {
+    if (typeof v === 'number' && isFinite(v) && Math.floor(v) === v && v >= 0 && v <= 3) return String(v);
+    if (typeof v !== 'string') return null;
+    var id = v.trim(); return /^(?:[0-3]|m-[a-z0-9_-]{1,48})$/i.test(id) ? id : null;
   }
+  function cleanMealSlots(o) {
+    var out = {}; if (!o || typeof o !== 'object') return out;
+    Object.keys(o).forEach(function (d) {
+      if (!DATE_RE.test(d) || !Array.isArray(o[d])) return;
+      var rows = [], seen = {};
+      o[d].forEach(function (x) {
+        if (!x || typeof x !== 'object' || rows.length >= 8) return;
+        var id = typeof x.id === 'string' ? x.id.trim() : '', n = typeof x.n === 'string' ? x.n.trim().replace(/\s+/g, ' ').slice(0, 40) : '';
+        if (!/^m-[a-z0-9_-]{1,48}$/i.test(id) || !n || seen[id]) return;
+        seen[id] = true; rows.push({ id: id, n: n });
+      });
+      if (rows.length) out[d] = rows;
+    });
+    return out;
+  }
+  function mealList(d) { return MEALS.concat(((state.mealSlots || {})[d] || []).map(function (m) { return { id: m.id, n: m.n, i: 'fork' }; })); }
+  function mealById(d, id) { id = mealId(id); return id === null ? null : mealList(d).filter(function (m) { return m.id === id; })[0] || null; }
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function stripLabel(ds) { var x = pd(ds), w = WD[x.getDay()]; return w.charAt(0).toUpperCase() + w.slice(1) + ', ' + two(x.getDate()) + '.' + two(x.getMonth() + 1); }
   function dayStrip() {
@@ -3248,11 +3371,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     }).join('') + '</div><p class="fnote" style="margin-top:12px">Нажми на программу, и упражнения добавятся в выбранный день. Свою программу можно сохранить на вкладке «Сегодня»: собери день и впиши название в блоке «Начать по программе».</p></section>';
   }
   function avatarPicker() {
-    var current = selectedAvatar(), out = '<div class="setg avatar-set"><p class="sub">Персонаж TrainLog</p><p class="fnote">Выбери рыцаря. Один и тот же образ будет использоваться в профиле и на главной странице.</p>';
-    ['Мужские · гравюра', 'Женские · гравюра'].forEach(function (group) {
+    var current = selectedAvatar(), out = '<div class="setg avatar-set"><p class="sub">Образ боевого духа</p><p class="fnote">Выбери материал доспеха. Образ боевого духа можно менять отдельно от аватара профиля.</p>';
+    ['Мужские образы', 'Женские образы'].forEach(function (group) {
       out += '<p class="avgroup">' + group + '</p><div class="avatar-grid">';
       AVATARS.filter(function (a) { return a.group === group; }).forEach(function (a) {
-        out += '<button type="button" class="avatar-option' + (current.id === a.id ? ' selected' : '') + '" data-act="avatarselect" data-avatar="' + a.id + '" aria-pressed="' + (current.id === a.id) + '"><img src="' + a.file + '" alt=""><span>' + a.name + '</span>' + (current.id === a.id ? '<i>✓</i>' : '') + '</button>';
+        out += '<button type="button" class="avatar-option' + (current.id === a.id ? ' selected' : '') + '" data-act="avatarselect" data-avatar="' + a.id + '" aria-pressed="' + (current.id === a.id) + '"><img src="' + a.file + '" alt=""><span>' + a.name + '</span><small class="avatar-material">Материал: ' + a.material + '</small>' + (current.id === a.id ? '<i>✓</i>' : '') + '</button>';
       });
       out += '</div>';
     });
@@ -3283,13 +3406,13 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         return '<button class="chip' + (restSec === o[0] ? ' on' : '') + '" data-act="restset" data-s="' + o[0] + '" aria-pressed="' + (restSec === o[0]) + '">' + o[1] + '</button>';
       }).join('') + '</div></div>' +
       '<div class="setg"><p class="sub">Сигнал после отдыха</p><div class="chips">' + chipBtn('fxset', 'data-k="v"', 'Вибрация', fxOn('v')) + chipBtn('fxset', 'data-k="s"', 'Звук', fxOn('s')) + '</div><p class="fnote">Браузер может не подавать сигнал, если приложение свёрнуто или экран выключен. Таймер при возвращении сам пересчитает остаток.</p></div>' +
-      '<div class="setg"><p class="sub">Ввод подхода</p><div class="chips">' + chipBtn('advset', 'data-v="1"', 'Тип подхода и RIR', advOn()) + chipBtn('advset', 'data-v="0"', 'Только вес и повторы', !advOn()) + '</div><p class="fnote">Расширенный ввод добавляет разминку, дроп-сет, запас повторов (RIR) и отметку дискомфорта. Всё необязательно.</p></div>' +
+      '<div class="setg"><p class="sub">Ввод подхода</p><div class="chips">' + chipBtn('advset', 'data-v="1"', 'Тип подхода и запас повторов', advOn()) + chipBtn('advset', 'data-v="0"', 'Только вес и повторы', !advOn()) + '</div><p class="fnote">Расширенный ввод добавляет разминку, дроп-сет, запас повторов и отметку дискомфорта. Всё необязательно.</p></div>' +
       '<div class="setg"><p class="sub">Питание</p><p class="fnote">' + ((g.kcal || g.fat || g.carbs || g.protein) ? 'Цели заданы.' : 'Цель по белку считается сама, остальные не заданы.') + '</p>' +
       '<div class="acts"><button class="sec" data-act="goaledit" data-t="food">' + ic('edit') + 'Цели на день</button></div></div>' + petSettings() + '</section>';
   }
   function aboutPage() {
     return '<section class="card about"><p><b>TrainLog 7.0.</b> Личный журнал тренировок: подходы, расчётный максимум, объём, карта мышц, питание и разбор прогресса.</p>' +
-      '<p>' + (hasData() ? 'Все записи лежат только на этом телефоне. Время от времени сохраняй копию в разделе «Резервная копия».' : 'Записи хранятся в твоём аккаунте Claude.') + '</p>' +
+      '<p>' + (hasData() ? (driveUi.enabled && TappDrive && TappDrive.configured() ? 'Записи остаются на устройстве; по твоему подтверждению Google Drive получает только зашифрованную копию.' : 'Записи лежат на этом устройстве. Время от времени сохраняй копию в разделе «Резервная копия».') : 'Записи хранятся на этом устройстве.') + '</p>' +
       '<p>Советы в разборе считаются по твоей истории: пороги стоят в коде и могут подстраиваться.</p>' +
       '<p>Данные о продуктах по штрихкоду: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, лицензия <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>. Отфильтрованная копия базы лежит в приложении и распространяется на той же лицензии.</p></section>';
   }
@@ -3300,7 +3423,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (ui.sub === 'awards') body = '<section class="card">' + awardsBody() + '</section>';
     else if (ui.sub === 'plan') body = '<section class="card">' + planBody() + '</section>';
     else if (ui.sub === 'cycles') body = cyPage();
-    else if (ui.sub === 'data' && hasData()) body = dataCard() + catCard();
+    else if (ui.sub === 'data') body = dataCard() + (hasData() ? catCard() : '');
     else if (ui.sub === 'settings') body = settingsPage();
     else if (ui.sub === 'goals') body = goalsPage();
     else if (ui.sub === 'foods') body = hasData() ? '<section class="card">' + catCard() + '</section>' : aboutPage();
@@ -3310,10 +3433,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 
   /* ---------- 4.0: циклы ---------- */
   var PH = {
-    acc: { t: 'Накопление', rir: 'RIR 2–3', mult: 1, tip: 'Набираем объём: держи технику, вес повышай по двойной прогрессии.' },
-    int: { t: 'Интенсификация', rir: 'RIR 0–2', mult: 0.85, tip: 'Подходов чуть меньше, вес выше: рабочие подходы ближе к отказу, разминки не пропускай.' },
-    del: { t: 'Разгрузка', rir: 'RIR 3–4', mult: 0.6, tip: 'Лёгкая неделя: веса не выше прошлых, подходов примерно на 40% меньше. Цель этой недели, восстановиться.' },
-    test: { t: 'Тест', rir: 'RIR 0–1', mult: 0.5, tip: 'Проверь результаты: один-два тяжёлых подхода на основных упражнениях, остальное по минимуму.' }
+    acc: { t: 'Накопление', rir: 'повторов в запасе: 2–3', mult: 1, tip: 'Набираем объём: держи технику, вес повышай по двойной прогрессии.' },
+    int: { t: 'Интенсификация', rir: 'повторов в запасе: 0–2', mult: 0.85, tip: 'Подходов чуть меньше, вес выше: рабочие подходы ближе к отказу, разминки не пропускай.' },
+    del: { t: 'Разгрузка', rir: 'повторов в запасе: 3–4', mult: 0.6, tip: 'Лёгкая неделя: веса не выше прошлых, подходов примерно на 40% меньше. Цель этой недели, восстановиться.' },
+    test: { t: 'Тест', rir: 'повторов в запасе: 0–1', mult: 0.5, tip: 'Проверь результаты: один-два тяжёлых подхода на основных упражнениях, остальное по минимуму.' }
   };
   var CY_PRESETS = [
     { id: 'p4', t: '4 недели', d: '3 накопление + разгрузка', ph: [['acc', 3], ['del', 1]] },
@@ -3366,8 +3489,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       if (pv) wsOr(pv.sets).forEach(function (st) { top = Math.max(top, st.kg); });
       if (top > 0 && r.kg > top) r.kg = top;
       r.sets = Math.max(1, Math.ceil((t.sets || 3) * 0.6));
-      r.why = 'Разгрузка: вес не выше прошлого, ' + r.sets + ' подх., запас RIR 3–4';
-    } else if (inf.k === 'int') r.why = t.why + '. Интенсификация: ближе к отказу, RIR 0–2';
+      r.why = 'Разгрузка: вес не выше прошлого, ' + r.sets + ' подх., запас повторов в запасе: 3–4';
+    } else if (inf.k === 'int') r.why = t.why + '. Интенсификация: ближе к отказу, повторов в запасе: 0–2';
     return r;
   }
   function cyCard() {
@@ -3408,7 +3531,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       h += '<section class="card"><h3 class="sub">Прошлые циклы</h3>' + state.cycles.slice().reverse().map(function (q, i, arr) {
         var pr = arr[i + 1], sm = q.sum, wsw = sm.weeks || 1, d1 = '';
         if (pr) { var pw = pr.sum.weeks || 1, dv = Math.round(sm.vol / wsw - pr.sum.vol / pw), ds = Math.round((sm.sets / wsw - pr.sum.sets / pw) * 10) / 10; d1 = ' · к предыдущему: ' + (ds > 0 ? '+' : '') + fmtNum(ds) + ' подх./нед, ' + (dv > 0 ? '+' : '') + fmtInt(dv) + ' кг/нед'; }
-        return '<div class="cyh"><b>' + esc(q.n || 'Цикл') + '</b><span>' + fmtShort(q.start) + ' – ' + fmtShort(q.end) + ', ' + sm.weeks + ' нед.</span><span>тренировок ' + sm.sess + ' · подходов ' + sm.sets + ' (' + fmtNum(Math.round(sm.sets / wsw * 10) / 10) + '/нед) · объём ' + fmtInt(sm.vol) + ' кг' + (sm.rir !== null ? ' · RIR ≈ ' + fmtNum(sm.rir) : '') + (sm.cc ? ' · тревожных отметок: ' + sm.cc : '') + d1 + '</span></div>';
+        return '<div class="cyh"><b>' + esc(q.n || 'Цикл') + '</b><span>' + fmtShort(q.start) + ' – ' + fmtShort(q.end) + ', ' + sm.weeks + ' нед.</span><span>тренировок ' + sm.sess + ' · подходов ' + sm.sets + ' (' + fmtNum(Math.round(sm.sets / wsw * 10) / 10) + '/нед) · объём ' + fmtInt(sm.vol) + ' кг' + (sm.rir !== null ? ' · повторов в запасе: ≈ ' + fmtNum(sm.rir) : '') + (sm.cc ? ' · тревожных отметок: ' + sm.cc : '') + d1 + '</span></div>';
       }).join('') + '<p class="fnote">Сравнение считает средние за неделю, поэтому циклы разной длины можно сопоставлять.</p></section>';
     }
     return h;
@@ -3470,7 +3593,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var why = [];
     if (rising) why.push('на прошлой неделе ' + last + ' подходов при среднем ' + fmtNum(Math.round(avg)) + ' за три недели до неё');
     if (sig) why.push('за 14 дней осторожных или тревожных отметок самочувствия: ' + sig);
-    return '<section class="card ci care"><div class="cihd"><b>Можно сделать лёгкую неделю</b><button class="linkbtn" data-act="dlhide">Скрыть</button></div><p class="fnote">Основание: ' + why.join('; ') + '. Вариант: подходов на 30–40% меньше и запас RIR 3–4. Это предложение, решаешь ты.</p></section>';
+    return '<section class="card ci care"><div class="cihd"><b>Можно сделать лёгкую неделю</b><button class="linkbtn" data-act="dlhide">Скрыть</button></div><p class="fnote">Основание: ' + why.join('; ') + '. Вариант: подходов на 30–40% меньше и запас повторов в запасе: 3–4. Это предложение, решаешь ты.</p></section>';
   }
   /* ---------- check-in самочувствия ---------- */
   function ciStatus(c) {
@@ -3505,17 +3628,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (!st) return '<button class="sec wide cibtn" data-act="cistart">' + ic('trend') + 'Самочувствие: 10 секунд</button>';
     return '<section class="card ci ' + st.k + '"><div class="cihd"><b>' + st.t + '</b><button class="linkbtn" data-act="cistart">изменить</button></div><p class="fnote">' + st.why.join(', ') + '. ' + st.tip + '</p></section>';
   }
-  function platesText() {
-    var total = num(ui.plateTotal), bar = num(ui.barWeight), per = (total - bar) / 2;
-    if (!(total > 0) || !(bar > 0) || per < 0) return 'Проверь общий вес и вес грифа.';
-    var stock = [25,20,15,10,5,2.5,1.25], left = per, parts = [];
-    stock.forEach(function(w){var n=Math.floor((left+0.0001)/w);if(n){parts.push((n>1?n+' × ':'')+fmtNum(w)+' кг');left=Math.round((left-n*w)*100)/100;}});
-    return Math.abs(left) > 0.01 ? 'На одну сторону: ' + parts.join(' + ') + (parts.length?' · ':'') + 'не хватает дисков ' + fmtNum(left) + ' кг.' : 'На каждую сторону: ' + (parts.join(' + ') || 'без дисков');
-  }
-  function platesCard() {
-    if (!ui.plateOpen) return '';
-    return '<section class="card"><div class="kc"><h3>Калькулятор дисков</h3><button class="ib ghost" data-act="platesopen" aria-label="Закрыть калькулятор">' + ic('x') + '</button></div><div class="entry"><label class="f">Целевой вес, кг<input id="plate-total" inputmode="decimal" value="' + esc(ui.plateTotal) + '"></label><label class="f">Вес грифа, кг<input id="plate-bar" inputmode="decimal" value="' + esc(ui.barWeight) + '"></label></div><p id="plate-result" class="fnote">' + platesText() + '</p></section>';
-  }
   function toggleWakeLock(on) {
     if (!on) { ui.wakeOn = false; if (screenWakeLock) screenWakeLock.release().catch(function(){}); screenWakeLock = null; render(); return; }
     if (!navigator.wakeLock || !navigator.wakeLock.request) { setMsg('В этом браузере режим «не гасить экран» недоступен.'); ui.wakeOn = false; return; }
@@ -3523,11 +3635,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function viewToday() {
     var s = cur(), exs = s ? s.exercises : [];
-    var d = pd(ui.date), isToday = ui.date === todayStr(), rest = dayType(ui.date) === 'rest', rest0 = rest;
-    var h = pendCard() + (isToday && petOn() ? motivCard() : '') + heroCard() + homeStats() + progressCard() + '<div class="sect7"><h2>Тренировка</h2></div>' + dayStrip() + '<section class="card day">' +
-      weekStrip() + dayLine(s) + '<div class="links">' + typeLink() + (rest0 ? '' : '<button class="linkbtn" data-act="qago" data-v="ex">+ Добавить упражнение</button><button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="platesopen">Калькулятор дисков</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
+    var d = pd(ui.date), rest = dayType(ui.date) === 'rest', rest0 = rest;
+    var h = pendCard() + heroCard() + homeStats() + progressCard() + '<div class="sect7"><h2>Тренировка</h2></div>' + dayStrip() + '<section class="card day">' +
+      weekStrip() + dayLine(s) + '<div class="links">' + typeLink() + (rest0 ? '' : '<button class="linkbtn" data-act="qago" data-v="ex">+ Добавить упражнение</button><button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
 
-    h += platesCard() + undoBar() + cyCard() + progTodayCard() + progBanner(s);
+    h += undoBar() + cyCard() + progTodayCard() + progBanner(s);
     if (!rest) h += ciCard() + (ui.dlHide ? '' : deloadHint());
     if (rest) h += restCard() + (state.prog ? progFold([]) : '');
     else if (!exs.length) {
@@ -4149,6 +4261,20 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     function named(item, key) { return (item.n || item.name || 'Запись') + ' · ' + key; }
     map('sessions', 'Тренировки по датам', dateLabel);
     map('cal', 'Питание по датам', dateLabel);
+    var mealSlots = Object.assign({}, current.mealSlots || {}), slotAdded = [], slotSame = [], slotConflict = [];
+    Object.keys(incoming.mealSlots || {}).forEach(function (d) {
+      var base = Array.isArray(mealSlots[d]) ? mealSlots[d].slice() : [];
+      (incoming.mealSlots[d] || []).forEach(function (row) {
+        var old = base.filter(function (x) { return x.id === row.id; })[0];
+        if (!old && base.length < 8) { base.push(row); slotAdded.push(dateLabel(d) + ' · ' + row.n); }
+        else if (!old) slotConflict.push(dateLabel(d) + ' · ' + row.n);
+        else if (sameRecord(old, row)) slotSame.push(dateLabel(d) + ' · ' + row.n);
+        else slotConflict.push(dateLabel(d) + ' · ' + row.n);
+      });
+      if (base.length) mealSlots[d] = base;
+    });
+    result.mealSlots = mealSlots;
+    groups.push({ title: 'Названия приёмов пищи', add: slotAdded, same: slotSame, conflict: slotConflict });
     arr('body', 'Записи веса по датам', function (x) { return x.date; }, function (x, k) { return dateLabel(k) + ', ' + fmtNum(x.kg) + ' кг'; });
     arr('measurements', 'Замеры по датам', function (x) { return x.date; }, dateLabel);
     arr('foods', 'Продукты по ID', function (x) { return x.id; }, named);
@@ -4170,7 +4296,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       return !x || (!(+x.h || +x.age) && !x.sex && (+x.activity || 1.375) === 1.375 && !x.g && (!x.avatar || x.avatar === 'k-steel'));
     });
     result.prof = profile.value; groups.push(profile);
-    var pet = mergeSingleRecord('Рыцарь', current.pet, incoming.pet, function (x) {
+    var pet = mergeSingleRecord('Боевой дух', current.pet, incoming.pet, function (x) {
       return !x || (+x.hp === 100 && !x.pause && !x.rev && !x.off && (!x.id || x.id === 'k-orange'));
     });
     result.pet = pet.value; groups.push(pet);
@@ -4214,11 +4340,39 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var idbStatus = snapInfo.available === false ? 'резервное хранилище браузера недоступно' : snapInfo.writeOk === false ? 'последнюю автокопию не удалось создать' : 'копии хранятся во втором хранилище браузера';
     return '<p class="note0">Автосохранение: ' + (saveInfo.ok === false ? '<b>не получилось записать на телефон</b>' : 'включено' + (saveInfo.t ? ', последний раз в ' + pad(new Date(saveInfo.t).getHours()) + ':' + pad(new Date(saveInfo.t).getMinutes()) : '')) + '. ' + idbStatus + ' за последние дни.</p>' + (rows ? '<p class="sub">Запасные копии</p>' + rows : '');
   }
+  function driveCard() {
+    var h = '<section class="tile" style="margin-top:12px"><h3>Синхронизация с Google Drive</h3>';
+    if (!driveUi.enabled) {
+      h += '<p class="note0">Сейчас приложение работает локально. Google Drive ничего не получает.</p><button class="sec" data-act="drive-enable">Включить по желанию</button>';
+    } else if (!TappDrive || !TappDrive.configured()) {
+      h += '<p class="note0">Синхронизация ещё не настроена для этого приложения. Записи остаются локально. Нужен OAuth Client ID владельца приложения.</p><button class="sec" data-act="drive-disable">Оставить только локальный режим</button>';
+    } else if (!driveUi.ready) {
+      h += '<p class="note0">Перед первым обменом приложение подключит Google Sign-In. Фраза шифрования и записи не сохраняются в приложении.</p><button class="sec" data-act="drive-prepare"' + (driveUi.busy ? ' disabled' : '') + '>Подготовить Google Drive</button>';
+    } else {
+      h += '<p class="note0">Введи одну и ту же фразу на обоих устройствах (не короче 12 символов). Она шифрует журнал на устройстве и не отправляется в Google. Для доступа к одной скрытой копии на всех устройствах Client ID приложения должен оставаться тем же.</p>' +
+        '<div class="f"><span>Фраза шифрования</span><input id="drive-pass" type="password" autocomplete="off" minlength="12" placeholder="Не используй пароль от Google"></div>' +
+        '<button class="sec" data-act="drive-start"' + (driveUi.busy || driveUi.pending ? ' disabled' : '') + '>Сравнить копии</button>' +
+        '<p class="fnote">В Drive хранится только зашифрованный файл в скрытом разделе приложения; он не отображается в списке файлов.</p>' +
+        '<button class="sec" data-act="drive-disable"' + (driveUi.busy ? ' disabled' : '') + '>Отключить на этом устройстве</button>';
+    }
+    if (driveUi.status) h += '<p class="fnote">' + esc(driveUi.status) + '</p>';
+    if (driveUi.pending) {
+      var p = driveUi.pending;
+      if (p.remote) {
+        var localName = userName(), nameNote = p.incomingName ? (localName === p.incomingName ? 'Имя профиля совпадает.' : !localName ? 'Добавится имя профиля: ' + esc(p.incomingName) + '.' : 'Имя профиля различается; останется текущее имя.') : '';
+        h += '<div class="note0"><b>Нашёл зашифрованную копию.</b> После объединения совпадения сохранятся один раз, конфликты останутся локальными.' + (nameNote ? '<p class="note0">' + nameNote + '</p>' : '') + '<br>' + mergePreviewHtml(p.preview) + '</div>';
+      }
+      else h += '<div class="note0"><b>В Google Drive пока нет копии.</b> После подтверждения загружу зашифрованный журнал: ' + esc(summary(state)) + '.</div>';
+      h += '<div class="acts"><button class="pri" data-act="drive-merge"' + (driveUi.busy ? ' disabled' : '') + '>' + (p.remote ? 'Объединить и синхронизировать' : 'Загрузить зашифрованную копию') + '</button><button class="sec" data-act="drive-cancel"' + (driveUi.busy ? ' disabled' : '') + '>Отмена</button></div>';
+    }
+    try { var last = Date.parse(localStorage.getItem(DRIVE_SYNC_TIME_KEY) || ''); if (isFinite(last) && last > 0) h += '<p class="fnote">Последняя синхронизация: ' + esc(fmtBackupTime(last)) + '.</p>'; } catch (e) { /* status is optional */ }
+    return h + '</section>';
+  }
   function dataCard() {
     var lb = lastBackup(), latestBackup = lastBackupTime();
     var h = ''  +
-      '<p class="note0">Все записи хранятся только на этом телефоне. Если очистить данные браузера или удалить приложение, они пропадут. Время от времени сохраняй копию в файл. ' + (latestBackup ? 'Последняя успешно созданная копия: ' + fmtBackupTime(latestBackup) + '.' : 'Копий пока не было.') + '</p>' +
-      '<p class="note0">Сейчас в журнале: ' + summary(state) + '.</p>' + autoBlock();
+      '<p class="note0">' + (driveUi.enabled && TappDrive && TappDrive.configured() ? 'Основные записи остаются на устройстве. После твоего подтверждения в Google Drive сохраняется только зашифрованная копия.' : 'Записи хранятся на этом устройстве. Если очистить данные браузера или удалить приложение, они пропадут. Синхронизация выключена; сохраняй резервную копию в файл.') + ' ' + (latestBackup ? 'Последняя успешно созданная копия: ' + fmtBackupTime(latestBackup) + '.' : 'Копий пока не было.') + '</p>' +
+      '<p class="note0">Сейчас в журнале: ' + summary(state) + '.</p>' + autoBlock() + driveCard();
     if (ui.importPending) {
       var importPreview = mergeData(state, ui.importPending);
       h += '<div class="warn"><p><b>Перед объединением</b>. В файле: ' + summary(ui.importPending) + '. Записи с новыми датами и ID добавятся. Совпадающие пропустятся. При конфликте текущая запись останется без изменений.</p>' +
@@ -4234,9 +4388,82 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     }
     return fold('data', true, 'download', 'Резервная копия', lb ? 'копия ' + fmtShort(lb) : 'копий нет', h);
   }
+  function driveEnable() {
+    driveUi.enabled = true; driveUi.status = '';
+    try { localStorage.setItem(DRIVE_ENABLED_KEY, '1'); } catch (e) { /* this setting is optional */ }
+    render();
+    if (TappDrive && TappDrive.configured()) drivePrepare();
+    else setMsg('Локальные данные не отправлялись. Для Google-входа ещё не настроен OAuth Client ID приложения.');
+  }
+  async function drivePrepare() {
+    if (!driveUi.enabled || !TappDrive || !TappDrive.configured() || driveUi.busy) return;
+    driveUi.busy = true; driveUi.status = 'Загружаю Google Sign-In…'; render();
+    try { await TappDrive.loadIdentity(); driveUi.ready = true; driveUi.status = 'Готово. Передача начнётся только после нажатия «Сравнить копии».'; }
+    catch (e) { driveUi.status = 'Не удалось подготовить Google Sign-In. Проверь подключение к интернету и попробуй снова.'; }
+    finally { driveUi.busy = false; render(); }
+  }
+  function driveDisable() {
+    driveUi.enabled = false; driveUi.pending = null; driveUi.status = ''; driveUi.ready = false;
+    try { localStorage.removeItem(DRIVE_ENABLED_KEY); } catch (e) { /* local-only remains available */ }
+    render(); setMsg('Синхронизация выключена на этом устройстве. Копия в Google Drive не удалена.');
+  }
+  function driveCancel() { driveUi.pending = null; driveUi.status = ''; render(); }
+  async function driveStart() {
+    var field = document.getElementById('drive-pass'), pass = field ? field.value : '';
+    if (pass.length < 12) { setMsg('Фраза шифрования должна быть не короче 12 символов.'); return; }
+    if (!driveUi.enabled || !driveUi.ready || !TappDrive || !TappDrive.configured()) { setMsg('Сначала подготовь Google Drive.'); return; }
+    if (!stateHasData()) { setMsg('В этом журнале пока нет записей для синхронизации.'); return; }
+    var tokenPromise = TappDrive.requestToken();
+    driveUi.busy = true; driveUi.pending = null; driveUi.status = 'Запрашиваю доступ к скрытой папке приложения…'; render();
+    try {
+      var token = await tokenPromise, remote = await TappDrive.read(token), incoming = null, preview = null;
+      if (remote) {
+        var payload = await TappDrive.decrypt(remote.envelope, pass);
+        if (!payload || payload.format !== 'tapp-drive-state-v1' || !payload.data || hash(JSON.stringify(payload.data)) !== payload.checksum) throw new Error('В расшифрованной копии не совпала контрольная сумма. Ничего не изменено.');
+        incoming = sanitize(payload.data); preview = mergeData(state, incoming);
+      }
+      driveUi.pending = { pass: pass, remote: !!remote, fileId: remote ? remote.id : null, salt: remote && remote.envelope.kdf ? remote.envelope.kdf.salt : '', incoming: incoming, incomingName: remote && typeof payload.profileName === 'string' ? payload.profileName.slice(0, 24) : '', preview: preview, localHash: hash(JSON.stringify({ state: state, name: userName() })) };
+      driveUi.status = remote ? 'Проверь список добавлений и совпадений перед объединением.' : 'В Drive пока нет копии. Загрузка начнётся только после отдельного подтверждения.';
+    } catch (e) {
+      var reason = String(e && e.message || '');
+      driveUi.status = reason.indexOf('decrypt') >= 0 ? 'Не получилось открыть копию. Проверь фразу шифрования; локальные данные не менялись.' : reason.indexOf('Client ID') >= 0 ? 'Google OAuth Client ID приложения ещё не настроен.' : reason.indexOf('403') >= 0 ? 'Google Drive отказал в доступе. Проверь OAuth Client ID и включение Drive API.' : reason.indexOf('cancel') >= 0 ? 'Вход в Google отменён.' : 'Не получилось прочитать Google Drive. Проверь подключение и настройки доступа.';
+    } finally { pass = ''; driveUi.busy = false; render(); }
+  }
+  async function driveCommit() {
+    var pending = driveUi.pending;
+    if (!pending || driveUi.busy) return;
+    var localHash = hash(JSON.stringify({ state: state, name: userName() }));
+    if (localHash !== pending.localHash) {
+      pending.localHash = localHash; pending.preview = pending.remote ? mergeData(state, pending.incoming) : null;
+      driveUi.status = 'Журнал на устройстве изменился. Обновил предварительный список — проверь его ещё раз.'; render(); return;
+    }
+    var tokenPromise = TappDrive.requestToken();
+    driveUi.busy = true; driveUi.status = 'Шифрую и сохраняю копию…'; render();
+    try {
+      var token = await tokenPromise;
+      if (hash(JSON.stringify({ state: state, name: userName() })) !== pending.localHash) {
+        pending.localHash = hash(JSON.stringify({ state: state, name: userName() })); pending.preview = pending.remote ? mergeData(state, pending.incoming) : null;
+        driveUi.status = 'Журнал изменился во время подтверждения. Обновил список; нажми кнопку ещё раз после проверки.'; return;
+      }
+      var merged = pending.remote ? mergeData(state, pending.incoming) : { state: state, groups: [] };
+      var mergedName = userName() || pending.incomingName || '';
+      var payload = { format: 'tapp-drive-state-v1', data: merged.state, profileName: mergedName, checksum: hash(JSON.stringify(merged.state)), updatedAt: new Date().toISOString() };
+      var envelope = await TappDrive.encrypt(payload, pending.pass, pending.salt || null);
+      await TappDrive.write(token, pending.fileId, envelope);
+      if (pending.remote) { if (stateHasData()) snapPut('pre-drive-sync', JSON.stringify(state)); state = merged.state; saveLocal(); }
+      if (mergedName !== userName()) setUserName(mergedName);
+      var added = 0, conflicts = 0;
+      merged.groups.forEach(function (g) { added += g.add.length; conflicts += g.conflict.length; });
+      try { localStorage.setItem(DRIVE_SYNC_TIME_KEY, new Date().toISOString()); } catch (e) { /* status timestamp is optional */ }
+      pending.pass = ''; driveUi.pending = null; driveUi.status = 'Синхронизация завершена. Добавлено записей: ' + added + ', конфликтов оставлено на устройстве: ' + conflicts + '.';
+      setMsg('Зашифрованная копия синхронизирована с Google Drive.');
+    } catch (e) {
+      driveUi.status = String(e && e.message || '').indexOf('cancel') >= 0 ? 'Вход в Google отменён. Ничего не отправлено.' : 'Не удалось сохранить копию. Локальные данные остались на устройстве.';
+    } finally { driveUi.busy = false; render(); }
+  }
   function sanitize(o) {
     if (!o || typeof o !== 'object' || !o.sessions || typeof o.sessions !== 'object') throw new Error('bad file');
-    var out = { sessions: {}, body: [], measurements: cleanMeasurements(o.measurements), cal: {}, plan: cleanPlan(o.plan), goals: cleanGoals(o.goals), foods: cleanFoods(o.foods), recipes: cleanRecipes(o.recipes), programs: cleanPrograms(o.programs), prog: cleanProg(o.prog), mmap: cleanMmap(o.mmap), exset: cleanExset(o.exset), checkins: cleanCheckins(o.checkins), cycle: cleanCycle(o.cycle), cycles: cleanCycles(o.cycles), prof: cleanProf(o.prof), pet: cleanPet(o.pet) };
+    var out = { sessions: {}, body: [], measurements: cleanMeasurements(o.measurements), cal: {}, mealSlots: cleanMealSlots(o.mealSlots), plan: cleanPlan(o.plan), goals: cleanGoals(o.goals), foods: cleanFoods(o.foods), recipes: cleanRecipes(o.recipes), programs: cleanPrograms(o.programs), prog: cleanProg(o.prog), mmap: cleanMmap(o.mmap), exset: cleanExset(o.exset), checkins: cleanCheckins(o.checkins), cycle: cleanCycle(o.cycle), cycles: cleanCycles(o.cycles), prof: cleanProf(o.prof), pet: cleanPet(o.pet) };
     Object.keys(o.sessions).forEach(function (d) {
       var s = o.sessions[d];
       if (!DATE_RE.test(d) || !s || !Array.isArray(s.exercises)) return;
@@ -4281,7 +4508,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         if (typeof x === 'number' || typeof x === 'string') { if (isFinite(x) && +x > 0) a.push(+x); }
         else if (x && typeof x === 'object') {
           var k = isFinite(x.k) ? Math.max(0, +x.k) : 0, p = isFinite(x.p) ? Math.max(0, +x.p) : 0, fa = isFinite(x.f) ? Math.max(0, +x.f) : 0, cb = isFinite(x.c) ? Math.max(0, +x.c) : 0;
-          if (k || p || fa || cb) { var en = { k: k }; if (p) en.p = p; if (fa) en.f = fa; if (cb) en.c = cb; if (isFinite(x.m) && +x.m >= 0 && +x.m <= 3) en.m = Math.round(+x.m); if (typeof x.n === 'string' && x.n) { en.n = x.n.slice(0, 60); if (isFinite(x.g) && +x.g > 0) en.g = Math.round(+x.g); } a.push(en); }
+          if (k || p || fa || cb) { var en = { k: k }; if (p) en.p = p; if (fa) en.f = fa; if (cb) en.c = cb; var em = mealId(x.m); if (em !== null) en.m = em; if (typeof x.n === 'string' && x.n) { en.n = x.n.slice(0, 60); if (isFinite(x.g) && +x.g > 0) en.g = Math.round(+x.g); } a.push(en); }
         }
       });
       if (a.length) out.cal[d] = a;
@@ -4353,7 +4580,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function icnArt(n) { return '<img class="icn" src="assets/ic/' + n + '.png" alt="" aria-hidden="true" width="40" height="40" onerror="this.remove()">'; }
   var AW_ICON = { first: 'star', s3: 'flame', s7: 'flame', s14: 'bolt', s30: 'medal', set50: 'dumbbell', set250: 'dumbbell', set1000: 'pyramid', week: 'calendar', ton: 'torso', prot: 'steak', lv5: 'crown' };
   var BTN_ICON = [['Найти', 'search'], ['Сохранить', 'bookmark'], ['Отмена', 'close'], ['Закрыть', 'close'], ['Повторить', 'repeat'], ['Суперсет', 'bolt']];
-  var HEAD_ICON = [['Персонаж', 'knight'], ['Рыцарь', 'knight'], ['Таймер отдыха', 'stopwatch'], ['Сигнал', 'bolt'], ['Ввод подхода', 'dumbbell'], ['Питание', 'steak'], ['Оформление', 'settings'],
+  var HEAD_ICON = [['Персонаж', 'knight'], ['Боевой дух', 'knight'], ['Таймер отдыха', 'stopwatch'], ['Сигнал', 'bolt'], ['Ввод подхода', 'dumbbell'], ['Питание', 'steak'], ['Оформление', 'settings'],
     ['Профиль', 'knight'], ['Цели на день', 'ring'], ['Мои цели', 'ring'], ['Цель', 'ring'], ['Запасные копии', 'bookmark'], ['Резервная копия', 'bookmark'], ['Программа тренировок', 'dumbbell'],
     ['История', 'doc'], ['Награды', 'trophy'], ['Расписание', 'calendar'], ['Циклы', 'repeat'], ['Настройки', 'settings'], ['О приложении', 'info'], ['База продуктов', 'barcode'], ['Поддержка', 'help'],
     ['Динамика', 'stats'], ['Мышцы', 'arm'], ['Прогресс', 'stats'], ['Личные рекорды', 'trophy'], ['Упражнения', 'dumbbell'], ['Тренировка', 'dumbbell'], ['Сегодня', 'calendar'], ['План и факт', 'calendar'], ['Профиль TrainLog', 'knight']];
@@ -4393,7 +4620,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     } catch (e) { /* старый браузер: без украшений */ }
   })();
 
-  /* ---------- рыцарь-тамагочи ---------- */
+  /* ---------- боевой дух-тамагочи ---------- */
   function cleanPet(o) {
     o = o && typeof o === 'object' ? o : {};
     function ds(x) { return typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : ''; }
@@ -4447,22 +4674,22 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   /* ---------- мотивационные фразы: «твои мышцы — твоя броня» ---------- */
   var MOTIV = {
-    ok: ['Доспех куют в полную силу. Тренируйся в полную амплитуду.', 'Броня сияет. Продолжай.', 'Рыцарь полон сил. Доспехи блестят.', 'Броня крепка, дух высок. Вперёд.', 'Доспехи сияют. Самое время закрепить успех.'],
-    norm: ['Доспех куют в полную силу. Тренируйся в полную амплитуду.', 'Доспехи в порядке. Сегодня их можно укрепить.', 'Броня держится. Один хороший подход её усилит.', 'Рыцарь готов к бою. Доспехи ждут новой закалки.', 'Всё в строю. Сегодня можно добавить металла в броню.'],
-    tired: ['Доспехи тяжелы, но ты их выстрадал. Одна тренировка вернёт силы.', 'Рыцарь устал, но держится. Тренировка вернёт бодрость.', 'Броня потускнела. Одна тренировка вернёт ей блеск.', 'Тяжёлые доспехи говорят о пройденном пути. Шаг вперёд вернёт силы.'],
-    hurt: ['Броне нужен ремонт. Вернёмся в строй сегодня?', 'На доспехах трещины. Тренировка их залатает.', 'Рыцарь ранен, но готов вернуться. Начнём с малого?', 'Кузнец ждёт. Один подход, и ремонт начнётся.'],
-    dead: ['Рыцарь лежит в лазарете. Одна тренировка поднимет его.', 'Лазарет ждёт новостей. Одна тренировка вернёт рыцаря в строй.', 'Броня остыла, но не сломана. Одна тренировка оживит рыцаря.', 'Рыцарь отдыхает в лазарете. Один шаг, и он встанет.'],
-    done: ['Ещё одно звено в цепи твоей брони.', 'Битва выиграна. Рыцарь может вернуться домой.', 'Сегодня броня стала крепче.', 'Тренировка закончена. Кузнец доволен.', 'Ещё один день в копилку брони.'],
+    ok: ['Доспех куют в полную силу. Тренируйся в полную амплитуду.', 'Броня сияет. Продолжай.', 'Боевой дух полон сил. Доспехи блестят.', 'Броня крепка, дух высок. Вперёд.', 'Доспехи сияют. Самое время закрепить успех.'],
+    norm: ['Доспех куют в полную силу. Тренируйся в полную амплитуду.', 'Доспехи в порядке. Сегодня их можно укрепить.', 'Броня держится. Один хороший подход её усилит.', 'Боевой дух готов к бою. Доспехи ждут новой закалки.', 'Всё в строю. Сегодня можно добавить металла в броню.'],
+    tired: ['Доспехи тяжелы, но ты их выстрадал. Одна тренировка вернёт силы.', 'Боевой дух устал, но держится. Тренировка вернёт бодрость.', 'Броня потускнела. Одна тренировка вернёт ей блеск.', 'Тяжёлые доспехи говорят о пройденном пути. Шаг вперёд вернёт силы.'],
+    hurt: ['Броне нужен ремонт. Вернёмся в строй сегодня?', 'На доспехах трещины. Тренировка их залатает.', 'Боевой дух ранен, но готов вернуться. Начнём с малого?', 'Кузнец ждёт. Один подход, и ремонт начнётся.'],
+    dead: ['Боевой дух лежит в лазарете. Одна тренировка поднимет его.', 'Лазарет ждёт новостей. Одна тренировка вернёт боевого духа в строй.', 'Броня остыла, но не сломана. Одна тренировка оживит боевого духа.', 'Боевой дух отдыхает в лазарете. Один шаг, и он встанет.'],
+    done: ['Ещё одно звено в цепи твоей брони.', 'Битва выиграна. Боевой дух может вернуться домой.', 'Сегодня броня стала крепче.', 'Тренировка закончена. Кузнец доволен.', 'Ещё один день в копилку брони.'],
     record: ['Кузнец перековал клинок: {exercise}, {kg} кг.', 'Новая вершина: {exercise}. Броня стала толще.', 'Рекорд! Об этом сложат песни.', '{exercise}: {kg} кг. Такое куют раз в сезон.', 'Новый рекорд в упражнении «{exercise}». Броня стала плотнее.'],
     s3: ['Третий день в строю. Дух закаляется.', 'Три дня подряд. Броня начинает блестеть.', 'Три дня без пропусков. Так куют привычку.', 'Серия из трёх дней. Дух закаляется с каждым днём.'],
-    s7: ['Неделя в строю. Дух закалён.', 'Семь дней подряд. Броня выкована на славу.', 'Неделя без пропусков. Рыцарь гордится тобой.', 'Семь дней в строю. Крепче стали.'],
+    s7: ['Неделя в строю. Дух закалён.', 'Семь дней подряд. Броня выкована на славу.', 'Неделя без пропусков. Боевой дух гордится тобой.', 'Семь дней в строю. Крепче стали.'],
     s14: ['Две недели без пропусков. Ты несокрушим.', 'Четырнадцать дней в строю. Такую броню не пробить.', 'Две недели подряд. Кузнецы тебе завидуют.', 'Две недели без перерыва. Это уже характер.'],
     s30: ['30 дней. Тебя выковали заново.', 'Месяц в строю. Броня стала частью тебя.', 'Тридцать дней без пропусков. Легенда в процессе.', 'Месяц подряд. Это уже не привычка, а закалка.'],
-    skip: ['Рыцарь ждёт у ворот. Вернёшься сегодня?', 'Доспехи остывают. Один подход, и они снова горячи.', 'Пропуск не беда. Рыцарь ждёт, когда ты вернёшься в строй.', 'Ворота открыты. Один подход, и ты снова в бою.'],
-    rest: ['Броня куётся не в бою. Отдых тоже часть битвы.', 'Броня тоже чинится во сне.', 'Сегодня рыцарь точит меч. Отдыхай без вины.', 'Отдых тоже часть закалки. Силы копятся.'],
-    deload: ['Силы копятся перед боем.', 'Разгрузка: рыцарь готовит новые доспехи.', 'Лёгкая неделя. Броня набирает прочность.', 'Сейчас рыцарь копит силы. Скоро бой.'],
+    skip: ['Боевой дух ждёт у ворот. Вернёшься сегодня?', 'Доспехи остывают. Один подход, и они снова горячи.', 'Пропуск не беда. Боевой дух ждёт, когда ты вернёшься в строй.', 'Ворота открыты. Один подход, и ты снова в бою.'],
+    rest: ['Броня куётся не в бою. Отдых тоже часть битвы.', 'Броня тоже чинится во сне.', 'Сегодня боевой дух точит меч. Отдыхай без вины.', 'Отдых тоже часть закалки. Силы копятся.'],
+    deload: ['Силы копятся перед боем.', 'Разгрузка: боевой дух готовит новые доспехи.', 'Лёгкая неделя. Броня набирает прочность.', 'Сейчас боевой дух копит силы. Скоро бой.'],
     grow: ['{muscle}: +{pc}% за месяц. Броня крепчает.', '{muscle}: +{pc}% за месяц. Кузнец потрудился на славу.', '{muscle}: +{pc}% за месяц. Эта часть брони стала толще.', 'Броня на участке «{muscle}» выросла на {pc}% за месяц.'],
-    nutri: ['Рыцарь сыт и бодр. Так и держать.', 'Белок в норме. Броня получает материал.', 'Питание в цели. Кузнецу хватает металла.', 'Рыцарь сыт и доволен. Броня растёт.'],
+    nutri: ['Боевой дух сыт и бодр. Так и держать.', 'Белок в норме. Броня получает материал.', 'Питание в цели. Кузнецу хватает металла.', 'Боевой дух сыт и доволен. Броня растёт.'],
     lowp: ['Кузнецу не хватило металла. Белок поможет.', 'Металла для брони маловато. Добавь белка.', 'Белка вчера было мало. Сегодня кузнец ждёт добавки.', 'Броне нужен материал. Белок поможет.']
   };
   function motivPick(key, seed, vars) {
@@ -4474,50 +4701,51 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function motivStreakKey(n) { return n >= 30 ? 's30' : n >= 14 ? 's14' : n >= 7 ? 's7' : n >= 3 ? 's3' : ''; }
   /* фраза для главной: берётся самое значимое событие дня, внутри дня вариант не меняется */
-  function motivHome() {
-    var t = todayStr(), y = addDays(t, -1), st = streakInfo(), seed = t, key;
-    var ci = null; try { ci = state.cycle ? cyInfo(t) : null; } catch (e) { ci = null; }
-    if (st.todayDone) key = ([3, 7, 14, 30].indexOf(st.n) >= 0) ? motivStreakKey(st.n) : 'done';
-    else if (dayType(y) === 'train' && setCount(state.sessions[y]) === 0 && stateHasData()) key = 'skip';
-    else if (dayType(t) === 'rest') key = ci && ci.k === 'del' ? 'deload' : 'rest';
-    else if (ci && ci.k === 'del') key = 'deload';
-    else if (state.goals.protein > 0 && (state.cal[y] || []).length && dayProtein(y) < 0.7 * proteinGoal()) key = 'lowp';
-    else if (state.goals.protein > 0 && (state.cal[t] || []).length && dayProtein(t) >= 0.9 * proteinGoal()) key = 'nutri';
-    else key = petState().st;
-    return motivPick(key, seed);
+  function petSpeech(s, paused) {
+    if (paused) return 'Я отдыхаю до ' + fmtDMY(state.pet.pause) + '. Не теряю здоровье во время паузы.';
+    return ({
+      ok: 'Я бодр и готов двигаться дальше.',
+      norm: 'Я готов. Давай идти шаг за шагом.',
+      tired: 'Немного устал, но восстановлюсь с отдыхом.',
+      hurt: 'Мне нужно восстановление. Не спеши.',
+      dead: 'Я совсем вымотан. Вернусь постепенно.'
+    })[s.st] || 'Я рядом. Продолжим в удобном темпе.';
   }
-  function motivCard() {
-    var s = petState();
-    return '<section class="card motiv ' + s.st + '" aria-label="Рыцарь"><div class="mvimg"><img src="' + s.file + '" alt="" onerror="this.parentNode.hidden=true"></div><p>' + esc(motivHome()) + '</p></section>';
+  function petSupportHint(s, paused) {
+    if (paused) return 'Пауза уже включена: я не теряю здоровье, пока ты отдыхаешь.';
+    if (s.st === 'dead') return 'Одна завершённая тренировка вернёт мне здоровье. Можно начать постепенно.';
+    if (s.st === 'hurt' || s.st === 'tired') return 'Мне помогут тренировка по расписанию, питание и восстановление. Не нужно наверстывать пропуски тяжёлой нагрузкой.';
+    return 'Тренировка по расписанию сильнее всего поддерживает мою бодрость. Питание тоже помогает, а в дни отдыха я восстанавливаюсь.';
   }
   function petCard() {
     if (!petOn()) return '';
     var s = petState(), paused = state.pet.pause && state.pet.pause >= todayStr(), cur = AVATARS.filter(function (x) { return x.id === state.pet.id; })[0];
-    return '<section class="card petcard" aria-label="Рыцарь-тамагочи"><div class="pethead"><h2>Рыцарь-тамагочи</h2><span class="petlv ' + s.st + '">' + s.label + '</span></div>' +
-      '<div class="petbody"><div class="petimg ' + s.st + '"><img src="' + s.file + '" alt="' + esc(cur ? cur.name : 'Рыцарь') + ', ' + s.label + '"></div>' +
-      '<div class="petinfo"><b>' + esc(cur ? cur.name : 'Рыцарь') + '</b><div class="hpbar ' + s.st + '" role="img" aria-label="Здоровье ' + s.hp + ' из 100"><i style="width:' + s.hp + '%"></i></div>' +
-      '<small>' + s.hp + ' HP' + (s.mood ? ' · ' + s.mood : '') + (paused ? ' · пауза до ' + fmtDMY(state.pet.pause) : '') + '</small>' +
-      '<p class="fnote">' + esc(motivHome()) + '</p><p class="fnote">' + (s.st === 'dead' ? 'Одна тренировка вернёт рыцаря к жизни.' : s.st === 'hurt' || s.st === 'tired' ? 'Тренировка по расписанию поднимет здоровье.' : 'Тренируйся по расписанию, и рыцарь будет бодрым.') + '</p></div></div>' +
-      '<div class="acts"><button class="sec" data-act="sub" data-t="profile" data-s="settings">' + ic('gear') + 'Сменить рыцаря в настройках</button></div></section>';
+    var name = cur ? cur.name : 'Стальной', material = cur ? cur.material : 'Сталь', hintOpen = !!ui.petHint;
+    return '<section class="card petcard" aria-label="Боевой дух"><div class="pethead"><div><h2>Боевой дух</h2><p class="pet-kicker">Твой спутник тренировок</p></div><span class="petlv ' + s.st + '">' + s.label + '</span></div>' +
+      '<div class="pet-scene"><div class="pet-figure"><div class="pet-health"><div class="pet-healthline"><span>Здоровье</span><b>' + s.hp + ' / 100</b></div><div class="hpbar ' + s.st + '" role="img" aria-label="Здоровье ' + s.hp + ' из 100"><i style="width:' + s.hp + '%"></i></div></div>' +
+      '<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="' + hintOpen + '" aria-label="Нажми на образ ' + esc(name) + ', чтобы узнать, как поддержать бодрость"><span class="pet-avatar-frame"><img src="' + s.file + '" alt="' + esc(name) + ', ' + esc(s.label) + '"></span><span class="pet-tap-label">Нажми на меня</span></button>' +
+      '<small class="pet-material">Доспех: ' + esc(material) + '</small></div><div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(petSpeech(s, paused)) + '»</p></div></div>' +
+      (hintOpen ? '<div class="pet-hint" role="status"><b>Как поддержать бодрость</b><span>' + esc(petSupportHint(s, paused)) + '</span></div>' : '') +
+      '<div class="acts"><button class="sec" data-act="sub" data-t="profile" data-s="settings">' + ic('gear') + 'Настроить боевой дух</button></div></section>';
   }
   function petSettings() {
     var p = state.pet, paused = p.pause && p.pause >= todayStr();
     var pick = AVATARS.map(function (x) {
       var on = x.id === p.id;
-      return '<button class="ppick' + (on ? ' on' : '') + '" data-act="petpick" data-id="' + x.id + '" aria-pressed="' + on + '" aria-label="' + esc(x.name) + '"><img src="./assets/avatars/' + x.id + '-norm.jpg" alt="" loading="lazy"></button>';
+      return '<button class="ppick' + (on ? ' on' : '') + '" data-act="petpick" data-id="' + x.id + '" aria-pressed="' + on + '" aria-label="' + esc(x.name + ', материал ' + x.material) + '" title="' + esc(x.material) + '"><img src="./assets/avatars/' + x.id + '-norm.jpg" alt="" loading="lazy"></button>';
     }).join('');
-    return '<div class="setg"><p class="sub">Рыцарь</p><p class="fnote">Рыцарь-тамагочи живёт отдельно от аватара и меняется только здесь.</p><div class="ppicks" role="group" aria-label="Выбор рыцаря">' + pick + '</div><div class="chips">' + chipBtn('petset', 'data-v="1"', 'Показывать рыцаря', !p.off) + chipBtn('petset', 'data-v="0"', 'Скрыть', p.off) + '</div>' +
-      '<p class="fnote">Здоровье рыцаря зависит от тренировок по расписанию и от питания. Тренировка возвращает его даже из состояния «при смерти», уровень и награды не теряются.</p>' +
-      (paused ? '<p class="fnote">Пауза до ' + fmtDMY(p.pause) + '. Здоровье не меняется.</p><div class="acts"><button class="sec" data-act="petresume">Снять паузу</button></div>'
+    return '<div class="setg"><p class="sub">Боевой дух</p><p class="fnote">Выбери образ и материал доспеха. Боевой дух меняется отдельно от аватара профиля.</p><div class="ppicks" role="group" aria-label="Выбор образа боевого духа">' + pick + '</div><div class="chips">' + chipBtn('petset', 'data-v="1"', 'Показывать боевой дух', !p.off) + chipBtn('petset', 'data-v="0"', 'Скрыть', p.off) + '</div>' +
+      '<p class="fnote">Здоровье зависит от тренировок по расписанию и питания. Восстановление тоже входит в план.</p>' +
+      (paused ? '<p class="fnote">Пауза до ' + fmtDMY(p.pause) + '. Боевой дух не теряет здоровье.</p><div class="acts"><button class="sec" data-act="petresume">Снять паузу</button></div>'
         : '<div class="entry" style="margin:0"><div class="f"><span>Пауза до (отпуск, болезнь)</span><input id="pet-pause" type="date" min="' + todayStr() + '"></div></div><div class="acts"><button class="sec" data-act="petpause">Поставить паузу</button></div>') + '</div>';
   }
-
   function render() {
     try { petRevive(); } catch (e) { /* не страшно */ }
     insCache = null;
     if (ui.tab !== 'profile') ui.sub = '';
+    if (ui.tab === 'food' && ui.meal !== null && !mealById(ui.date, ui.meal)) ui.meal = null;
     if (ui.sub !== 'settings') { ui.pgT = undefined; ui.pgDraft = null; }
-    if (ui.tab === 'food' && (ui.foodOpen || ui.goalEdit || ui.lbl || ui.foodNew || ui.meal !== null)) ui.fold.nutadd = true;
+    if (ui.tab === 'food' && ui.goalEdit) ui.fold.nutadd = true;
     var a = document.activeElement, fid = a && a.id, ss = null, se = null;
     try { ss = a.selectionStart; se = a.selectionEnd; } catch (e) { /* not a text input */ }
     var views = { today: viewToday, progress: viewOverview, muscle: viewMuscle, dyn: viewProgress, food: viewFood, profile: viewProfile };
@@ -4545,16 +4773,16 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 
   /* ---------- v7: дизайн TrainLog по макету ---------- */
   var AVATARS = [
-    { id: 'k-orange', name: 'Оранжевый шлем', group: 'Мужские · гравюра', file: './assets/avatars/k-orange.jpg' },
-    { id: 'k-steel', name: 'Стальной', group: 'Мужские · гравюра', file: './assets/avatars/k-steel.jpg' },
-    { id: 'k-crimson', name: 'Рогатый', group: 'Мужские · гравюра', file: './assets/avatars/k-crimson.jpg' },
-    { id: 'k-ember', name: 'Янтарный', group: 'Мужские · гравюра', file: './assets/avatars/k-ember.jpg' },
-    { id: 'k-iron', name: 'Железный', group: 'Мужские · гравюра', file: './assets/avatars/k-iron.jpg' },
-    { id: 'q-steel', name: 'Стальная', group: 'Женские · гравюра', file: './assets/avatars/q-steel.jpg' },
-    { id: 'q-crimson', name: 'Багровая', group: 'Женские · гравюра', file: './assets/avatars/q-crimson.jpg' },
-    { id: 'q-silver', name: 'Серебряная', group: 'Женские · гравюра', file: './assets/avatars/q-silver.jpg' },
-    { id: 'q-blood', name: 'Кровавая', group: 'Женские · гравюра', file: './assets/avatars/q-blood.jpg' },
-    { id: 'q-flame', name: 'Пламенная', group: 'Женские · гравюра', file: './assets/avatars/q-flame.jpg' }
+    { id: 'k-orange', name: 'Медный', material: 'Медь', group: 'Мужские образы', file: './assets/avatars/k-orange.jpg' },
+    { id: 'k-steel', name: 'Стальной', material: 'Сталь', group: 'Мужские образы', file: './assets/avatars/k-steel.jpg' },
+    { id: 'k-crimson', name: 'Рубиновый', material: 'Рубин', group: 'Мужские образы', file: './assets/avatars/k-crimson.jpg' },
+    { id: 'k-ember', name: 'Янтарный', material: 'Янтарь', group: 'Мужские образы', file: './assets/avatars/k-ember.jpg' },
+    { id: 'k-iron', name: 'Железный', material: 'Железо', group: 'Мужские образы', file: './assets/avatars/k-iron.jpg' },
+    { id: 'q-steel', name: 'Платиновая', material: 'Платина', group: 'Женские образы', file: './assets/avatars/q-steel.jpg' },
+    { id: 'q-crimson', name: 'Гранатовая', material: 'Гранат', group: 'Женские образы', file: './assets/avatars/q-crimson.jpg' },
+    { id: 'q-silver', name: 'Серебряная', material: 'Серебро', group: 'Женские образы', file: './assets/avatars/q-silver.jpg' },
+    { id: 'q-blood', name: 'Ониксовая', material: 'Оникс', group: 'Женские образы', file: './assets/avatars/q-blood.jpg' },
+    { id: 'q-flame', name: 'Бронзовая', material: 'Бронза', group: 'Женские образы', file: './assets/avatars/q-flame.jpg' }
   ];
   function selectedAvatar() { var id = state.prof && state.prof.avatar; return AVATARS.find(function (x) { return x.id === id; }) || AVATARS.find(function (x) { return x.id === 'k-steel'; }); }
   var IMG = { hero: './assets/hero-home.jpg', av: './assets/avatar.png' };
@@ -4785,8 +5013,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 
   /* ----- Главная ----- */
   function heroCard() {
-    var nm = userName(), si = strengthPts(), up = si && si.pct > 0;
-    return '<section class="hero"><h2>' + (nm ? 'Привет, ' + esc(nm) + '!' : 'Привет!') + '</h2><p>' + (up ? 'Расчётная сила за месяц растёт' + ic('arrowup') : dayHint()) + '</p></section>';
+    var si = strengthPts(), up = si && si.pct > 0;
+    return '<section class="hero"><h2>Сегодня</h2><p>' + (up ? 'Расчётная сила за месяц растёт' + ic('arrowup') : dayHint()) + '</p></section>';
   }
   function homeStats() {
     var si = strengthPts(), s = state.sessions[ui.date], k = dayKcal(ui.date), pc = si ? Math.round(si.pct * 100) : null;
@@ -4960,23 +5188,39 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else h += '<p class="fnote">Добавь хотя бы один ингредиент — появится итоговая пищевая ценность.</p>';
     return h + '</section>';
   }
+  function mealEntryRow(e, i) {
+    var nm = e && e.n ? e.n : 'Запись вручную', mac = [fmtInt(eK(e)) + ' ккал'];
+    if (eP(e)) mac.push('Б ' + fmtNum(r1(eP(e))) + ' г');
+    if (eF(e)) mac.push('Ж ' + fmtNum(r1(eF(e))) + ' г');
+    if (eC(e)) mac.push('У ' + fmtNum(r1(eC(e))) + ' г');
+    return '<article class="meal-food"><span class="meal-food-icon">' + ic(e && e.n ? 'fork' : 'calc') + '</span><div class="meal-food-copy"><b>' + esc(nm) + (e && e.g ? '<small> · ' + fmtInt(e.g) + ' г</small>' : '') + '</b><span>' + mac.join(' <i>·</i> ') + '</span></div>' +
+      '<button class="edots" data-act="kmenu" data-k="' + i + '" aria-label="Действия">' + ic('dots') + '</button>' +
+      (ui.kmenu === i ? '<button class="edel" data-act="kdel" data-k="' + i + '">' + ic('trash') + 'Удалить</button>' : '') + '</article>';
+  }
   function entryCards() {
-    var arr = state.cal[ui.date] || [];
-    if (!arr.length) return '<section class="card empty">' + ic('fork', 'lg') + '<div><h2>Записей нет</h2><p>Добавь продукт или впиши калории и БЖУ ниже.</p></div></section>';
-    return '<div class="elist">' + arr.map(function (e, i) {
-      var kk = eK(e), mac = [fmtInt(kk) + ' ккал'], nm = e && e.n ? e.n : (e && e.m >= 0 && e.m <= 3 ? MEALS[e.m].n : 'Запись');
-      if (eP(e)) mac.push('Б ' + fmtNum(r1(eP(e))) + ' г'); if (eF(e)) mac.push('Ж ' + fmtNum(r1(eF(e))) + ' г'); if (eC(e)) mac.push('У ' + fmtNum(r1(eC(e))) + ' г');
-      var fpic = fdImg(nm) || fdIcon(nm), photo = !!fpic;
-      var mi = e && e.m >= 0 && e.m <= 3 ? MEALS[e.m].i : 'fork';
-      return '<article class="ecard"><span class="eth' + (photo ? '' : ' ph') + '">' + (photo ? '<img src="' + fpic + '" alt="">' : ic(mi)) + '</span><div class="eb"><h3>' + esc(nm) + (e && e.g ? '<small>, ' + fmtInt(e.g) + ' г</small>' : '') + '</h3><p>' + mac.join('<i>•</i>') + '</p></div>' +
-        '<button class="edots" data-act="kmenu" data-k="' + i + '" aria-label="Действия">' + ic('dots') + '</button>' +
-        (ui.kmenu === i ? '<button class="edel" data-act="kdel" data-k="' + i + '">' + ic('trash') + 'Удалить</button>' : '') + '</article>';
-    }).join('') + '</div>';
+    var arr = state.cal[ui.date] || [], meals = mealList(ui.date), out = '<div class="meal-list">';
+    meals.forEach(function (m) {
+      var rows = [], k = 0, p = 0, f = 0, c = 0;
+      arr.forEach(function (e, i) { if (mealId(e && e.m) === m.id) { rows.push(mealEntryRow(e, i)); k += eK(e); p += eP(e); f += eF(e); c += eC(e); } });
+      var macros = []; if (p) macros.push('Б ' + fmtNum(r1(p))); if (f) macros.push('Ж ' + fmtNum(r1(f))); if (c) macros.push('У ' + fmtNum(r1(c)));
+      out += '<section class="meal-card' + (ui.meal === m.id ? ' active' : '') + '"><header class="meal-card-head"><span class="meal-card-icon">' + ic(m.i) + '</span><div class="meal-card-title"><small>ПРИЁМ ПИЩИ</small><h3>' + esc(m.n) + '</h3><span>' + (rows.length ? rows.length + ' ' + pl(rows.length, 'продукт', 'продукта', 'продуктов') : 'Пока нет еды') + '</span></div><div class="meal-card-total"><b>' + fmtInt(k) + '</b><span>ккал</span></div></header>' +
+        (rows.length ? '<div class="meal-foods">' + rows.join('') + '</div>' : '') +
+        (macros.length ? '<p class="meal-card-macros">' + macros.join(' <i>·</i> ') + ' г</p>' : '') +
+        '<button class="sec wide meal-add" data-act="mealsel" data-m="' + m.id + '" aria-pressed="' + (ui.meal === m.id) + '">' + ic('plus') + (ui.meal === m.id ? 'Продолжить добавление' : 'Добавить еду') + '</button></section>';
+    });
+    var other = [];
+    arr.forEach(function (e, i) { if (mealId(e && e.m) === null) other.push(mealEntryRow(e, i)); });
+    if (other.length) out += '<section class="meal-card meal-unassigned"><header class="meal-card-head"><span class="meal-card-icon">' + ic('fork') + '</span><div class="meal-card-title"><small>ДНЕВНИК</small><h3>Без приёма</h3><span>' + other.length + ' ' + pl(other.length, 'запись', 'записи', 'записей') + '</span></div></header><div class="meal-foods">' + other.join('') + '</div></section>';
+    out += '</div>';
+    if (ui.mealAdd) out += '<section class="meal-create"><div><b>Новый приём пищи</b><span>Приём появится в дневнике выбранного дня</span></div><input id="meal-name" maxlength="40" autocomplete="off" placeholder="Например, После тренировки" value="' + esc(ui.mealDraft || '') + '"><div class="acts"><button class="pri" data-act="mealsave">' + ic('check') + 'Создать приём</button><button class="sec" data-act="mealcancel">Отмена</button></div></section>';
+    else if (meals.length < 12) out += '<button class="meal-create-open" data-act="mealnew">' + ic('plus') + '<span>Добавить приём пищи</span></button>';
+    else out += '<p class="fnote">На один день можно добавить до 8 своих приёмов пищи.</p>';
+    return out;
   }
   function viewFood() {
     var ak = nutAvgK(), isToday = ui.date === todayStr();
-    return (isToday ? '' : '<div class="dback"><span>' + stripLabel(ui.date) + '</span><button data-act="today">К сегодня</button></div>') + foodHead() + foodActions() + foodPanel() + mealPhotoHtml() +
-      '<div class="sect7"><h2>Сегодня</h2><button class="more" data-act="nutmore">Подробнее' + ic('right') + '</button></div>' + entryCards() +
+    return (isToday ? '' : '<div class="dback"><span>' + stripLabel(ui.date) + '</span><button data-act="today">К сегодня</button></div>') + foodHead() +
+      '<div class="sect7 food-day-title"><h2>Приёмы пищи</h2><span>' + fmtInt(dayKcal(ui.date)) + ' ккал за день</span></div>' + entryCards() + foodPanel() + foodActions() + mealPhotoHtml() +
       kcalCard() + '<span id="nuth-anchor"></span>' + fold('nuth', false, 'clock', 'История питания', ak ? 'ср. ' + fmtInt(ak) : '', nutHistory()) +
       fold('nutp', false, 'trend', 'Графики', '', kcalSection());
   }
@@ -5014,7 +5258,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       '<section class="card menu">' + row('programs', 'prog2', 'Программа тренировок', state.prog && PD[state.prog.id] ? PD[state.prog.id].display_name : state.programs.length ? 'моих: ' + state.programs.length : '') + row('foods', 'basket', 'База продуктов', '') + row('settings', 'gear', 'Настройки', '') + row('support', 'chat', 'Поддержка', '') + '</section>' +
       '<section class="card menu">' + row('history', 'clock', 'История тренировок', done ? done + ' шт.' : '') + row('awards', 'trophy', 'Награды', earned + ' из ' + AWARDS.length) +
       row('cycles', 'repeat', 'Циклы', state.cycle ? (function () { var i = cyInfo(todayStr()); return i && i.wk ? 'неделя ' + i.wk + ' из ' + i.total : i && i.over ? 'закончился' : 'скоро'; })() : state.cycles.length ? 'прошлых: ' + state.cycles.length : '') +
-      row('plan', 'calendar', 'Расписание недели', '') + (hasData() ? row('data', 'download', 'Резервная копия', lb ? 'копия ' + fmtShort(lb) : 'копий нет') : '') + '</section><p class="fnote" style="text-align:center;margin:14px 0 4px">TrainLog · версия 7.3.1</p>';
+      row('plan', 'calendar', 'Расписание недели', '') + (hasData() ? row('data', 'download', 'Резервная копия', lb ? 'копия ' + fmtShort(lb) : 'копий нет') : '') + '</section><p class="fnote" style="text-align:center;margin:14px 0 4px">Дневник тренировок · версия 7.3.1</p>';
   }
   function goalsPage() {
     var lv = lvInfo(totalXP()), st = streakInfo(), aw = allStats(), earned = AWARDS.filter(function (w) { return w.v(aw) >= w.g; }).length, done = 0;
@@ -5084,22 +5328,20 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function kcalCard() {
     var p = dayProtein(ui.date), goal = proteinGoal(), lvl = protLevel(p, goal), meals = recentMeals(), gk = state.goals.kcal;
     var body = '';
-    if (ui.meal !== null) body += '<div class="mealban"><span>Добавляем в: <b>' + MEALS[ui.meal].n + '</b></span><button data-act="mealsel" data-m="-1">Сбросить</button></div>';
     if (gk) body += '<p class="fnote">' + (p > 0 ? 'Белок ' + Math.round(p / goal * 100) + '% от цели' : 'Белок пока не записан') + '</p>';
     else if (p > 0 && goal > 0) body += '<p class="fnote"><b>' + PCAP[lvl] + '</b>, ' + Math.round(p / goal * 100) + '% от цели белка</p>';
     else if (p > 0) body += '<p class="fnote">Белок записан. Цель не задана.</p>';
     body += ui.goalEdit ? goalEditor() : nutGoalLine();
-    body += foodPanel() +
-      (meals.length ? '<div class="chiprow">' + meals.map(function (m) {
-        return '<button class="chip" data-act="kquick" data-k="' + m.k + '" data-p="' + m.p + '" data-f="' + m.f + '" data-c="' + m.c + '">' + ic('plus') + (m.k ? fmtInt(m.k) : '') + (m.k && m.p ? ' · ' : '') + (m.p ? fmtNum(r1(m.p)) + ' г' : '') + '</button>';
-      }).join('') + '</div>' : '') +
+    body += (meals.length ? '<div class="chiprow">' + meals.map(function (m) {
+      return '<button class="chip" data-act="kquick" data-k="' + m.k + '" data-p="' + m.p + '" data-f="' + m.f + '" data-c="' + m.c + '">' + ic('plus') + (m.k ? fmtInt(m.k) : '') + (m.k && m.p ? ' · ' : '') + (m.p ? fmtNum(r1(m.p)) + ' г' : '') + '</button>';
+    }).join('') + '</div>' : '') +
       '<div class="mrow"><input id="kcal-in" inputmode="numeric" autocomplete="off" aria-label="Калории, ккал" placeholder="Ккал" value="' + esc(ui.kcalIn) + '">' +
       '<input id="prot-in" inputmode="decimal" autocomplete="off" aria-label="Белок, г" placeholder="Белок" value="' + esc(ui.protIn) + '">' +
       '<input id="fat-in" inputmode="decimal" autocomplete="off" aria-label="Жиры, г" placeholder="Жиры" value="' + esc(ui.fatIn) + '">' +
       '<input id="carb-in" inputmode="decimal" autocomplete="off" aria-label="Углеводы, г" placeholder="Углев." value="' + esc(ui.carbIn) + '">' +
       '<button class="ib" data-act="kadd" aria-label="Добавить запись">' + ic('plus') + 'Добавить запись</button></div>' +
       '<p class="fnote">Можно вписать только БЖУ, калории посчитаются сами.</p>';
-    return fold('nutadd', false, 'plus', 'Добавить запись', '', mealTiles() + '<div class="nutbody" id="nutadd">' + body + '</div>');
+    return fold('nutadd', false, 'plus', 'Добавить запись вручную', '', '<div class="nutbody" id="nutadd">' + body + '</div>');
   }
 
   /* ---------- actions ---------- */
@@ -5308,16 +5550,16 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var tp = progType(p), n = ex.sets.length, man = act.work && act.work[pl.k], day = parseInt(pl.k, 10), tm, wk4, ps, kg, i;
     if (pl.t === 'm' || pl.t === 'b') {
       tm = act.tm && act.tm['d' + day];
-      if (!tm) return { kg: null, reps: 0, why: 'Укажи Training Max в блоке программы.', src: 'none' };
+      if (!tm) return { kg: null, reps: 0, why: 'Укажи тренировочный максимум в блоке программы.', src: 'none' };
       wk4 = (pl.w - 1) % 4;
       if (pl.t === 'm') {
         ps = RM_TAB[wk4].map(function (x, q) { return [rmRound(tm * x[0] / 100), x[1], q === 2 && wk4 < 3 ? 1 : 0]; });
         i = Math.min(n, ps.length - 1);
-        return { kg: ps[i][0], reps: ps[i][1], ps: ps, src: 'auto', why: 'Training Max ' + fmtNum(tm) + ' кг, неделя ' + (wk4 + 1) + ' цикла 5/3/1.' };
+        return { kg: ps[i][0], reps: ps[i][1], ps: ps, src: 'auto', why: 'тренировочный максимум ' + fmtNum(tm) + ' кг, неделя ' + (wk4 + 1) + ' цикла 5/3/1.' };
       }
       if (man && man.n === ex.name && man.d >= (progFacts(act, pl.k, ex.name) || { date: '' }).date) return { kg: man.kg, reps: man.reps, src: 'manual', why: 'Твоя правка.' };
       kg = rmRound(tm * RM_BBB[wk4] / 100);
-      return { kg: kg, reps: 10, src: 'auto', why: RM_BBB[wk4] + '% от Training Max (в программе допустимо 50–60%).' };
+      return { kg: kg, reps: 10, src: 'auto', why: RM_BBB[wk4] + '% от тренировочный максимум (в программе допустимо 50–60%).' };
     }
     var fact = progFacts(act, pl.k, ex.name);
     if (man && man.n === ex.name && (!fact || man.d > fact.date)) return { kg: man.kg, reps: man.reps, ps: perSets(pl, man.kg), src: 'manual', why: 'Твоя правка, шаблон программы не менялся.' };
@@ -5351,7 +5593,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       nk = q25(w + step);
       return { kg: nk, reps: pl.per ? pl.per[0] : pl.lo, ps: perSets(pl, nk), src: 'auto', why: 'В прошлый раз все подходы на верхней границе: вес вверх на ' + fmtNum(step) + ' кг, повторы с начала диапазона.' };
     }
-    if (allTop && !rirOk) return { kg: w, reps: pl.hi, ps: perSets(pl, w), src: 'auto', why: 'Верхняя граница достигнута, но запас повторов был меньше планового (RIR ' + pl.rir + '). Вес пока не повышай.' };
+    if (allTop && !rirOk) return { kg: w, reps: pl.hi, ps: perSets(pl, w), src: 'auto', why: 'Верхняя граница достигнута, но запас повторов был меньше планового (повторов в запасе: ' + pl.rir + '). Вес пока не повышай.' };
     var tr = Math.max(pl.lo || 1, Math.min(pl.hi || 99, minR + 1));
     return { kg: w, reps: tr, ps: perSets(pl, w), src: 'auto', why: 'Вес тот же, добавь повтор: цель ' + tr + ' в каждом подходе.' };
   }
@@ -5378,7 +5620,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     return '<div class="prg-tm">' + [1, 2, 3, 4].map(function (d) {
       var v = cur_ && cur_['d' + d] ? cur_['d' + d] : (ui.tmDraft && ui.tmDraft[d] !== undefined ? ui.tmDraft[d] : tmGuess(d));
       return '<label class="f"><span>' + names[d] + ', TM кг</span><input id="' + prefix + d + '" inputmode="decimal" autocomplete="off" value="' + esc(v === '' ? '' : fmtNum(+v)) + '"></label>';
-    }).join('') + '</div><p class="fnote">Training Max обычно берут около 90% от своего максимума. Он нужен для расчёта весов по неделям 5/3/1.</p>';
+    }).join('') + '</div><p class="fnote">тренировочный максимум обычно берут около 90% от своего максимума. Он нужен для расчёта весов по неделям 5/3/1.</p>';
   }
   function tmRead(prefix) {
     var tm = {}, ok = true;
@@ -5392,7 +5634,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var p = PD[id]; if (!p || !progCanStart(p)) return;
     var el = document.getElementById('pg-date'), date = el ? el.value : todayStr(), tm = {};
     if (!DATE_RE.test(date) || Math.abs(dayDiff(todayStr(), date)) > 400) { setMsg('Проверь дату старта.'); return; }
-    if (progType(p) === '531') { tm = tmRead('pg-tm'); if (!tm) { setMsg('Впиши Training Max для всех четырёх движений: число от 1 до 600 кг.'); return; } }
+    if (progType(p) === '531') { tm = tmRead('pg-tm'); if (!tm) { setMsg('Впиши тренировочный максимум для всех четырёх движений: число от 1 до 600 кг.'); return; } }
     state.prog = { id: id, start: date, subs: {}, work: {}, dl: {}, tm: tm };
     ui.progSel = null; ui.progPick = false; ui.progOpen = null; ui.progDate = ''; ui.fold.prog = true;
     saveLocal(); if (ui.onboard) onboardingDone(); render(); setMsg('Программа «' + p.display_name + '» запущена. Первая тренировка: ' + fmtShort(date) + '.');
@@ -5517,7 +5759,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
           (on ? '<ul class="prg-ex">' + w.exercises.map(function (e) { return '<li>' + esc(e.name) + '<span>' + e.sets + ' × ' + esc(Array.isArray(e.reps) ? e.reps.join('/') : e.reps) + '</span></li>'; }).join('') + '</ul>' : '') + '</div>';
       }).join('') + '</div>';
       if (p.progression) h += '<p class="pgnote">' + ic('trend') + '<span><b>Прогрессия.</b> ' + esc(p.progression) + '</span></p>';
-      h += '<p class="pgsrc">Источник: ' + esc(p.source_name) + '. Автор: ' + esc(p.source_creator) + '.' + (p.content_status === 'trainlog_adaptation' ? ' Адаптация TrainLog.' : '') +
+      h += '<p class="pgsrc">Источник: ' + esc(p.source_name) + '. Автор: ' + esc(p.source_creator) + '.' + (p.content_status === 'trainlog_adaptation' ? ' Адаптация приложения.' : '') +
         (p.source_url && /^https:\/\//.test(p.source_url) ? ' <a href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">Ссылка</a>' : '') + '</p>';
     }
     if (sel) {
@@ -5536,7 +5778,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       if (p.difficulty.rank !== last) { last = p.difficulty.rank; h += '<h3 class="pgh">' + pgShields(last, p.difficulty.label) + '<span>' + esc(p.difficulty.label) + '</span></h3>'; }
       h += pgCard(p);
     });
-    return h + '</div><p class="fnote" style="margin-top:10px">Сложность: редакционная оценка TrainLog по стажу, объёму, частоте и сложности прогрессии. Это не официальный рейтинг автора.</p>';
+    return h + '</div><p class="fnote" style="margin-top:10px">Сложность: редакционная оценка приложения по стажу, объёму, частоте и сложности прогрессии. Это не официальный рейтинг автора.</p>';
   }
   function pgRing(pct, label, sub) {
     var r = 30, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
@@ -5606,9 +5848,9 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (subKeys.length) h += '<ul class="pgsubs">' + subKeys.map(function (k) { return '<li>' + esc(progSlotName(p, k) || k) + ' <span>→</span> ' + esc(act.subs[k]) + '</li>'; }).join('') + '</ul>';
     if (tp === '531') {
       if (ui.tmEdit) h += '<div class="pgset col">' + tmInputs('tm-', act.tm) + '<div class="acts"><button class="pri" data-act="tmsave">Сохранить</button><button class="sec" data-act="tmedit" data-v="0">Отмена</button></div></div>';
-      else h += pgSet('tm', 'target', 'Training Max', [1, 2, 3, 4].map(function (d) { return ['жим', 'присед', 'жим стоя', 'тяга'][d - 1] + ' ' + fmtNum(act.tm['d' + d] || 0); }).join(' · ') + ' кг', '<button class="sec pgr-b" data-act="tmedit" data-v="1">Изменить</button>');
+      else h += pgSet('tm', 'target', 'тренировочный максимум', [1, 2, 3, 4].map(function (d) { return ['жим', 'присед', 'жим стоя', 'тяга'][d - 1] + ' ' + fmtNum(act.tm['d' + d] || 0); }).join(' · ') + ' кг', '<button class="sec pgr-b" data-act="tmedit" data-v="1">Изменить</button>');
     }
-    if (fin) h += pgSet('cycle', 'repeat', 'Новый цикл', tp === '531' ? 'Training Max вырастет на 2,5 и 5 кг' : 'Начнётся с сегодняшнего дня', '<button class="pri pgr-b" data-act="progrestart">Повторить</button>');
+    if (fin) h += pgSet('cycle', 'repeat', 'Новый цикл', tp === '531' ? 'тренировочный максимум вырастет на 2,5 и 5 кг' : 'Начнётся с сегодняшнего дня', '<button class="pri pgr-b" data-act="progrestart">Повторить</button>');
     h += pgSet('switch', 'list', 'Другая программа', 'Каталог из ' + PROG_DB.programs.length + ' программ', '<button class="sec pgr-b" data-act="progpick" data-v="1">Выбрать</button>');
     h += ui.progStop ? pgSet('stop', 'x', 'Остановить программу?', 'Записанные тренировки останутся в истории', '<span class="pgyn"><button class="danger pgr-b" data-act="progstopyes">Да</button><button class="sec pgr-b" data-act="progstop" data-v="0">Нет</button></span>', 'danger') :
       pgSet('stop', 'x', 'Остановить программу', '', '<button class="sec pgr-b" data-act="progstop" data-v="1">Остановить</button>');
@@ -5618,7 +5860,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (on) {
       (p.notes || []).forEach(function (x) { h += '<p class="pgnote">' + ic('info') + '<span>' + esc(x) + '</span></p>'; });
       if (p.progression) h += '<p class="pgnote">' + ic('trend') + '<span><b>Прогрессия.</b> ' + esc(p.progression) + '</span></p>';
-      h += '<p class="pgsrc">Источник: ' + esc(p.source_name) + '. Автор: ' + esc(p.source_creator) + '.' + (p.content_status === 'trainlog_adaptation' ? ' Адаптация TrainLog.' : '') + (p.source_url && /^https:\/\//.test(p.source_url) ? ' <a href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">Ссылка</a>' : '') + '</p>';
+      h += '<p class="pgsrc">Источник: ' + esc(p.source_name) + '. Автор: ' + esc(p.source_creator) + '.' + (p.content_status === 'trainlog_adaptation' ? ' Адаптация приложения.' : '') + (p.source_url && /^https:\/\//.test(p.source_url) ? ' <a href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">Ссылка</a>' : '') + '</p>';
     }
     return h;
   }
@@ -5649,7 +5891,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (pl.t === 'm') rr = '3 подхода по таблице недели';
     else rr = pl.n + ' × ' + (pl.fail && !pl.per ? 'до отказа' : pl.r || '?');
     parts.push(rr);
-    if (pl.rir !== undefined) parts.push('RIR ' + pl.rir);
+    if (pl.rir !== undefined) parts.push('повторов в запасе: ' + pl.rir);
     if (pl.rest) parts.push('отдых ' + mmss(pl.rest * 1000));
     if (pl.b > 1) parts.push('блоков: ' + pl.b);
     return parts;
@@ -5939,7 +6181,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var out = [], f = L.freq[id], d = Math.round((L.raw[id] - L.prev[id]) * 10) / 10;
     if (f) out.push(f + ' ' + (f === 1 ? 'тренировка' : f < 5 ? 'тренировки' : 'тренировок'));
     if (L.prev[id] > 0 || L.raw[id] > 0) out.push((d > 0 ? '+' : '') + fmtNum(d) + ' к прошлому периоду');
-    if (L.rn[id]) out.push('жёсткие подходы (RIR ≤4): ' + L.nf[id] + ' из ' + L.rn[id]);
+    if (L.rn[id]) out.push('жёсткие подходы (повторов в запасе не более 4): ' + L.nf[id] + ' из ' + L.rn[id]);
     if (L.lw[id]) out.push('лёгких: ' + L.lw[id]);
     if (L.since[id] !== null) out.push(L.since[id] === 0 ? 'нагрузка сегодня' : 'пауза ' + L.since[id] + ' дн.');
     return out.join(' · ');
@@ -6431,7 +6673,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (kind === 'json') return JSON.stringify({ app: 'trainlog-foods', version: 1, exported: new Date().toISOString(), basis: 'per 100 g or 100 ml, null = no data', foods: rows }, null, 1);
     if (kind === 'csv') return '﻿' + CAT_COLS.map(function (c) { return c[1]; }).join(',') + '\r\n' + rows.map(function (r) { return CAT_COLS.map(function (c) { return csvCell(r[c[1]]); }).join(','); }).join('\r\n') + '\r\n';
     var q = function (v) { return v === null ? 'NULL' : typeof v === 'number' ? String(v) : "'" + String(v).replace(/'/g, "''") + "'"; };
-    return '-- TrainLog: каталог продуктов, значения на 100 г или 100 мл, NULL = нет данных\nCREATE TABLE IF NOT EXISTS foods (id TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT, category TEXT, barcode TEXT, basis TEXT, kcal REAL, protein REAL, fat REAL, carbs REAL, fiber REAL, sugar REAL, salt REAL, sat_fat REAL, source TEXT, updated TEXT);\n' +
+    return '-- Каталог продуктов, значения на 100 г или 100 мл, NULL = нет данных\nCREATE TABLE IF NOT EXISTS foods (id TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT, category TEXT, barcode TEXT, basis TEXT, kcal REAL, protein REAL, fat REAL, carbs REAL, fiber REAL, sugar REAL, salt REAL, sat_fat REAL, source TEXT, updated TEXT);\n' +
       rows.map(function (r) { return 'INSERT INTO foods VALUES (' + CAT_COLS.map(function (c) { return q(r[c[1]]); }).join(', ') + ');'; }).join('\n') + '\n';
   }
   function dlText(name, text, mime) {
@@ -6811,7 +7053,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     }).join('') + '</ul>';
     R.notes.forEach(function (n) { h += '<p class="fnote">' + esc(n) + '</p>'; });
     if (R.basis === 'serv') h += '<div class="f"><span>Вес порции, г (чтобы пересчитать на 100 г)</span><input id="lbl-g" inputmode="decimal" autocomplete="off" value="' + (R.servG ? R.servG : '') + '"></div>';
-    h += '<div class="f"><span>Распознанный текст (можно поправить)</span><textarea id="lbl-text" rows="6" autocomplete="off">' + esc(L.text) + '</textarea></div>' +
+    h += '<details class="lbl-raw"><summary>Показать и исправить распознанный текст</summary><div class="f"><span>Текст распознавания (можно поправить)</span><textarea id="lbl-text" rows="6" autocomplete="off">' + esc(L.text) + '</textarea></div></details>' +
       '<div class="acts"><button class="sec" data-act="lblparse">Разобрать заново</button><button class="pri" data-act="lblapply"' + (found.length ? '' : ' disabled') + '>Перенести в продукт</button></div>';
     return h;
   }
@@ -6885,7 +7127,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (fa) entry.f = r1(fa);
     if (cb) entry.c = r1(cb);
     if (o.n) { entry.n = String(o.n).slice(0, 60); if (o.g) entry.g = Math.round(o.g); }
-    var slot = ui.meal !== null ? ui.meal : autoMeal(); if (slot !== null) entry.m = slot;
+    var slot = ui.meal !== null ? mealId(ui.meal) : null; if (slot !== null) entry.m = slot;
     (state.cal[ui.date] = state.cal[ui.date] || []).push(entry);
     persistCal();
     var goal = proteinGoal(), after = dayProtein(ui.date), before = after - p;
@@ -6985,12 +7227,27 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       render();
     }
     else if (a === 'today') { ui.date = todayStr(); render(); }
+    else if (a === 'mealnew') { ui.mealAdd = true; ui.mealDraft = ''; render(); var mni = document.getElementById('meal-name'); if (mni) { mni.focus(); mni.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+    else if (a === 'mealcancel') { ui.mealAdd = false; ui.mealDraft = ''; render(); }
+    else if (a === 'mealsave') {
+      var mne = document.getElementById('meal-name'), mn = mne ? mne.value.trim().replace(/\s+/g, ' ').slice(0, 40) : '';
+      var ml = mealList(ui.date);
+      if (!mn) { setMsg('Впиши название приёма пищи.'); if (mne) mne.focus(); return; }
+      if (ml.length >= 12) { setMsg('На один день можно добавить до 8 своих приёмов пищи.'); return; }
+      if (ml.some(function (m) { return m.n.toLocaleLowerCase() === mn.toLocaleLowerCase(); })) { setMsg('Такой приём пищи уже есть.'); return; }
+      var id = 'm-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      if (!state.mealSlots) state.mealSlots = {};
+      (state.mealSlots[ui.date] = state.mealSlots[ui.date] || []).push({ id: id, n: mn });
+      ui.meal = id; ui.mealAdd = false; ui.mealDraft = ''; ui.foodOpen = true; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.recMode = ''; ui.rec = null;
+      persistCal(); render(); var fp = document.getElementById('food-picker'); if (fp) fp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setMsg('Приём пищи добавлен.');
+    }
     else if (a === 'mealsel') {
-      var mi = +b.dataset.m;
-      if (mi < 0 || ui.meal === mi) ui.meal = null;
-      else { ui.meal = mi; ui.foodOpen = true; }
+      var mval = b.dataset.m;
+      if (mval === '-1') ui.meal = null;
+      else { var chosenMeal = mealById(ui.date, mval); if (!chosenMeal) return; ui.meal = chosenMeal.id; ui.foodOpen = true; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.recMode = ''; ui.rec = null; }
       render();
-      if (ui.meal !== null) { var na = document.getElementById('nutadd'); if (na) na.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (ui.meal !== null) { fp = document.getElementById('food-picker'); if (fp) fp.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
     else if (a === 'qa') { ui.qa = !ui.qa; render(); }
     else if (a === 'qaclose') { ui.qa = false; render(); }
@@ -7274,9 +7531,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'exrest') { var c3 = state.exset[b.dataset.n] || (state.exset[b.dataset.n] = {}); if (b.dataset.v === '') delete c3.rest; else c3.rest = +b.dataset.v; if (exEmpty(c3)) delete state.exset[b.dataset.n]; saveLocal(); render(); }
     else if (a === 'fxset') { fxToggle(b.dataset.k); render(); }
     else if (a === 'info') { ui.info = ui.info === b.dataset.k ? '' : b.dataset.k; render(); }
+    else if (a === 'pet-tap') { ui.petHint = !ui.petHint; render(); }
     else if (a === 'petpick') { if (AVATARS.some(function (x) { return x.id === b.dataset.id; })) { state.pet.id = b.dataset.id; saveLocal(); render(); } }
     else if (a === 'petset') { state.pet.off = b.dataset.v !== '1'; saveLocal(); render(); }
-    else if (a === 'petpause') { var pdv = document.getElementById('pet-pause'), pauseDate = pdv && pdv.value; if (pauseDate && DATE_RE.test(pauseDate) && pauseDate >= todayStr()) { state.pet.pause = pauseDate; saveLocal(); render(); setMsg('Пауза до ' + fmtDMY(pauseDate) + '. Рыцарь не теряет здоровье.'); } else setMsg('Выбери дату окончания паузы: сегодня или позже.'); }
+    else if (a === 'petpause') { var pdv = document.getElementById('pet-pause'), pauseDate = pdv && pdv.value; if (pauseDate && DATE_RE.test(pauseDate) && pauseDate >= todayStr()) { state.pet.pause = pauseDate; saveLocal(); render(); setMsg('Пауза до ' + fmtDMY(pauseDate) + '. Боевой дух не теряет здоровье.'); } else setMsg('Выбери дату окончания паузы: сегодня или позже.'); }
     else if (a === 'petresume') { state.pet.pause = ''; state.pet.last = addDays(todayStr(), -1); saveLocal(); render(); }
     else if (a === 'advset') { try { localStorage.setItem(ADV_KEY, b.dataset.v); } catch (e) { /* не сохранилось */ } render(); }
     else if (a === 'snapdismiss') { ui.restore = null; render(); }
@@ -7294,7 +7552,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'mmfallback') { if (e.target === b) mmFallback(e, b); }
     else if (a === 'mmsel') { ui.mmSel = b.dataset.m; if (ui.tab === 'progress') ui.tab = 'muscle'; render(); window.scrollTo(0, 0); }
     else if (a === 'mmdays') { ui.mmDays = [30, 90].indexOf(+b.dataset.d) >= 0 ? +b.dataset.d : 7; render(); }
-    else if (a === 'platesopen') { ui.plateOpen = !ui.plateOpen; render(); }
     else if (a === 'waketoggle') toggleWakeLock(!ui.wakeOn);
     else if (a === 'restcycle') cycleRest();
     else if (a === 'restskip') restStop();
@@ -7322,7 +7579,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     }
     else if (a === 'subsreset') { if (state.prog) { state.prog.subs = {}; saveLocal(); render(); setMsg('Исходные упражнения программы возвращены. Уже начатые тренировки не менялись.'); } }
     else if (a === 'tmedit') { ui.tmEdit = b.dataset.v === '1'; render(); }
-    else if (a === 'tmsave') { var pgT = tmRead('tm-'); if (!pgT) { setMsg('Впиши Training Max для всех четырёх движений: число от 1 до 600 кг.'); return; } state.prog.tm = pgT; ui.tmEdit = false; saveLocal(); render(); setMsg('Training Max сохранён.'); }
+    else if (a === 'tmsave') { var pgT = tmRead('tm-'); if (!pgT) { setMsg('Впиши тренировочный максимум для всех четырёх движений: число от 1 до 600 кг.'); return; } state.prog.tm = pgT; ui.tmEdit = false; saveLocal(); render(); setMsg('тренировочный максимум сохранён.'); }
     else if (a === 'progrestart') progRestart();
     else if (a === 'pwedit') { ui.pw = ui.pw === i ? null : i; render(); }
     else if (a === 'pwsave') progWorkSave(i);
@@ -7371,6 +7628,12 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       persistCal();
       render();
     }
+    else if (a === 'drive-enable') driveEnable();
+    else if (a === 'drive-disable') driveDisable();
+    else if (a === 'drive-prepare') drivePrepare();
+    else if (a === 'drive-start') driveStart();
+    else if (a === 'drive-merge') driveCommit();
+    else if (a === 'drive-cancel') driveCancel();
     else if (a === 'export') exportData();
     else if (a === 'import') document.getElementById('import-file').click();
     else if (a === 'importyes') {
@@ -7411,8 +7674,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (id.indexOf('kg-') === 0 || id.indexOf('rp-') === 0) updateDraft(+id.slice(3));
     else if (id === 'new-ex') { ui.newEx = e.target.value; ui.addLimit = 40; catLoad(); var al2 = document.getElementById('add-list'); if (al2) al2.innerHTML = addRows(); var gc = document.querySelectorAll('.gchips .chip'); for (var gi = 0; gi < gc.length; gi++) gc[gi].classList.toggle('on', !ui.newEx && (ui.addG || '') === gc[gi].dataset.g); }
     else if (id === 'bw-kg') ui.bwKg = e.target.value;
-    else if (id === 'plate-total') { ui.plateTotal=e.target.value; var pr=document.getElementById('plate-result'); if(pr)pr.textContent=platesText(); }
-    else if (id === 'plate-bar') { ui.barWeight=e.target.value; var pr2=document.getElementById('plate-result'); if(pr2)pr2.textContent=platesText(); }
     else if (id.indexOf('measure-') === 0) ui.measureDraft[id.slice(8)] = e.target.value;
     else if (id === 'kcal-in') ui.kcalIn = e.target.value;
     else if (id === 'prot-in') ui.protIn = e.target.value;
@@ -7453,9 +7714,9 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (id.indexOf('kg-') === 0 || id.indexOf('rp-') === 0) { e.preventDefault(); addSet(+id.slice(3)); }
     else if (id === 'se-kg' || id === 'se-rp') { e.preventDefault(); var sb = document.querySelector('[data-act="setsave"]'); if (sb) sb.click(); }
     else if (id === 'cx-in') { e.preventDefault(); var cb = document.querySelector('[data-act="ctxsave"]'); if (cb) cb.click(); }
-    else if (id === 'new-ex' || id === 'bw-kg' || id === 'kcal-in' || id === 'prot-in' || id === 'fat-in' || id === 'carb-in' || id.indexOf('goal-') === 0 || id === 'rc-g' || id === 'rc-w' || id === 'food-g' || id === 'prog-name' || id === 'code-in' || id === 'nf-b') {
+    else if (id === 'new-ex' || id === 'bw-kg' || id === 'kcal-in' || id === 'prot-in' || id === 'fat-in' || id === 'carb-in' || id.indexOf('goal-') === 0 || id === 'rc-g' || id === 'rc-w' || id === 'food-g' || id === 'meal-name' || id === 'prog-name' || id === 'code-in' || id === 'nf-b') {
       e.preventDefault();
-      var btn = document.querySelector('[data-act="' + ({ 'new-ex': 'addex', 'bw-kg': 'bwadd', 'kcal-in': 'kadd', 'prot-in': 'kadd', 'fat-in': 'kadd', 'carb-in': 'kadd', 'goal-k': 'goalsave', 'goal-p': 'goalsave', 'goal-f': 'goalsave', 'goal-c': 'goalsave', 'rc-g': 'ringadd', 'rc-w': 'recsave', 'food-g': 'foodadd', 'code-in': 'codefind', 'prog-name': 'progsave', 'nf-b': 'foodsave' })[id] + '"]');
+      var btn = document.querySelector('[data-act="' + ({ 'new-ex': 'addex', 'bw-kg': 'bwadd', 'kcal-in': 'kadd', 'prot-in': 'kadd', 'fat-in': 'kadd', 'carb-in': 'kadd', 'goal-k': 'goalsave', 'goal-p': 'goalsave', 'goal-f': 'goalsave', 'goal-c': 'goalsave', 'rc-g': 'ringadd', 'rc-w': 'recsave', 'food-g': 'foodadd', 'meal-name': 'mealsave', 'code-in': 'codefind', 'prog-name': 'progsave', 'nf-b': 'foodsave' })[id] + '"]');
       if (btn) btn.click();
     }
   });
@@ -7470,7 +7731,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     loadLocal();
     var resumed = restoreUi();
     ui.loaded = true;
-    try { petTick(); } catch (e) { /* рыцарь не должен ломать запуск */ }
+    try { petTick(); } catch (e) { /* боевой дух не должен ломать запуск */ }
     render();
     resumeRest();
     if (resumed) { var cs = state.sessions[ui.date], cn = cs ? setCount(cs) : 0; if (cn > 0 && ui.date === todayStr()) setMsg('Тренировка продолжается: подходов ' + cn + '.'); }
