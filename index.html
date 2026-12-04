@@ -3945,6 +3945,86 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var sc = 0; Object.keys(sessions).forEach(function (d) { sc += setCount(sessions[d]); });
     return 'тренировок: ' + n + ', подходов: ' + sc + ', записей веса: ' + body.length + ', замеров тела: ' + measurements.length + ', дней питания: ' + Object.keys(cal).length + ', продуктов: ' + (st.foods || []).length + ', рецептов: ' + (st.recipes || []).length + ', программ: ' + (st.programs || []).length;
   }
+  function sameRecord(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function mergeMapRecords(title, current, incoming, labelFor) {
+    var value = {}, add = [], same = [], conflict = [], own = Object.prototype.hasOwnProperty;
+    Object.keys(current || {}).forEach(function (k) { value[k] = current[k]; });
+    Object.keys(incoming || {}).sort().forEach(function (k) {
+      var label = labelFor ? labelFor(k, incoming[k]) : k;
+      if (!own.call(value, k)) { value[k] = incoming[k]; add.push(label); }
+      else if (sameRecord(value[k], incoming[k])) same.push(label);
+      else conflict.push(label);
+    });
+    return { title: title, value: value, add: add, same: same, conflict: conflict };
+  }
+  function mergeArrayRecords(title, current, incoming, keyFor, labelFor) {
+    var value = Array.isArray(current) ? current.slice() : [], add = [], same = [], conflict = [];
+    (Array.isArray(incoming) ? incoming : []).forEach(function (item) {
+      var key = keyFor(item), found = -1;
+      for (var i = 0; i < value.length; i++) if (keyFor(value[i]) === key) { found = i; break; }
+      var label = labelFor ? labelFor(item, key) : String(key);
+      if (found < 0) { value.push(item); add.push(label); }
+      else if (sameRecord(value[found], item)) same.push(label);
+      else conflict.push(label);
+    });
+    return { title: title, value: value, add: add, same: same, conflict: conflict };
+  }
+  function mergeSingleRecord(title, current, incoming, isDefault) {
+    var add = [], same = [], conflict = [], value = current;
+    if (sameRecord(current, incoming)) same.push(title);
+    else if (isDefault(current) && !isDefault(incoming)) { value = incoming; add.push(title); }
+    else if (isDefault(current) && isDefault(incoming)) same.push(title + ' (стандартные настройки)');
+    else if (!isDefault(incoming)) conflict.push(title);
+    return { title: title, value: value, add: add, same: same, conflict: conflict };
+  }
+  function mergeData(current, incoming) {
+    var result = Object.assign({}, current), groups = [];
+    function map(field, title, labelFor) { var g = mergeMapRecords(title, current[field], incoming[field], labelFor); result[field] = g.value; groups.push(g); }
+    function arr(field, title, keyFor, labelFor) { var g = mergeArrayRecords(title, current[field], incoming[field], keyFor, labelFor); result[field] = g.value; groups.push(g); }
+    function dateLabel(k) { return fmtShort(k) + ' (' + k + ')'; }
+    function named(item, key) { return (item.n || item.name || 'Запись') + ' · ' + key; }
+    map('sessions', 'Тренировки по датам', dateLabel);
+    map('cal', 'Питание по датам', dateLabel);
+    arr('body', 'Записи веса по датам', function (x) { return x.date; }, function (x, k) { return dateLabel(k) + ', ' + fmtNum(x.kg) + ' кг'; });
+    arr('measurements', 'Замеры по датам', function (x) { return x.date; }, dateLabel);
+    arr('foods', 'Продукты по ID', function (x) { return x.id; }, named);
+    arr('recipes', 'Рецепты по ID', function (x) { return x.id; }, named);
+    arr('programs', 'Программы по ID', function (x) { return x.id; }, named);
+    map('mmap', 'Группы мышц упражнений', function (k) { return k; });
+    map('exset', 'Настройки упражнений', function (k) { return k; });
+    map('checkins', 'Самочувствие по датам', dateLabel);
+    arr('cycles', 'Завершённые циклы', function (x) { return [x.start, x.end || '', x.n || ''].join('|'); }, function (x) { return x.n || 'Цикл от ' + x.start; });
+    var plan = mergeSingleRecord('Расписание недели', current.plan, incoming.plan, function (x) { return sameRecord(x, defaultPlan()); });
+    result.plan = plan.value; groups.push(plan);
+    var goals = mergeSingleRecord('Цели питания', current.goals, incoming.goals, function (x) { return !x || !(+x.protein || +x.kcal || +x.fat || +x.carbs); });
+    result.goals = goals.value; groups.push(goals);
+    var active = mergeSingleRecord('Текущая программа', current.prog, incoming.prog, function (x) { return !x; });
+    result.prog = active.value; groups.push(active);
+    var cycle = mergeSingleRecord('Текущий цикл', current.cycle, incoming.cycle, function (x) { return !x; });
+    result.cycle = cycle.value; groups.push(cycle);
+    var profile = mergeSingleRecord('Профиль', current.prof, incoming.prof, function (x) {
+      return !x || (!(+x.h || +x.age) && !x.sex && (+x.activity || 1.375) === 1.375 && !x.g && (!x.avatar || x.avatar === 'k-steel'));
+    });
+    result.prof = profile.value; groups.push(profile);
+    var pet = mergeSingleRecord('Рыцарь', current.pet, incoming.pet, function (x) {
+      return !x || (+x.hp === 100 && !x.pause && !x.rev && !x.off && (!x.id || x.id === 'k-orange'));
+    });
+    result.pet = pet.value; groups.push(pet);
+    return { state: result, groups: groups };
+  }
+  function mergePreviewHtml(preview) {
+    var added = 0, same = 0, conflicts = 0;
+    preview.groups.forEach(function (g) { added += g.add.length; same += g.same.length; conflicts += g.conflict.length; });
+    function examples(a) { return a.length ? esc(a.slice(0, 4).join(', ')) + (a.length > 4 ? ' и ещё ' + (a.length - 4) : '') : ''; }
+    var lines = preview.groups.filter(function (g) { return g.add.length || g.same.length || g.conflict.length; }).map(function (g) {
+      var parts = [];
+      if (g.add.length) parts.push('добавится: ' + g.add.length + ' (' + examples(g.add) + ')');
+      if (g.same.length) parts.push('совпадает: ' + g.same.length + ' (' + examples(g.same) + ')');
+      if (g.conflict.length) parts.push('оставлю текущим: ' + g.conflict.length + ' (' + examples(g.conflict) + ')');
+      return '<p class="note0"><b>' + esc(g.title) + '</b> — ' + parts.join('; ') + '.</p>';
+    }).join('');
+    return '<p class="note0">Добавится записей: <b>' + added + '</b>. Уже совпадает: <b>' + same + '</b>. Различаются при той же дате или ID: <b>' + conflicts + '</b>; при объединении текущие записи останутся без изменений.</p>' + (lines || '<p class="note0">В файле нет записей для добавления.</p>');
+  }
   function isStandalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
   function lastBackup() { try { return localStorage.getItem(BK_KEY) || ''; } catch (e) { return ''; } }
@@ -3976,8 +4056,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       '<p class="note0">Все записи хранятся только на этом телефоне. Если очистить данные браузера или удалить приложение, они пропадут. Время от времени сохраняй копию в файл. ' + (latestBackup ? 'Последняя успешно созданная копия: ' + fmtBackupTime(latestBackup) + '.' : 'Копий пока не было.') + '</p>' +
       '<p class="note0">Сейчас в журнале: ' + summary(state) + '.</p>' + autoBlock();
     if (ui.importPending) {
-      h += '<div class="warn"><p><b>Заменить данные в журнале?</b> В файле: ' + summary(ui.importPending) + '. То, что записано сейчас, будет заменено, а перед этим приложение само сделает автокопию.</p>' + (ui.importNote ? '<p class="note0">' + esc(ui.importNote) + '</p>' : '') +
-        '<div class="acts"><button class="danger" data-act="importyes">' + ic('upload') + 'Заменить</button><button class="sec" data-act="importno">Отмена</button></div></div>';
+      var importPreview = mergeData(state, ui.importPending);
+      h += '<div class="warn"><p><b>Перед объединением</b>. В файле: ' + summary(ui.importPending) + '. Записи с новыми датами и ID добавятся. Совпадающие пропустятся. При конфликте текущая запись останется без изменений.</p>' +
+        mergePreviewHtml(importPreview) + (ui.importNote ? '<p class="note0">' + esc(ui.importNote) + '</p>' : '') +
+        '<div class="acts"><button class="pri" data-act="importmerge">' + ic('upload') + 'Объединить</button><button class="danger" data-act="importyes">Заменить всё</button><button class="sec" data-act="importno">Отмена</button></div></div>';
     } else {
       h += '<div class="acts" style="margin-top:12px"><button class="pri" data-act="export">' + ic('download') + 'Сохранить копию</button>' +
         '<button class="sec" data-act="import">' + ic('upload') + 'Загрузить из копии</button></div>';
@@ -6957,6 +7039,14 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       if (stateHasData()) snapPut('pre-import', JSON.stringify(state));
       state = ui.importPending; ui.importPending = null; ui.drafts = {}; noSave = false; loadProblem = null; ui.restore = null;
       saveLocal(); setMsg('Данные загружены.'); render();
+    }
+    else if (a === 'importmerge') {
+      if (!ui.importPending) return;
+      var merged = mergeData(state, ui.importPending), addedCount = 0, conflictCount = 0;
+      merged.groups.forEach(function (g) { addedCount += g.add.length; conflictCount += g.conflict.length; });
+      if (stateHasData()) snapPut('pre-import', JSON.stringify(state));
+      state = merged.state; ui.importPending = null; ui.importNote = ''; ui.drafts = {}; noSave = false; loadProblem = null; ui.restore = null;
+      saveLocal(); setMsg('Объединение готово. Добавлено записей: ' + addedCount + '. Оставлено без изменений из-за конфликта: ' + conflictCount + '.'); render();
     }
     else if (a === 'importno') { ui.importPending = null; render(); }
     else if (a === 'install') {
