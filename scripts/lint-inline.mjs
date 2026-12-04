@@ -2,7 +2,10 @@ import { readFile } from 'node:fs/promises';
 import { ESLint } from 'eslint';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-const blocks = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).filter((code) => code.trim());
+const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter((m) => !/\btype\s*=\s*["']application\/json["']/i.test(m[1]))
+  .map((m) => m[2])
+  .filter((code) => code.trim());
 if (blocks.length !== 1) throw new Error('Expected exactly one inline application script.');
 const eslint = new ESLint({
   overrideConfigFile: true,
