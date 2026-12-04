@@ -1634,6 +1634,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   var MON = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
   var LS_KEY = 'trainlog-v1';
   var BK_KEY = 'trainlog-backup';
+  var BK_TIME_KEY = 'trainlog-backup-time';
 
   var app = document.getElementById('app');
   var nav = document.getElementById('nav');
@@ -1678,7 +1679,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   /* ---------- persistence (память браузера) ---------- */
   var SNAP_DB = 'trainlog-db', SNAP_KEEP = 7, SESS_KEY = 'trainlog-sess', RESTEND_KEY = 'trainlog-rest-end', ADV_KEY = 'trainlog-adv';
-  var noSave = false, loadProblem = null, saveInfo = { t: 0, ok: null }, snapTimer = 0, snapCache = [];
+  var noSave = false, loadProblem = null, saveInfo = { t: 0, ok: null }, snapInfo = { t: 0, available: null, writeOk: null }, snapTimer = 0, snapCache = [];
   function hash(str) { var h = 0x811c9dc5; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
   function idbRun(mode, fn, done) {
     var fin = false;
@@ -1699,19 +1700,38 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       };
     } catch (e) { end(null); }
   }
-  function snapPut(id, json) { idbRun('readwrite', function (os) { os.put({ id: id, t: Date.now(), json: json }); }, null); }
-  function stateHasData() { return Object.keys(state.sessions).length > 0 || state.body.length > 0 || state.measurements.length > 0 || Object.keys(state.cal).length > 0; }
+  function snapPutMany(rows, done) {
+    var t = Date.now();
+    idbRun('readwrite', function (os) { rows.forEach(function (r) { os.put({ id: r.id, t: t, json: r.json }); }); }, function (ok) {
+      snapInfo.writeOk = !!ok; snapInfo.available = !!ok; if (ok) snapInfo.t = t;
+      if (done) done(!!ok);
+    });
+  }
+  function snapPut(id, json, done) { snapPutMany([{ id: id, json: json }], done); }
+  function stateHasData(s) {
+    var x = s || state, hasKeys = function (o) { return !!o && typeof o === 'object' && Object.keys(o).length > 0; }, hasItems = function (a) { return Array.isArray(a) && a.length > 0; };
+    var goals = x.goals || {}, prof = x.prof || {}, pet = x.pet || {}, plan = x.plan || defaultPlan(), basePlan = defaultPlan();
+    return hasKeys(x.sessions) || hasItems(x.body) || hasItems(x.measurements) || hasKeys(x.cal) ||
+      hasItems(x.foods) || hasItems(x.recipes) || hasItems(x.programs) || !!x.prog || hasKeys(x.mmap) || hasKeys(x.exset) ||
+      hasKeys(x.checkins) || !!x.cycle || hasItems(x.cycles) ||
+      ['protein', 'kcal', 'fat', 'carbs'].some(function (k) { return +goals[k] > 0; }) ||
+      (JSON.stringify(plan.week || []) !== JSON.stringify(basePlan.week) || hasKeys(plan.days)) ||
+      +prof.h > 0 || +prof.age > 0 || !!prof.sex || +prof.activity !== 1.375 || !!prof.g || (prof.avatar && prof.avatar !== 'k-steel') ||
+      (pet.hp !== undefined && +pet.hp !== 100) || !!pet.last || !!pet.pause || !!pet.rev || !!pet.off || (pet.id && pet.id !== 'k-orange');
+  }
   function scheduleSnap() { clearTimeout(snapTimer); snapTimer = setTimeout(snapNow, 2000); }
   function snapNow() {
     clearTimeout(snapTimer); snapTimer = 0;
     {
       if (noSave || !stateHasData()) return;
       var json = JSON.stringify(state);
-      snapPut('latest', json); snapPut('d-' + todayStr(), json);
-      idbRun('readonly', function (os) { return os.getAllKeys(); }, function (keys) {
-        var drop = (Array.isArray(keys) ? keys : []).filter(function (k) { return String(k).indexOf('d-') === 0; }).sort().reverse().slice(SNAP_KEEP);
-        if (drop.length) idbRun('readwrite', function (os) { drop.forEach(function (k) { os.delete(k); }); }, function () { loadSnaps(null); });
-        else loadSnaps(null);
+      snapPutMany([{ id: 'latest', json: json }, { id: 'd-' + todayStr(), json: json }], function (ok) {
+        if (!ok) { loadSnaps(null); return; }
+        idbRun('readonly', function (os) { return os.getAllKeys(); }, function (keys) {
+          var drop = (Array.isArray(keys) ? keys : []).filter(function (k) { return String(k).indexOf('d-') === 0; }).sort().reverse().slice(SNAP_KEEP);
+          if (drop.length) idbRun('readwrite', function (os) { drop.forEach(function (k) { os.delete(k); }); }, function () { loadSnaps(function () { if (ui.sub === 'data') render(); }); });
+          else loadSnaps(function () { if (ui.sub === 'data') render(); });
+        });
       });
     }
   }
@@ -1720,10 +1740,12 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function loadSnaps(cb) {
     idbRun('readonly', function (os) { return os.getAll(); }, function (rows) {
       var out = [];
-      (Array.isArray(rows) ? rows : []).forEach(function (r) {
+      if (!Array.isArray(rows)) { snapInfo.available = false; if (cb) cb(); return; }
+      snapInfo.available = true;
+      rows.forEach(function (r) {
         try {
           var st = sanitize(JSON.parse(r.json));
-          out.push({ id: r.id, t: r.t, json: r.json, sum: summary(st), has: Object.keys(st.sessions).length > 0 || st.body.length > 0 || Object.keys(st.cal).length > 0 });
+          out.push({ id: r.id, t: r.t, json: r.json, sum: summary(st), has: stateHasData(st) });
         } catch (e) { /* broken snapshot is skipped */ }
       });
       out.sort(function (x, y) { return y.t - x.t; });
@@ -3918,24 +3940,40 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   function summary(st) {
     var n = 0;
-    Object.keys(st.sessions).forEach(function (d) { if (setCount(st.sessions[d]) > 0) n++; });
-    var sc = 0; Object.keys(st.sessions).forEach(function (d) { sc += setCount(st.sessions[d]); });
-    return 'тренировок: ' + n + ', подходов: ' + sc + ', записей веса: ' + st.body.length + ', замеров тела: ' + (st.measurements || []).length + ', дней с калориями: ' + Object.keys(st.cal).length;
+    var sessions = st.sessions || {}, body = st.body || [], measurements = st.measurements || [], cal = st.cal || {};
+    Object.keys(sessions).forEach(function (d) { if (setCount(sessions[d]) > 0) n++; });
+    var sc = 0; Object.keys(sessions).forEach(function (d) { sc += setCount(sessions[d]); });
+    return 'тренировок: ' + n + ', подходов: ' + sc + ', записей веса: ' + body.length + ', замеров тела: ' + measurements.length + ', дней питания: ' + Object.keys(cal).length + ', продуктов: ' + (st.foods || []).length + ', рецептов: ' + (st.recipes || []).length + ', программ: ' + (st.programs || []).length;
   }
   function isStandalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
   function lastBackup() { try { return localStorage.getItem(BK_KEY) || ''; } catch (e) { return ''; } }
+  function lastBackupTime() {
+    var raw = lastBackup(), exact = '', t = 0;
+    try { exact = localStorage.getItem(BK_TIME_KEY) || ''; } catch (e) { /* старое значение может быть недоступно */ }
+    if (exact) { var exactTime = Date.parse(exact); if (isFinite(exactTime)) t = exactTime; }
+    if (DATE_RE.test(raw)) { var dateTime = pd(raw).getTime(); if (dateTime > t) t = dateTime; }
+    else if (raw) { var parsed = Date.parse(raw); if (isFinite(parsed) && parsed > t) t = parsed; }
+    if (isFinite(snapInfo.t) && snapInfo.t > t) t = snapInfo.t;
+    snapCache.forEach(function (x) { if (x.has && isFinite(x.t) && x.t > t) t = x.t; });
+    return t;
+  }
+  function fmtBackupTime(t) {
+    var d = new Date(t);
+    return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
   function autoBlock() {
     var rows = snapCache.filter(function (x) { return x.has; }).slice(0, 8).map(function (x) {
       var dt = new Date(x.t), lab = x.id === 'pre-import' ? 'Перед последней загрузкой' : x.id === 'latest' ? 'Последнее сохранение' : 'Копия за день';
       return '<div class="mmex"><span>' + lab + ', ' + dt.getDate() + ' ' + MON[dt.getMonth()] + ' ' + pad(dt.getHours()) + ':' + pad(dt.getMinutes()) + '<small class="mn">' + x.sum + '</small></span><button class="sec" data-act="snapask" data-id="' + esc(x.id) + '">Вернуть</button></div>';
     }).join('');
-    return '<p class="note0">Автосохранение: ' + (saveInfo.ok === false ? '<b>не получилось записать на телефон</b>' : 'включено' + (saveInfo.t ? ', последний раз в ' + pad(new Date(saveInfo.t).getHours()) + ':' + pad(new Date(saveInfo.t).getMinutes()) : '')) + '. Кроме основной записи приложение хранит запасные копии за последние дни во втором хранилище браузера.</p>' + (rows ? '<p class="sub">Запасные копии</p>' + rows : '');
+    var idbStatus = snapInfo.available === false ? 'резервное хранилище браузера недоступно' : snapInfo.writeOk === false ? 'последнюю автокопию не удалось создать' : 'копии хранятся во втором хранилище браузера';
+    return '<p class="note0">Автосохранение: ' + (saveInfo.ok === false ? '<b>не получилось записать на телефон</b>' : 'включено' + (saveInfo.t ? ', последний раз в ' + pad(new Date(saveInfo.t).getHours()) + ':' + pad(new Date(saveInfo.t).getMinutes()) : '')) + '. ' + idbStatus + ' за последние дни.</p>' + (rows ? '<p class="sub">Запасные копии</p>' + rows : '');
   }
   function dataCard() {
-    var lb = lastBackup();
+    var lb = lastBackup(), latestBackup = lastBackupTime();
     var h = ''  +
-      '<p class="note0">Все записи хранятся только на этом телефоне. Если очистить данные браузера или удалить приложение, они пропадут. Время от времени сохраняй копию в файл. ' + (lb ? 'Последняя копия: ' + fmtShort(lb) + '.' : 'Копий пока не было.') + '</p>' +
+      '<p class="note0">Все записи хранятся только на этом телефоне. Если очистить данные браузера или удалить приложение, они пропадут. Время от времени сохраняй копию в файл. ' + (latestBackup ? 'Последняя успешно созданная копия: ' + fmtBackupTime(latestBackup) + '.' : 'Копий пока не было.') + '</p>' +
       '<p class="note0">Сейчас в журнале: ' + summary(state) + '.</p>' + autoBlock();
     if (ui.importPending) {
       h += '<div class="warn"><p><b>Заменить данные в журнале?</b> В файле: ' + summary(ui.importPending) + '. То, что записано сейчас, будет заменено, а перед этим приложение само сделает автокопию.</p>' + (ui.importNote ? '<p class="note0">' + esc(ui.importNote) + '</p>' : '') +
@@ -4023,7 +4061,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     rd.onerror = function () { setMsg('Не получилось открыть файл.'); };
     rd.readAsText(f);
   }
-  function markBackup() { try { localStorage.setItem(BK_KEY, todayStr()); } catch (e) { /* не страшно */ } render(); }
+  function markBackup() {
+    var now = new Date();
+    try { localStorage.setItem(BK_KEY, todayStr()); localStorage.setItem(BK_TIME_KEY, now.toISOString()); } catch (e) { /* не страшно */ }
+    render();
+  }
   function exportData() {
     var text = JSON.stringify({ app: 'trainlog', version: 2, schema: 2, exported: new Date().toISOString(), checksum: hash(JSON.stringify(state)), data: state }, null, 1);
     var name = 'trainlog-' + todayStr() + '.json', file = null;
