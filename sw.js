@@ -1,7 +1,7 @@
 /* Офлайн-режим для T/app.
    Страница: сначала сеть (чтобы обновления приходили сами), при отсутствии связи берётся копия из памяти.
    Остальные файлы приложения кэшируются при первом запросе; большие изображения не скачиваются при установке. */
-const SHELL_CACHE = 'trainlog-shell-v77';
+const SHELL_CACHE = 'trainlog-shell-v78';
 const FONT_CACHE = 'trainlog-fonts-v1';
 const CATALOG_CACHE = 'trainlog-exercise-catalog-v1';
 const SHELL = [
