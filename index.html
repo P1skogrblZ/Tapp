@@ -1066,8 +1066,13 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .statcard .corner { position: absolute; right: 0; top: -24px; width: 52px; height: 24px; background: linear-gradient(135deg, #FF7A2E, #D8480A); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .sc-img { position: absolute; inset: 0; border-radius: inherit; clip-path: inset(-14px 0 0 0 round 0 0 26px 26px); }
 .sc-img img { position: absolute; right: -6px; bottom: 0; height: 112%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
-.pet-perch { position:absolute; z-index:3; top:-69px; left:206px; width:100px; height:116px; pointer-events:none; }
-.pet-perch img { display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
+.pet-perch { position:absolute; z-index:3; top:auto; bottom:calc(100% - 29px); left:206px; width:100px; height:116px; pointer-events:none; }
+.pet-perch::after { position:absolute; z-index:1; left:36%; bottom:17px; width:29%; height:7px; content:""; border-radius:50%; background:rgba(0,0,0,.62); filter:blur(4px); }
+.pet-perch img { position:relative; z-index:2; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
+.pet-perch[data-spirit="k-steel"] img, .pet-perch[data-spirit="q-steel"] img, .pet-perch[data-spirit="q-silver"] img { filter:grayscale(.34) hue-rotate(155deg) saturate(.72) brightness(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
+.pet-perch[data-spirit="k-iron"] img { filter:grayscale(.7) saturate(.35) brightness(.98) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
+.pet-perch[data-spirit="k-crimson"] img, .pet-perch[data-spirit="q-crimson"] img, .pet-perch[data-spirit="q-blood"] img { filter:hue-rotate(300deg) saturate(1.24) brightness(.98) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
+.pet-perch[data-spirit="k-ember"] img, .pet-perch[data-spirit="q-flame"] img { filter:hue-rotate(337deg) saturate(1.08) brightness(1.04) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
 @media (max-width:720px) { .pet-perch { left:calc(100% - 194px); } }
 .sc-t { position: relative; z-index: 1; max-width: 56%; display: block; }
 .sc-t .big { display: block; font: 700 46px/1 var(--text); letter-spacing: -.02em; }
@@ -1686,6 +1691,13 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .prog-beast { border-color:rgba(255,106,26,.38); border-left-color:var(--red-hi); background:linear-gradient(115deg,rgba(255,106,26,.11),var(--raise) 72%); }
 .prog-beast .ic.face, .fl-beast { color:var(--red-hi); }
 .prog-beast .ic.face { background:rgba(255,106,26,.1); }
+.prog-mark { flex:none; display:block; width:42px; height:42px; overflow:visible; }
+.prog-mark-record .pm-bg { fill:rgba(255,106,26,.11); stroke:rgba(255,138,61,.36); stroke-width:1; }
+.prog-mark-record .pm-armor { fill:#d8d1cc; stroke:#342a29; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+.prog-mark-record .pm-shadow { fill:#262024; stroke:#342a29; stroke-width:1.45; stroke-linecap:round; stroke-linejoin:round; }
+.prog-mark-record .pm-accent { fill:#ff6a1a; stroke:#342a29; stroke-width:1.25; stroke-linecap:round; stroke-linejoin:round; }
+.prog-mark-record .pm-detail { fill:none; stroke:#ff8a3d; stroke-width:1.15; stroke-linecap:round; stroke-linejoin:round; }
+.prog-mark-record .pm-slit { fill:#20191b; stroke:#342a29; stroke-width:1; stroke-linejoin:round; }
 .prog-strong .ic.face, .fl-strong { color:var(--red-hi); }
 @media (max-width:380px) {
   .meal-card { padding:12px; }
@@ -3011,7 +3023,20 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var p = exProgress(ex, ui.date);
     var mq = '';
     if (p && p.lvl === 'beast') { var mk = 0; ex.sets.forEach(function (st) { if (!st.d) mk = Math.max(mk, st.kg); }); mq = '<span class="mvq">' + esc(petVoiceText(motivPick('record', ex.name + ui.date, { exercise: ex.name, kg: fmtNum(mk) }))) + '</span>'; }
-    return p ? '<div class="prog prog-' + p.lvl + '">' + face(p.lvl) + '<div><b>' + p.title + '</b><span>' + p.sub + '</span>' + mq + '</div></div>' : '';
+    var mark = p && p.lvl === 'beast'
+      ? '<svg class="prog-mark prog-mark-record" viewBox="0 0 48 48" role="img" aria-label="Рыцарь радуется рекорду"><rect class="pm-bg" x="1" y="1" width="46" height="46" rx="14"/>' +
+        '<path class="pm-shadow" d="m17 22-4 3-2 7 5 4 5-6zm9 1 4-5 3-7-2-2-4 7-5 4z"/>' +
+        '<path class="pm-accent" d="m17 10-3-5 5 2 4-4 1 6 5-2-3 6-5 3z"/>' +
+        '<path class="pm-armor" d="m16 11 5-3 6 3 1 7-3 5-5 2-5-4-2-6z"/>' +
+        '<path class="pm-shadow" d="m15 15 4-2 7 1-1 5-4 2-5-2z"/><path class="pm-detail" d="m19 11 2 9m2-11 1 9"/>' +
+        '<path class="pm-accent" d="m16 21 5-2 6 2 4 10-4 4H16l-3-5z"/><path class="pm-shadow" d="m18 24 4 2 4-2 2 6-3 5h-6l-3-5z"/>' +
+        '<path class="pm-detail" d="m18 25 4 2 4-2m-5 1v7"/>' +
+        '<path class="pm-armor" d="m15 22-4 3-1 4 3 2 4-4m10-5 4-4 3-6"/>' +
+        '<path class="pm-accent" d="m30 12 1-4 2-1 1 2 2-2 2 2 2-1 1 3-3 3-5 1z"/>' +
+        '<path class="pm-detail" d="m34 9 1 2m3-2 1 2"/>' +
+        '<path class="pm-shadow" d="m18 34-1 5 3 1 3-1v-5m3 0 1 5 3 1 2-1-2-5"/><path class="pm-detail" d="m17 39 5 1m5-1 5 1"/></svg>'
+      : face(p ? p.lvl : 'ok');
+    return p ? '<div class="prog prog-' + p.lvl + '">' + mark + '<div><b>' + p.title + '</b><span>' + p.sub + '</span>' + mq + '</div></div>' : '';
   }
 
 
@@ -5104,10 +5129,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function homeStats() {
     var si = strengthPts(), s = state.sessions[ui.date], k = dayKcal(ui.date), pc = si ? Math.round(si.pct * 100) : null;
     var vol = s ? sessionVolume(s) : 0, dur = s && s.dur ? s.dur : 0;
+    var spirit = state.pet.id;
     var big = pc === null ? '—' : pctTxt(pc);
     var cap = si ? '<strong>расчётный максимум</strong><span>медиана по ' + si.have + ' упр.<br>за ' + si.days + ' ' + pl(si.days, 'день', 'дня', 'дней') + '</span>' : '<strong>Сила</strong><span>нужно 3 упражнения с 3+ занятиями за 30 дней (сейчас ' + strengthInfo().have + ')</span>';
     function tile(k, icon, val, lab) { return '<button class="stile" data-act="info" data-k="' + k + '" aria-expanded="' + (ui.info === k) + '" aria-label="' + lab + ': что это значит">' + ic(icon) + val + '<span>' + lab + '</span></button>'; }
-    var perch = petOn() ? '<span class="pet-perch" aria-hidden="true"><img src="./assets/avatars/k-orange-perch-v1.png" alt=""></span>' : '';
+    var perch = petOn() ? '<span class="pet-perch" data-spirit="' + esc(spirit) + '" aria-hidden="true"><img src="./assets/avatars/k-orange-perch-v1.png" alt=""></span>' : '';
     return '<section class="statcard" role="button" tabindex="0" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит"><i class="corner" aria-hidden="true"></i>' + perch + '<div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
       '<div class="sc-t"><b class="big">' + big + '</b>' + cap + '</div></section>' +
       '<div class="stiles">' + tile('kcal', 'flame', '<b class="num">' + fmtInt(k) + '</b>', 'ккал') +
