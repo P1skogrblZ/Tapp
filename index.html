@@ -1074,7 +1074,8 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .pet-perch img { position:relative; z-index:2; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
 .pet-perch[data-spirit="k-steel"] img, .pet-perch[data-spirit="q-steel"] img, .pet-perch[data-spirit="q-silver"] img { filter:grayscale(.92) saturate(.18) brightness(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
 .pet-perch[data-spirit="k-iron"] img { filter:grayscale(.7) saturate(.35) brightness(.98) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
-.pet-perch[data-spirit="k-crimson"] img, .pet-perch[data-spirit="q-crimson"] img, .pet-perch[data-spirit="q-blood"] img { filter:hue-rotate(340deg) saturate(1.18) brightness(.98) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
+.pet-perch[data-spirit="q-crimson"] img, .pet-perch[data-spirit="q-blood"] img { filter:hue-rotate(340deg) saturate(1.18) brightness(.98) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
+.pet-perch[data-spirit="k-crimson"] img { filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
 .pet-perch[data-spirit="k-ember"] img, .pet-perch[data-spirit="q-flame"] img { filter:hue-rotate(337deg) saturate(1.08) brightness(1.04) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
 @media (max-width:720px) { .pet-perch { left:calc(100% - 245px); } }
 .sc-t { position: relative; z-index: 1; max-width: 56%; display: block; }
@@ -5152,10 +5153,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var si = strengthPts(), s = state.sessions[ui.date], k = dayKcal(ui.date), pc = si ? Math.round(si.pct * 100) : null;
     var vol = s ? sessionVolume(s) : 0, dur = s && s.dur ? s.dur : 0;
     var spirit = state.pet.id;
+    var perchImage = spirit === 'k-crimson' ? 'k-crimson-perch-v1.png' : 'k-orange-perch-v1.png';
     var big = pc === null ? '—' : pctTxt(pc);
     var cap = si ? '<strong>расчётный максимум</strong><span>медиана по ' + si.have + ' упр.<br>за ' + si.days + ' ' + pl(si.days, 'день', 'дня', 'дней') + '</span>' : '<strong>Сила</strong><span>нужно 3 упражнения с 3+ занятиями за 30 дней (сейчас ' + strengthInfo().have + ')</span>';
     function tile(k, icon, val, lab) { return '<button class="stile" data-act="info" data-k="' + k + '" aria-expanded="' + (ui.info === k) + '" aria-label="' + lab + ': что это значит">' + ic(icon) + val + '<span>' + lab + '</span></button>'; }
-    var perch = petOn() ? '<span class="pet-perch" data-spirit="' + esc(spirit) + '" aria-hidden="true"><img src="./assets/avatars/k-orange-perch-v1.png" alt=""></span>' : '';
+    var perch = petOn() ? '<span class="pet-perch" data-spirit="' + esc(spirit) + '" aria-hidden="true"><img src="./assets/avatars/' + perchImage + '" alt=""></span>' : '';
     return '<section class="statcard" role="button" tabindex="0" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит"><i class="corner" aria-hidden="true"></i>' + perch + '<div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
       '<div class="sc-t"><b class="big">' + big + '</b>' + cap + '</div></section>' +
       '<div class="stiles">' + tile('kcal', 'flame', '<b class="num">' + fmtInt(k) + '</b>', 'ккал') +
