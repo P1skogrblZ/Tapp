@@ -1059,10 +1059,15 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .hero h2 { font: 700 30px/1.1 var(--text); letter-spacing: -.01em; }
 .hero p { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 16px; color: #babac0; }
 .hero p .ic { width: 22px; height: 22px; color: #FF6A1A; stroke-width: 2.2; }
+.pet-home-quote { display:block; width:calc(100% - 104px); max-width:290px; margin:7px 0 0; padding:7px 10px 8px; border:1px solid rgba(255,122,46,.28); border-radius:13px 13px 13px 4px; background:linear-gradient(135deg,rgba(255,122,46,.13),rgba(22,22,25,.92)); box-shadow:0 6px 16px rgba(0,0,0,.18); }
+.pet-home-quote > span { display:block; margin-bottom:3px; color:var(--red); font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.hero .pet-home-quote p { display:block; margin:0; color:var(--ink); font-size:13px; line-height:1.32; }
 .statcard { position: relative; display: block; min-height: 232px; padding: 24px 18px; overflow: visible; border-radius: 26px; background: linear-gradient(180deg, #171719, #0f0f11); border: 1px solid var(--stroke7); box-shadow: none; }
 .statcard .corner { position: absolute; right: 0; top: -24px; width: 52px; height: 24px; background: linear-gradient(135deg, #FF7A2E, #D8480A); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .sc-img { position: absolute; inset: 0; border-radius: inherit; clip-path: inset(-14px 0 0 0 round 0 0 26px 26px); }
 .sc-img img { position: absolute; right: -6px; bottom: 0; height: 112%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
+.pet-perch { position:absolute; z-index:3; top:-123px; right:8px; width:110px; height:120px; pointer-events:none; }
+.pet-perch img { display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
 .sc-t { position: relative; z-index: 1; max-width: 56%; display: block; }
 .sc-t .big { display: block; font: 700 46px/1 var(--text); letter-spacing: -.02em; }
 .sc-t strong { display: block; margin-top: 16px; font: 600 18px/1.25 var(--text); }
@@ -2431,7 +2436,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var n = setCount(s), title = recs ? 'Рекорды! Это было сильно' : n >= 12 ? 'Мощная тренировка!' : 'Тренировка завершена!';
     var o = document.getElementById('fin'); if (o) o.remove();
     o = document.createElement('div'); o.id = 'fin'; o.className = 'fin'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Итоги тренировки');
-    o.innerHTML = face(recs ? 'beast' : n >= 12 ? 'strong' : 'good') + '<h2>' + title + '</h2><p>' + fmtShort(ui.date) + '. ' + esc(finMotiv(st, recs, s)) + '</p>' +
+    o.innerHTML = face(recs ? 'beast' : n >= 12 ? 'strong' : 'good') + '<h2>' + title + '</h2><p>' + fmtShort(ui.date) + '. ' + esc(petVoiceText(finMotiv(st, recs, s))) + '</p>' +
       '<div class="st"><div class="hot"><b>+' + dayXP(ui.date) + '</b><span>XP</span></div><div><b>' + n + '</b><span>' + plural(n) + '</span></div><div><b>' + fmtK(sessionVolume(s)) + '</b><span>кг объём</span></div></div>' +
       '<div class="st"><div><b>' + st.n + '</b><span>серия</span></div><div><b>' + recs + '</b><span>рекордов</span></div><div><b>' + lv.l + '</b><span>уровень</span></div></div>' +
       '<div class="lvbox"><b>' + lv.rank + '<span>' + lv.into + ' / ' + lv.span + ' XP</span></b><div class="bar"><span style="width:' + lv.pct + '%"></span></div></div>' +
@@ -2985,7 +2990,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function progBadge(ex) {
     var p = exProgress(ex, ui.date);
     var mq = '';
-    if (p && p.lvl === 'beast') { var mk = 0; ex.sets.forEach(function (st) { if (!st.d) mk = Math.max(mk, st.kg); }); mq = '<span class="mvq">' + esc(motivPick('record', ex.name + ui.date, { exercise: ex.name, kg: fmtNum(mk) })) + '</span>'; }
+    if (p && p.lvl === 'beast') { var mk = 0; ex.sets.forEach(function (st) { if (!st.d) mk = Math.max(mk, st.kg); }); mq = '<span class="mvq">' + esc(petVoiceText(motivPick('record', ex.name + ui.date, { exercise: ex.name, kg: fmtNum(mk) }))) + '</span>'; }
     return p ? '<div class="prog prog-' + p.lvl + '">' + face(p.lvl) + '<div><b>' + p.title + '</b><span>' + p.sub + '</span>' + mq + '</div></div>' : '';
   }
 
@@ -3706,7 +3711,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function viewToday() {
     var s = cur(), exs = s ? s.exercises : [];
     var d = pd(ui.date), rest = dayType(ui.date) === 'rest', rest0 = rest;
-    var h = pendCard() + heroCard() + homeStats() + petCard() + progressCard() + '<div class="sect7"><h2>Тренировка</h2></div>' + dayStrip() + '<section class="card day">' +
+    var h = pendCard() + heroCard() + homeStats() + progressCard() + '<div class="sect7"><h2>Тренировка</h2></div>' + dayStrip() + '<section class="card day">' +
       weekStrip() + dayLine(s) + '<div class="links">' + typeLink() + (rest0 ? '' : '<button class="linkbtn" data-act="qago" data-v="ex">+ Добавить упражнение</button><button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
 
     h += undoBar() + cyCard() + progTodayCard() + progBanner(s);
@@ -4770,6 +4775,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     return t;
   }
   function motivStreakKey(n) { return n >= 30 ? 's30' : n >= 14 ? 's14' : n >= 7 ? 's7' : n >= 3 ? 's3' : ''; }
+  function petVoiceText(text) { return 'Боевой дух говорит: «' + String(text || '').replace(/<[^>]*>/g, '').trim() + '»'; }
   /* фраза для главной: берётся самое значимое событие дня, внутри дня вариант не меняется */
   function petSpeech(s, paused) {
     if (paused) return 'Я отдыхаю до ' + fmtDMY(state.pet.pause) + '. Не теряю здоровье во время паузы.';
@@ -5096,6 +5102,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   /* ----- Главная ----- */
   function heroCard() {
     var si = strengthPts(), up = si && si.pct > 0;
+    if (petOn()) {
+      var line = up ? 'Расчётная сила за месяц растёт ↗' : dayHint();
+      line = String(line).replace(/<[^>]*>/g, '').trim();
+      return '<section class="hero"><h2>Сегодня</h2><div class="pet-home-quote"><span>Боевой дух говорит</span><p>«' + esc(line) + '»</p></div></section>';
+    }
     return '<section class="hero"><h2>Сегодня</h2><p>' + (up ? 'Расчётная сила за месяц растёт' + ic('arrowup') : dayHint()) + '</p></section>';
   }
   function homeStats() {
@@ -5104,7 +5115,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var big = pc === null ? '—' : pctTxt(pc);
     var cap = si ? '<strong>расчётный максимум</strong><span>медиана по ' + si.have + ' упр.<br>за ' + si.days + ' ' + pl(si.days, 'день', 'дня', 'дней') + '</span>' : '<strong>Сила</strong><span>нужно 3 упражнения с 3+ занятиями за 30 дней (сейчас ' + strengthInfo().have + ')</span>';
     function tile(k, icon, val, lab) { return '<button class="stile" data-act="info" data-k="' + k + '" aria-expanded="' + (ui.info === k) + '" aria-label="' + lab + ': что это значит">' + ic(icon) + val + '<span>' + lab + '</span></button>'; }
-    return '<section class="statcard" role="button" tabindex="0" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит"><i class="corner" aria-hidden="true"></i><div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
+    var perch = petOn() ? '<span class="pet-perch" aria-hidden="true"><img src="./assets/avatars/k-orange-perch-v1.png" alt=""></span>' : '';
+    return '<section class="statcard" role="button" tabindex="0" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит"><i class="corner" aria-hidden="true"></i>' + perch + '<div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
       '<div class="sc-t"><b class="big">' + big + '</b>' + cap + '</div></section>' +
       '<div class="stiles">' + tile('kcal', 'flame', '<b class="num">' + fmtInt(k) + '</b>', 'ккал') +
       tile('time', 'timer', dur ? '<b class="num">' + hms(dur) + '</b>' : sessRun(s, ui.date) ? '<b class="num" data-live="' + s.t0 + '">' + hms((Date.now() - s.t0) / 60000) + '</b>' : '<b class="num">—</b>', 'тренировка') +
@@ -5200,7 +5212,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function armorLine(raw, days, pc, name) {
     var wk = raw / days * 7, lvl = wk >= 20 ? 'Броня тяжёлая' : wk >= 10 ? 'Броня крепкая' : wk >= 4 ? 'Броня лёгкая' : 'Броня тонкая';
     var tx = pc !== null && pc >= 5 && days >= 30 ? motivPick('grow', name + todayStr(), { muscle: name, pc: pc }) : wk >= 10 ? 'Кузнец доволен.' : 'Добавь подходов, и броня станет прочнее.';
-    return lvl + ' · ' + fmtNum(Math.round(wk * 10) / 10) + ' жёстких подх. в неделю. ' + tx;
+    return lvl + ' · ' + fmtNum(Math.round(wk * 10) / 10) + ' жёстких подх. в неделю. ' + petVoiceText(tx);
   }
   function viewMuscle() {
     var id = ui.mmSel;
