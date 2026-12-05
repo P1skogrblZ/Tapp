@@ -1059,9 +1059,12 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .hero h2 { font: 700 30px/1.1 var(--text); letter-spacing: -.01em; }
 .hero p { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 16px; color: #babac0; }
 .hero p .ic { width: 22px; height: 22px; color: #FF6A1A; stroke-width: 2.2; }
-.pet-home-quote { display:block; width:calc(100% - 150px); max-width:250px; margin:7px 0 0; padding:7px 58px 8px 10px; border:1px solid rgba(255,122,46,.28); border-radius:13px 13px 13px 4px; background:linear-gradient(135deg,rgba(255,122,46,.13),rgba(22,22,25,.92)); box-shadow:0 6px 16px rgba(0,0,0,.18); }
+.pet-home-quote { position:relative; z-index:1; display:block; width:calc(100% - 150px); max-width:250px; margin:7px 0 0; padding:7px 58px 8px 10px; border:1px solid rgba(255,122,46,.28); border-radius:13px 13px 13px 4px; background:linear-gradient(135deg,rgba(255,122,46,.13),rgba(22,22,25,.92)); box-shadow:0 6px 16px rgba(0,0,0,.18); }
+.pet-home-quote::before, .pet-home-quote::after { position:absolute; z-index:0; content:""; clip-path:polygon(0 0,100% 0,100% 100%); }
+.pet-home-quote::before { right:42px; bottom:-10px; width:18px; height:12px; background:rgba(255,122,46,.32); }
+.pet-home-quote::after { right:44px; bottom:-8px; width:14px; height:10px; background:#171719; }
 .pet-home-quote > span { display:block; margin-bottom:3px; color:var(--red); font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
-.hero .pet-home-quote p { display:block; margin:0; color:var(--ink); font-size:13px; line-height:1.32; }
+.hero .pet-home-quote p { position:relative; z-index:1; display:block; margin:0; color:var(--ink); font-size:13px; line-height:1.32; }
 .statcard { position: relative; display: block; min-height: 232px; padding: 24px 18px; overflow: visible; border-radius: 26px; background: linear-gradient(180deg, #171719, #0f0f11); border: 1px solid var(--stroke7); box-shadow: none; }
 .statcard .corner { position: absolute; right: 0; top: -24px; width: 52px; height: 24px; background: linear-gradient(135deg, #FF7A2E, #D8480A); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .sc-img { position: absolute; inset: 0; border-radius: inherit; clip-path: inset(-14px 0 0 0 round 0 0 26px 26px); }
@@ -2436,10 +2439,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     return '<section class="card duo" aria-label="Серия и уровень"><div class="streak' + (st.n ? '' : ' off') + '">' + ic('flame') + '<div>' + st.n + '<small>серия</small></div></div>' +
       '<div class="lv"><b>Ур. ' + lv.l + ' · ' + lv.rank + '<span>' + lv.into + ' / ' + lv.span + ' XP</span></b><div class="bar" role="img" aria-label="До следующего уровня ' + lv.pct + '%"><span style="width:' + lv.pct + '%"></span></div></div></section>';
   }
-  function finMotiv(st, recs, s) {
-    if (recs) { var bx = null, bk = 0; s.exercises.forEach(function (ex) { var p = exProgress(ex, ui.date); if (p && p.lvl === 'beast') { var k = 0; ex.sets.forEach(function (q) { if (!q.d) k = Math.max(k, q.kg); }); if (!bx || k > bk) { bx = ex.name; bk = k; } } }); if (bx) return motivPick('record', ui.date + 'fin', { exercise: bx, kg: fmtNum(bk) }); }
+  function finMotiv(st, recs, s, date) {
+    var d = date || ui.date;
+    if (recs) { var bx = null, bk = 0; s.exercises.forEach(function (ex) { var p = exProgress(ex, d); if (p && p.lvl === 'beast') { var k = 0; ex.sets.forEach(function (q) { if (!q.d) k = Math.max(k, q.kg); }); if (!bx || k > bk) { bx = ex.name; bk = k; } } }); if (bx) return motivPick('record', d + 'fin', { exercise: bx, kg: fmtNum(bk) }); }
     var sk = [3, 7, 14, 30].indexOf(st.n) >= 0 ? motivStreakKey(st.n) : '';
-    return motivPick(sk || 'done', ui.date + 'fin');
+    return motivPick(sk || 'done', d + 'fin');
   }
   function finishView() {
     if (screenWakeLock) { screenWakeLock.release().catch(function(){}); screenWakeLock = null; ui.wakeOn = false; }
@@ -5117,11 +5121,32 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
 
   /* ----- Главная ----- */
+  function petHomeLine() {
+    var today = todayStr(), yesterday = addDays(today, -1), pet = petState();
+    if (state.pet.pause && state.pet.pause >= today) return petSpeech(pet, true);
+    var s = state.sessions[today], count = setCount(s), streak = streakInfo();
+    if (count) {
+      var recs = 0;
+      s.exercises.forEach(function (ex) { var p = exProgress(ex, today); if (p && p.lvl === 'beast') recs++; });
+      if (recs) return finMotiv(streak, recs, s, today);
+      if (s.dur) return finMotiv(streak, 0, s, today);
+      if (pet.st === 'tired' || pet.st === 'hurt' || pet.st === 'dead') return petSpeech(pet);
+      return motivPick(pet.st || 'norm', today + state.pet.id);
+    }
+    var act = state.prog, at = act && progAt(act, today);
+    if (at && at.wi >= 0 && progDeload(act, at.p, at.w)) return motivPick('deload', today + state.pet.id);
+    var pg = proteinGoal();
+    if (pg > 0 && (state.cal[today] || []).length && dayProtein(today) >= pg) return motivPick('nutri', today + state.pet.id);
+    if (pg > 0 && (state.cal[yesterday] || []).length && dayProtein(yesterday) < pg * 0.7) return motivPick('lowp', today + state.pet.id);
+    if (dayType(today) !== 'train') return motivPick('rest', today + state.pet.id);
+    if (dayType(yesterday) === 'train' && !setCount(state.sessions[yesterday])) return motivPick('skip', today + state.pet.id);
+    if (pet.st === 'tired' || pet.st === 'hurt' || pet.st === 'dead') return petSpeech(pet);
+    return motivPick(pet.st || 'norm', today + state.pet.id);
+  }
   function heroCard() {
     var si = strengthPts(), up = si && si.pct > 0;
     if (petOn()) {
-      var line = up ? 'Расчётная сила за месяц растёт ↗' : dayHint();
-      line = String(line).replace(/<[^>]*>/g, '').trim();
+      var line = petHomeLine();
       return '<section class="hero"><h2>Сегодня</h2><div class="pet-home-quote"><span>Боевой дух говорит</span><p>«' + esc(line) + '»</p></div></section>';
     }
     return '<section class="hero"><h2>Сегодня</h2><p>' + (up ? 'Расчётная сила за месяц растёт' + ic('arrowup') : dayHint()) + '</p></section>';
