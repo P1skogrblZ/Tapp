@@ -5135,9 +5135,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     }
     var act = state.prog, at = act && progAt(act, today);
     if (at && at.wi >= 0 && progDeload(act, at.p, at.w)) return motivPick('deload', today + state.pet.id);
-    var pg = proteinGoal();
-    if (pg > 0 && (state.cal[today] || []).length && dayProtein(today) >= pg) return motivPick('nutri', today + state.pet.id);
-    if (pg > 0 && (state.cal[yesterday] || []).length && dayProtein(yesterday) < pg * 0.7) return motivPick('lowp', today + state.pet.id);
     if (dayType(today) !== 'train') return motivPick('rest', today + state.pet.id);
     if (dayType(yesterday) === 'train' && !setCount(state.sessions[yesterday])) return motivPick('skip', today + state.pet.id);
     if (pet.st === 'tired' || pet.st === 'hurt' || pet.st === 'dead') return petSpeech(pet);
