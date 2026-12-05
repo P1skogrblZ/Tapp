@@ -3763,7 +3763,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function viewToday() {
     var s = cur(), exs = s ? s.exercises : [];
     var d = pd(ui.date), rest = dayType(ui.date) === 'rest', rest0 = rest;
-    var h = pendCard() + '<div class="sect7"><h2>Тренировка</h2></div>' + dayStrip() + '<section class="card day">' +
+    var h = pendCard() + heroCard() + homeStats() + progressCard() + '<div class="sect7"><h2>Тренировка</h2></div>' + dayStrip() + '<section class="card day">' +
       weekStrip() + dayLine(s) + (rest ? '' : '<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>') + '<div class="links">' + typeLink() + (rest0 ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
 
     if (!rest && ui.exercisePanel) h += addCard();
@@ -3786,7 +3786,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (!rest) h += progFold(exs);
     if (s && (s.rpe || s.dur)) h += '<p class="fnote">' + [s.rpe ? 'Оценка тренировки: ' + s.rpe + '/10' : '', s.dur ? 'Длительность: ' + s.dur + ' мин' : '', s.note ? esc(s.note) : ''].filter(Boolean).join(' · ') + '</p>';
     if (setCount(s) > 0) h += '<button class="pri wide" data-act="finish">' + ic('trophy') + 'Завершить тренировку</button>';
-    return h + fold('todaySummary', false, 'bars', 'Сводка дня', dayKcal(ui.date) ? fmtInt(dayKcal(ui.date)) + ' ккал' : '', heroCard() + homeStats() + progressCard());
+    return h;
   }
 
   function volSection() {
@@ -5408,7 +5408,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       row('plan', 'calendar', 'Расписание недели', '') + '</section>' +
       '<div class="sect7"><h2>Данные</h2></div><section class="card menu">' + row('foods', 'basket', 'База продуктов', '') +
       row('data', 'download', 'Резервная копия', lb ? 'копия ' + fmtShort(lb) : 'копий нет') + '</section>' +
-      '<div class="sect7"><h2>Приложение</h2></div><section class="card menu">' + row('settings', 'gear', 'Настройки', '') + row('support', 'chat', 'Поддержка', '') + '</section><p class="fnote" style="text-align:center;margin:14px 0 4px">Дневник тренировок · версия 7.3.2</p>';
+      '<div class="sect7"><h2>Приложение</h2></div><section class="card menu">' + row('settings', 'gear', 'Настройки', '') + row('support', 'chat', 'Поддержка', '') + '</section><p class="fnote" style="text-align:center;margin:14px 0 4px">Дневник тренировок · версия 7.3.3</p>';
   }
   function goalsPage() {
     var lv = lvInfo(totalXP()), st = streakInfo(), aw = allStats(), earned = AWARDS.filter(function (w) { return w.v(aw) >= w.g; }).length, done = 0;
