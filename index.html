@@ -1502,7 +1502,7 @@ button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow
 /* иконки из листа и боевой дух-тамагочи */
 .icn { display: inline-block; object-fit: contain; flex: none; }
 .ic.hic { width: 1.1em; height: 1.1em; margin-right: .4em; vertical-align: -.2em; stroke-width: 2; }
-.ic.mac { width: 1em; height: 1em; margin-right: .1em; vertical-align: -.15em; stroke-width: 2.2; }
+.ic.mac-icon { display: inline-block; width: 1em; height: 1em; margin-right: .1em; vertical-align: -.15em; stroke-width: 2.2; }
 .top .ht .ic.hic { width: 1em; height: 1em; }
 .aw .ic.hic { width: 22px; height: 22px; margin: 0; color: var(--red-hi); }
 .aw.lock .ic.hic { color: var(--muted); }
@@ -1519,6 +1519,9 @@ button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow
 .mvq2 { margin: 6px 0 2px; font-size: 13px; color: var(--muted); }
 .pethead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .pethead h2 { margin: 0; font-size: 18px; }
+.pet-head-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+.pet-settings-shortcut { width: 38px; height: 38px; min-height: 38px; padding: 0; border-radius: 12px; background: var(--raise); border-color: var(--line); color: var(--ink); }
+.pet-settings-shortcut .ic { width: 18px; height: 18px; color: var(--red-hi); }
 .petlv { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
 .petlv.ok { color: #6FCF6F; } .petlv.tired { color: #F2B134; } .petlv.hurt, .petlv.dead { color: #E5483B; }
 .petbody { display: flex; gap: 14px; align-items: center; }
@@ -1758,7 +1761,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 </defs>
   <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2M12 3.5v2"/></symbol>
   <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-9 9 9 9 0 0 1-9-9zM9 8.5c0-1.4 1-1.4 1-3M14 8.5c0-1.4 1-1.4 1-3"/></symbol>
-  <symbol id="i-steak" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/></symbol>
+  <symbol id="i-steak" viewBox="0 0 24 24"><path d="M4.7 8.1c1.8-3 5.5-5 9.2-5 3.7 0 6.4 2.1 6.4 5.3 0 2.8-1.3 6-4.1 8.6-2.7 2.6-6.3 4.1-9.1 2.8-2.7-1.3-3.5-4.2-2.2-6.7.8-1.6.1-3.2-.2-5z"/><path d="M9 8.3c1.6-1.1 4.2-1.7 5.7-.6 1.7 1.2 1.1 3.9-.8 5.5-1.6 1.4-4.1 2.1-5.4 1-1.2-.9-.6-2.3.2-3.4.6-.8.4-1.8.3-2.5z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7c2.7 4 6.5 7.4 6.5 11.6a6.5 6.5 0 1 1-13 0C5.5 10.1 9.3 6.7 12 2.7z"/><path d="M9 15.2c.4 1.4 1.4 2.2 2.8 2.4"/></symbol>
   <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3C8.5 3 5.5 8.5 5.5 13a6.5 6.5 0 0 0 13 0C18.5 8.5 15.5 3 12 3z"/></symbol>
   <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 8.5c-3-2-7 0-7 5 0 4 3 8 5 8 1 0 1-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-5-4-7-7-5zM12 8.5c0-2 1-3.5 3-4.5"/></symbol>
   <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8h8M8 12.5h.01M12 12.5h.01M16 12.5h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01"/></symbol>
@@ -2696,6 +2700,72 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     'soleus':'calves','adductors':'adductors','abductors':'glutes','hip_flexors':'abs_low'
   };
   function catClean(v) { return String(v || '').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim().replace(/\s+/g,' '); }
+  var EX_NAME_RU = {
+    '3 4 sit up': 'Подъём туловища на три четверти', '45 side bend': 'Наклон в сторону на 45°', 'air bike': 'Велотренажёр (эйрбайк)',
+    'all fours squad stretch': 'Растяжка квадрицепса на четвереньках', 'alternate heel touchers': 'Попеременные касания пяток',
+    'alternate lateral pulldown': 'Поочерёдная тяга верхнего блока', 'ankle circles': 'Круги стопой', 'archer pull up': 'Подтягивания лучника',
+    'archer push up': 'Отжимания лучника', 'arms overhead full sit up male': 'Подъём туловища с руками над головой',
+    'assisted chest dip kneeling': 'Отжимания на брусьях с поддержкой', 'assisted hanging knee raise': 'Подъём коленей в висе с поддержкой',
+    'jumping jack': 'Прыжки «джампинг-джек»', 'mountain climber': 'Упражнение «скалолаз»', 'russian twist': 'Русские скручивания'
+  };
+  function localizedExerciseName(name, rec) {
+    var raw = String(name || '').trim().replace(/\s+/g, ' ');
+    if (!raw || /[а-яё]/i.test(raw)) return raw;
+    var key = raw.toLowerCase().replace(/[°º]/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+    if (EX_NAME_RU[key]) return EX_NAME_RU[key];
+    var base = '', rules = [
+      [/\bair bike\b/, 'Велотренажёр (эйрбайк)'], [/\b(face pull)\b/, 'Тяга к лицу'], [/\b(upright row)\b/, 'Тяга к подбородку'],
+      [/\b(romanian deadlift|stiff leg(?:ged)? deadlift|straight leg deadlift)\b/, 'Румынская тяга'], [/\b(deadlift|rack pull)\b/, 'Становая тяга'],
+      [/\b(leg press)\b/, 'Жим ногами'], [/\b(leg extension)\b/, 'Разгибание ног'], [/\b(leg curl|hamstring curl)\b/, 'Сгибание ног'],
+      [/\b(calf raise|calf raises)\b/, 'Подъём на носки'], [/\b(hip thrust|glute bridge|glute bridges)\b/, 'Ягодичный мост'],
+      [/\b(back extension|hyperextension)\b/, 'Гиперэкстензия'], [/\b(lateral raise|side raise)\b/, 'Подъём рук в стороны'],
+      [/\b(front raise)\b/, 'Подъём рук перед собой'], [/\b(rear delt fly|reverse fly|rear raise)\b/, 'Разведение рук на заднюю дельту'],
+      [/\b(pulldown|pull down)\b/, 'Тяга верхнего блока'], [/\b(pull up|pull-up|pullup|chin up|chin-up|chinup)\b/, 'Подтягивания'],
+      [/\b(push up|push-up|pushup)\b/, 'Отжимания'], [/\b(dip|dips)\b/, 'Отжимания на брусьях'],
+      [/\b(bench press)\b/, 'Жим лёжа'], [/\b(incline)\b.*\b(press|fly)\b/, 'Жим на наклонной скамье'],
+      [/\b(decline)\b.*\b(press|fly)\b/, 'Жим на скамье с наклоном вниз'], [/\b(shoulder press|overhead press|military press|arnold press)\b/, 'Жим над головой'],
+      [/\b(press)\b/, 'Жим'], [/\b(row|rowing)\b/, 'Тяга'], [/\b(squat|squats)\b/, 'Приседания'], [/\b(lunge|lunges)\b/, 'Выпады'],
+      [/\b(step up|step-up)\b/, 'Зашагивания на платформу'], [/\b(curl|curls)\b/, 'Сгибание рук'],
+      [/\b(kickback)\b/, 'Разгибание руки назад'], [/\b(triceps extension|tricep extension|pushdown)\b/, 'Разгибание рук на трицепс'],
+      [/\b(shrug|shrugs)\b/, 'Шраги'], [/\b(fly|flies|flye|crossover|cross over)\b/, 'Разведение рук'],
+      [/\b(crunch|crunches)\b/, 'Скручивания'], [/\b(sit up|sit-up|situp)\b/, 'Подъём туловища'], [/\b(leg raise|knee raise)\b/, 'Подъём ног'],
+      [/\b(plank)\b/, 'Планка'], [/\b(stretch|stretching)\b/, 'Растяжка'], [/\b(swing)\b/, 'Махи'],
+      [/\b(carry|walk)\b/, 'Переноска'], [/\b(jump|jumping)\b/, 'Прыжки'], [/\b(run|running|jog)\b/, 'Бег'],
+      [/\b(bicycle|cycling|bike)\b/, 'Велотренажёр'], [/\b(twist)\b/, 'Повороты корпуса'], [/\b(bridge)\b/, 'Ягодичный мост']
+    ];
+    for (var i = 0; i < rules.length; i++) if (rules[i][0].test(key)) { base = rules[i][1]; break; }
+    if (!base) {
+      var category = String(rec && rec.category || '').toLowerCase(), muscles = rec && rec.muscles && rec.muscles.p || [];
+      var group = muscles.length ? mmText({p: muscles.slice(0, 1), s: []}) : '';
+      return category.indexOf('stretch') >= 0 ? ('Растяжка' + (group ? ' для ' + group.toLowerCase() : '')) : category.indexOf('cardio') >= 0 ? ('Кардио' + (group ? ' для ' + group.toLowerCase() : '')) : ('Упражнение' + (group ? ' для ' + group.toLowerCase() : ''));
+    }
+    var parts = [];
+    if (/\b(barbell)\b/.test(key)) parts.push('со штангой');
+    else if (/\b(dumbbell|dumbbells)\b/.test(key)) parts.push('с гантелями');
+    else if (/\b(kettlebell|kettlebells)\b/.test(key)) parts.push('с гирей');
+    else if (/\b(cable)\b/.test(key)) parts.push('на блоке');
+    else if (/\b(machine|lever)\b/.test(key)) parts.push('в тренажёре');
+    else if (/\b(resistance band|band)\b/.test(key)) parts.push('с резиновой лентой');
+    if (/\b(seated|sitting)\b/.test(key)) parts.push('сидя');
+    else if (/\b(standing|stand)\b/.test(key)) parts.push('стоя');
+    else if (/\b(lying|prone|supine)\b/.test(key)) parts.push('лёжа');
+    if (/\b(close grip|narrow grip)\b/.test(key)) parts.push('узким хватом');
+    else if (/\b(wide grip)\b/.test(key)) parts.push('широким хватом');
+    else if (/\b(reverse grip)\b/.test(key)) parts.push('обратным хватом');
+    if (/\b(alternating|alternate)\b/.test(key)) parts.push('поочерёдно');
+    if (/\b(assisted)\b/.test(key)) parts.push('с поддержкой');
+    if (/\b(weighted)\b/.test(key)) parts.push('с отягощением');
+    if (/\b(one arm|single arm)\b/.test(key)) parts.push('одной рукой');
+    if (/\b(single leg)\b/.test(key)) parts.push('на одной ноге');
+    return base + (parts.length ? ' ' + parts.join(', ') : '');
+  }
+  function exerciseMetaText(rec) {
+    if (!rec) return '';
+    var cat = String(rec.category || '').toLowerCase(), diff = String(rec.difficulty || '').toLowerCase();
+    var cats = {strength:'силовое', cardio:'кардио', stretch:'растяжка', mobility:'мобильность', plyometrics:'плиометрика', weightlifting:'тяжёлая атлетика'};
+    var diffs = {beginner:'начальный уровень', novice:'начальный уровень', intermediate:'средний уровень', advanced:'продвинутый уровень', expert:'высокий уровень'};
+    return [cats[cat] || '', diffs[diff] || '', rec.met ? 'МЕТ ' + rec.met : ''].filter(Boolean).join(' · ');
+  }
   function catList(v) { return Array.isArray(v) ? v : (v ? [v] : []); }
   function catMuscles(rec, repdb) {
     var primary = [], secondary = [], volume = rec.volume || {};
@@ -2807,10 +2877,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       EX_CATALOG = Object.keys(by).map(function(k){return by[k];});
       EX_CATALOG_BY_NAME = {};
       EX_CATALOG.forEach(function(ex){
-        [ex.name].concat(ex.aliases).forEach(function(n){ if(n) EX_CATALOG_BY_NAME[catClean(n)] = ex; });
+        [ex.name, localizedExerciseName(ex.name, ex)].concat(ex.aliases).forEach(function(n){ if(n) EX_CATALOG_BY_NAME[catClean(n)] = ex; });
       });
       var sourceText = EX_CATALOG_SOURCES.map(function(src, i){
-        var label = i === 0 ? 'Exercises Dataset' : 'RepDB';
+        var label = i === 0 ? 'База упражнений' : 'RepDB';
         return label + ': ' + (src && src.count ? src.count + (src.cached ? ' (офлайн-кэш)' : '') : 'ошибка загрузки' + (src && src.error ? ' (' + src.error + ')' : ''));
       }).join(' · ');
       EX_CATALOG_STATUS = EX_CATALOG.length ? ('Загружено ' + EX_CATALOG.length + ' уникальных упражнений. ' + sourceText) : ('Каталог не загрузился. ' + sourceText);
@@ -2822,13 +2892,13 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function catalogExercise(name) { return EX_CATALOG_BY_NAME[catClean(name)] || null; }
   function addPool() {
     var popular = popularNames(), seen = {}, out = [];
-    popular.concat(usedNames(), PRESETS, EX_CATALOG.map(function(x){return x.name;})).forEach(function (n) { var k = n.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(n); } });
+    popular.concat(usedNames(), PRESETS, EX_CATALOG.map(function(x){return localizedExerciseName(x.name, x);})).forEach(function (n) { var k = n.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(n); } });
     return out;
   }
   function addMatches() {
     var have = (cur() ? cur().exercises : []).map(function (e) { return e.name.toLowerCase(); });
-    var q = nrm(ui.newEx || ''), pool = addPool().filter(function (n) { return have.indexOf(n.toLowerCase()) < 0; });
-    if (q) return pool.filter(function (n) { var c = catalogExercise(n); return nrm(n).indexOf(q) >= 0 || (c && c.aliases.some(function(a){return catClean(a).indexOf(catClean(q)) >= 0;})); });
+    var q = nrm(ui.newEx || ''), pool = addPool().filter(function (n) { var c = catalogExercise(n); return have.indexOf(n.toLowerCase()) < 0 && !(c && have.indexOf(String(c.name).toLowerCase()) >= 0); });
+    if (q) return pool.filter(function (n) { var c = catalogExercise(n); return nrm(n).indexOf(q) >= 0 || (c && (nrm(c.name).indexOf(q) >= 0 || c.aliases.some(function(a){return catClean(a).indexOf(catClean(q)) >= 0;}))); });
     if (ui.addG) return pool.filter(function (n) { var pr = musclesFor(n).p[0]; return pr && mmGroupOf(pr) === ui.addG; });
     var pop = popularNames().filter(function (n) { return have.indexOf(n.toLowerCase()) < 0; });
     return pop.concat(pool.filter(function (n) { return pop.indexOf(n) < 0; }));
@@ -2836,11 +2906,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function addRows() {
     var ms = addMatches(), q = (ui.newEx || '').trim(), lim = Math.max(40, ui.addLimit || 40), h = '';
     ms.slice(0, lim).forEach(function (n) {
-      var ce = catalogExercise(n), extra = ce ? (ce.category + (ce.difficulty ? ' · ' + ce.difficulty : '') + (ce.met ? ' · MET ' + ce.met : '')) : '';
-      h += '<button class="arow" data-act="addquick" data-n="' + esc(n) + '">' + exIconMarkup(n, 'ex-thumb') + '<span class="an">' + esc(n) + '<small>' + mmText(musclesFor(n)) + (extra ? ' · ' + esc(extra) : '') + '</small></span>' + ic('plus') + '</button>';
+      var ce = catalogExercise(n), label = localizedExerciseName(n, ce), extra = exerciseMetaText(ce);
+      h += '<button class="arow" data-act="addquick" data-n="' + esc(label) + '">' + exIconMarkup(n, 'ex-thumb') + '<span class="an">' + esc(label) + '<small>' + mmText(musclesFor(n)) + (extra ? ' · ' + esc(extra) : '') + '</small></span>' + ic('plus') + '</button>';
     });
     if (ms.length > lim) h += '<button class="linkbtn" data-act="addmore">Показать ещё ' + Math.min(40, ms.length - lim) + ' из ' + (ms.length - lim) + '</button>';
-    var exact = ms.some(function (n) { return n.toLowerCase() === q.toLowerCase(); });
+    var exact = ms.some(function (n) { var ce = catalogExercise(n); return n.toLowerCase() === q.toLowerCase() || (ce && catClean(ce.name) === catClean(q)); });
     if (q && !exact) h += '<button class="arow new" data-act="addex">' + '<span class="an">Создать «' + esc(q) + '»<small>Потом выберешь, какие мышцы он качает</small></span>' + ic('plus') + '</button>';
     if (!h) h = '<p class="fnote">В этой группе пока ничего нет. Впиши название сверху, и оно появится в списке.</p>';
     return h;
@@ -2850,7 +2920,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       return '<button class="chip' + ((ui.addG || '') === g[0] && !ui.newEx ? ' on' : '') + '" data-act="addg" data-g="' + g[0] + '">' + g[1] + '</button>';
     }).join('') + '</div>';
     var body = '<div class="asearch">' + ic('scan') + '<input id="new-ex" autocomplete="off" aria-label="Найти или создать упражнение" placeholder="Найти или создать упражнение" value="' + esc(ui.newEx) + '"></div>' + chips +
-      '<p class="fnote" style="margin:6px 0" id="ex-catalog-status">' + esc(EX_CATALOG_STATUS) + '</p><button class="linkbtn" data-act="catalogretry" style="margin:0 0 8px">Обновить каталог</button><p class="fnote" style="margin:0 0 8px"><a href="https://github.com/smyrdev/exercises-dataset" target="_blank" rel="noopener">Exercises Dataset (MIT)</a> · <a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p><div class="alist" id="add-list">' + addRows() + '</div>';
+      '<p class="fnote" style="margin:6px 0" id="ex-catalog-status">' + esc(EX_CATALOG_STATUS) + '</p><button class="linkbtn" data-act="catalogretry" style="margin:0 0 8px">Обновить каталог</button><p class="fnote" style="margin:0 0 8px"><a href="https://github.com/smyrdev/exercises-dataset" target="_blank" rel="noopener">База упражнений (лицензия MIT)</a> · <a href="https://repdb.co" target="_blank" rel="noopener">Данные упражнений: RepDB</a></p><div class="alist" id="add-list">' + addRows() + '</div>';
     return fold('add', !exs.length, 'plus', 'Добавить упражнение', '', body);
   }
   function bestOf(sets) { var b = 0; sets.forEach(function (st) { b = Math.max(b, e1rm(st.kg, st.reps)); }); return b; }
@@ -4585,7 +4655,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     ['История', 'doc'], ['Награды', 'trophy'], ['Расписание', 'calendar'], ['Циклы', 'repeat'], ['Настройки', 'settings'], ['О приложении', 'info'], ['База продуктов', 'barcode'], ['Поддержка', 'help'],
     ['Динамика', 'stats'], ['Мышцы', 'arm'], ['Прогресс', 'stats'], ['Личные рекорды', 'trophy'], ['Упражнения', 'dumbbell'], ['Тренировка', 'dumbbell'], ['Сегодня', 'calendar'], ['План и факт', 'calendar'], ['Профиль TrainLog', 'knight']];
   var CHIP_ICON = [['Рабочий', 'dumbbell'], ['Разминка', 'flame'], ['Дроп', 'bolt'], ['Накопление', 'pyramid'], ['Интенсификация', 'bolt'], ['Разгрузка', 'moon'], ['Тест', 'stopwatch']];
-  var MAC_ICON = { 'Б': ['steak', 'белки'], 'Ж': ['egg', 'жиры'], 'У': ['wheat', 'углеводы'] };
+  var MAC_ICON = { 'Б': ['steak', 'белки'], 'Ж': ['drop', 'жиры'], 'У': ['wheat', 'углеводы'] };
   function iconFor(list, txt) { for (var i = 0; i < list.length; i++) if (txt.indexOf(list[i][0]) === 0) return list[i][1]; return ''; }
   function decorate(root) {
     if (!root || !root.querySelectorAll) return;
@@ -4604,9 +4674,9 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       var re = /(^|[\s·(])([БЖУ]) (?=\d)/g, v = tn.nodeValue, last = 0, m, fr = document.createDocumentFragment();
       while ((m = re.exec(v))) {
         fr.appendChild(document.createTextNode(v.slice(last, m.index) + m[1]));
-        var im = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); im.setAttribute('class', 'ic mac'); im.setAttribute('aria-label', MAC_ICON[m[2]][1]); im.setAttribute('role', 'img');
+        var im = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); im.setAttribute('class', 'ic mac-icon'); im.setAttribute('aria-label', MAC_ICON[m[2]][1]); im.setAttribute('role', 'img');
         var us = document.createElementNS('http://www.w3.org/2000/svg', 'use'); us.setAttribute('href', '#i-' + MAC_ICON[m[2]][0]); im.appendChild(us);
-        fr.appendChild(im); last = m.index + m[0].length;
+        fr.appendChild(im); fr.appendChild(document.createTextNode(m[2] + ' ')); last = m.index + m[0].length;
       }
       fr.appendChild(document.createTextNode(v.slice(last))); tn.parentNode.replaceChild(fr, tn);
     });
@@ -4721,12 +4791,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (!petOn()) return '';
     var s = petState(), paused = state.pet.pause && state.pet.pause >= todayStr(), cur = AVATARS.filter(function (x) { return x.id === state.pet.id; })[0];
     var name = cur ? cur.name : 'Стальной', material = cur ? cur.material : 'Сталь', hintOpen = !!ui.petHint;
-    return '<section class="card petcard" aria-label="Боевой дух"><div class="pethead"><div><h2>Боевой дух</h2><p class="pet-kicker">Твой спутник тренировок</p></div><span class="petlv ' + s.st + '">' + s.label + '</span></div>' +
+    return '<section class="card petcard" aria-label="Боевой дух"><div class="pethead"><div><h2>Боевой дух</h2><p class="pet-kicker">Твой спутник тренировок</p></div><div class="pet-head-tools"><span class="petlv ' + s.st + '">' + s.label + '</span><button type="button" class="pet-settings-shortcut sec" data-act="sub" data-t="profile" data-s="settings" aria-label="Настроить боевой дух" title="Настроить боевой дух">' + ic('gear') + '</button></div></div>' +
       '<div class="pet-scene"><div class="pet-figure"><div class="pet-health"><div class="pet-healthline"><span>Здоровье</span><b>' + s.hp + ' / 100</b></div><div class="hpbar ' + s.st + '" role="img" aria-label="Здоровье ' + s.hp + ' из 100"><i style="width:' + s.hp + '%"></i></div></div>' +
       '<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="' + hintOpen + '" aria-label="Нажми на образ ' + esc(name) + ', чтобы узнать, как поддержать бодрость"><span class="pet-avatar-frame"><img src="' + s.file + '" alt="' + esc(name) + ', ' + esc(s.label) + '"></span><span class="pet-tap-label">Нажми на меня</span></button>' +
       '<small class="pet-material">Доспех: ' + esc(material) + '</small></div><div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(petSpeech(s, paused)) + '»</p></div></div>' +
-      (hintOpen ? '<div class="pet-hint" role="status"><b>Как поддержать бодрость</b><span>' + esc(petSupportHint(s, paused)) + '</span></div>' : '') +
-      '<div class="acts"><button class="sec" data-act="sub" data-t="profile" data-s="settings">' + ic('gear') + 'Настроить боевой дух</button></div></section>';
+      (hintOpen ? '<div class="pet-hint" role="status"><b>Как поддержать бодрость</b><span>' + esc(petSupportHint(s, paused)) + '</span></div>' : '') + '</section>';
   }
   function petSettings() {
     var p = state.pet, paused = p.pause && p.pause >= todayStr();
@@ -4786,6 +4855,17 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   ];
   function selectedAvatar() { var id = state.prof && state.prof.avatar; return AVATARS.find(function (x) { return x.id === id; }) || AVATARS.find(function (x) { return x.id === 'k-steel'; }); }
   var IMG = { hero: './assets/hero-home.jpg', av: './assets/avatar.png' };
+  var EX_KNIGHT_INDEX = {
+    bench_press: 0, incline_press: 0, db_press: 0, chest_fly: 0, pushup: 0, pullover: 0,
+    squat: 1, deadlift: 2, rdl: 2, hip_thrust: 2, back_extension: 2, kettlebell_swing: 2, olympic_lift: 2,
+    row_bar: 3, chest_supported_row: 3, landmine_press: 3, face_pull: 3, upright_row: 3, shrug: 3,
+    overhead_press: 4, front_raise: 4, lateral_raise: 16, rear_raise: 3,
+    pullup: 5, dead_hang: 5, pulldown: 6, row_cable: 7,
+    biceps_curl: 8, hammer_curl: 8, triceps_pushdown: 9, triceps_extension: 9,
+    lunge: 10, leg_press: 11, dip: 12, crunch: 13, plank: 13, leg_raise: 14,
+    stepup: 15, cardio: 15, stretch: 15, carry: 15, calf_raise: 17,
+    leg_extension: 17, leg_curl: 17, generic: 4
+  };
   function exerciseIconKey(name) {
     var n = String(name || '').toLowerCase().replace(/ё/g, 'е');
     if (/лэндмайн|ландмайн|landmine/.test(n)) return 'landmine_press';
@@ -4874,7 +4954,9 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         else if (/calves/.test(muscleText)) key = 'calf_raise';
       }
     }
-    return '<span class="' + cls + '" role="img" aria-label="Упражнение: ' + esc(name) + '"><svg class="ex-vicon" viewBox="0 0 64 64" aria-hidden="true"><use href="#' + key + '"></use></svg></span>';
+    var pose = EX_KNIGHT_INDEX[key]; if (typeof pose !== 'number') pose = EX_KNIGHT_INDEX.generic;
+    var col = pose % 6, row = Math.floor(pose / 6), x = Math.round(411 + col * 183), y = [56, 211, 371][row], w = 178, h = [145, 155, 133][row];
+    return '<span class="' + cls + '" role="img" aria-label="Упражнение: ' + esc(name) + '"><svg class="ex-vicon" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="./assets/trainlog-icon-sheet.webp" x="-' + x + '" y="-' + y + '" width="1536" height="1024" preserveAspectRatio="none"/></svg></span>';
   }
   var EX_IMG = [
     [/на наклонн|наклонн[а-я]* скамь|incline/, 'incline_db'], [/жим[а-я ]*гантел[а-я]* сидя|жим[а-я ]*гантел[а-я]* стоя|арнольд|dumbbell shoulder/, 'sh_db'], [/жим[а-я ]*гантел|dumbbell (bench )?press/, 'db_press'],
