@@ -1059,15 +1059,16 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .hero h2 { font: 700 30px/1.1 var(--text); letter-spacing: -.01em; }
 .hero p { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 16px; color: #babac0; }
 .hero p .ic { width: 22px; height: 22px; color: #FF6A1A; stroke-width: 2.2; }
-.pet-home-quote { display:block; width:calc(100% - 104px); max-width:290px; margin:7px 0 0; padding:7px 10px 8px; border:1px solid rgba(255,122,46,.28); border-radius:13px 13px 13px 4px; background:linear-gradient(135deg,rgba(255,122,46,.13),rgba(22,22,25,.92)); box-shadow:0 6px 16px rgba(0,0,0,.18); }
+.pet-home-quote { display:block; width:calc(100% - 150px); max-width:250px; margin:7px 0 0; padding:7px 58px 8px 10px; border:1px solid rgba(255,122,46,.28); border-radius:13px 13px 13px 4px; background:linear-gradient(135deg,rgba(255,122,46,.13),rgba(22,22,25,.92)); box-shadow:0 6px 16px rgba(0,0,0,.18); }
 .pet-home-quote > span { display:block; margin-bottom:3px; color:var(--red); font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
 .hero .pet-home-quote p { display:block; margin:0; color:var(--ink); font-size:13px; line-height:1.32; }
 .statcard { position: relative; display: block; min-height: 232px; padding: 24px 18px; overflow: visible; border-radius: 26px; background: linear-gradient(180deg, #171719, #0f0f11); border: 1px solid var(--stroke7); box-shadow: none; }
 .statcard .corner { position: absolute; right: 0; top: -24px; width: 52px; height: 24px; background: linear-gradient(135deg, #FF7A2E, #D8480A); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .sc-img { position: absolute; inset: 0; border-radius: inherit; clip-path: inset(-14px 0 0 0 round 0 0 26px 26px); }
 .sc-img img { position: absolute; right: -6px; bottom: 0; height: 112%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
-.pet-perch { position:absolute; z-index:3; top:-123px; right:8px; width:110px; height:120px; pointer-events:none; }
+.pet-perch { position:absolute; z-index:3; top:-69px; left:206px; width:100px; height:116px; pointer-events:none; }
 .pet-perch img { display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
+@media (max-width:720px) { .pet-perch { left:calc(100% - 194px); } }
 .sc-t { position: relative; z-index: 1; max-width: 56%; display: block; }
 .sc-t .big { display: block; font: 700 46px/1 var(--text); letter-spacing: -.02em; }
 .sc-t strong { display: block; margin-top: 16px; font: 600 18px/1.25 var(--text); }
@@ -2859,6 +2860,24 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       });
     });
   }
+  function catalogDisplayNames(list) {
+    var counts = {}, used = {};
+    list.forEach(function(ex) {
+      ex.localizedName = localizedExerciseName(ex.name, ex);
+      var key = catClean(ex.localizedName);
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    list.forEach(function(ex, i) {
+      var base = ex.localizedName, label = base, key = catClean(base);
+      if (counts[key] > 1) label = base + ' — ' + ex.name;
+      key = catClean(label);
+      if (used[key]) label = base + ' — ' + ex.equipment + ' · ' + ex.name;
+      key = catClean(label);
+      if (used[key]) label += ' · ' + (i + 1);
+      ex.displayName = label;
+      used[catClean(label)] = 1;
+    });
+  }
   function catLoad(forceRefresh) {
     if (window.__trainlogCatalogLoading) return window.__trainlogCatalogLoading;
     EX_CATALOG_STATUS = forceRefresh ? 'Обновляем базы упражнений…' : 'Загружаем базы упражнений…';
@@ -2880,9 +2899,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         if (by[key]) by[key] = catMerge(by[key], ex); else by[key] = ex;
       }); });
       EX_CATALOG = Object.keys(by).map(function(k){return by[k];});
+      catalogDisplayNames(EX_CATALOG);
       EX_CATALOG_BY_NAME = {};
       EX_CATALOG.forEach(function(ex){
-        [ex.name, localizedExerciseName(ex.name, ex)].concat(ex.aliases).forEach(function(n){ if(n) EX_CATALOG_BY_NAME[catClean(n)] = ex; });
+        [ex.name, ex.displayName, ex.localizedName].concat(ex.aliases).forEach(function(n){ if(n) EX_CATALOG_BY_NAME[catClean(n)] = ex; });
       });
       var sourceText = EX_CATALOG_SOURCES.map(function(src, i){
         var label = i === 0 ? 'База упражнений' : 'RepDB';
@@ -2897,7 +2917,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function catalogExercise(name) { return EX_CATALOG_BY_NAME[catClean(name)] || null; }
   function addPool() {
     var popular = popularNames(), seen = {}, out = [];
-    popular.concat(usedNames(), PRESETS, EX_CATALOG.map(function(x){return localizedExerciseName(x.name, x);})).forEach(function (n) { var k = n.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(n); } });
+    popular.concat(usedNames(), PRESETS, EX_CATALOG.map(function(x){return x.displayName || localizedExerciseName(x.name, x);})).forEach(function (n) { var k = n.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(n); } });
     return out;
   }
   function addMatches() {
@@ -2911,7 +2931,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function addRows() {
     var ms = addMatches(), q = (ui.newEx || '').trim(), lim = Math.max(40, ui.addLimit || 40), h = '';
     ms.slice(0, lim).forEach(function (n) {
-      var ce = catalogExercise(n), label = localizedExerciseName(n, ce), extra = exerciseMetaText(ce);
+      var ce = catalogExercise(n), label = ce && ce.displayName || localizedExerciseName(n, ce), extra = exerciseMetaText(ce);
       h += '<button class="arow" data-act="addquick" data-n="' + esc(label) + '">' + exIconMarkup(n, 'ex-thumb') + '<span class="an">' + esc(label) + '<small>' + mmText(musclesFor(n)) + (extra ? ' · ' + esc(extra) : '') + '</small></span>' + ic('plus') + '</button>';
     });
     if (ms.length > lim) h += '<button class="linkbtn" data-act="addmore">Показать ещё ' + Math.min(40, ms.length - lim) + ' из ' + (ms.length - lim) + '</button>';
@@ -4861,32 +4881,46 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   ];
   function selectedAvatar() { var id = state.prof && state.prof.avatar; return AVATARS.find(function (x) { return x.id === id; }) || AVATARS.find(function (x) { return x.id === 'k-steel'; }); }
   var IMG = { hero: './assets/hero-home.jpg', av: './assets/avatar.png' };
-  var EX_KNIGHT_INDEX = {
-    bench_press: 0, incline_press: 0, db_press: 0, chest_fly: 0, pushup: 0, pullover: 0,
-    squat: 1, deadlift: 2, rdl: 2, hip_thrust: 2, back_extension: 2, kettlebell_swing: 2, olympic_lift: 2,
-    row_bar: 3, chest_supported_row: 3, landmine_press: 3, face_pull: 3, upright_row: 3, shrug: 3,
-    overhead_press: 4, front_raise: 4, lateral_raise: 16, rear_raise: 3,
-    pullup: 5, dead_hang: 5, pulldown: 6, row_cable: 7,
-    biceps_curl: 8, hammer_curl: 8, triceps_pushdown: 9, triceps_extension: 9,
-    lunge: 10, leg_press: 11, dip: 12, crunch: 13, plank: 13, leg_raise: 14,
-    stepup: 15, cardio: 15, stretch: 15, carry: 15, calf_raise: 17,
-    leg_extension: 17, leg_curl: 17, generic: 4
+  var EX_ICON_SYMBOL = {
+    bench_press:'bench_press', incline_press:'incline_press', db_press:'db_press', chest_fly:'chest_fly', pushup:'pushup', dip:'dip',
+    overhead_press:'overhead_press', pullup:'pullup', pulldown:'pulldown', row_bar:'row_bar', row_cable:'row_cable', face_pull:'face_pull',
+    upright_row:'upright_row', deadlift:'deadlift', rdl:'rdl', hip_thrust:'hip_thrust', squat:'squat', lunge:'lunge', stepup:'stepup',
+    leg_press:'leg_press', leg_extension:'leg_extension', leg_curl:'leg_curl', calf_raise:'calf_raise', crunch:'crunch', leg_raise:'leg_raise',
+    plank:'plank', triceps_extension:'triceps_extension', triceps_pushdown:'triceps_pushdown', biceps_curl:'biceps_curl', hammer_curl:'hammer_curl',
+    lateral_raise:'lateral_raise', rear_raise:'rear_raise', landmine_press:'landmine_press', chest_supported_row:'chest_supported_row',
+    shrug:'shrug', dead_hang:'dead_hang', front_raise:'front_raise', pullover:'pullover', back_extension:'back_extension', carry:'carry',
+    kettlebell_swing:'kettlebell_swing', cardio:'cardio', stretch:'stretch', olympic_lift:'olympic_lift', generic:'generic'
   };
+  function exerciseIconText(name) {
+    var rec = typeof catalogExercise === 'function' ? catalogExercise(name) : null;
+    return [name, rec && rec.name, rec && rec.equipment, rec && rec.category].filter(Boolean).join(' ').toLowerCase().replace(/ё/g, 'е');
+  }
   function exerciseIconKey(name) {
-    var n = String(name || '').toLowerCase().replace(/ё/g, 'е');
+    var n = exerciseIconText(name);
     if (/лэндмайн|ландмайн|landmine/.test(n)) return 'landmine_press';
     if (/shrug|шраг/.test(n)) return 'shrug';
+    if (/tibialis raise|tib raise|передн.*большеберц|передней голени/.test(n)) return 'calf_raise';
+    if (/румын|romanian deadlift|stiff.?leg|straight.?leg deadlift|\brdl\b|good morning|тяга на прям.*ног|тяга прям.*ног/.test(n)) return 'rdl';
+    if (/становая|deadlift|rack pull|sumo deadlift|сумо.*тяга/.test(n)) return 'deadlift';
+    if (/тяга к лицу|face pull/.test(n)) return 'face_pull';
+    if (/тяга к подбородку|upright row|high pull|протяжк/.test(n)) return 'upright_row';
+    if (/тяга.*верхн.*блок|верхн.*блок.*тяг|вертикальн.*тяг|lat pulldown|pulldown|pull.?down|straight.?arm pulldown|тяга прям.*рук/.test(n)) return 'pulldown';
+    if (/подтягиван|pull.?up|chin.?up|muscle.?up|gironda sternum chin|gorilla chin/.test(n)) return 'pullup';
+    if (/rowing machine|rower|ergometer|гребн.*тренажер/.test(n)) return 'cardio';
+    if (/тяга.*упором груд|chest.?supported row|incline bench row/.test(n)) return 'chest_supported_row';
+    if (/тяга.*горизонт|горизонт.*тяг|тяга сидя|seated row|cable row|low row|horizontal row|тяга нижн.*блок|нижн.*блок.*тяг/.test(n)) return 'row_cable';
+    if (/тяга.*наклон|тяга штанги|тяга гантел|bent.?over row|barbell row|dumbbell row|one.?arm row|t.?bar row|pendlay row|meadows row/.test(n)) return 'row_bar';
+    if (/pullover|пуловер/.test(n)) return 'pullover';
+    if (/тяга/.test(n)) return /штанг|гантел|barbell|dumbbell|наклон|bent.?over/.test(n) ? 'row_bar' : 'row_cable';
     if (/band pull.?through|cable pull.?through/.test(n)) return 'rdl';
     if (/glute.?ham raise|nordic curl/.test(n)) return 'leg_curl';
     if (/flutter kicks|hanging pike|hanging .*hip raise|leg pull in|\bl.?sit\b/.test(n)) return 'leg_raise';
     if (/farmer.?s? (walk|carry)|переноска|фермер/.test(n)) return 'carry';
     if (/mountain climber|forward jump|frog jump|squat jump/.test(n)) return 'cardio';
-    if (/muscle.?up|gironda sternum chin|gorilla chin/.test(n)) return 'pullup';
     if (/cable hip kickback/.test(n)) return 'hip_thrust';
     if (/kickback|lying extension|concentration extension/.test(n)) return 'triceps_extension';
     if (/\b(clean|snatch|jerk|thruster)\b/.test(n)) return 'olympic_lift';
     if (/side bend|twist|v.?up|heel touch|roller.?out|wheel roller|dead bug|cocoon|pallof|body.?up|butt.?up|toe touch/.test(n)) return 'crunch';
-    if (/pulldown|pull.?down/.test(n)) return 'pulldown';
     if (/glute bridge|hip lift|hip extension|hip thrust/.test(n)) return 'hip_thrust';
     if (/наклонн|incline/.test(n) && /жим|press/.test(n)) return 'incline_press';
     if (/задн.*дельт|обратн.*развед|rear delt|reverse fly/.test(n)) return 'rear_raise';
@@ -4899,18 +4933,9 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (/брусь|dip/.test(n)) return 'dip';
     if (/жим.*стоя|армейск|над головой|overhead press|military press|bradford press|standing.*press|seated.*press/.test(n)) return 'overhead_press';
     if (/\bpress\b/.test(n)) return 'bench_press';
-    if (/подтягиван|pull.?up|chin.?up/.test(n)) return 'pullup';
     if (/вис на турнике|dead hang/.test(n)) return 'dead_hang';
-    if (/верхн.*блок|вертикальн.*тяг|lat pull/.test(n)) return 'pulldown';
-    if (/тяга.*наклоне|тяга штанги|bent.?over row|barbell row|one.?arm row/.test(n)) return 'row_bar';
-    if (/тяга гантел/.test(n)) return 'row_bar';
-    if (/тяга с упором груд|chest.?supported/.test(n)) return 'chest_supported_row';
-    if (/нижн.*блок|тяга сидя|seated row|cable row|горизонтальн.*тяг/.test(n)) return 'row_cable';
     if (/row/.test(n)) return /cable|band|machine|bodyweight|towel/.test(n) ? 'row_cable' : 'row_bar';
-    if (/тяга к лицу|face pull/.test(n)) return 'face_pull';
-    if (/протяжк|тяга к подбородку|upright row/.test(n)) return 'upright_row';
-    if (/румын|прям.*ног|stiff.?leg|\brdl\b|good morning/.test(n)) return 'rdl';
-    if (/становая|deadlift|rack pull/.test(n)) return 'deadlift';
+    if (/прям.*ног|stiff.?leg/.test(n)) return 'rdl';
     if (/мост|ягодичн|hip thrust/.test(n)) return 'hip_thrust';
     if (/гиперэкст|back extension|hyperextension/.test(n)) return 'back_extension';
     if (/пуловер|pullover/.test(n)) return 'pullover';
@@ -4960,41 +4985,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         else if (/calves/.test(muscleText)) key = 'calf_raise';
       }
     }
-    var pose = EX_KNIGHT_INDEX[key]; if (typeof pose !== 'number') pose = EX_KNIGHT_INDEX.generic;
-    var col = pose % 6, row = Math.floor(pose / 6), x = Math.round(411 + col * 183), y = [56, 211, 371][row], w = 178, h = [145, 155, 133][row];
-    return '<span class="' + cls + '" role="img" aria-label="Упражнение: ' + esc(name) + '"><svg class="ex-vicon" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="./assets/trainlog-icon-sheet.webp" x="-' + x + '" y="-' + y + '" width="1536" height="1024" preserveAspectRatio="none"/></svg></span>';
-  }
-  var EX_IMG = [
-    [/на наклонн|наклонн[а-я]* скамь|incline/, 'incline_db'], [/жим[а-я ]*гантел[а-я]* сидя|жим[а-я ]*гантел[а-я]* стоя|арнольд|dumbbell shoulder/, 'sh_db'], [/жим[а-я ]*гантел|dumbbell (bench )?press/, 'db_press'],
-    [/жим[а-я ]*леж|bench/, 'bench_bb'], [/брусь|dip/, 'dips'], [/отжиман|push.?up/, 'pushup'],
-    [/жим[а-я ]*стоя|армейск|жим[а-я ]*сидя|overhead press|military/, 'ohp_bb'],
-    [/подтягиван|pull.?up|chin.?up/, 'pullup'], [/верхн[а-я]* блок|вертикальн[а-я]* тяг|lat pull/, 'pulldown'],
-    [/тяга[а-я ]*в наклоне|тяга штанги|тяга гантел|bent.?over|barbell row/, 'row_bb'], [/нижн[а-я]* блок|тяга сидя|seated row|cable row/, 'seated_row'], [/горизонтальн[а-я]* тяг/, 'cable_row'],
-    [/тяга к (подбородку|лицу)|face pull|upright/, 'behind'],
-    [/румын|прям[а-я]+ ног|stiff|\brdl/, 'rdl'], [/становая|deadlift/, 'deadlift'], [/мост|ягодичн|hip thrust/, 'hipthrust'],
-    [/болгар/, 'bulg'], [/выпад|lunge/, 'lunge'], [/зашагив|step.?up/, 'stepup'], [/жим[а-я ]*ног|leg press|гак/, 'legpress'],
-    [/разгибани[а-я]* ног|leg extension/, 'legext'], [/сгибани[а-я]* ног|leg curl/, 'legcurl'], [/носк|икр|calf/, 'calf'],
-    [/присед|squat/, 'squat_bb'], [/подъ[её]м[а-я]* ног|уголок|висе|leg raise/, 'hangleg'], [/скручиван|пресс|crunch|sit.?up/, 'crunch'],
-    [/французск|из.за головы|overhead (triceps )?extension/, 'oh_tri'], [/блок[а-я]*.*трицепс|трицепс.*блок|разгибани[а-я]* рук|pushdown|трицепс/, 'pushdown'],
-    [/бицепс|сгибани[а-я]* рук|молот|curl/, 'curl_b'], [/тяга к подбородку|протяжк/, 'bb_raise'],
-    [/мах[а-я]* (гантел[а-я]* )?в сторон|разведени[а-я]* гантел[а-я]* (в стороны|стоя)|lateral raise/, 'lat_raise']
-  ];
-  function exImg(name) {
-    var n = String(name).toLowerCase().replace(/ё/g, 'е');
-    var refEx = { bench_bb: 1, squat_bb: 1, deadlift: 1, row_bb: 1, ohp_bb: 1, pullup: 1, pulldown: 1, seated_row: 1, curl_b: 1, pushdown: 1, lunge: 1, legpress: 1, dips: 1, crunch: 1, hangleg: 1, calf: 1, behind: 1, legcurl: 1 };
-    for (var i = 0; i < EX_IMG.length; i++) if (EX_IMG[i][0].test(n)) return 'assets/ex-' + EX_IMG[i][1] + (refEx[EX_IMG[i][1]] ? '-sheet.png' : '.jpg');
-    return '';
-  }
-  function exFallbackImg(name) {
-    var n = String(name).toLowerCase().replace(/ё/g, 'е');
-    if (/squat|lunge|leg|glute|hip|calf|hamstring|ног|ягодич|выпад|присед|икр/.test(n)) return 'assets/ex-squat_bb-sheet.png';
-    if (/row|pull|back|тяга|спин|подтяг|греб/.test(n)) return 'assets/ex-row_bb-sheet.png';
-    if (/press|push|chest|bench|жим|отжим/.test(n)) return 'assets/ex-bench_bb-sheet.png';
-    if (/curl|bicep|tricep|arm|рук|бицеп|трицеп/.test(n)) return 'assets/ex-curl_b-sheet.png';
-    if (/abs|core|plank|crunch|пресс|планк/.test(n)) return 'assets/ex-crunch-sheet.png';
-    if (/shoulder|delt|плеч|дельт|мах|разведен|арнольд/.test(n)) return 'assets/ex-ohp_bb-sheet.png';
-    if (/run|bike|cycl|cardio|row(ing)? machine|бег|вело|кардио|скакал|плаван|ходьб|эллипс/.test(n)) return 'assets/ic/stopwatch.png';
-    return 'assets/ic/dumbbell.png';
+    var symbol = EX_ICON_SYMBOL[key] || EX_ICON_SYMBOL.generic;
+    return '<span class="' + cls + '" role="img" aria-label="Упражнение: ' + esc(name) + '"><svg class="ex-vicon" viewBox="0 0 64 64" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true"><use href="./assets/exercise-icons.svg#' + symbol + '" xlink:href="./assets/exercise-icons.svg#' + symbol + '"></use></svg></span>';
   }
   var FD_IMG = [[/курин|индейк|грудк|chicken/, 'chicken'], [/лосос|семг|форел|рыб|salmon/, 'salmon'], [/яйц|яичн|омлет|авокадо|egg/, 'eggbowl'], [/овсян|каша|гранол|мюсли|oat/, 'oat'],
     [/протеин|шейк|коктейл|whey|shake/, 'shaker'], [/батончик|шоколад|bar/, 'bar'], [/яблок|apple/, 'apple'], [/банан|banana/, 'banana'], [/брокколи|овощ|капуст|broccoli/, 'broc']];
