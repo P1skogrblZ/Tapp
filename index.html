@@ -1092,23 +1092,23 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .hero h2 { font: 700 30px/1.1 var(--text); letter-spacing: -.01em; }
 .hero p { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 16px; color: #babac0; }
 .hero p .ic { width: 22px; height: 22px; color: #FF6A1A; stroke-width: 2.2; }
-.pet-home-quote { position:relative; z-index:1; display:block; width:calc(100% - 126px); max-width:250px; margin:7px 0 0; padding:8px 42px 9px 12px; border:2px solid #342a2d; border-radius:18px 18px 18px 6px; background:#fff5e9; box-shadow:3px 4px 0 rgba(0,0,0,.24); }
+.pet-home-quote { position:relative; z-index:4; display:block; width:min(236px, calc(100% - 140px)); margin:7px 0 0; padding:8px 18px 9px 12px; border:2px solid #342a2d; border-radius:18px 18px 18px 6px; background:#fff5e9; box-shadow:3px 4px 0 rgba(0,0,0,.24); }
 .pet-home-quote::before, .pet-home-quote::after { position:absolute; z-index:0; content:""; clip-path:polygon(0 0,100% 0,100% 100%); }
-.pet-home-quote::before { right:36px; bottom:-13px; width:20px; height:16px; background:#342a2d; }
-.pet-home-quote::after { right:38px; bottom:-9px; width:16px; height:12px; background:#fff5e9; }
+.pet-home-quote::before { right:-18px; bottom:-15px; width:24px; height:18px; background:#342a2d; }
+.pet-home-quote::after { right:-12px; bottom:-11px; width:18px; height:14px; background:#fff5e9; }
 .pet-home-quote > span { display:block; margin-bottom:3px; color:#80513f; font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
 .hero .pet-home-quote p { position:relative; z-index:1; display:block; margin:0; color:#292124; font-size:13px; font-weight:600; line-height:1.32; }
 .statcard { position: relative; display: block; min-height: 232px; padding: 24px 18px; overflow: visible; border-radius: 26px; background: linear-gradient(180deg, #171719, #0f0f11); border: 1px solid var(--stroke7); box-shadow: none; }
 .statcard .corner { position: absolute; right: 0; top: -24px; width: 52px; height: 24px; background: linear-gradient(135deg, #FF7A2E, #D8480A); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .sc-img { position: absolute; inset: 0; border-radius: inherit; clip-path: inset(-14px 0 0 0 round 0 0 26px 26px); }
 .sc-img img { position: absolute; right: -6px; bottom: 0; height: 112%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
-.pet-perch { position:absolute; z-index:3; top:auto; bottom:calc(100% - 54px); left:calc(100% - 440px); width:100px; height:116px; pointer-events:none; }
-.pet-perch::after { position:absolute; z-index:1; left:24%; bottom:46px; width:52%; height:8px; content:""; border-radius:50%; background:rgba(0,0,0,.82); filter:blur(3px); }
+.pet-perch { position:absolute; z-index:3; top:auto; right:auto; bottom:calc(100% - 50px); left:clamp(236px,32%,360px); width:88px; height:104px; pointer-events:none; }
+.pet-perch::after { position:absolute; z-index:1; left:24%; bottom:45px; width:52%; height:8px; content:""; border-radius:50%; background:rgba(0,0,0,.82); filter:blur(3px); }
 .pet-perch img { position:relative; z-index:2; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
 .pet-perch[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
+@media (max-width:380px) { .pet-perch { left:auto; right:36px; } }
 .top.profile .ht::before, .top.profile .ht::after, .petcard .pethead h2::before, .petcard .pethead h2::after { display:none !important; content:none !important; }
 .top.profile .ht > .ic, .petcard .pethead h2 > .ic { display:none !important; }
-@media (max-width:720px) { .pet-perch { left:calc(100% - 245px); } }
 .sc-t { position: relative; z-index: 1; max-width: 56%; display: block; }
 .sc-t .big { display: block; font: 700 46px/1 var(--text); letter-spacing: -.02em; }
 .sc-t strong { display: block; margin-top: 16px; font: 600 18px/1.25 var(--text); }
@@ -1596,7 +1596,8 @@ button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow
 .pet-avatar { display:grid; width:100%; justify-items:center; gap:5px; padding:0; border:0; background:transparent; color:inherit; cursor:pointer; }
 .pet-avatar-frame { position:relative; display:block; width:min(100%,148px); aspect-ratio:8 / 9; overflow:hidden; border:1px solid rgba(255,122,46,.42); border-radius:20px 20px 30px 20px; background:radial-gradient(85% 70% at 50% 42%,rgba(255,122,46,.12),transparent 72%),#101012; box-shadow:0 8px 20px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.035); }
 .pet-avatar-frame::after { display:none; }
-.pet-avatar-frame img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; filter:contrast(1.04) saturate(1.06); }
+.pet-avatar-frame img { display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
+.pet-avatar-frame[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
 .pet-tap-label { color:var(--muted); font-size:10px; }
 .pet-avatar:focus-visible { outline:2px solid var(--red); outline-offset:3px; border-radius:16px; }
 .pet-material { color:var(--ink); font-size:11px; font-weight:600; text-align:center; }
@@ -4848,7 +4849,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function petState() {
     var hp = state.pet.hp, st = hp >= 80 ? 'ok' : hp >= 50 ? 'norm' : hp >= 25 ? 'tired' : hp >= 1 ? 'hurt' : 'dead';
-    return { hp: hp, st: st, label: PET_ST[st], mood: petMood(), file: './assets/avatars/' + state.pet.id + '-' + st + '.jpg' };
+    return { hp: hp, st: st, label: PET_ST[st], mood: petMood(), file: './assets/avatars/' + state.pet.id + '-perch-v1.png' };
   }
   /* ---------- мотивационные фразы: «твои мышцы — твоя броня» ---------- */
   var MOTIV = {
@@ -4902,7 +4903,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var name = cur ? cur.name : 'Стальной', material = cur ? cur.material : 'Сталь', hintOpen = !!ui.petHint;
     return '<section class="card petcard" aria-label="Боевой дух"><div class="pethead"><div><h2>Боевой дух</h2><p class="pet-kicker">Твой спутник тренировок</p></div><div class="pet-head-tools"><span class="petlv ' + s.st + '">' + s.label + '</span><button type="button" class="pet-settings-shortcut sec" data-act="sub" data-t="profile" data-s="settings" aria-label="Настроить боевой дух" title="Настроить боевой дух">' + ic('gear') + '</button></div></div>' +
       '<div class="pet-scene"><div class="pet-figure"><div class="pet-health"><div class="pet-healthline"><span>Здоровье</span><b>' + s.hp + ' / 100</b></div><div class="hpbar ' + s.st + '" role="img" aria-label="Здоровье ' + s.hp + ' из 100"><i style="width:' + s.hp + '%"></i></div></div>' +
-      '<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="' + hintOpen + '" aria-label="Нажми на образ ' + esc(name) + ', чтобы узнать, как поддержать бодрость"><span class="pet-avatar-frame"><img src="' + s.file + '" alt="' + esc(name) + ', ' + esc(s.label) + '"></span><span class="pet-tap-label">Нажми на меня</span></button>' +
+      '<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="' + hintOpen + '" aria-label="Нажми на образ ' + esc(name) + ', чтобы узнать, как поддержать бодрость"><span class="pet-avatar-frame" data-spirit="' + esc(state.pet.id) + '"><img src="' + s.file + '" alt="' + esc(name) + ', ' + esc(s.label) + '"></span><span class="pet-tap-label">Нажми на меня</span></button>' +
       '<small class="pet-material">Доспех: ' + esc(material) + '</small></div><div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(petSpeech(s, paused)) + '»</p></div></div>' +
       (hintOpen ? '<div class="pet-hint" role="status"><b>Как поддержать бодрость</b><span>' + esc(petSupportHint(s, paused)) + '</span></div>' : '') + '</section>';
   }
