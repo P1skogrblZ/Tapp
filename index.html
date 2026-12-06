@@ -1149,11 +1149,11 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .statcard .corner { position: absolute; right: 0; top: -24px; width: 52px; height: 24px; background: linear-gradient(135deg, #FF7A2E, #D8480A); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .sc-img { position: absolute; inset: 0; border-radius: inherit; clip-path: inset(-14px 0 0 0 round 0 0 26px 26px); }
 .sc-img img { position: absolute; right: -6px; bottom: 0; height: 112%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
-.pet-perch { position:absolute; z-index:3; top:auto; right:auto; bottom:calc(100% - 34px); left:10px; width:78px; height:92px; pointer-events:none; }
+.pet-perch { position:absolute; z-index:3; top:auto; right:auto; bottom:calc(100% - 26px); left:10px; width:78px; height:92px; pointer-events:none; }
 .pet-perch::after { position:absolute; z-index:1; left:24%; bottom:45px; width:52%; height:8px; content:""; border-radius:50%; background:rgba(0,0,0,.82); filter:blur(3px); }
 .pet-perch img { position:relative; z-index:2; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
 .pet-perch[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
-@media (max-width:380px) { .pet-perch { left:8px; width:70px; height:84px; bottom:calc(100% - 30px); } .statcard.pet-with-perch .sc-t { padding-top:36px; } }
+@media (max-width:380px) { .pet-perch { left:8px; width:70px; height:84px; bottom:calc(100% - 22px); } .statcard.pet-with-perch .sc-t { padding-top:36px; } }
 .top.profile .ht::before, .top.profile .ht::after, .petcard .pethead h2::before, .petcard .pethead h2::after { display:none !important; content:none !important; }
 .top.profile .ht > .ic, .petcard .pethead h2 > .ic { display:none !important; }
 .sc-t { position: relative; z-index: 1; max-width: 56%; display: block; }
@@ -1249,9 +1249,11 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .frc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .frc b { font: 600 36px/1 var(--text); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .frc span { margin-top: 2px; font: 600 18px var(--text); }
+.frc small { margin-top: 3px; color: var(--muted); font: 500 11px/1.1 var(--text); white-space: nowrap; }
 .fmacs { display: flex; flex-direction: column; gap: 14px; }
 .fm span { display: block; font-size: 15px; color: #d2d2d6; }
 .fm b { display: block; margin: 1px 0 6px; font: 600 21px var(--text); }
+.fm .fmtarget { display: block; margin: -2px 0 5px; color: var(--muted); font: 500 11px/1.2 var(--text); }
 .fbar { height: 5px; border-radius: 3px; background: #232326; overflow: hidden; }
 .fbar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #B04512, #E5581A); }
 .fgoal { display: flex; align-items: center; gap: 10px; min-height: 0; padding: 0; font: 500 16px var(--text); color: #e8e8ea; }
@@ -5388,11 +5390,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   var MM_DETAIL_ART = {
     chest_up: 'muscle-chest-up-v2.png', chest_mid: 'muscle-chest-mid-v2.png', chest_low: 'muscle-chest-low-v2.png',
     delt_front: 'muscle-delt-front-v2.png', delt_side: 'muscle-delt-side-v2.png', delt_rear: 'muscle-delt-rear-v2.png',
-    traps: 'muscle-traps-v1.jpg', lats: 'muscle-lats-v1.jpg', midback: 'muscle-rhomboids-v1.jpg', lowback: 'muscle-erectors-v1.jpg',
-    biceps: 'g-biceps.jpg', triceps: 'muscle-triceps-v2.png', forearms: 'muscle-forearms-v1.png',
+    traps: 'muscle-traps-v3.png', lats: 'muscle-lats-v3.png', midback: 'muscle-rhomboids-v3.png', lowback: 'muscle-erectors-v3.png',
+    biceps: 'muscle-biceps-v3.png', triceps: 'muscle-triceps-v2.png', forearms: 'muscle-forearms-v3.png',
     abs_up: 'muscle-abs-up-v2.png', abs_low: 'muscle-abs-low-v2.png', obliques: 'muscle-obliques-v2.png',
-    quads: 'g-quads.jpg', adductors: 'muscle-adductors-v1.jpg', hamstrings: 'g-ham.jpg',
-    glutes: 'g-glutes.jpg', calves: 'muscle-calves-v2.png'
+    quads: 'muscle-quads-v3.png', adductors: 'muscle-adductors-v3.png', hamstrings: 'muscle-hamstrings-v3.png',
+    glutes: 'muscle-glutes-v3.png', calves: 'muscle-calves-v2.png'
   };
   function mmFocusFigure(id) {
     var file = MM_DETAIL_ART[id] || 'g-back.jpg';
@@ -5420,11 +5422,12 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var k = dayKcal(ui.date), gk = state.goals.kcal, p = gk ? Math.min(1, k / gk) : 0, c = 2 * Math.PI * 52;
     return '<div class="fring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52"/>' +
       (p > 0 ? '<circle class="rp" cx="60" cy="60" r="52" stroke-dasharray="' + (c * p).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 60 60)"/>' : '') + '</svg>' +
-      '<div class="frc"><b>' + fmtInt(k) + '</b><span>ккал</span></div></div>';
+      '<div class="frc"><b>' + fmtInt(k) + '</b><span>ккал</span>' + (gk ? '<small>норма ' + fmtInt(gk) + '</small>' : '') + '</div></div>';
   }
   function foodMac(n, v, g) {
-    var pc = g ? Math.min(100, Math.round(v / g * 100)) : (v > 0 ? 35 : 0);
-    return '<div class="fm"><span>' + n + '</span><b>' + fmtInt(Math.round(v)) + ' г</b><div class="fbar" role="img" aria-label="' + n + (g ? ': ' + pc + '% от цели' : '') + '"><i style="width:' + pc + '%"></i></div></div>';
+    var hasGoal = +g > 0, pc = hasGoal ? Math.min(100, Math.round(v / g * 100)) : 0;
+    return '<div class="fm"><span>' + n + '</span><b>' + fmtInt(Math.round(v)) + (hasGoal ? ' / ' + fmtInt(g) : '') + ' г</b>' +
+      (hasGoal ? '<div class="fbar" role="img" aria-label="' + n + ': ' + pc + '% от дневной нормы"><i style="width:' + pc + '%"></i></div>' : '<small class="fmtarget">норма не задана</small>') + '</div>';
   }
   function foodHead() {
     var gk = state.goals.kcal, k = dayKcal(ui.date), g = state.goals, pct = gk ? Math.min(100, Math.round(k / gk * 100)) : 0;
