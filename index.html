@@ -1827,6 +1827,19 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .history-actions .acts { flex-wrap: wrap; margin-top: 6px; }
 .pseg button[aria-pressed="true"] { font-weight: 750; box-shadow: inset 0 -2px 0 currentColor; }
 .meal-card .food-tools { margin-top: 10px; }
+
+/* Muscle load levels use a stable, high-contrast warm scale in every theme. */
+:root { --muscle-low-level:#F4C95D; --muscle-mid-level:#FF852E; --muscle-high-level:#E74636; }
+.mmfig7 .mu1, .mhero .mu1 { fill:var(--muscle-low-level); stroke:#684A19; stroke-width:1.35; filter:none; }
+.mmfig7 .mu2, .mhero .mu2 { fill:var(--muscle-mid-level); stroke:#71340F; stroke-width:1.35; filter:none; }
+.mmfig7 .mu3, .mhero .mu3 { fill:var(--muscle-high-level); stroke:#681D19; stroke-width:1.35; filter:drop-shadow(0 0 2.5px rgba(231,70,54,.52)); }
+.mmleg .mu1 { background:var(--muscle-low-level); }
+.mmleg .mu2 { background:var(--muscle-mid-level); }
+.mmleg .mu3 { background:var(--muscle-high-level); }
+:root[data-theme] .mmfig7 .mu1, :root[data-theme] .mhero .mu1 { fill:var(--muscle-low-level); stroke:#684A19; }
+:root[data-theme] .mmfig7 .mu2, :root[data-theme] .mhero .mu2 { fill:var(--muscle-mid-level); stroke:#71340F; }
+:root[data-theme] .mmfig7 .mu3, :root[data-theme] .mhero .mu3 { fill:var(--muscle-high-level); stroke:#681D19; filter:drop-shadow(0 0 2.5px rgba(231,70,54,.52)); }
+:root[data-theme] .mmfig7 .mu.on, :root[data-theme] .mhero .mu.on { stroke:var(--ink); stroke-width:2; }
 </style>
 </head>
 <body>
@@ -1982,6 +1995,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 <nav class="nav" id="nav" aria-label="Разделы"></nav>
 <input type="file" id="import-file" accept=".json,application/json" hidden>
 <input type="file" id="lbl-file" accept="image/*" hidden>
+<input type="file" id="lbl-camera-file" accept="image/*" capture="environment" hidden>
 <input type="file" id="meal-photo-file" accept="image/*" hidden>
 <input type="file" id="cat-file" accept=".json,.csv,application/json,text/csv" hidden>
 
@@ -4850,7 +4864,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   var AW_ICON = { first: 'star', s3: 'flame', s7: 'flame', s14: 'bolt', s30: 'medal', set50: 'dumbbell', set250: 'dumbbell', set1000: 'pyramid', week: 'calendar', ton: 'torso', prot: 'steak', lv5: 'crown' };
   var BTN_ICON = [['Найти', 'search'], ['Сохранить', 'bookmark'], ['Отмена', 'close'], ['Закрыть', 'close'], ['Повторить', 'repeat'], ['Суперсет', 'bolt']];
   var HEAD_ICON = [['Персонаж', 'knight'], ['Боевой дух', 'knight'], ['Таймер отдыха', 'stopwatch'], ['Сигнал', 'bolt'], ['Ввод подхода', 'dumbbell'], ['Питание', 'steak'], ['Оформление', 'settings'],
-    ['Профиль', 'knight'], ['Цели на день', 'ring'], ['Мои цели', 'ring'], ['Цель', 'ring'], ['Запасные копии', 'bookmark'], ['Резервная копия', 'bookmark'], ['Программа тренировок', 'dumbbell'],
+    ['Цели на день', 'ring'], ['Мои цели', 'ring'], ['Цель', 'ring'], ['Запасные копии', 'bookmark'], ['Резервная копия', 'bookmark'], ['Программа тренировок', 'dumbbell'],
     ['История', 'doc'], ['Награды', 'trophy'], ['Расписание', 'calendar'], ['Циклы', 'repeat'], ['Настройки', 'settings'], ['О приложении', 'info'], ['База продуктов', 'barcode'], ['Поддержка', 'help'],
     ['Динамика', 'stats'], ['Мышцы', 'arm'], ['Прогресс', 'stats'], ['Личные рекорды', 'trophy'], ['Упражнения', 'dumbbell'], ['Тренировка', 'dumbbell'], ['Сегодня', 'calendar'], ['План и факт', 'calendar'], ['Профиль TrainLog', 'knight']];
   var CHIP_ICON = [['Рабочий', 'dumbbell'], ['Разминка', 'flame'], ['Дроп', 'bolt'], ['Накопление', 'pyramid'], ['Интенсификация', 'bolt'], ['Разгрузка', 'moon'], ['Тест', 'stopwatch']];
@@ -6665,8 +6679,16 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     foodCamFlash = false;
     var o = document.getElementById('food-camera'); if (o) o.remove();
   }
+  function foodLabelCameraOpen() {
+    stopFoodCamera(); stopScan();
+    var input = document.getElementById('lbl-camera-file');
+    if (!input) { setMsg('Не удалось открыть камеру. Попробуй выбрать фото с устройства.'); return; }
+    input.value = '';
+    input.click();
+  }
   function foodCameraOpen(mode) {
     mode = mode === 'dish' ? 'dish' : mode === 'barcode' ? 'barcode' : 'label';
+    if (mode === 'label') { foodLabelCameraOpen(); return; }
     stopFoodCamera();
     if (mode === 'barcode') { ui.foodOpen = true; render(); startScan(handleCode); return; }
     stopScan(); foodCamMode = mode; foodCamFlash = false; ui.foodOpen = true;
@@ -7484,7 +7506,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (L.stage === 'pick') {
       h += '<p class="fnote">Сними таблицу пищевой ценности ровно и при хорошем свете. Фото обрабатывается на устройстве.</p>';
       if (L.issues && L.issues.length) h += '<div class="warn"><p>' + L.issues.map(esc).join('<br>') + '</p>' + (L.canForce ? '<div class="acts"><button class="sec" data-act="lblforce">Распознать как есть</button></div>' : '') + '</div>';
-      return h + '<button class="pri wide" data-act="lblpick">' + ic('camera') + 'Снять этикетку</button>';
+      return h + '<button class="pri wide" data-act="lblopen">' + ic('camera') + 'Снять этикетку</button>';
     }
     var R = L.res || { f: {}, basis: '100', ml: false, servG: 0 }, basis = R.basis === 'serv' ? 'serv' : R.ml ? 'ml' : 'g';
     h += '<section class="lbl-values"><div class="kc"><b>Пищевая ценность</b><span>проверь цифры по упаковке</span></div>' +
@@ -8096,9 +8118,9 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'foodedit') { var ef = state.foods.filter(function (x) { return x.id === b.dataset.id; })[0]; if (ef) { ui.nf = nfFrom(ef); ui.nfEditId = ef.id; ui.nfMore = nfHasExtra(ui.nf); ui.nfDup = null; ui.nfForce = false; ui.foodNew = true; ui.foodSel = null; ui.nfNote = ''; render(); } }
     else if (a === 'catexp') { var kv = b.dataset.v; dlText('trainlog-foods-' + todayStr() + '.' + kv, catText(kv), kv === 'json' ? 'application/json' : kv === 'csv' ? 'text/csv' : 'text/plain'); setMsg('Каталог сохранён: ' + state.foods.length + ' продуктов, формат ' + kv.toUpperCase() + '.'); }
     else if (a === 'catimp') document.getElementById('cat-file').click();
-    else if (a === 'lblopen') { ui.foodOpen = true; lblCanvas = null; ui.lbl = null; render(); foodCameraOpen('label'); }
+    else if (a === 'lblopen') { ui.foodOpen = true; lblCanvas = null; ui.lbl = null; render(); foodLabelCameraOpen(); }
     else if (a === 'lblclose') { ui.lbl = null; lblCanvas = null; render(); }
-    else if (a === 'lblpick') foodCameraOpen('label');
+    else if (a === 'lblpick') { var lblPicker = document.getElementById('lbl-file'); if (lblPicker) { lblPicker.value = ''; lblPicker.click(); } }
     else if (a === 'lblbasis') { lblReadFields(); var lr = ui.lbl && ui.lbl.res; if (lr) { if (b.dataset.v === 'serv') lr.basis = 'serv'; else { lr.basis = '100'; lr.ml = b.dataset.v === 'ml'; } render(); } }
     else if (a === 'lblforce') { if (lblCanvas) lblRun(); }
     else if (a === 'lbl-all') { if (lblCanvas) { ui.lbl.crop = null; lblRun(); } }
@@ -8224,7 +8246,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (e.target.id === 'post-dk' || e.target.id === 'post-dr') savePostDrop();
     else if (e.target.id === 'import-file') readImport(e.target);
     else if (e.target.id === 'cat-file') readCatalog(e.target);
-    else if (e.target.id === 'lbl-file') lblFile(e.target);
+    else if (e.target.id === 'lbl-file' || e.target.id === 'lbl-camera-file') lblFile(e.target);
     else if (e.target.id === 'meal-photo-file') mealPhotoFile(e.target);
   });
 
