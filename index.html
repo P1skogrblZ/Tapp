@@ -1828,18 +1828,17 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .pseg button[aria-pressed="true"] { font-weight: 750; box-shadow: inset 0 -2px 0 currentColor; }
 .meal-card .food-tools { margin-top: 10px; }
 
-/* Muscle load levels use a stable, high-contrast warm scale in every theme. */
-:root { --muscle-low-level:#F4C95D; --muscle-mid-level:#FF852E; --muscle-high-level:#E74636; }
-.mmfig7 .mu1, .mhero .mu1 { fill:var(--muscle-low-level); stroke:#684A19; stroke-width:1.35; filter:none; }
-.mmfig7 .mu2, .mhero .mu2 { fill:var(--muscle-mid-level); stroke:#71340F; stroke-width:1.35; filter:none; }
-.mmfig7 .mu3, .mhero .mu3 { fill:var(--muscle-high-level); stroke:#681D19; stroke-width:1.35; filter:drop-shadow(0 0 2.5px rgba(231,70,54,.52)); }
-.mmleg .mu1 { background:var(--muscle-low-level); }
-.mmleg .mu2 { background:var(--muscle-mid-level); }
-.mmleg .mu3 { background:var(--muscle-high-level); }
-:root[data-theme] .mmfig7 .mu1, :root[data-theme] .mhero .mu1 { fill:var(--muscle-low-level); stroke:#684A19; }
-:root[data-theme] .mmfig7 .mu2, :root[data-theme] .mhero .mu2 { fill:var(--muscle-mid-level); stroke:#71340F; }
-:root[data-theme] .mmfig7 .mu3, :root[data-theme] .mhero .mu3 { fill:var(--muscle-high-level); stroke:#681D19; filter:drop-shadow(0 0 2.5px rgba(231,70,54,.52)); }
-:root[data-theme] .mmfig7 .mu.on, :root[data-theme] .mhero .mu.on { stroke:var(--ink); stroke-width:2; }
+/* Muscle load levels use clearly separated colors and outlines in every theme. */
+:root { --muscle-low-level:#27C2D3; --muscle-mid-level:#F5C842; --muscle-high-level:#F04438; }
+.knight-overlay .mu1 { fill:var(--muscle-low-level) !important; stroke:#075C68 !important; stroke-width:1.8px !important; }
+.knight-overlay .mu2 { fill:var(--muscle-mid-level) !important; stroke:#70510A !important; stroke-width:1.8px !important; }
+.knight-overlay .mu3 { fill:var(--muscle-high-level) !important; stroke:#681A16 !important; stroke-width:2.1px !important; filter:drop-shadow(0 0 2px rgba(240,68,56,.48)) !important; }
+.mmleg .mu1 { background:var(--muscle-low-level) !important; }
+.mmleg .mu2 { background:var(--muscle-mid-level) !important; }
+.mmleg .mu3 { background:var(--muscle-high-level) !important; }
+.mmpick em.l1, .mmrow.l1 b small { background:var(--muscle-low-level) !important; color:#062B31 !important; }
+.mmpick em.l2, .mmrow.l2 b small { background:var(--muscle-mid-level) !important; color:#3F2B00 !important; }
+.mmpick em.l3, .mmrow.l3 b small { background:var(--muscle-high-level) !important; color:#fff !important; }
 </style>
 </head>
 <body>
@@ -5395,10 +5394,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var used = L.used.length ? fold('mmx', false, 'list', 'Какое упражнение на какую мышцу', '', '<p class="fnote">Если приложение определило неверно, нажми «Изменить».</p>' + L.used.sort().map(function (n) {
       return '<div class="mmex"><span>' + esc(n) + '<small class="mn">' + mmText(musclesFor(n)) + '</small></span><button class="sec" data-act="mmedit" data-n="' + esc(n) + '">Изменить</button></div>';
     }).join('')) : '';
-    return '<div class="mmleg"><span><i class="mu0"></i>нет</span><span><i class="mu1"></i>низкая, до 4</span><span><i class="mu2"></i>средняя, до 10</span><span><i class="mu3"></i>высокая, от 10</span></div>' +
+    return '<div class="mmleg"><span><i class="mu0"></i>нет</span><span><i class="mu1"></i>низкая (&lt;4)</span><span><i class="mu2"></i>средняя (4–&lt;10)</span><span><i class="mu3"></i>высокая (≥10)</span></div>' +
       (any ? '<div class="mmwarn' + (low.length ? '' : ' ok') + '">' + (low.length ? 'Мало внимания: <b>' + lowTxt + '</b>.' : 'Нагрузка по всем частям ровная.') + '</div>' : '<div class="mmwarn">Запиши тренировку, и мышцы закрасятся.</div>') +
       '<div>' + rows.join('') + '</div>' + used +
-      (any ? '<p class="fnote">Подходы за ' + days + ' ' + pl(days, 'день', 'дня', 'дней') + ' без разминок, сравнение идёт с предыдущим таким же периодом. Это модельная оценка по выбранным упражнениям и введённым подходам, а не измерение роста мышц. Вспомогательные мышцы считаются за половину подхода. Уровень по подходам в неделю: до 4 низкая, до 10 средняя, от 10 высокая. Трапеции, поясница, косые и приводящие в «мало внимания» не попадают: они работают во многих упражнениях.</p>' : '');
+      (any ? '<p class="fnote">Подходы за ' + days + ' ' + pl(days, 'день', 'дня', 'дней') + ' без разминок, сравнение идёт с предыдущим таким же периодом. Это модельная оценка по выбранным упражнениям и введённым подходам, а не измерение роста мышц. Вспомогательные мышцы считаются за половину подхода. Уровень по подходам в неделю: низкий — меньше 4, средний — от 4 до менее 10, высокий — 10 и больше. Трапеции, поясница, косые и приводящие в «мало внимания» не попадают: они работают во многих упражнениях.</p>' : '');
   }
 
   /* ----- Мышцы: карточка группы ----- */
@@ -6554,9 +6553,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     return out.join(' · ');
   }
   function mmLevel(w) { return w <= 0 ? 0 : w < 4 ? 1 : w < 10 ? 2 : 3; }
-  /* прозрачность заливки растёт вместе с числом подходов внутри уровня: карта «закрашивается» постепенно */
-  /* прозрачность заливки по нагрузке за неделю: нет — серый, низкая — слабая, средняя — насыщеннее, высокая — почти полная */
-  function mmAlpha(w) { return w <= 0 ? 0 : w < 4 ? 0.22 + 0.2 * (w / 4) : w < 10 ? 0.42 + 0.36 * ((w - 4) / 6) : 0.78 + 0.17 * Math.min(1, (w - 10) / 10); }
+  /* Прозрачность дополнительно показывает изменение нагрузки внутри каждого цветового уровня. */
+  function mmAlpha(w) { return w <= 0 ? 0 : w < 4 ? 0.58 + 0.17 * (w / 4) : w < 10 ? 0.77 + 0.12 * ((w - 4) / 6) : 0.91 + 0.09 * Math.min(1, (w - 10) / 10); }
   var MM_LV = ['нет нагрузки', 'низкая', 'средняя', 'высокая'];
   /* Сегменты модели получены из картинок assets/front.webp и assets/back.webp (по 440×960 px). Координаты в системе viewBox 0 0 440 960;
      один id может состоять из нескольких фрагментов, а одна и та же мышца закрашивается одинаково спереди и сзади. */
