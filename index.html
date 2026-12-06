@@ -1168,8 +1168,8 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .mhero.mmfocus .mmfocus-overlay { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .mhero.mmfocus .mmfocus-overlay svg { display: block; width: 100%; height: 100%; }
 .mhero.mmfocus .mmfocus-overlay .mu { pointer-events: none; }
-.mhero.mmfocus-forearms { align-items: center; }
-.mhero.mmfocus-forearms .mmfocus-art { display: block; height: 100%; width: auto; max-width: none; margin: 0 auto; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .28)); }
+.mhero.mmfocus-image { align-items: center; }
+.mhero.mmfocus-image .mmfocus-art { display: block; width: min(100%, 430px); height: 100%; margin: 0 auto; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .28)); }
 .mhero.mmfocus + .mcard { margin-top: -20px; }
 .mhero.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 20px 40px; }
 .mhero.figs svg { width: 100%; max-width: 150px; margin: 0 auto; display: block; }
@@ -1259,6 +1259,8 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .menu .mi { min-height: 64px; gap: 18px; font: 500 17px var(--text); }
 .menu .mi > .ic:first-child { width: 26px; height: 26px; color: #fff; stroke-width: 1.7; }
 .menu .mi .chev { width: 20px; height: 20px; color: #fff; }
+:root[data-theme] .menu .mi > .ic:first-child { color: var(--red); }
+:root[data-theme] .menu .mi .chev { color: var(--dim); }
 
 /* нижняя панель и меню «+» */
 .nav { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 616px; margin: 0 auto; padding: 8px 6px; border-radius: 34px; background: rgba(17, 17, 19, .94); border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 16px 40px rgba(0, 0, 0, .6); }
@@ -1319,6 +1321,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   --ink: #25201A; --muted: #54483A; --dim: #584B39; --red: #9A3714; --red-hi: #B8441C;
   --red-soft: rgba(198,79,36,.16); --on-red: #FFFFFF; --stroke7: rgba(37,32,26,.16); --muted7: #54483A;
   --muscle-base: #CDBB9D; --muscle-none: #9A805C; --muscle-outline: #6E5940; --muscle-low: #A96038; --logo-filter: sepia(.9) saturate(1.6) hue-rotate(338deg) contrast(1.08);
+  --spirit-surface: #D5C4A8; --spirit-glow: rgba(154,55,20,.16); --spirit-edge: rgba(154,55,20,.48);
   color-scheme: light;
 }
 :root[data-theme="graphite"] {
@@ -1326,6 +1329,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   --ink: #FFF8EA; --muted: #C8B99F; --dim: #B7AA95; --red: #E0B66E; --red-hi: #F1CC90;
   --red-soft: rgba(224,182,110,.18); --on-red: #211A10; --stroke7: rgba(255,248,234,.14); --muted7: #C8B99F;
   --muscle-base: #3A4140; --muscle-none: #65706D; --muscle-outline: #A39071; --muscle-low: #927647; --logo-filter: sepia(1) saturate(1.5) hue-rotate(350deg) contrast(1.1);
+  --spirit-surface: #343A3B; --spirit-glow: rgba(224,182,110,.18); --spirit-edge: rgba(224,182,110,.5);
   color-scheme: dark;
 }
 :root[data-theme="blue"] {
@@ -1333,6 +1337,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   --ink: #E7EAED; --muted: #A0AAB4; --dim: #95A0AA; --red: #91A4B8; --red-hi: #B1C0D0;
   --red-soft: rgba(145,164,184,.18); --on-red: #1A2027; --stroke7: rgba(231,234,237,.12); --muted7: #A0AAB4;
   --muscle-base: #34414C; --muscle-none: #67798A; --muscle-outline: #91A0AE; --muscle-low: #7892AB; --logo-filter: hue-rotate(178deg) saturate(1.5) contrast(1.08);
+  --spirit-surface: #2D3741; --spirit-glow: rgba(145,164,184,.2); --spirit-edge: rgba(145,164,184,.52);
   color-scheme: dark;
 }
 :root[data-theme="greyred"] {
@@ -1340,6 +1345,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   --ink: #FFF5F5; --muted: #E0CBCC; --dim: #D0B6B9; --red: #FFC4A8; --red-hi: #FFE0CB;
   --red-soft: rgba(255,196,168,.16); --on-red: #29191A; --stroke7: rgba(255,245,245,.18); --muted7: #E0CBCC;
   --muscle-base: #43393D; --muscle-none: #756067; --muscle-outline: #B48A90; --muscle-low: #9B6670; --logo-filter: sepia(.95) saturate(1.45) hue-rotate(322deg) contrast(1.08);
+  --spirit-surface: #30272B; --spirit-glow: rgba(255,196,168,.17); --spirit-edge: rgba(255,196,168,.5);
   color-scheme: dark;
 }
 :root[data-theme="stone"] {
@@ -1347,6 +1353,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   --ink: #282525; --muted: #393433; --dim: #393433; --red: #5E1B15; --red-hi: #5E1B15;
   --red-soft: rgba(94,27,21,.10); --on-red: #FFFFFF; --stroke7: rgba(40,37,37,.16); --muted7: #393433;
   --muscle-base: #625D62; --muscle-none: #827B82; --muscle-outline: #D0C6C0; --muscle-low: #A06F62; --logo-filter: sepia(.95) saturate(1.2) hue-rotate(330deg) contrast(1.1);
+  --spirit-surface: #DED3C5; --spirit-glow: rgba(94,27,21,.14); --spirit-edge: rgba(94,27,21,.46);
   color-scheme: light;
 }
 :root[data-theme] { background: var(--bg); }
@@ -1584,14 +1591,14 @@ button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow
 .petlv { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
 .petlv.ok { color: #6FCF6F; } .petlv.tired { color: #F2B134; } .petlv.hurt, .petlv.dead { color: #E5483B; }
 .petbody { display: flex; gap: 14px; align-items: center; }
-.petimg { flex: none; width: 120px; height: 135px; border-radius: 18px; overflow: hidden; background: #101012; }
+.petimg { flex: none; width: 120px; height: 135px; border-radius: 18px; overflow: hidden; background: var(--spirit-surface, #101012); }
 .petimg img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .petinfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .petinfo small { font-size: 12px; opacity: .8; }
 .petinfo .fnote { margin: 2px 0 0; }
 .ppicks { display: flex; gap: 8px; overflow-x: auto; margin-top: 14px; padding-bottom: 4px; }
-.ppick { flex: none; width: 52px; height: 58px; padding: 0; border-radius: 12px; overflow: hidden; border: 2px solid transparent; background: #101012; }
-.ppick.on { border-color: #FF7A2E; }
+.ppick { flex: none; width: 52px; height: 58px; padding: 0; border-radius: 12px; overflow: hidden; border: 2px solid transparent; background: var(--spirit-surface, #101012); }
+.ppick.on { border-color: var(--spirit-edge, #FF7A2E); }
 .ppick img { width: 100%; height: 100%; padding:2px; box-sizing:border-box; object-fit: contain; display: block; }
 .ppick[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08); }
 
@@ -1606,7 +1613,7 @@ button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow
 .pet-healthline b { color:var(--ink); font-size:12px; font-variant-numeric:tabular-nums; }
 .pet-health .hpbar { height:7px; background:rgba(127,127,127,.22); }
 .pet-avatar { display:grid; width:100%; justify-items:center; gap:5px; padding:0; border:0; background:transparent; color:inherit; cursor:pointer; }
-.pet-avatar-frame { position:relative; display:block; width:min(100%,148px); aspect-ratio:8 / 9; overflow:hidden; border:1px solid rgba(255,122,46,.42); border-radius:20px 20px 30px 20px; background:radial-gradient(85% 70% at 50% 42%,rgba(255,122,46,.12),transparent 72%),#101012; box-shadow:0 8px 20px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.035); }
+.pet-avatar-frame { position:relative; display:block; width:min(100%,148px); aspect-ratio:8 / 9; overflow:hidden; border:1px solid var(--spirit-edge, rgba(255,122,46,.42)); border-radius:20px 20px 30px 20px; background:radial-gradient(85% 70% at 50% 42%,var(--spirit-glow, rgba(255,122,46,.12)),transparent 72%),var(--spirit-surface, #101012); box-shadow:0 8px 20px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.035); }
 .pet-avatar-frame::after { display:none; }
 .pet-avatar-frame img { display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
 .pet-avatar-frame[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
@@ -5335,16 +5342,18 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var tx = pc !== null && pc >= 5 && days >= 30 ? motivPick('grow', name + todayStr(), { muscle: name, pc: pc }) : wk >= 10 ? 'Кузнец доволен.' : 'Добавь подходов, и броня станет прочнее.';
     return lvl + ' · ' + fmtNum(Math.round(wk * 10) / 10) + ' жёстких подх. в неделю. ' + petVoiceText(tx);
   }
+  var MM_DETAIL_ART = {
+    chest_up: 'g-chest.jpg', chest_mid: 'g-chest.jpg', chest_low: 'g-chest.jpg',
+    delt_front: 'g-shoulders.jpg', delt_side: 'g-shoulders.jpg', delt_rear: 'g-shoulders.jpg',
+    traps: 'muscle-traps-v1.jpg', lats: 'muscle-lats-v1.jpg', midback: 'muscle-rhomboids-v1.jpg', lowback: 'muscle-erectors-v1.jpg',
+    biceps: 'g-biceps.jpg', triceps: 'g-triceps.jpg', forearms: 'muscle-forearms-v1.png',
+    abs_up: 'g-abs.jpg', abs_low: 'g-abs.jpg', obliques: 'muscle-obliques-v1.jpg',
+    quads: 'g-quads.jpg', adductors: 'muscle-adductors-v1.jpg', hamstrings: 'g-ham.jpg',
+    glutes: 'g-glutes.jpg', calves: 'g-calves.jpg'
+  };
   function mmFocusFigure(id) {
-    if (id === 'forearms') return '<div class="mhero mmfocus mmfocus-forearms" role="img" aria-label="На рисунке показаны только предплечья"><img class="mmfocus-art" src="assets/muscle-forearms-v1.png" alt="" aria-hidden="true" loading="eager" decoding="async"></div>';
-    var back = { traps: 1, lats: 1, midback: 1, lowback: 1, delt_rear: 1, triceps: 1, hamstrings: 1, glutes: 1, calves: 1 };
-    var view = back[id] ? 'back' : 'front', lv = {}, alpha = {};
-    MM_IDS.forEach(function (mid) { lv[mid] = 0; alpha[mid] = 0; });
-    lv[id] = 3; alpha[id] = 30;
-    return '<div class="mhero mmfocus" role="img" aria-label="На анатомической схеме выделены: ' + esc(mmName(id)) + '"><div class="knightcut">' +
-      '<img class="knight-img" src="assets/' + view + '.webp" alt="" aria-hidden="true" loading="eager">' +
-      '<div class="mmfocus-overlay" aria-hidden="true">' + mmFigure(view, lv, id, alpha) + '</div>' +
-      '<img class="knight-lines" src="assets/' + view + '-lines.png" alt="" aria-hidden="true"></div></div>';
+    var file = MM_DETAIL_ART[id] || 'g-back.jpg';
+    return '<div class="mhero mmfocus mmfocus-image" role="img" aria-label="Иллюстрация: ' + esc(mmName(id)) + '"><img class="mmfocus-art" src="assets/' + file + '" alt="" aria-hidden="true" loading="eager" decoding="async"></div>';
   }
   function viewMuscle() {
     var id = ui.mmSel;
