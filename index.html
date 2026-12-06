@@ -966,10 +966,16 @@ textarea.note, #fin-note { width: 100%; box-sizing: border-box; background: var(
   .lbl-crop-wrap{display:flex;justify-content:center;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#080809;padding:6px}
   #lbl-crop{display:block;width:auto;height:auto;max-width:100%;max-height:52vh;touch-action:none;cursor:crosshair}
   .lbl-crop-note{font-size:12px;color:var(--muted);margin:0}
-  .lbl-raw{margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-  .lbl-raw summary{padding:12px 14px;color:var(--muted);font-size:13px;cursor:pointer}
-  .lbl-raw[open] summary{border-bottom:1px solid var(--line)}
-  .lbl-raw .f{margin:0;padding:12px}
+  .lbl-values{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--raise)}
+  .lbl-values .kc{align-items:baseline;gap:8px}
+  .lbl-values .kc b{font-size:16px}
+  .lbl-values .kc span,.lbl-unit-title{font-size:12px;color:var(--muted)}
+  .lbl-basis{margin:7px 0 12px}
+  .lbl-basis button{padding:8px 6px;font-size:12px}
+  .lbl-macros{margin:0;gap:8px}
+  .lbl-macros .f{margin:0}
+  .lbl-macros input{font-variant-numeric:tabular-nums}
+  .lbl-serving{margin:10px 0}
   textarea{width:100%;box-sizing:border-box;font:inherit;border-radius:12px;padding:10px;background:transparent;color:inherit;border:1px solid rgba(128,128,128,.35)}
 
 /* ===== v6.0: new look (glow, glass cards, centre action) ===== */
@@ -5392,7 +5398,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function foodActions() {
     return '<div class="facts food-tools">' +
       '<button data-act="foodscanq"><span class="fai">' + ic('scan') + '</span><span class="fat">Штрихкод<small>Найти продукт по упаковке</small></span></button>' +
-      '<button data-act="lblopen"><span class="fai">' + ic('camera') + '</span><span class="fat">Этикетка<small>Распознать КБЖУ с упаковки</small></span></button>' +
+      '<button data-act="lblopen"><span class="fai">' + ic('camera') + '</span><span class="fat">Этикетка<small>Открыть камеру</small></span></button>' +
       '<button data-act="mealphoto"><span class="fai">' + ic('camera') + '</span><span class="fat">Фото блюда<small>Добавить состав и рассчитать порцию</small></span></button>' +
       '<button data-act="foodnewq"><span class="fai">' + ic('plus') + '</span><span class="fat">Вручную<small>Ввести КБЖУ самостоятельно</small></span></button></div>' +
       '';
@@ -5453,7 +5459,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function viewFood() {
     var ak = nutAvgK(), isToday = ui.date === todayStr();
     return (isToday ? '' : '<div class="dback"><span>' + stripLabel(ui.date) + '</span><button data-act="today">К сегодня</button></div>') + foodHead() +
-      '<div class="sect7 food-day-title"><h2>Приёмы пищи</h2><span>' + fmtInt(dayKcal(ui.date)) + ' ккал за день</span></div>' + entryCards() + (ui.meal === null ? foodPanel() + foodActions() + mealPhotoHtml() : '') +
+      '<div class="sect7 food-day-title"><h2>Приёмы пищи</h2><span>' + fmtInt(dayKcal(ui.date)) + ' ккал за день</span></div>' + entryCards() + (ui.meal === null ? foodActions() + foodPanel() + mealPhotoHtml() : '') +
       kcalCard() + '<span id="nuth-anchor"></span>' + fold('nuth', false, 'clock', 'История питания', ak ? 'ср. ' + fmtInt(ak) : '', nutHistory()) +
       fold('nutp', false, 'trend', 'Графики', '', kcalSection());
   }
@@ -7161,21 +7167,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         }
       }
     }
-    if (res.f.k && /(?:ккал|kcal)/i.test(res.f.k.raw) && ['p', 'f', 'c'].filter(function (k) { return !!res.f[k]; }).length >= 2) {
-      var macs = ['p', 'f', 'c'], scales = [1, 0.1, 0.01], original = macs.map(function (k) { return res.f[k] ? res.f[k].v : 0; }), originalEnergy = original[0] * 4 + original[1] * 9 + original[2] * 4, target = res.f.k.v, bestErr = Math.abs(originalEnergy - target), initialErr = bestErr, best = original.slice();
-      if (originalEnergy <= target + Math.max(8, target * 0.12)) bestErr = 0;
-      scales.forEach(function (sp) { scales.forEach(function (sf) { scales.forEach(function (sc) {
-        var vals = [original[0] * sp, original[1] * sf, original[2] * sc];
-        if (vals.some(function (v, i) { return v < 0 || v > 100 || (!res.f[macs[i]] && v !== 0); })) return;
-        var err = Math.abs(vals[0] * 4 + vals[1] * 9 + vals[2] * 4 - target);
-        if (err < bestErr) { bestErr = err; best = vals; }
-      }); }); });
-      var observedMacros = macs.filter(function (k) { return !!res.f[k]; }).length;
-      if ((bestErr <= Math.max(8, target * 0.12) || (observedMacros < 3 && bestErr < initialErr * 0.5)) && best.some(function (v, i) { return res.f[macs[i]] && Math.abs(v - original[i]) > 0.01; })) {
-        macs.forEach(function (k, i) { if (!res.f[k]) return; res.f[k].v = Math.round(best[i] * 100) / 100; res.f[k].conf = Math.min(res.f[k].conf, 0.5); res.f[k].raw += ' · decimal corrected using printed energy'; });
-        res.notes.push('Потерянные десятичные знаки уточнены по указанной калорийности; обязательно сверь БЖУ с упаковкой.');
-      }
-    }
     if (!res.basisKnown) res.notes.push('Не нашёл, на сколько указаны значения (на 100 г или на порцию). Считаю, что на 100 г: проверь.');
     return res;
   }
@@ -7340,7 +7331,24 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var res = parseLabel(text);
     var quality = isFinite(Number(oc)) ? Math.max(0, Math.min(1, Number(oc))) : 1;
     Object.keys(res.f).forEach(function (k) { res.f[k].conf = Math.round(res.f[k].conf * quality * 100) / 100; });
-    ui.lbl = { stage: 'review', text: text, msg: '', res: res, oc: quality, method: method, issues: [] }; render();
+    ui.lbl = { stage: 'review', text: '', msg: '', res: res, edited: {}, oc: quality, method: method, issues: [] }; render();
+  }
+  function lblFieldValue(k, R) {
+    if (R.edited && R.edited[k] !== undefined) return R.edited[k];
+    return R.f[k] ? String(Math.round(R.f[k].v * 100) / 100).replace('.', ',') : '';
+  }
+  function lblReadFields() {
+    var L = ui.lbl, R = L && L.res; if (!R) return;
+    R.edited = R.edited || {};
+    ['k', 'p', 'f', 'c'].forEach(function (k) {
+      var el = document.getElementById('lbl-' + k);
+      if (el) R.edited[k] = el.value;
+    });
+    var g = document.getElementById('lbl-g');
+    if (g) R.servG = g.value;
+  }
+  function lblBasisButton(value, label, active) {
+    return '<button class="chip' + (active ? ' on' : '') + '" data-act="lblbasis" data-v="' + value + '" aria-pressed="' + !!active + '">' + label + '</button>';
   }
   function lblHtml() {
     var L = ui.lbl, h = '<div><button class="chip" data-act="lblclose">' + ic('left') + 'Назад</button></div><h3>Этикетка по фото</h3>';
@@ -7355,40 +7363,44 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       return h;
     }
     if (L.stage === 'pick') {
-      h += '<p class="fnote">Сними таблицу пищевой ценности ровно, при хорошем свете. Фото не сохраняется: остаётся только распознанный текст.</p>';
+      h += '<p class="fnote">Сними таблицу пищевой ценности ровно и при хорошем свете. Фото обрабатывается на устройстве.</p>';
       if (L.issues && L.issues.length) h += '<div class="warn"><p>' + L.issues.map(esc).join('<br>') + '</p>' + (L.canForce ? '<div class="acts"><button class="sec" data-act="lblforce">Распознать как есть</button></div>' : '') + '</div>';
-      return h + '<button class="pri wide" data-act="lblpick">' + ic('scan') + 'Сфотографировать или выбрать фото</button>' +
-        '<div class="f"><span>Или вставь текст с этикетки</span><textarea id="lbl-text" rows="5" autocomplete="off" placeholder="Белки 12 г&#10;Жиры 5 г&#10;Углеводы 20 г…">' + esc(L.text) + '</textarea></div>' +
-        '<button class="sec wide" data-act="lblparse">Разобрать текст</button>';
+      return h + '<button class="pri wide" data-act="lblpick">' + ic('camera') + 'Снять этикетку</button>';
     }
-    var R = L.res, keys = ['k', 'p', 'f', 'c', 'fi', 'su', 'sa', 'sf'], found = keys.filter(function (k) { return R.f[k]; });
-    if (L.method === 'ocr' && lblCanvas) h += '<button class="chip" data-act="lbl-recrop">' + ic('scan') + 'Выделить таблицу заново</button>';
-    h += '<p class="fnote">' + (found.length ? 'Нашёл ' + found.length + ' из 8 значений.' : 'Ничего не нашёл. Поправь текст ниже или сними фото ещё раз.') + ' Значения на ' + (R.basis === 'serv' ? 'порцию' : (R.ml ? '100 мл' : '100 г')) + '.</p>';
-    if (found.length) h += '<ul class="qlog lbl">' + keys.map(function (k) {
-      var x = R.f[k]; return '<li class="' + (x && x.conf < 0.75 ? 'low' : '') + '"><b>' + LBL_NAMES[k] + ':</b> ' + (x ? String(x.v).replace('.', ',') + (k === 'k' ? ' ккал' : ' г') + ' <small>(' + Math.round(x.conf * 100) + '%' + (x.conf < 0.75 ? ', проверь' : '') + ')</small>' : '<i class="nd">не найдено</i>') + '</li>';
-    }).join('') + '</ul>';
-    R.notes.forEach(function (n) { h += '<p class="fnote">' + esc(n) + '</p>'; });
-    if (R.basis === 'serv') h += '<div class="f"><span>Вес порции, г (чтобы пересчитать на 100 г)</span><input id="lbl-g" inputmode="decimal" autocomplete="off" value="' + (R.servG ? R.servG : '') + '"></div>';
-    h += '<details class="lbl-raw"><summary>Показать и исправить распознанный текст</summary><div class="f"><span>Текст распознавания (можно поправить)</span><textarea id="lbl-text" rows="6" autocomplete="off">' + esc(L.text) + '</textarea></div></details>' +
-      '<div class="acts"><button class="sec" data-act="lblparse">Разобрать заново</button><button class="pri" data-act="lblapply"' + (found.length ? '' : ' disabled') + '>Перенести в продукт</button></div>';
+    var R = L.res || { f: {}, basis: '100', ml: false, servG: 0 }, basis = R.basis === 'serv' ? 'serv' : R.ml ? 'ml' : 'g';
+    h += '<section class="lbl-values"><div class="kc"><b>Пищевая ценность</b><span>проверь цифры по упаковке</span></div>' +
+      '<p class="fnote">Распознавание может ошибаться. Исправь значения прямо здесь.</p>' +
+      '<span class="lbl-unit-title">Значения указаны</span><div class="seg pillseg lbl-basis">' +
+      lblBasisButton('g', 'на 100 г', basis === 'g') + lblBasisButton('ml', 'на 100 мл', basis === 'ml') + lblBasisButton('serv', 'на порцию', basis === 'serv') + '</div>';
+    if (basis === 'serv') h += '<div class="f lbl-serving"><span>Масса или объём порции, ' + (R.ml ? 'мл' : 'г') + '</span><input id="lbl-g" inputmode="decimal" autocomplete="off" value="' + esc(R.servG || '') + '" placeholder="Например, 250"></div>';
+    h += '<div class="entry lbl-macros">' + [['k', 'Калории', 'ккал', '0'], ['p', 'Белки', 'г', '0'], ['f', 'Жиры', 'г', '0'], ['c', 'Углеводы', 'г', '0']].map(function (x) {
+      return '<label class="f"><span>' + x[1] + ', ' + x[2] + '</span><input id="lbl-' + x[0] + '" inputmode="decimal" autocomplete="off" value="' + esc(lblFieldValue(x[0], R)) + '" placeholder="0" aria-label="' + x[1] + '"></label>';
+    }).join('') + '</div></section>' +
+      '<div class="acts"><button class="sec" data-act="lblpick">Снять другое фото</button><button class="pri" data-act="lblapply">Перейти к продукту</button></div>' +
+      (L.method === 'ocr' && lblCanvas ? '<button class="linkbtn" data-act="lbl-recrop">Выделить таблицу заново</button>' : '');
     return h;
   }
   function lblApply() {
+    lblReadFields();
     var L = ui.lbl, R = L && L.res; if (!R) return;
     var fac = 1;
-    if (R.basis === 'serv') { var g = num((document.getElementById('lbl-g') || {}).value); if (!(g > 0)) { setMsg('Впиши вес порции в граммах, чтобы пересчитать на 100 г.'); return; } fac = 100 / g; }
+    if (R.basis === 'serv') { var g = num(R.servG); if (!(g > 0)) { setMsg('Впиши массу или объём порции, чтобы пересчитать на 100.'); return; } fac = 100 / g; }
     var old = ui.nf, nf = newNf(old.bc); nf.n = old.n; nf.br = old.br; nf.cat = old.cat;
-    var low = [];
-    ['k', 'p', 'f', 'c', 'fi', 'su', 'sa', 'sf'].forEach(function (k) {
-      var x = R.f[k]; if (!x) return;
-      var v = Math.round(x.v * fac * (k === 'sa' ? 100 : 10)) / (k === 'sa' ? 100 : 10);
-      nf[k] = String(v).replace('.', ','); if (x.conf < 0.75) low.push(LBL_NAMES[k].toLowerCase());
+    var values = {}, present = 0;
+    ['k', 'p', 'f', 'c'].forEach(function (k) {
+      var raw = String(R.edited[k] === undefined ? '' : R.edited[k]).trim();
+      if (!raw) { nf[k] = ''; return; }
+      var v = num(raw), max = k === 'k' ? 900 : 100;
+      if (!isFinite(v) || v < 0 || v > max) { values[k] = false; return; }
+      nf[k] = String(Math.round(v * fac * 100) / 100).replace('.', ','); present++;
     });
+    if (Object.keys(values).some(function (k) { return values[k] === false; })) { setMsg('Проверь значения: калории от 0 до 900, БЖУ от 0 до 100.'); return; }
+    if (!present) { setMsg('Впиши хотя бы одно значение КБЖУ.'); return; }
+    ['fi', 'su', 'sa', 'sf'].forEach(function (k) { if (old[k]) nf[k] = old[k]; });
     if (R.ml) nf.bs = 'ml';
     nf.src = 'label';
-    try { var all = JSON.parse(localStorage.getItem('trainlog-labels') || '[]'); var rec = { ts: Date.now(), method: L.method, basis: R.basis, text: String(L.text).slice(0, 2000), fields: {} }; Object.keys(R.f).forEach(function (k) { rec.fields[k] = { v: R.f[k].v, c: R.f[k].conf, raw: R.f[k].raw }; }); all.unshift(rec); localStorage.setItem('trainlog-labels', JSON.stringify(all.slice(0, 20))); } catch (e) { /* история сканов не сохранилась */ }
     ui.nf = nf; ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; ui.nfMore = nfHasExtra(nf); ui.foodNew = true; ui.foodSel = null; ui.lbl = null;
-    ui.nfNote = 'Заполнено по этикетке' + (R.basis === 'serv' ? ' (пересчитано на 100 г)' : '') + '. Сверь с упаковкой' + (low.length ? ', особенно: ' + low.join(', ') : '') + '. Впиши название и сохрани.';
+    ui.nfNote = 'Проверь КБЖУ по упаковке, впиши название и сохрани.';
     render();
   }
   function swapCands(ex) {
@@ -7939,14 +7951,14 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'foodedit') { var ef = state.foods.filter(function (x) { return x.id === b.dataset.id; })[0]; if (ef) { ui.nf = nfFrom(ef); ui.nfEditId = ef.id; ui.nfMore = nfHasExtra(ui.nf); ui.nfDup = null; ui.nfForce = false; ui.foodNew = true; ui.foodSel = null; ui.nfNote = ''; render(); } }
     else if (a === 'catexp') { var kv = b.dataset.v; dlText('trainlog-foods-' + todayStr() + '.' + kv, catText(kv), kv === 'json' ? 'application/json' : kv === 'csv' ? 'text/csv' : 'text/plain'); setMsg('Каталог сохранён: ' + state.foods.length + ' продуктов, формат ' + kv.toUpperCase() + '.'); }
     else if (a === 'catimp') document.getElementById('cat-file').click();
-    else if (a === 'lblopen') { ui.foodOpen = true; lblCanvas = null; ui.lbl = { stage: 'pick', text: '', msg: '', res: null, issues: [] }; render(); }
+    else if (a === 'lblopen') { ui.foodOpen = true; lblCanvas = null; ui.lbl = null; var lblInput = document.getElementById('lbl-file'); if (lblInput) { lblInput.value = ''; lblInput.click(); } else { ui.lbl = { stage: 'pick', text: '', msg: '', res: null, issues: [] }; render(); } }
     else if (a === 'lblclose') { ui.lbl = null; lblCanvas = null; render(); }
-    else if (a === 'lblpick') document.getElementById('lbl-file').click();
+    else if (a === 'lblpick') { var lblInput2 = document.getElementById('lbl-file'); if (lblInput2) { lblInput2.value = ''; lblInput2.click(); } }
+    else if (a === 'lblbasis') { lblReadFields(); var lr = ui.lbl && ui.lbl.res; if (lr) { if (b.dataset.v === 'serv') lr.basis = 'serv'; else { lr.basis = '100'; lr.ml = b.dataset.v === 'ml'; } render(); } }
     else if (a === 'lblforce') { if (lblCanvas) lblRun(); }
     else if (a === 'lbl-all') { if (lblCanvas) { ui.lbl.crop = null; lblRun(); } }
     else if (a === 'lblcrop-run') { if (lblCanvas && lblCropValid()) lblRun(); }
     else if (a === 'lbl-recrop') { if (lblCanvas) { ui.lbl = { stage: 'crop', crop: null, quality: lblQuality(lblCanvas), text: '', msg: '', res: null, issues: [] }; render(); } }
-    else if (a === 'lblparse') { var lt = document.getElementById('lbl-text'); lblReview(lt ? lt.value : '', 1, 'text'); }
     else if (a === 'lblapply') lblApply();
     else if (a === 'foodsave') saveFood();
     else if (a === 'fooddel') {
@@ -8051,6 +8063,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (id === 'nf-p') ui.nf.p = e.target.value;
     else if (id === 'nf-f') ui.nf.f = e.target.value;
     else if (id === 'nf-c') ui.nf.c = e.target.value;
+    else if (id === 'lbl-k' || id === 'lbl-p' || id === 'lbl-f' || id === 'lbl-c') { if (ui.lbl && ui.lbl.res) { ui.lbl.edited = ui.lbl.edited || {}; ui.lbl.edited[id.slice(4)] = e.target.value; } }
+    else if (id === 'lbl-g' && ui.lbl && ui.lbl.res) ui.lbl.res.servG = e.target.value;
     else if (id === 'nf-b') ui.nf.bc = e.target.value;
     else if (id === 'code-in') ui.codeIn = e.target.value;
     else if (id === 'prog-name') ui.progName = e.target.value;
