@@ -3255,7 +3255,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     return h;
   }
   function foodPanel() {
-    if (!ui.foodOpen) return '<button class="sec wide food-open-btn" data-act="foodtoggle">' + ic('list') + 'Выбрать продукт из базы</button>';
+    if (!ui.foodOpen) return '';
     if (!localDb.products && !localDb.search && !localDb.error) loadLocalProducts();
     var dest = ui.meal !== null ? mealById(ui.date, ui.meal) : null;
     var h = '<div class="food" id="food-picker"><div class="kc"><h3>База продуктов</h3><button class="ib ghost" data-act="foodtoggle" aria-label="Закрыть базу продуктов">' + ic('minus') + '</button></div>' +
@@ -3293,11 +3293,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     } else {
       h += '<div class="f"><span>Поиск</span><input id="food-q" autocomplete="off" placeholder="Рис, курица, банан…" value="' + esc(ui.foodQ) + '"></div>' +
         '<div class="fl" id="food-list">' + foodRows() + '</div>' +
-        '<button class="sec wide" data-act="lblopen">' + ic('scan') + 'Фото этикетки</button>' +
-        '<div class="acts"><button class="sec" data-act="foodnew">' + ic('plus') + 'Свой продукт</button><button class="sec" data-act="scan">' + ic('scan') + 'Сканировать код</button></div>' +
-        '<button class="sec wide" data-act="reclist">' + ic('list') + 'Мои рецепты' + (state.recipes.length ? ' (' + state.recipes.length + ')' : '') + '</button>' +
-        '<div class="inline"><div class="f"><span>Или впиши цифры под штрихкодом</span><input id="code-in" inputmode="numeric" autocomplete="off" value="' + esc(ui.codeIn) + '"></div>' +
-        '<button class="sec" data-act="codefind">Найти</button></div>';
+        '<div class="acts"><button class="sec" data-act="foodnew">' + ic('plus') + 'Свой продукт</button><button class="sec" data-act="reclist">' + ic('list') + 'Мои рецепты' + (state.recipes.length ? ' (' + state.recipes.length + ')' : '') + '</button></div>';
     }
     return h + '</div>';
   }
@@ -5436,14 +5432,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       (gk ? '<button class="fgoal set" data-act="goaledit" aria-label="Изменить цели на день">' + ic('checkc') + '<span>Цель: ' + fmtInt(gk) + ' ккал</span><em class="fgedit">Изменить</em></button><div class="gbar" role="img" aria-label="' + pct + '% от цели"><i style="width:' + pct + '%"></i></div>'
         : '<button class="fgoal set" data-act="goaledit"><span>Цель по калориям не задана. Задать</span>' + ic('right') + '</button>');
   }
-  function foodActions() {
-    return '<div class="facts food-tools">' +
-      '<button data-act="foodscanq"><span class="fai">' + ic('scan') + '</span><span class="fat">Штрихкод<small>Найти продукт по упаковке</small></span></button>' +
-      '<button data-act="lblopen"><span class="fai">' + ic('camera') + '</span><span class="fat">Этикетка<small>Открыть камеру</small></span></button>' +
-      '<button data-act="mealphoto"><span class="fai">' + ic('camera') + '</span><span class="fat">Фото блюда<small>Добавить состав и рассчитать порцию</small></span></button>' +
-      '<button data-act="foodnewq"><span class="fai">' + ic('plus') + '</span><span class="fat">Вручную<small>Ввести КБЖУ самостоятельно</small></span></button></div>' +
-      '';
-  }
   function photoFoodRows() {
     var mp = ui.mealPhoto, q = nrm(mp.q || '').trim(), arr = allFoods().filter(function (f) { return !q || nrm(f.n).indexOf(q) >= 0; }).slice(0, 8);
     if (!arr.length) return '<p class="fnote">Ничего не найдено. Попробуй другое название или сначала добавь продукт в базу.</p>';
@@ -5486,7 +5474,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       out += '<section class="meal-card' + (ui.meal === m.id ? ' active' : '') + '"><header class="meal-card-head"><span class="meal-card-icon">' + ic(m.i) + '</span><div class="meal-card-title"><h3>' + esc(m.n) + '</h3><span>' + (rows.length ? rows.length + ' ' + pl(rows.length, 'продукт', 'продукта', 'продуктов') : 'Пока нет еды') + '</span></div><div class="meal-card-total"><b>' + fmtInt(k) + '</b><span>ккал</span></div></header>' +
         (rows.length ? '<div class="meal-foods">' + rows.join('') + '</div>' : '') +
         (macros.length ? '<p class="meal-card-macros">' + macros.join(' <i>·</i> ') + ' г</p>' : '') +
-        '<button class="sec wide meal-add" data-act="mealsel" data-m="' + m.id + '" aria-expanded="' + (ui.meal === m.id) + '">' + ic(ui.meal === m.id ? 'x' : 'plus') + (ui.meal === m.id ? 'Закрыть добавление' : 'Добавить еду') + '</button>' + (ui.meal === m.id ? foodActions() + foodPanel() + mealPhotoHtml() : '') + '</section>';
+        '<button class="sec wide meal-add" data-act="mealsel" data-m="' + m.id + '" aria-expanded="' + (ui.meal === m.id) + '">' + ic(ui.meal === m.id ? 'x' : 'plus') + (ui.meal === m.id ? 'Закрыть добавление' : 'Добавить еду') + '</button>' + (ui.meal === m.id ? foodPanel() + mealPhotoHtml() : '') + '</section>';
     });
     var other = [];
     arr.forEach(function (e, i) { if (mealId(e && e.m) === null) other.push(mealEntryRow(e, i)); });
@@ -5500,8 +5488,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function viewFood() {
     var ak = nutAvgK(), isToday = ui.date === todayStr();
     return (isToday ? '' : '<div class="dback"><span>' + stripLabel(ui.date) + '</span><button data-act="today">К сегодня</button></div>') + foodHead() +
-      '<div class="sect7 food-day-title"><h2>Приёмы пищи</h2><span>' + fmtInt(dayKcal(ui.date)) + ' ккал за день</span></div>' + entryCards() + (ui.meal === null ? foodActions() + foodPanel() + mealPhotoHtml() : '') +
-      kcalCard() + '<span id="nuth-anchor"></span>' + fold('nuth', false, 'clock', 'История питания', ak ? 'ср. ' + fmtInt(ak) : '', nutHistory()) +
+      '<div class="sect7 food-day-title"><h2>Приёмы пищи</h2><span>' + fmtInt(dayKcal(ui.date)) + ' ккал за день</span></div>' + entryCards() + (ui.meal === null && ui.foodOpen ? foodPanel() + mealPhotoHtml() : '') +
+      '<span id="nuth-anchor"></span>' + fold('nuth', false, 'clock', 'История питания', ak ? 'ср. ' + fmtInt(ak) : '', nutHistory()) +
       fold('nutp', false, 'trend', 'Графики', '', kcalSection());
   }
 
@@ -7676,7 +7664,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'mealsel') {
       var mval = b.dataset.m;
       if (mval === '-1') ui.meal = null;
-      else { var chosenMeal = mealById(ui.date, mval); if (!chosenMeal) return; ui.meal = ui.meal === chosenMeal.id ? null : chosenMeal.id; ui.foodOpen = false; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.recMode = ''; ui.rec = null; }
+      else { var chosenMeal = mealById(ui.date, mval); if (!chosenMeal) return; var openingMeal = ui.meal !== chosenMeal.id; ui.meal = openingMeal ? chosenMeal.id : null; ui.foodOpen = openingMeal; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.recMode = ''; ui.rec = null; }
       if (ui.mealPhoto) URL.revokeObjectURL(ui.mealPhoto.url);
       ui.mealPhoto = null; ui.lbl = null; lblCanvas = null;
       render();
