@@ -1162,6 +1162,13 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 /* Мышцы */
 .mhero.photo { position: relative; overflow: hidden; margin: -4px -16px 0; -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 72%, transparent); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 72%, transparent); }
 .mhero.photo img { display: block; height: 310px; width: auto; max-width: none; margin: 0 auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.mhero.mmfocus { position: relative; display: flex; justify-content: center; height: 350px; overflow: hidden; margin: -4px -16px 0; background: radial-gradient(ellipse at 50% 48%, rgba(255, 106, 26, .12), transparent 68%); -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 86%, transparent); mask-image: linear-gradient(180deg, transparent, #000 8%, #000 86%, transparent); }
+.mhero.mmfocus .knightcut { width: 161px; height: 350px; flex: none; aspect-ratio: auto; overflow: hidden; border: 0; border-radius: 0; background: transparent; }
+.mhero.mmfocus .knight-img { filter: grayscale(1) brightness(.82) contrast(1.08); }
+.mhero.mmfocus .mmfocus-overlay { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.mhero.mmfocus .mmfocus-overlay svg { display: block; width: 100%; height: 100%; }
+.mhero.mmfocus .mmfocus-overlay .mu { pointer-events: none; }
+.mhero.mmfocus + .mcard { margin-top: -20px; }
 .mhero.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 20px 40px; }
 .mhero.figs svg { width: 100%; max-width: 150px; margin: 0 auto; display: block; }
 .mcard { position: relative; margin-top: -42px; padding: 22px 20px 18px; border-radius: 28px; background: linear-gradient(180deg, rgba(27, 27, 30, .94), rgba(17, 17, 19, .96)); border: 1px solid rgba(255, 255, 255, .09); }
@@ -2768,8 +2775,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     'front delts':'delt_front','anterior_deltoid':'delt_front','anterior_deltoids':'delt_front',
     'side delts':'delt_side','lateral_deltoid':'delt_side','lateral_deltoids':'delt_side',
     'rear delts':'delt_rear','posterior_deltoid':'delt_rear','posterior_deltoids':'delt_rear',
-    'lats':'lats','latissimus_dorsi':'lats','upper back':'midback','rhomboids':'midback',
-    'middle_trapezius':'midback','trapezius':'traps','upper_traps':'traps','traps':'traps',
+    'lats':'lats','latissimus_dorsi':'lats','upper back':'midback','rhomboids':'midback','rhomboid':'midback',
+    'middle_trapezius':'traps','upper_trapezius':'traps','lower_trapezius':'traps','trapezius':'traps','upper_traps':'traps','traps':'traps',
     'lower back':'lowback','erector_spinae':'lowback','lower_back':'lowback',
     'biceps':'biceps','biceps_brachii':'biceps','triceps':'triceps','triceps_brachii':'triceps',
     'forearms':'forearms','forearm_flexors':'forearms','forearm_extensors':'forearms',
@@ -5107,9 +5114,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     for (var i = 0; i < FD_ICON.length; i++) if (FD_ICON[i][0].test(n)) return 'assets/ic/' + FD_ICON[i][1] + '.png';
     return '';
   }
-  var GR_IMG = { chest: 'chest', shoulders: 'shoulders', back: 'back', abs: 'abs', arms: 'biceps', legs: 'quads', triceps: 'triceps', forearms: 'biceps', hamstrings: 'ham', glutes: 'glutes', calves: 'calves', adductors: 'quads' };
-  function grImg(id, g) { return 'assets/g-' + (GR_IMG[id] || GR_IMG[g] || 'chest') + '.jpg'; }
-  var GN = { chest: 'Грудные мышцы', shoulders: 'Плечи', back: 'Спина', arms: 'Руки', abs: 'Пресс', legs: 'Ноги' };
   function dotK(v) { return v >= 1000 ? String(Math.round(v / 100) / 10) + 'k' : String(Math.round(v)); }
   function hms(min) { var s = Math.round(min * 60); return Math.floor(s / 3600) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60); }
   function fmtDMY(s) { var d = pd(s); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); }
@@ -5329,20 +5333,28 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var tx = pc !== null && pc >= 5 && days >= 30 ? motivPick('grow', name + todayStr(), { muscle: name, pc: pc }) : wk >= 10 ? 'Кузнец доволен.' : 'Добавь подходов, и броня станет прочнее.';
     return lvl + ' · ' + fmtNum(Math.round(wk * 10) / 10) + ' жёстких подх. в неделю. ' + petVoiceText(tx);
   }
+  function mmFocusFigure(id) {
+    var back = { traps: 1, lats: 1, midback: 1, lowback: 1, delt_rear: 1, triceps: 1, hamstrings: 1, glutes: 1, calves: 1 };
+    var view = back[id] ? 'back' : 'front', lv = {}, alpha = {};
+    MM_IDS.forEach(function (mid) { lv[mid] = 0; alpha[mid] = 0; });
+    lv[id] = 3; alpha[id] = 30;
+    return '<div class="mhero mmfocus" role="img" aria-label="На анатомической схеме выделены: ' + esc(mmName(id)) + '"><div class="knightcut">' +
+      '<img class="knight-img" src="assets/' + view + '.webp" alt="" aria-hidden="true" loading="eager">' +
+      '<div class="mmfocus-overlay" aria-hidden="true">' + mmFigure(view, lv, id, alpha) + '</div>' +
+      '<img class="knight-lines" src="assets/' + view + '-lines.png" alt="" aria-hidden="true"></div></div>';
+  }
   function viewMuscle() {
     var id = ui.mmSel;
     if (!id || MM_IDS.indexOf(id) < 0) { ui.tab = 'progress'; return viewOverview(); }
-    var g = mmGroupOf(id), ids = MM.filter(function (m) { return m.g === g; }).map(function (m) { return m.id; }), L = mmLoad(), raw = 0, prev = 0, days = mmPeriod();
-    ids.forEach(function (x) { raw += L.raw[x]; prev += L.prev[x]; });
+    var L = mmLoad(), raw = L.raw[id], prev = L.prev[id], days = mmPeriod(), name = mmName(id);
     var pc = prev > 0 ? Math.round((raw - prev) / prev * 100) : null, up = pc === null || pc >= 0;
-    var fig = '<img src="' + grImg(id, g) + '" alt="' + esc(GN[g]) + '">';
-    var exs = groupExercises(ids);
+    var exs = groupExercises([id]);
     var list = exs.length ? exs.map(function (e) {
       return '<div class="mex">' + exThumb(e.n) + '<div class="mxb"><b>' + esc(e.n) + '</b><span>' + e.avg + ' × ' + e.rg.lo + '–' + e.rg.hi + '</span><div class="mbar"><i style="width:' + Math.max(4, e.share) + '%"></i></div></div><em>' + e.share + '%</em></div>';
-    }).join('') : '<p class="fnote">За этот период упражнений на эту группу нет.</p>';
-    return pendCard() + '<div class="mhero photo">' + fig + '</div>' +
-      '<section class="mcard"><h2>' + GN[g] + '</h2><div class="mpct' + (up ? '' : ' dn') + '"><b>' + (pc === null ? '—' : pctTxt(pc)) + '</b>' + ic('arrowup') + '</div>' +
-      '<p class="mvq2">' + esc(armorLine(raw, days, pc, GN[g])) + '</p>' +
+    }).join('') : '<p class="fnote">За этот период упражнений на эту мышцу нет.</p>';
+    return pendCard() + mmFocusFigure(id) +
+      '<section class="mcard"><h2>' + esc(name) + '</h2><div class="mpct' + (up ? '' : ' dn') + '"><b>' + (pc === null ? '—' : pctTxt(pc)) + '</b>' + ic('arrowup') + '</div>' +
+      '<p class="mvq2">' + esc(armorLine(raw, days, pc, name)) + '</p>' +
       '<p>Нагрузка за последние ' + days + ' ' + pl(days, 'день', 'дня', 'дней') + '</p><small>' + fmtNum(Math.round(raw * 10) / 10) + ' подх.' + (prev > 0 ? ', в прошлом периоде ' + fmtNum(Math.round(prev * 10) / 10) : '') + '</small></section>' +
       '<button class="mstatbtn" data-act="mmstats">' + ic('play') + 'Статистика</button>' +
       '<div class="sect7"><h2>Упражнения</h2><span>доля в нагрузке</span></div><section class="card mlist">' + list + '</section>';
@@ -6333,13 +6345,13 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 
   /* ---------- muscle map ---------- */
   var MM = [
-    { id: 'chest_up', g: 'chest', n: 'Грудь (верх)', s: 'Верх' }, { id: 'chest_mid', g: 'chest', n: 'Грудь (середина)', s: 'Середина' }, { id: 'chest_low', g: 'chest', n: 'Грудь (низ)', s: 'Низ' },
-    { id: 'delt_front', g: 'shoulders', n: 'Плечи (передние дельты)', s: 'Передние дельты' }, { id: 'delt_side', g: 'shoulders', n: 'Плечи (средние дельты)', s: 'Средние дельты' }, { id: 'delt_rear', g: 'shoulders', n: 'Плечи (задние дельты)', s: 'Задние дельты' },
-    { id: 'traps', g: 'back', n: 'Спина (трапеции)', s: 'Трапеции', nw: 1 }, { id: 'lats', g: 'back', n: 'Спина (широчайшие)', s: 'Широчайшие' }, { id: 'midback', g: 'back', n: 'Спина (середина)', s: 'Середина' }, { id: 'lowback', g: 'back', n: 'Поясница', s: 'Поясница', nw: 1 },
+    { id: 'chest_up', g: 'chest', n: 'Верхняя часть груди', s: 'Верх груди' }, { id: 'chest_mid', g: 'chest', n: 'Средняя часть груди', s: 'Середина груди' }, { id: 'chest_low', g: 'chest', n: 'Нижняя часть груди', s: 'Низ груди' },
+    { id: 'delt_front', g: 'shoulders', n: 'Передние дельтовидные мышцы', s: 'Передние дельты' }, { id: 'delt_side', g: 'shoulders', n: 'Средние дельтовидные мышцы', s: 'Средние дельты' }, { id: 'delt_rear', g: 'shoulders', n: 'Задние дельтовидные мышцы', s: 'Задние дельты' },
+    { id: 'traps', g: 'back', n: 'Трапеции', s: 'Трапеции', nw: 1 }, { id: 'lats', g: 'back', n: 'Широчайшие мышцы спины', s: 'Широчайшие' }, { id: 'midback', g: 'back', n: 'Ромбовидные мышцы', s: 'Ромбовидные' }, { id: 'lowback', g: 'back', n: 'Разгибатели спины', s: 'Разгибатели спины', nw: 1 },
     { id: 'biceps', g: 'arms', n: 'Бицепс', s: 'Бицепс' }, { id: 'triceps', g: 'arms', n: 'Трицепс', s: 'Трицепс' }, { id: 'forearms', g: 'arms', n: 'Предплечья', s: 'Предплечья' },
-    { id: 'abs_up', g: 'abs', n: 'Пресс (верх)', s: 'Верх' }, { id: 'abs_low', g: 'abs', n: 'Пресс (низ)', s: 'Низ' }, { id: 'obliques', g: 'abs', n: 'Косые мышцы', s: 'Косые', nw: 1 },
-    { id: 'quads', g: 'legs', n: 'Квадрицепс', s: 'Квадрицепс' }, { id: 'adductors', g: 'legs', n: 'Приводящие', s: 'Приводящие', nw: 1 }, { id: 'hamstrings', g: 'legs', n: 'Бицепс бедра', s: 'Бицепс бедра' },
-    { id: 'glutes', g: 'legs', n: 'Ягодицы', s: 'Ягодицы' }, { id: 'calves', g: 'legs', n: 'Икры', s: 'Икры' }
+    { id: 'abs_up', g: 'abs', n: 'Верхняя часть пресса', s: 'Верх пресса' }, { id: 'abs_low', g: 'abs', n: 'Нижняя часть пресса', s: 'Низ пресса' }, { id: 'obliques', g: 'abs', n: 'Косые мышцы живота', s: 'Косые мышцы', nw: 1 },
+    { id: 'quads', g: 'legs', n: 'Квадрицепсы', s: 'Квадрицепсы' }, { id: 'adductors', g: 'legs', n: 'Приводящие мышцы бедра', s: 'Приводящие', nw: 1 }, { id: 'hamstrings', g: 'legs', n: 'Задняя поверхность бедра', s: 'Задняя поверхность бедра' },
+    { id: 'glutes', g: 'legs', n: 'Ягодичные мышцы', s: 'Ягодицы' }, { id: 'calves', g: 'legs', n: 'Икроножные мышцы', s: 'Икры' }
   ];
   var MM_GROUPS = [['chest', 'Грудь'], ['shoulders', 'Плечи'], ['back', 'Спина'], ['arms', 'Руки'], ['abs', 'Пресс'], ['legs', 'Ноги']];
   var MM_LEGACY = { chest: ['chest_up', 'chest_mid', 'chest_low'], back: ['lats', 'midback'], shoulders: ['delt_front', 'delt_side', 'delt_rear'], abs: ['abs_up', 'abs_low'] };
@@ -7549,7 +7561,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'bell') { ui.tab = 'dyn'; render(); window.scrollTo(0, 0); }
     else if (a === 'mmview') { ui.mmView = b.dataset.v === 'back' ? 'back' : 'front'; render(); }
     else if (a === 'mmstats') {
-      var gx = groupExercises(MM.filter(function (m) { return m.g === mmGroupOf(ui.mmSel); }).map(function (m) { return m.id; }));
+      var gx = ui.mmSel && MM_IDS.indexOf(ui.mmSel) >= 0 ? groupExercises([ui.mmSel]) : [];
       if (gx.length && usedNames().indexOf(gx[0].n) >= 0) ui.exercise = gx[0].n;
       ui.tab = 'dyn'; render(); window.scrollTo(0, 0);
     }
