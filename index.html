@@ -1092,10 +1092,10 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .hero h2 { font: 700 30px/1.1 var(--text); letter-spacing: -.01em; }
 .hero p { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 16px; color: #babac0; }
 .hero p .ic { width: 22px; height: 22px; color: #FF6A1A; stroke-width: 2.2; }
-.pet-home-quote { position:relative; z-index:4; display:block; width:min(236px, calc(100% - 104px)); margin:7px 8px 0 auto; padding:8px 12px 9px; border:2px solid #342a2d; border-radius:18px 18px 6px 18px; background:#fff5e9; box-shadow:3px 4px 0 rgba(0,0,0,.24); }
+.pet-home-quote { position:relative; z-index:4; display:block; width:min(236px, calc(100% - 104px)); margin:7px 32px 0 auto; padding:8px 12px 9px; border:2px solid #342a2d; border-radius:18px 18px 6px 18px; background:#fff5e9; box-shadow:3px 4px 0 rgba(0,0,0,.24); }
 .pet-home-quote::before, .pet-home-quote::after { position:absolute; z-index:0; content:""; clip-path:polygon(0 0,100% 0,100% 100%); }
-.pet-home-quote::before { left:-18px; bottom:-15px; width:24px; height:18px; background:#342a2d; clip-path:polygon(100% 0,100% 100%,0 100%); }
-.pet-home-quote::after { left:-12px; bottom:-11px; width:18px; height:14px; background:#fff5e9; clip-path:polygon(100% 0,100% 100%,0 100%); }
+.pet-home-quote::before { left:-48px; bottom:10px; width:54px; height:26px; background:#342a2d; clip-path:polygon(100% 0,100% 100%,0 100%); }
+.pet-home-quote::after { left:-42px; bottom:14px; width:48px; height:22px; background:#fff5e9; clip-path:polygon(100% 0,100% 100%,0 100%); }
 .pet-home-quote > span { display:block; margin-bottom:3px; color:#80513f; font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
 .hero .pet-home-quote p { position:relative; z-index:1; display:block; margin:0; color:#292124; font-size:13px; font-weight:600; line-height:1.32; }
 .statcard { position: relative; display: block; min-height: 232px; padding: 24px 18px; overflow: visible; border-radius: 26px; background: linear-gradient(180deg, #171719, #0f0f11); border: 1px solid var(--stroke7); box-shadow: none; }
@@ -1108,7 +1108,7 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .pet-perch::after { position:absolute; z-index:1; left:24%; bottom:45px; width:52%; height:8px; content:""; border-radius:50%; background:rgba(0,0,0,.82); filter:blur(3px); }
 .pet-perch img { position:relative; z-index:2; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
 .pet-perch[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
-@media (max-width:380px) { .pet-home-quote { width:calc(100% - 88px); margin-right:4px; } .pet-perch { left:8px; width:70px; height:84px; bottom:calc(100% - 38px); } .statcard.pet-with-perch .sc-t { padding-top:36px; } }
+@media (max-width:380px) { .pet-home-quote { width:min(236px, calc(100% - 112px)); margin-right:32px; } .pet-perch { left:8px; width:70px; height:84px; bottom:calc(100% - 38px); } .statcard.pet-with-perch .sc-t { padding-top:36px; } }
 .top.profile .ht::before, .top.profile .ht::after, .petcard .pethead h2::before, .petcard .pethead h2::after { display:none !important; content:none !important; }
 .top.profile .ht > .ic, .petcard .pethead h2 > .ic { display:none !important; }
 .sc-t { position: relative; z-index: 1; max-width: 56%; display: block; }
