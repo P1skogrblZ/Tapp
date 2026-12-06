@@ -1092,21 +1092,23 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .hero h2 { font: 700 30px/1.1 var(--text); letter-spacing: -.01em; }
 .hero p { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 16px; color: #babac0; }
 .hero p .ic { width: 22px; height: 22px; color: #FF6A1A; stroke-width: 2.2; }
-.pet-home-quote { position:relative; z-index:4; display:block; width:min(236px, calc(100% - 140px)); margin:7px 0 0; padding:8px 18px 9px 12px; border:2px solid #342a2d; border-radius:18px 18px 18px 6px; background:#fff5e9; box-shadow:3px 4px 0 rgba(0,0,0,.24); }
+.pet-home-quote { position:relative; z-index:4; display:block; width:min(236px, calc(100% - 104px)); margin:7px 8px 0 auto; padding:8px 12px 9px; border:2px solid #342a2d; border-radius:18px 18px 6px 18px; background:#fff5e9; box-shadow:3px 4px 0 rgba(0,0,0,.24); }
 .pet-home-quote::before, .pet-home-quote::after { position:absolute; z-index:0; content:""; clip-path:polygon(0 0,100% 0,100% 100%); }
-.pet-home-quote::before { right:-18px; bottom:-15px; width:24px; height:18px; background:#342a2d; }
-.pet-home-quote::after { right:-12px; bottom:-11px; width:18px; height:14px; background:#fff5e9; }
+.pet-home-quote::before { left:-18px; bottom:-15px; width:24px; height:18px; background:#342a2d; clip-path:polygon(100% 0,100% 100%,0 100%); }
+.pet-home-quote::after { left:-12px; bottom:-11px; width:18px; height:14px; background:#fff5e9; clip-path:polygon(100% 0,100% 100%,0 100%); }
 .pet-home-quote > span { display:block; margin-bottom:3px; color:#80513f; font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
 .hero .pet-home-quote p { position:relative; z-index:1; display:block; margin:0; color:#292124; font-size:13px; font-weight:600; line-height:1.32; }
 .statcard { position: relative; display: block; min-height: 232px; padding: 24px 18px; overflow: visible; border-radius: 26px; background: linear-gradient(180deg, #171719, #0f0f11); border: 1px solid var(--stroke7); box-shadow: none; }
+.statcard.pet-with-perch { min-height:256px; }
+.statcard.pet-with-perch .sc-t { padding-top:42px; }
 .statcard .corner { position: absolute; right: 0; top: -24px; width: 52px; height: 24px; background: linear-gradient(135deg, #FF7A2E, #D8480A); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .sc-img { position: absolute; inset: 0; border-radius: inherit; clip-path: inset(-14px 0 0 0 round 0 0 26px 26px); }
 .sc-img img { position: absolute; right: -6px; bottom: 0; height: 112%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
-.pet-perch { position:absolute; z-index:3; top:auto; right:auto; bottom:calc(100% - 50px); left:clamp(236px,32%,360px); width:88px; height:104px; pointer-events:none; }
+.pet-perch { position:absolute; z-index:3; top:auto; right:auto; bottom:calc(100% - 42px); left:10px; width:78px; height:92px; pointer-events:none; }
 .pet-perch::after { position:absolute; z-index:1; left:24%; bottom:45px; width:52%; height:8px; content:""; border-radius:50%; background:rgba(0,0,0,.82); filter:blur(3px); }
 .pet-perch img { position:relative; z-index:2; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
 .pet-perch[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
-@media (max-width:380px) { .pet-perch { left:auto; right:36px; } }
+@media (max-width:380px) { .pet-home-quote { width:calc(100% - 88px); margin-right:4px; } .pet-perch { left:8px; width:70px; height:84px; bottom:calc(100% - 38px); } .statcard.pet-with-perch .sc-t { padding-top:36px; } }
 .top.profile .ht::before, .top.profile .ht::after, .petcard .pethead h2::before, .petcard .pethead h2::after { display:none !important; content:none !important; }
 .top.profile .ht > .ic, .petcard .pethead h2 > .ic { display:none !important; }
 .sc-t { position: relative; z-index: 1; max-width: 56%; display: block; }
@@ -1581,7 +1583,8 @@ button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow
 .ppicks { display: flex; gap: 8px; overflow-x: auto; margin-top: 14px; padding-bottom: 4px; }
 .ppick { flex: none; width: 52px; height: 58px; padding: 0; border-radius: 12px; overflow: hidden; border: 2px solid transparent; background: #101012; }
 .ppick.on { border-color: #FF7A2E; }
-.ppick img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ppick img { width: 100%; height: 100%; padding:2px; box-sizing:border-box; object-fit: contain; display: block; }
+.ppick[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08); }
 
 .petcard { position:relative; overflow:hidden; padding:16px; margin-top:14px; background:radial-gradient(120% 90% at 100% 0,rgba(255,106,26,.14),transparent 72%),var(--surface); }
 .pethead { align-items:flex-start; margin-bottom:14px; }
@@ -4849,7 +4852,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function petState() {
     var hp = state.pet.hp, st = hp >= 80 ? 'ok' : hp >= 50 ? 'norm' : hp >= 25 ? 'tired' : hp >= 1 ? 'hurt' : 'dead';
-    return { hp: hp, st: st, label: PET_ST[st], mood: petMood(), file: './assets/avatars/' + state.pet.id + '-perch-v1.png' };
+    return { hp: hp, st: st, label: PET_ST[st], mood: petMood(), file: './assets/avatars/' + state.pet.id + '-standing-v1.png' };
   }
   /* ---------- мотивационные фразы: «твои мышцы — твоя броня» ---------- */
   var MOTIV = {
@@ -4911,7 +4914,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var p = state.pet, paused = p.pause && p.pause >= todayStr();
     var pick = AVATARS.map(function (x) {
       var on = x.id === p.id;
-      return '<button class="ppick' + (on ? ' on' : '') + '" data-act="petpick" data-id="' + x.id + '" aria-pressed="' + on + '" aria-label="' + esc(x.name + ', материал ' + x.material) + '" title="' + esc(x.material) + '"><img src="./assets/avatars/' + x.id + '-norm.jpg" alt="" loading="lazy"></button>';
+      return '<button class="ppick' + (on ? ' on' : '') + '" data-spirit="' + esc(x.id) + '" data-act="petpick" data-id="' + x.id + '" aria-pressed="' + on + '" aria-label="' + esc(x.name + ', материал ' + x.material) + '" title="' + esc(x.material) + '"><img src="./assets/avatars/' + x.id + '-standing-v1.png" alt="" loading="lazy"></button>';
     }).join('');
     return '<div class="setg"><p class="sub">Боевой дух</p><p class="fnote">Выбери образ и материал доспеха. Боевой дух меняется отдельно от аватара профиля.</p><div class="ppicks" role="group" aria-label="Выбор образа боевого духа">' + pick + '</div><div class="chips">' + chipBtn('petset', 'data-v="1"', 'Показывать боевой дух', !p.off) + chipBtn('petset', 'data-v="0"', 'Скрыть', p.off) + '</div>' +
       '<p class="fnote">Здоровье зависит от тренировок по расписанию и питания. Восстановление тоже входит в план.</p>' +
@@ -5228,7 +5231,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var cap = si ? '<strong>расчётный максимум</strong><span>медиана по ' + si.have + ' упр.<br>за ' + si.days + ' ' + pl(si.days, 'день', 'дня', 'дней') + '</span>' : '<strong>Сила</strong><span>нужно 3 упражнения с 3+ занятиями за 30 дней (сейчас ' + strengthInfo().have + ')</span>';
     function tile(k, icon, val, lab) { return '<button class="stile" data-act="info" data-k="' + k + '" aria-expanded="' + (ui.info === k) + '" aria-label="' + lab + ': что это значит">' + ic(icon) + val + '<span>' + lab + '</span></button>'; }
     var perch = petOn() ? '<span class="pet-perch" data-spirit="' + esc(spirit) + '" aria-hidden="true"><img src="./assets/avatars/' + perchImage + '" alt=""></span>' : '';
-    return '<section class="statcard" role="button" tabindex="0" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит"><i class="corner" aria-hidden="true"></i>' + perch + '<div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
+    return '<section class="statcard' + (perch ? ' pet-with-perch' : '') + '" role="button" tabindex="0" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит"><i class="corner" aria-hidden="true"></i>' + perch + '<div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
       '<div class="sc-t"><b class="big">' + big + '</b>' + cap + '</div></section>' +
       '<div class="stiles">' + tile('kcal', 'flame', '<b class="num">' + fmtInt(k) + '</b>', 'ккал') +
       tile('time', 'timer', dur ? '<b class="num">' + hms(dur) + '</b>' : sessRun(s, ui.date) ? '<b class="num" data-live="' + s.t0 + '">' + hms((Date.now() - s.t0) / 60000) + '</b>' : '<b class="num">—</b>', 'тренировка') +
