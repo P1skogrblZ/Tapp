@@ -3365,7 +3365,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var d = ui.gd;
     function fld(id, label, v) { return '<div class="f"><span>' + label + '</span><input id="goal-' + id + '" inputmode="numeric" autocomplete="off" value="' + esc(v) + '"></div>'; }
     return '<div class="goaled" id="nutrition-goal-editor"><p class="sub">Цели на день</p><div class="entry" style="margin:0">' + fld('k', 'Ккал', d.k) + fld('p', 'Белок, г', d.p) + fld('f', 'Жиры, г', d.f) + fld('c', 'Углеводы, г', d.c) + '</div>' +
-      '<p class="fnote">Пустое поле: белок рассчитывается по весу или целевому весу. Для расчёта калорий нужны рост, возраст и пол в профиле; для возраста до 18 лет калькулятор калорий не даёт рекомендаций.</p>' +
+      '<p class="fnote">Пустое поле: белок рассчитывается по весу или целевому весу. Для расчёта калорий нужны рост, возраст и пол в профиле; до 19 лет взрослый калькулятор калорий не даёт рекомендаций.</p>' +
       '<p class="sub">Рассчитать по весу тела</p><div class="chips"><button class="chip" data-act="goalcalc" data-m="-1">Сушка</button><button class="chip" data-act="goalcalc" data-m="0">Поддержка</button><button class="chip" data-act="goalcalc" data-m="1">Набор</button></div>' +
       '<p class="fnote">Калории рассчитываются по Миффлину — Сан-Жеору с уровнем активности и целью из профиля. Это приблизительная оценка, не медицинская рекомендация.</p>' +
       '<div class="acts"><button class="pri" data-act="goalsave">Сохранить</button><button class="sec" data-act="goalno">Отмена</button><button class="linkbtn" data-act="goalreset">Сбросить</button></div></div>';
@@ -7910,7 +7910,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       var lw = state.body.slice().sort(function (x, y) { return x.date < y.date ? -1 : 1; }).pop();
       if (!lw) { setMsg('Сначала запиши свой вес на вкладке «Прогресс».'); return; }
       var gm = +b.dataset.m, bw = lw.kg, pr = state.prof;
-      if (pr.age < 18) { setMsg('Для пользователей младше 18 лет приложение не рассчитывает калорийность для набора или снижения веса.'); return; }
+      if (pr.age < 19) { setMsg('Взрослый калькулятор не рассчитывает калорийность до 19 лет. Для подросткового возраста план питания лучше обсудить с врачом или диетологом вместе со взрослым.'); return; }
       if (!pr.h || !pr.age || !pr.sex) { setMsg('Заполни рост, возраст и пол в профиле.'); return; }
       var pg = pr.g, goalMode = pg ? (pg.t === 'cut' ? -1 : pg.t === 'mass' ? 1 : 0) : gm;
       if (pg && goalMode !== gm) { setMsg('Выбранная цель не совпадает с целью профиля.'); return; }
