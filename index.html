@@ -334,6 +334,30 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .ex-headtools { display: flex; align-items: center; gap: 2px; }
 .ex-muscles { margin: 8px 0; font-size: 13px; }
 .ex-swap { margin: 4px 0 8px; }
+.ex .tonrow > div { padding: 0 8px; border: 0; border-radius: 0; background: transparent; }
+.ex .tonrow > div + div { border-left: 1px solid var(--line); }
+.ex .sets { margin: 4px 0 8px; }
+.ex .sets li { grid-template-columns: 24px minmax(0, 1fr) 40px; gap: 8px; min-height: 40px; }
+.ex .sets .v { font-size: 17px; line-height: 1.3; }
+.ex .sets .v i { font-size: 12px; }
+.ex .sets .setb { padding: 5px 0; border-bottom: 0; }
+.ex-note-field { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+.ex-note-field small { color: var(--dim); }
+.ex { display: flex; flex-direction: column; }
+.ex > .ex-header { order: 0; }
+.ex > .ex-muscles { order: 1; }
+.ex > .prev { order: 2; }
+.ex > .tonrow { order: 3; }
+.ex > .sets-heading, .ex > .sets { order: 4; }
+.ex > .postset { order: 5; }
+.ex > .goal, .ex > .prg-plan { order: 6; }
+.ex > .excfg { order: 7; }
+.ex > .prog { order: 8; }
+.ex > .tip { order: 9; }
+.ex > .entry { order: 10; }
+.ex > button[data-act="addset"] { order: 11; }
+.ex > .exx { order: 12; }
+.ex > .techl, .ex > .techbox { order: 13; }
 .sets-heading { display: flex; justify-content: space-between; gap: 10px; margin: 12px 0 4px; color: var(--muted); font-size: 12px; }
 .postset { margin: 10px 0 12px; padding: 12px; border-radius: 16px; background: var(--raise); display: grid; gap: 10px; }
 .postset-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; align-items: start; }
@@ -827,10 +851,7 @@ textarea.note, #fin-note { width: 100%; box-sizing: border-box; background: var(
 .prg-tm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .prg-ed { margin-top: 6px; }
 .pgi { position: relative; display: inline-grid; place-items: center; flex: none; color: var(--muted); }
-.pgi .ic { width: 58%; height: 58%; }
-.pgi img { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.pgi.ok img { display: block; }
-.pgi.ok .ic { visibility: hidden; }
+.pgi .ic { width: 80%; height: 80%; }
 .pgb { width: 56px; height: 56px; border-radius: 16px; background: var(--red-soft); color: var(--red-hi); }
 .pgb.big { width: 68px; height: 68px; border-radius: 18px; }
 .pgsi { width: 26px; height: 26px; }
@@ -3754,6 +3775,9 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       var nxt = s.exercises[i + 1];
       h = ex.ss ? '<div class="exx"><button class="linkbtn" data-act="sslink" data-i="' + i + '">Суперсет ' + ex.ss + ': убрать</button></div>' : (nxt ? '<div class="exx"><button class="linkbtn" data-act="sslink" data-i="' + i + '">Суперсет со следующим</button></div>' : '');
     }
+    var noteOpen = ui.noteOpen === ex.name;
+    h += '<div class="exx"><button class="linkbtn" data-act="note" data-n="' + esc(ex.name) + '" aria-expanded="' + noteOpen + '">' + (noteOpen ? 'Скрыть заметку' : (ex.note ? 'Изменить заметку' : 'Добавить заметку')) + '</button>' +
+      (noteOpen ? '<label class="ex-note-field"><span>Заметка к упражнению</span><textarea class="note" data-note="' + i + '" maxlength="200" placeholder="Например: хват, настройка тренажёра, ощущения">' + esc(ex.note || '') + '</textarea><small>Сохранится автоматически</small></label>' : '') + '</div>' + techBox(ex);
     return h;
   }
   function recBar(ex, i, t, hit) {
@@ -3840,7 +3864,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       var muscleOpen = ui.muscleOpen === ex.name, savedCount = ex.sets.length + (ex.warm ? ex.warm.length : 0);
       h += '<article class="card ex"><header class="ex-header"><button class="ex-title" data-act="muscle-toggle" data-i="' + i + '" aria-expanded="' + muscleOpen + '"><span><b>' + esc(ex.name) + (ex.ss ? ' <small class="ssb">' + ex.ss + '</small>' : '') + '</b><small>' + (muscleOpen ? 'Нажми, чтобы скрыть мышцы' : 'Нажми, чтобы посмотреть мышцы') + '</small></span><span aria-hidden="true">⌄</span></button><div class="ex-headtools"><span class="wk">' + wn + ' за нед.</span><button class="ib ghost" data-act="delex" data-i="' + i + '" aria-label="Убрать упражнение ' + esc(ex.name) + '">' + ic('trash') + '</button></div></header>' +
         (muscleOpen ? '<p class="purp ex-muscles">' + mmText(musclesFor(ex.name)) + ' <button class="linkbtn" data-act="mmedit" data-n="' + esc(ex.name) + '">изменить</button></p>' : '') + (ex.sets.length || (ex.warm && ex.warm.length) ? '' : '<p class="ex-swap"><button class="linkbtn" data-act="swapex" data-i="' + i + '">Заменить упражнение</button></p>') + (ex.var ? '<p class="fnote">Вместо: ' + esc(ex.var) + '</p>' : '') + swapPanel(ex, i) + ctxBlock(ex, i) + repeatBlock(ex, i) +
-        techBox(ex) +
         (prev ? '<p class="prev">Прошлый раз · ' + fmtShort(prev.date) + ' · ' + prev.sets.length + ' ' + pl(prev.sets.length, 'подход', 'подхода', 'подходов') + '</p>' : '') + tonLine(ex, prev) + (function () { var ln = lastNote(ex.name, ui.date); return ln ? '<p class="fnote">Заметка с ' + fmtShort(ln.date) + ': ' + esc(ln.note) + '</p>' : ''; })() +
         (ex.plan ? progPlanLine(ex, i) : goalLine(ex, i)) + (ex.plan ? '' : exCfg(ex)) + tipFor(ex.name) + (ex.plan ? '' : progBadge(ex)) + (savedCount ? '<div class="sets-heading"><span>Записанные подходы</span><span>' + savedCount + ' ' + pl(savedCount, 'подход', 'подхода', 'подходов') + '</span></div><ol class="sets">' + warmRows(ex, i) + ex.sets.map(function (st, j) { return setRow(ex, i, st, j); }).join('') + '</ol>' + postSetPanel(ex, i) : '') +
         '<div class="entry">' + stepper('kg', i, dr.kg, 'Вес, кг', 2.5) + stepper('rp', i, dr.reps, 'Повторы', 1) + '</div>' +
@@ -6007,12 +6030,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var t = s && s.prog, p = t && PD[t.id];
     return p ? ' <small class="ptag">' + esc(p.display_name) + ' · нед. ' + t.w + '</small>' : '';
   }
-  /* ---------- оформление программ ----------
-     Иконки лежат в assets/prog/<имя>.webp или .png. Пока файла нет, показывается встроенная запасная иконка. */
+  /* ---------- оформление программ ---------- */
   var PROG_BADGE = { tl_pdf_sibam_01: 'split', tl_pdf_david_02: 'split', tl_phul_03: 'power', tl_phat_04: 'power', tl_ppl_05: 'ppl', tl_arnold_07: 'split', tl_gvt_08: 'volume', tl_blood_guts_09: 'hit', tl_joe_ul_10: 'ul', tl_ripped_11: 'ul', tl_israetel_12: 'rp', tl_531_bbb_13: 'wendler', tl_alberto_ul_14: 'ul' };
-  var BADGE_FB = { split: 'list', power: 'dumbbell', ppl: 'repeat', volume: 'bars', hit: 'bolt', ul: 'trend', wendler: 'target', rp: 'flame' };
+  var BADGE_FB = { split: 'body', power: 'dumbbell', ppl: 'repeat', volume: 'bars', hit: 'bolt', ul: 'trend', wendler: 'target', rp: 'flame' };
   function pgi(name, fb, cls) {
-    return '<span class="pgi ' + (cls || '') + '"><svg class="ic" aria-hidden="true"><use href="#i-' + fb + '"/></svg><img src="assets/prog/' + name + '.webp" alt="" onload="this.parentNode.classList.add(\'ok\')" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=\'assets/prog/' + name + '.png\'}else{this.remove()}"></span>';
+    return '<span class="pgi ' + (cls || '') + '"><svg class="ic" aria-hidden="true"><use href="#i-' + fb + '"/></svg></span>';
   }
   function pgBadge(p, cls) { var k = PROG_BADGE[p.id] || 'power'; return pgi('badge-' + k, BADGE_FB[k], 'pgb ' + (cls || '')); }
   function pgShields(rank, label) {
@@ -8063,6 +8085,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (id === 'nf-p') ui.nf.p = e.target.value;
     else if (id === 'nf-f') ui.nf.f = e.target.value;
     else if (id === 'nf-c') ui.nf.c = e.target.value;
+    else if (e.target.dataset && e.target.dataset.note !== undefined) {
+      var noteSession = cur(), noteExercise = noteSession && noteSession.exercises[+e.target.dataset.note];
+      if (noteExercise) { noteExercise.note = String(e.target.value || '').slice(0, 200); persistSession(ui.date); }
+    }
     else if (id === 'lbl-k' || id === 'lbl-p' || id === 'lbl-f' || id === 'lbl-c') { if (ui.lbl && ui.lbl.res) { ui.lbl.edited = ui.lbl.edited || {}; ui.lbl.edited[id.slice(4)] = e.target.value; } }
     else if (id === 'lbl-g' && ui.lbl && ui.lbl.res) ui.lbl.res.servG = e.target.value;
     else if (id === 'nf-b') ui.nf.bc = e.target.value;
