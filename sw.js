@@ -1,7 +1,7 @@
 /* Офлайн-режим для T/app.
    Страница: сначала сеть (чтобы обновления приходили сами), при отсутствии связи берётся копия из памяти.
    Остальные файлы приложения кэшируются при первом запросе; большие изображения не скачиваются при установке. */
-const SHELL_CACHE = 'trainlog-shell-v84';
+const SHELL_CACHE = 'trainlog-shell-v85';
 const FONT_CACHE = 'trainlog-fonts-v1';
 const CATALOG_CACHE = 'trainlog-exercise-catalog-v1';
 const SHELL = [
@@ -21,7 +21,9 @@ self.addEventListener('install', function (e) {
         var copy = r.clone();
         return r.json().then(function (ix) {
           return c.put('data/foods/index.json', copy).then(function () {
-            return Promise.all((ix.files || []).map(function (f) { return c.add('data/foods/' + f).catch(function () {}); }));
+            var jobs = (ix.files || []).map(function (f) { return c.add('data/foods/' + f).catch(function () {}); });
+            if (ix.search) jobs.push(c.add('data/foods/' + ix.search).catch(function () {}));
+            return Promise.all(jobs);
           });
         });
       }).catch(function () {});

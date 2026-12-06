@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Дневник тренировок</title>
 <meta name="theme-color" content="#0A0A0B">
 <meta name="color-scheme" content="dark">
@@ -16,8 +16,11 @@
 <script src="drive-sync.js"></script>
 
 <style>
-html { -webkit-text-size-adjust: 100%; background: #0A0A0B; }
-body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; background: #0A0A0B; overscroll-behavior-y: none; }
+body { margin: 0; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+button, [role="button"], a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+button:active { transform: scale(.98); }
+input, select, textarea { font-size: 16px !important; }
 [hidden] { display: none !important; }
 img { max-width: 100%; }
 /* Layout: narrow app column with a fixed icon tab bar and selectable color themes. */
@@ -1020,7 +1023,7 @@ body { background: radial-gradient(760px 520px at 108% -6%, rgba(255, 106, 26, .
 .alist { display: flex; flex-direction: column; gap: 6px; }
 .arow { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 58px; padding: 8px 14px; text-align: left; border-radius: 16px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .06); color: var(--ink); }
 .arow .ex-thumb { width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.05);overflow:hidden; }
-.ex-vicon { display:block;width:100%;height:100%; }
+.ex-vicon { display:block;width:100%;height:100%;object-fit:contain; }
 .arow .an { display: flex; flex-direction: column; gap: 2px; min-width: 0; font: 600 15px/1.25 var(--text); }
 .arow .an small { color: var(--muted); font: 400 12px/1.3 var(--text); }
 .arow .ic { color: #1A0E05; background: var(--red); border-radius: 50%; padding: 5px; width: 28px; height: 28px; flex: none; }
@@ -2733,6 +2736,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     'alternate lateral pulldown': 'Поочерёдная тяга верхнего блока', 'ankle circles': 'Круги стопой', 'archer pull up': 'Подтягивания лучника',
     'archer push up': 'Отжимания лучника', 'arms overhead full sit up male': 'Подъём туловища с руками над головой',
     'assisted chest dip kneeling': 'Отжимания на брусьях с поддержкой', 'assisted hanging knee raise': 'Подъём коленей в висе с поддержкой',
+    'assisted hanging knee raise with throw down': 'Подъём коленей в тренажёре с упором',
+    'band single leg calf raise': 'Подъём на носки на одной ноге с резиновой лентой',
+    'band single leg reverse calf raise': 'Подъём носков на одной ноге с резиновой лентой',
+    'band single leg split squat': 'Сплит-присед с резиновой лентой',
     'jumping jack': 'Прыжки «джампинг-джек»', 'mountain climber': 'Упражнение «скалолаз»', 'russian twist': 'Русские скручивания'
   };
   function localizedExerciseName(name, rec) {
@@ -3060,7 +3067,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function allFoods() {
     return state.foods.map(function (f) { var o = Object.assign({}, f); o.own = true; o.u = ''; o.ug = 0; return o; })
-      .concat(state.recipes.map(recFood)).concat(FOODS);
+      .concat(state.recipes.map(recFood)).concat(FOODS).concat(localDb.products || []);
   }
   function findFood(id) { return allFoods().filter(function (f) { return f.id === id; })[0]; }
   function nrm(t) { return String(t).toLowerCase().replace(/ё/g, 'е'); }
@@ -3070,7 +3077,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function foodRows() {
     var m = foodMatches(ui.foodQ);
     if (!m.length) return '<p class="fnote">Ничего не нашлось. Нажми «Свой продукт», чтобы добавить его самому.</p>';
-    return (ui.foodQ.trim() ? '' : '<p class="fnote">Сначала твои продукты и рецепты, потом общий список. Впиши название, чтобы найти другой.</p>') + m.map(function (f) {
+    return (ui.foodQ.trim() ? '' : '<p class="fnote">Впиши название, чтобы найти продукт в общем каталоге. Сначала показаны твои продукты и рецепты.</p>') + m.map(function (f) {
       return '<div class="frow"><button class="fpick" data-act="foodpick" data-id="' + esc(f.id) + '">' + esc(f.n) +
         '<span>' + (f.rec ? 'рецепт · порция ' + f.ug + ' г · ' : '') + (f.br ? esc(f.br) + ' · ' : '') + 'на ' + per(f) + ': ' + macTxt(f) + (f.own ? ' · мой' : '') + '</span></button>' +
         (f.own ? '<button class="ib ghost" data-act="fooddel" data-id="' + esc(f.id) + '" aria-label="Удалить продукт ' + esc(f.n) + '">' + ic('trash') + '</button>' : '') + '</div>';
@@ -3140,8 +3147,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function foodPanel() {
     if (!ui.foodOpen) return '<button class="sec wide food-open-btn" data-act="foodtoggle">' + ic('list') + 'Выбрать продукт из базы</button>';
+    if (!localDb.products && !localDb.search && !localDb.error) loadLocalProducts();
     var dest = ui.meal !== null ? mealById(ui.date, ui.meal) : null;
     var h = '<div class="food" id="food-picker"><div class="kc"><h3>База продуктов</h3><button class="ib ghost" data-act="foodtoggle" aria-label="Закрыть базу продуктов">' + ic('minus') + '</button></div>' +
+      (localDb.products ? '<p class="fnote">Поиск по ' + fmtInt(localDb.products.length) + ' продуктам из локальной базы.</p>' : localDb.error ? '<p class="fnote">Общий каталог не загрузился. <button class="linkbtn" data-act="foodload">Повторить загрузку</button></p>' : '<p class="fnote">Загружаю общий каталог продуктов…</p>') +
       (dest ? '<div class="meal-target">' + ic(dest.i) + '<span>Добавляем в <b>' + esc(dest.n) + '</b></span><button data-act="mealsel" data-m="-1" aria-label="Сменить приём пищи">' + ic('x') + '</button></div>' : '');
     var f = ui.foodSel ? findFood(ui.foodSel) : null;
     if (ui.lbl) {
@@ -4910,14 +4919,26 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function selectedAvatar() { var id = state.prof && state.prof.avatar; return AVATARS.find(function (x) { return x.id === id; }) || AVATARS.find(function (x) { return x.id === 'k-steel'; }); }
   var IMG = { hero: './assets/hero-home.jpg', av: './assets/avatar.png' };
   var EX_ICON_SYMBOL = {
-    bench_press:'bench_press', incline_press:'incline_press', db_press:'db_press', chest_fly:'chest_fly', pushup:'pushup', dip:'dip',
-    overhead_press:'overhead_press', pullup:'pullup', pulldown:'pulldown', row_bar:'row_bar', row_cable:'row_cable', face_pull:'face_pull',
-    upright_row:'upright_row', deadlift:'deadlift', rdl:'rdl', hip_thrust:'hip_thrust', squat:'squat', lunge:'lunge', stepup:'stepup',
-    leg_press:'leg_press', leg_extension:'leg_extension', leg_curl:'leg_curl', calf_raise:'calf_raise', crunch:'crunch', leg_raise:'leg_raise',
-    plank:'plank', triceps_extension:'triceps_extension', triceps_pushdown:'triceps_pushdown', biceps_curl:'biceps_curl', hammer_curl:'hammer_curl',
-    lateral_raise:'lateral_raise', rear_raise:'rear_raise', landmine_press:'landmine_press', chest_supported_row:'chest_supported_row',
-    shrug:'shrug', dead_hang:'dead_hang', front_raise:'front_raise', pullover:'pullover', back_extension:'back_extension', carry:'carry',
-    kettlebell_swing:'kettlebell_swing', cardio:'cardio', stretch:'stretch', olympic_lift:'olympic_lift', generic:'generic'
+    ab_rollout:ab_rollout, ab_rollout_standing:ab_rollout_standing, back_extension:back_extension, bench_dip:bench_dip, bench_press:bench_press, biceps_curl:biceps_curl,
+    biceps_curl_lying:biceps_curl_lying, biceps_curl_seated:biceps_curl_seated, burpee:burpee, calf_raise:calf_raise, calf_raise_band_reverse:calf_raise_band_reverse, calf_raise_band_single:calf_raise_band_single,
+    calf_raise_seated:calf_raise_seated, cardio:cardio, carry:carry, chest_fly:chest_fly, chest_fly_seated:chest_fly_seated, chest_fly_standing:chest_fly_standing,
+    chest_press_seated:chest_press_seated, chest_supported_row:chest_supported_row, clean:clean, crunch:crunch, crunch_kneeling:crunch_kneeling, crunch_seated:crunch_seated,
+    crunch_standing:crunch_standing, cycling:cycling, db_press:db_press, dead_bug:dead_bug, dead_hang:dead_hang, deadlift:deadlift,
+    dip:dip, downward_dog:downward_dog, downward_dog_pedal:downward_dog_pedal, downward_dog_raised:downward_dog_raised, face_pull:face_pull, front_raise:front_raise,
+    generic:generic, hammer_curl:hammer_curl, hanging_knee_raise:hanging_knee_raise, hanging_knee_raise_assisted:hanging_knee_raise_assisted, hip_abduction:hip_abduction, hip_abduction_kneeling:hip_abduction_kneeling,
+    hip_abduction_seated:hip_abduction_seated, hip_abduction_standing:hip_abduction_standing, hip_adduction_seated:hip_adduction_seated, hip_adduction_standing:hip_adduction_standing, hip_rotation_seated:hip_rotation_seated, hip_thrust:hip_thrust,
+    incline_press:incline_press, inverted_row:inverted_row, jump_rope:jump_rope, jump_squat:jump_squat, kettlebell_swing:kettlebell_swing, landmine_press:landmine_press,
+    lateral_raise:lateral_raise, lateral_raise_lying:lateral_raise_lying, lateral_raise_seated:lateral_raise_seated, leg_curl:leg_curl, leg_curl_bridge:leg_curl_bridge, leg_curl_seated:leg_curl_seated,
+    leg_curl_standing:leg_curl_standing, leg_extension:leg_extension, leg_press:leg_press, leg_raise:leg_raise, leg_raise_seated:leg_raise_seated, lever_hold:lever_hold,
+    lunge:lunge, lunge_band_single:lunge_band_single, lying_leg_raise:lying_leg_raise, maltese_hold:maltese_hold, mountain_climber:mountain_climber, nordic_curl:nordic_curl,
+    olympic_lift:olympic_lift, overhead_press:overhead_press, pallof_press:pallof_press, planche_hold:planche_hold, plank:plank, preacher_curl:preacher_curl,
+    pulldown:pulldown, pullover:pullover, pullup:pullup, pushup:pushup, rdl:rdl, rear_raise:rear_raise,
+    rear_raise_lying:rear_raise_lying, rear_raise_seated:rear_raise_seated, row_bar:row_bar, row_cable:row_cable, row_standing:row_standing, rowing_machine:rowing_machine,
+    russian_twist:russian_twist, russian_twist_lying:russian_twist_lying, russian_twist_seated:russian_twist_seated, shoulder_press_seated:shoulder_press_seated, shoulder_rotation:shoulder_rotation, shoulder_rotation_lying:shoulder_rotation_lying,
+    shoulder_rotation_seated:shoulder_rotation_seated, shoulderstand:shoulderstand, shrug:shrug, side_bend:side_bend, side_plank:side_plank, single_leg_stand:single_leg_stand,
+    snatch:snatch, squat:squat, standing_chest_press:standing_chest_press, stepup:stepup, stretch:stretch, stretch_kneeling:stretch_kneeling,
+    stretch_lying:stretch_lying, stretch_prone:stretch_prone, stretch_quadruped:stretch_quadruped, stretch_seated:stretch_seated, superman_pushup:superman_pushup, suspension_fallout:suspension_fallout,
+    tandem_stance:tandem_stance, triceps_extension:triceps_extension, triceps_extension_lying:triceps_extension_lying, triceps_pushdown:triceps_pushdown, upright_row:upright_row, wrist_curl:wrist_curl
   };
   function exerciseIconText(name) {
     var rec = typeof catalogExercise === 'function' ? catalogExercise(name) : null;
@@ -4925,6 +4946,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function exerciseIconKey(name) {
     var n = exerciseIconText(name);
+    if (/assisted hanging knee raise with throw down|подъем коленей в тренажере с упором/.test(n)) return 'hanging_knee_raise_assisted';
+    if (/band single leg reverse calf raise|подъем носков на одной ноге/.test(n)) return 'calf_raise_band_reverse';
+    if (/band single leg calf raise|подъем на носки на одной ноге/.test(n)) return 'calf_raise_band_single';
+    if (/band single leg split squat|сплит-присед с резиновой лентой/.test(n)) return 'lunge_band_single';
     if (/лэндмайн|ландмайн|landmine/.test(n)) return 'landmine_press';
     if (/shrug|шраг/.test(n)) return 'shrug';
     if (/tibialis raise|tib raise|передн.*большеберц|передней голени/.test(n)) return 'calf_raise';
@@ -5014,7 +5039,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       }
     }
     var symbol = EX_ICON_SYMBOL[key] || EX_ICON_SYMBOL.generic;
-    return '<span class="' + cls + '" role="img" aria-label="Упражнение: ' + esc(name) + '"><svg class="ex-vicon" viewBox="0 0 64 64" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true"><use href="./assets/exercise-icons.svg#' + symbol + '" xlink:href="./assets/exercise-icons.svg#' + symbol + '"></use></svg></span>';
+    return '<span class="' + cls + '" role="img" aria-label="Упражнение: ' + esc(name) + '"><img class="ex-vicon" src="./assets/exercise-icons/' + symbol + '.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>';
   }
   var FD_IMG = [[/курин|индейк|грудк|chicken/, 'chicken'], [/лосос|семг|форел|рыб|salmon/, 'salmon'], [/яйц|яичн|омлет|авокадо|egg/, 'eggbowl'], [/овсян|каша|гранол|мюсли|oat/, 'oat'],
     [/протеин|шейк|коктейл|whey|shake/, 'shaker'], [/батончик|шоколад|bar/, 'bar'], [/яблок|apple/, 'apple'], [/банан|banana/, 'banana'], [/брокколи|овощ|капуст|broccoli/, 'broc']];
@@ -5296,7 +5321,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       '<button data-act="lblopen"><span class="fai">' + ic('camera') + '</span><span class="fat">Этикетка<small>Распознать КБЖУ с упаковки</small></span></button>' +
       '<button data-act="mealphoto"><span class="fai">' + ic('camera') + '</span><span class="fat">Фото блюда<small>Добавить состав и рассчитать порцию</small></span></button>' +
       '<button data-act="foodnewq"><span class="fai">' + ic('plus') + '</span><span class="fat">Вручную<small>Ввести КБЖУ самостоятельно</small></span></button></div>' +
-      ''; 
+      '';
   }
   function photoFoodRows() {
     var mp = ui.mealPhoto, q = nrm(mp.q || '').trim(), arr = allFoods().filter(function (f) { return !q || nrm(f.n).indexOf(q) >= 0; }).slice(0, 8);
@@ -6513,23 +6538,49 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function setNote(t) { ui.nfNote = t; var el = document.getElementById('nf-note'); if (el) el.textContent = t; }
   /* ---------- локальная база продуктов (data/foods/*.json.gz, собирается tools/build_food_db.py) ---------- */
-  var localDb = { idx: null, files: {} };
+  var localDb = { idx: null, files: {}, products: null, search: null, error: '' };
   function localIndex() {
     if (localDb.idx) return localDb.idx;
     localDb.idx = fetch('data/foods/index.json').then(function (r) { if (!r.ok) throw new Error('no db'); return r.json(); }).catch(function () { return { pl: 3, none: true }; });
     return localDb.idx;
   }
+  function decodeFoodBytes(buf) {
+    var bytes = new Uint8Array(buf);
+    if (bytes.length < 2 || bytes[0] !== 31 || bytes[1] !== 139) return Promise.resolve(JSON.parse(new TextDecoder().decode(buf)));
+    if (!window.DecompressionStream) return Promise.reject(new Error('gzip is not supported'));
+    return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  }
+  function loadLocalProducts(retry) {
+    if (retry) { localDb.products = null; localDb.search = null; localDb.error = ''; }
+    if (localDb.products) return Promise.resolve(localDb.products);
+    if (localDb.search) return localDb.search;
+    localDb.search = localIndex().then(function (ix) {
+      if (ix.none || !ix.search) throw new Error('search catalog unavailable');
+      return fetch('data/foods/' + ix.search).then(function (r) { if (!r.ok) throw new Error('search catalog missing'); return r.arrayBuffer(); }).then(decodeFoodBytes);
+    }).then(function (data) {
+      localDb.products = Object.keys(data || {}).map(function (code) {
+        var r = data[code]; if (!r || !r.n || r.k == null) return null;
+        var f = { id: 'off-' + code, n: String(r.n).slice(0, 60), bc: code, k: +r.k, src: 'off', u: '', ug: 0 };
+        ['p', 'f', 'c', 'fi', 'su', 'sa', 'sf'].forEach(function (k) { if (r[k] != null && isFinite(+r[k])) f[k] = +r[k]; });
+        if (r.br) f.br = String(r.br).slice(0, 40);
+        if (r.qty) f.qty = String(r.qty).slice(0, 24);
+        return f;
+      }).filter(Boolean);
+      localDb.error = ''; localDb.search = null;
+      if (ui.foodOpen) render();
+      return localDb.products;
+    }).catch(function () {
+      localDb.error = 'Общий каталог не удалось загрузить'; localDb.search = null;
+      if (ui.foodOpen) render();
+      return [];
+    });
+    return localDb.search;
+  }
   function localFile(pre) {
     if (!localDb.files[pre]) localDb.files[pre] = fetch('data/foods/' + pre + '.json.gz').then(function (r) {
       if (!r.ok) throw new Error('no file');
       return r.arrayBuffer();
-    }).then(function (buf) {
-      var bytes = new Uint8Array(buf);
-      if (bytes.length < 2 || bytes[0] !== 31 || bytes[1] !== 139) return JSON.parse(new TextDecoder().decode(buf));
-      if (!window.DecompressionStream) throw new Error('gzip is not supported');
-      var stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
-      return new Response(stream).json();
-    }).catch(function () { return {}; });
+    }).then(decodeFoodBytes).catch(function () { return {}; });
     return localDb.files[pre];
   }
   function lookupLocal(code, miss) {
@@ -7734,6 +7785,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'fold') { var fk = b.dataset.k; ui.fold[fk] = !isOpen(fk, b.dataset.def === '1'); render(); }
     else if (a === 'kquick') { if (addMeal({ k: +b.dataset.k, p: +b.dataset.p, f: +b.dataset.f, c: +b.dataset.c })) render(); }
     else if (a === 'foodtoggle') { ui.foodOpen = !ui.foodOpen; if (!ui.foodOpen) { ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.recMode = ''; ui.rec = null; } render(); }
+    else if (a === 'foodload') { loadLocalProducts(true); render(); }
     else if (a === 'foodpick') { var pf = findFood(b.dataset.id); if (pf) { ui.foodSel = pf.id; ui.foodG = String(pf.ug || 100); render(); } }
     else if (a === 'foodback') { ui.foodSel = null; ui.foodNew = false; ui.nfNote = ''; ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; render(); }
     else if (a === 'foodunit') { ui.foodG = b.dataset.g; var uf = findFood(ui.foodSel); var gi = document.getElementById('food-g'); if (gi) gi.value = ui.foodG; var fr = document.getElementById('food-res'); if (fr && uf) fr.innerHTML = foodRes(uf); }

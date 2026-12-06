@@ -166,17 +166,23 @@ def main():
     for f in os.listdir(a.out):  # убрать старые файлы, чтобы не оставались устаревшие записи
         if re.fullmatch(r'\d+\.json(?:\.gz)?', f) or f == 'index.json':
             os.remove(os.path.join(a.out, f))
-    files, total = [], 0
+    files, total, search_catalog = [], 0, {}
     for pre, items in sorted(buckets.items()):
         p = os.path.join(a.out, pre + '.json.gz')
         with gzip.open(p, 'wt', encoding='utf-8', newline='', compresslevel=9) as fh:
             json.dump(items, fh, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
         files.append(pre + '.json.gz')
         total += os.path.getsize(p)
+        search_catalog.update(items)
+    search_file = 'products.json.gz'
+    search_path = os.path.join(a.out, search_file)
+    with gzip.open(search_path, 'wt', encoding='utf-8', newline='', compresslevel=9) as fh:
+        json.dump(search_catalog, fh, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+    search_bytes = os.path.getsize(search_path)
     ver = time.strftime('%Y%m%d')
     with open(os.path.join(a.out, 'index.json'), 'w', encoding='utf-8') as fh:
-        json.dump({'v': ver, 'n': kept, 'pl': a.prefix_len, 'src': 'Open Food Facts (ODbL)', 'gzip': True, 'bytes': total, 'files': files}, fh, ensure_ascii=False, separators=(',', ':'))
-    print('Прочитано записей: %d, оставлено: %d, файлов: %d, сжатый размер: %.1f МБ' % (seen, kept, len(files), total / 1048576))
+        json.dump({'v': ver, 'n': kept, 'pl': a.prefix_len, 'src': 'Open Food Facts (ODbL)', 'gzip': True, 'bytes': total + search_bytes, 'search': search_file, 'searchN': kept, 'searchBytes': search_bytes, 'files': files}, fh, ensure_ascii=False, separators=(',', ':'))
+    print('Прочитано записей: %d, оставлено: %d, файлов штрихкода: %d, файл поиска: %.1f МБ, общий сжатый размер: %.1f МБ' % (seen, kept, len(files), search_bytes / 1048576, (total + search_bytes) / 1048576))
     print('Версия базы: %s. Подними версию кэша в sw.js и обнови файлы в репозитории.' % ver)
 
 
