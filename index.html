@@ -174,6 +174,10 @@ input::placeholder { color: var(--dim); }
 .stp { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 6px; }
 .stp .ib { min-height: 48px; }
 .stp input { text-align: center; font-family: var(--display); font-size: 24px; padding: 4px; }
+.ex .entry .stp { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 0; align-items: center; }
+.ex .entry .stp .ib { width: 36px; min-height: 44px; background: transparent; border-color: transparent; color: var(--muted); }
+.ex .entry .stp input { min-height: 44px; padding: 4px 2px; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); background: transparent; box-shadow: none; }
+.ex .entry .stp input:focus-visible { outline: 0; border-bottom-color: var(--red-hi); }
 .inline { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
 .addcard h2, .kc h2, .sect h2 { font-size: 20px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
 .addcard h2 .ic, .kc h2 .ic, .sect h2 .ic { color: var(--red-hi); }
@@ -320,6 +324,32 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .ex header h2 { font-size: 18px; }
 .ex .wk { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
 .ex header { gap: 6px; }
+.ex header.ex-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.ex-title { width: 100%; min-width: 0; min-height: 64px; padding: 9px 12px; justify-content: space-between; gap: 10px; text-align: left; border: 1px solid var(--line); border-radius: 14px; background: var(--raise); }
+.ex-title > span:first-child { min-width: 0; display: grid; gap: 2px; }
+.ex-title b { font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
+.ex-title > span:first-child > small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.ex-title > span:last-child { color: var(--muted); font-size: 20px; transition: transform .15s; }
+.ex-title[aria-expanded="true"] > span:last-child { transform: rotate(180deg); }
+.ex-headtools { display: flex; align-items: center; gap: 2px; }
+.ex-muscles { margin: 8px 0; font-size: 13px; }
+.ex-swap { margin: 4px 0 8px; }
+.sets-heading { display: flex; justify-content: space-between; gap: 10px; margin: 12px 0 4px; color: var(--muted); font-size: 12px; }
+.postset { margin: 10px 0 12px; padding: 12px; border-radius: 16px; background: var(--raise); display: grid; gap: 10px; }
+.postset-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; align-items: start; }
+.postset-head b { font-size: 15px; }
+.postset-head span, .postset-label { color: var(--muted); font-size: 12px; }
+.postset .chiprow { gap: 6px; padding: 0; }
+.postset .chip { min-height: 36px; padding: 0 12px; font-size: 13px; }
+.postset .chip[data-on="1"] { border-color: var(--red-hi); background: var(--red-soft); }
+.drop-editor { display: grid; gap: 5px; }
+.drop-values { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; font-variant-numeric: tabular-nums; }
+.drop-values input { width: 56px; min-height: 34px; padding: 2px 3px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; text-align: center; font: 600 16px var(--display); }
+.drop-values input#post-dr { width: 42px; }
+.drop-values input:focus-visible { outline: 0; border-bottom-color: var(--red-hi); }
+.postset-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.postset-footer .chip { flex: none; }
+@media (max-width: 380px) { .ex header.ex-header { grid-template-columns: minmax(0, 1fr); } .ex-headtools { justify-content: flex-end; } .postset-head { grid-template-columns: 1fr; gap: 2px; } }
 .prev { margin: 2px 0 6px; }
 .sets { margin: 4px 0 6px; }
 .sets li { min-height: 40px; }
@@ -1062,19 +1092,22 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .hero h2 { font: 700 30px/1.1 var(--text); letter-spacing: -.01em; }
 .hero p { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 16px; color: #babac0; }
 .hero p .ic { width: 22px; height: 22px; color: #FF6A1A; stroke-width: 2.2; }
-.pet-home-quote { position:relative; z-index:1; display:block; width:calc(100% - 150px); max-width:250px; margin:7px 0 0; padding:7px 58px 8px 10px; border:1px solid rgba(255,122,46,.28); border-radius:13px 13px 13px 4px; background:linear-gradient(135deg,rgba(255,122,46,.13),rgba(22,22,25,.92)); box-shadow:0 6px 16px rgba(0,0,0,.18); }
+.pet-home-quote { position:relative; z-index:1; display:block; width:calc(100% - 126px); max-width:250px; margin:7px 0 0; padding:8px 42px 9px 12px; border:2px solid #342a2d; border-radius:18px 18px 18px 6px; background:#fff5e9; box-shadow:3px 4px 0 rgba(0,0,0,.24); }
 .pet-home-quote::before, .pet-home-quote::after { position:absolute; z-index:0; content:""; clip-path:polygon(0 0,100% 0,100% 100%); }
-.pet-home-quote::before { right:42px; bottom:-10px; width:18px; height:12px; background:rgba(255,122,46,.32); }
-.pet-home-quote::after { right:44px; bottom:-8px; width:14px; height:10px; background:#171719; }
-.pet-home-quote > span { display:block; margin-bottom:3px; color:var(--red); font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
-.hero .pet-home-quote p { position:relative; z-index:1; display:block; margin:0; color:var(--ink); font-size:13px; line-height:1.32; }
+.pet-home-quote::before { right:36px; bottom:-13px; width:20px; height:16px; background:#342a2d; }
+.pet-home-quote::after { right:38px; bottom:-9px; width:16px; height:12px; background:#fff5e9; }
+.pet-home-quote > span { display:block; margin-bottom:3px; color:#80513f; font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.hero .pet-home-quote p { position:relative; z-index:1; display:block; margin:0; color:#292124; font-size:13px; font-weight:600; line-height:1.32; }
 .statcard { position: relative; display: block; min-height: 232px; padding: 24px 18px; overflow: visible; border-radius: 26px; background: linear-gradient(180deg, #171719, #0f0f11); border: 1px solid var(--stroke7); box-shadow: none; }
 .statcard .corner { position: absolute; right: 0; top: -24px; width: 52px; height: 24px; background: linear-gradient(135deg, #FF7A2E, #D8480A); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .sc-img { position: absolute; inset: 0; border-radius: inherit; clip-path: inset(-14px 0 0 0 round 0 0 26px 26px); }
 .sc-img img { position: absolute; right: -6px; bottom: 0; height: 112%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
-.pet-perch { position:absolute; z-index:3; top:auto; bottom:calc(100% - 46px); left:calc(100% - 440px); width:100px; height:116px; pointer-events:none; }
+.pet-perch { position:absolute; z-index:3; top:auto; bottom:calc(100% - 54px); left:calc(100% - 440px); width:100px; height:116px; pointer-events:none; }
 .pet-perch::after { position:absolute; z-index:1; left:24%; bottom:46px; width:52%; height:8px; content:""; border-radius:50%; background:rgba(0,0,0,.82); filter:blur(3px); }
 .pet-perch img { position:relative; z-index:2; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
+.pet-perch[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
+.top.profile .ht::before, .top.profile .ht::after, .petcard .pethead h2::before, .petcard .pethead h2::after { display:none !important; content:none !important; }
+.top.profile .ht > .ic, .petcard .pethead h2 > .ic { display:none !important; }
 @media (max-width:720px) { .pet-perch { left:calc(100% - 245px); } }
 .sc-t { position: relative; z-index: 1; max-width: 56%; display: block; }
 .sc-t .big { display: block; font: 700 46px/1 var(--text); letter-spacing: -.02em; }
@@ -1484,6 +1517,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 /* Theme-specific controls: override the legacy dark chip colors in light palettes. */
 :root[data-theme] .chips > .chip, :root[data-theme] .chiprow > .chip { background-color: var(--raise); border-color: var(--line); color: var(--ink); }
 :root[data-theme] .chips > .chip[aria-pressed="true"], :root[data-theme] .chiprow > .chip[aria-pressed="true"] { background-color: var(--red-soft); border-color: var(--red); color: var(--ink); }
+:root[data-theme] .tg { background: var(--raise); color: var(--ink); }
+:root[data-theme] .tg.r, :root[data-theme] .tg.p { background: var(--red-soft); color: var(--red); }
 
 /* темы: убраны жёстко заданные чёрный и оранжевый */
 :root[data-theme] .chip { background: var(--raise); color: var(--ink); border-color: var(--line); }
@@ -1694,7 +1729,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .prog-beast .ic.face, .fl-beast { color:var(--red-hi); }
 .prog-beast .ic.face { background:rgba(255,106,26,.1); }
 .prog-mark { flex:none; display:block; width:42px; height:42px; overflow:visible; }
-.prog-mark-hero { width:54px; height:60px; object-fit:contain; object-position:center; filter:drop-shadow(0 3px 5px rgba(0,0,0,.24)); }
+.prog-mark-hero { width:38px; height:44px; object-fit:contain; object-position:center; filter:drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
 .prog-strong .ic.face, .fl-strong { color:var(--red-hi); }
 @media (max-width:380px) {
   .meal-card { padding:12px; }
@@ -1901,12 +1936,12 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function num(s) { return parseFloat(String(s).replace(',', '.')); }
   function e1rm(kg, reps) { if (!(kg > 0) || !(reps > 0) || reps > 12) return 0; return reps <= 1 ? kg : kg * (1 + reps / 30); }
   function hardSetCount(sets) { return sets.filter(function (st) { return st.rir === undefined || st.rir === null || st.rir <= 4; }).length; }
-  function fmtSet(st) { return fmtNum(st.kg) + ' × ' + st.reps; }
+  function fmtSet(st) { return fmtNum(st.kg) + ' × ' + st.reps + (st.d && isFinite(st.dk) && isFinite(st.dr) && st.dr > 0 ? ' → ' + fmtNum(st.dk) + ' × ' + st.dr : ''); }
   function fmtSets(sets) {
     var out = [], i = 0;
     while (i < sets.length) {
       var j = i;
-      while (j + 1 < sets.length && sets[j + 1].kg === sets[i].kg && sets[j + 1].reps === sets[i].reps) j++;
+      while (j + 1 < sets.length && sets[j + 1].kg === sets[i].kg && sets[j + 1].reps === sets[i].reps && !!sets[j + 1].d === !!sets[i].d && sets[j + 1].dk === sets[i].dk && sets[j + 1].dr === sets[i].dr) j++;
       out.push(fmtSet(sets[i]) + (j > i ? ' ×' + (j - i + 1) : ''));
       i = j + 1;
     }
@@ -1914,7 +1949,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
 
   var state = { sessions: {}, body: [], measurements: [], cal: {}, mealSlots: {}, plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange' } };
-  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, repHide: {}, mealPhoto: null, petHint: false };
+  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, mealPhoto: null, petHint: false };
   var msgTimer = null;
   var DRIVE_ENABLED_KEY = 'trainlog-drive-enabled';
   var DRIVE_SYNC_TIME_KEY = 'trainlog-drive-sync-time';
@@ -2027,7 +2062,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     }
   }
   function persistUi() {
-    try { localStorage.setItem(SESS_KEY, JSON.stringify({ ts: Date.now(), date: ui.date, drafts: ui.drafts, sm: ui.sm })); } catch (e) { /* не страшно */ }
+    try { localStorage.setItem(SESS_KEY, JSON.stringify({ ts: Date.now(), date: ui.date, drafts: ui.drafts, sm: ui.sm, postSet: ui.postSet })); } catch (e) { /* не страшно */ }
   }
   function restoreUi() {
     try {
@@ -2035,6 +2070,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       if (!o || !isFinite(o.ts) || Date.now() - o.ts > 8 * 3600000) return false;
       if (o.drafts && typeof o.drafts === 'object') Object.keys(o.drafts).forEach(function (k) { var d = o.drafts[k]; if (d && typeof d.kg === 'string' && typeof d.reps === 'string') ui.drafts[k] = { kg: d.kg.slice(0, 8), reps: d.reps.slice(0, 5) }; });
       if (o.sm && typeof o.sm === 'object') Object.keys(o.sm).forEach(function (k) { var m = o.sm[k]; if (m && typeof m === 'object') ui.sm[k] = { t: m.t === 'd' ? 'd' : '', rir: isFinite(m.rir) && m.rir !== null && +m.rir >= 0 && +m.rir <= 5 ? Math.round(+m.rir) : null, pain: !!m.pain }; });
+      if (o.postSet && typeof o.postSet.name === 'string' && DATE_RE.test(o.postSet.date) && isFinite(o.postSet.j) && +o.postSet.j >= 0) ui.postSet = { date: o.postSet.date, name: o.postSet.name.slice(0, 120), j: Math.floor(+o.postSet.j), w: !!o.postSet.w };
       if (typeof o.date === 'string' && DATE_RE.test(o.date) && Date.now() - o.ts < 3 * 3600000) ui.date = o.date;
       return true;
     } catch (e) { return false; }
@@ -2163,7 +2199,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function cur() { return state.sessions[ui.date]; }
   function ensure(date) { if (!state.sessions[date]) state.sessions[date] = { date: date, exercises: [] }; return state.sessions[date]; }
   function sortedDates() { return Object.keys(state.sessions).sort(); }
-  function exVolume(sets) { var v = 0; sets.forEach(function (st) { v += st.kg * st.reps; }); return v; }
+  function exVolume(sets) { var v = 0; sets.forEach(function (st) { v += st.kg * st.reps; if (st.d && isFinite(st.dk) && isFinite(st.dr) && st.dr > 0) v += st.dk * st.dr; }); return v; }
   /* ---------- тоннаж по упражнению ---------- */
   var BW_RE = /подтягиван|pull.?up|chin.?up|брус|\bdips?\b|отжиман|push.?up/i;
   function bwOn(name) { var c = state.exset[name]; if (c && c.bw !== undefined) return c.bw === 1; return BW_RE.test(name); }
@@ -2175,7 +2211,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function exTon(name, sets, date) {
     var add = bwOn(name) ? bodyAt(date) : 0, v = 0;
-    sets.forEach(function (st) { v += (st.kg + add) * st.reps; });
+    sets.forEach(function (st) { v += (st.kg + add) * st.reps; if (st.d && isFinite(st.dk) && isFinite(st.dr) && st.dr > 0) v += (st.dk + add) * st.dr; });
     return v;
   }
   function tonDelta(a, b) {
@@ -2189,8 +2225,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (!now && !pv) return '';
     var noBw = bwOn(ex.name) && !bodyAt(ui.date);
     return '<div class="tonrow"><div><span>Прошлый раз' + (prev ? ', ' + fmtShort(prev.date) : '') + '</span><b class="num">' + (pv ? fmtInt(pv) + ' кг' : '—') + '</b></div>' +
-      '<div><span>Сейчас</span><b class="num">' + (now ? fmtInt(now) + ' кг' : '—') + '</b></div>' +
-      '<div class="tdl' + tonCls(now, pv) + '"><span>Тоннаж</span><b class="num">' + (now && pv ? tonDelta(now, pv) : '—') + '</b></div></div>' +
+      '<div><span>Сейчас</span><b class="num" data-ton-now="1">' + (now ? fmtInt(now) + ' кг' : '—') + '</b></div>' +
+      '<div class="tdl' + tonCls(now, pv) + '"><span>Тоннаж</span><b class="num" data-ton-delta="1">' + (now && pv ? tonDelta(now, pv) : '—') + '</b></div></div>' +
       (noBw ? '<p class="fnote">Вес тела не записан, он в тоннаж не входит. Внеси его в «Прогресс», блок «Вес тела».</p>' : '');
   }
   function tonCard(name) {
@@ -2211,7 +2247,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function sessionVolume(s) { var v = 0; if (s) s.exercises.forEach(function (ex) { v += exVolume(ex.sets); }); return v; }
   function setCount(s) { var n = 0; if (s) s.exercises.forEach(function (ex) { n += ex.sets.length; }); return n; }
-  function repCount(s) { var n = 0; if (s) s.exercises.forEach(function (ex) { ex.sets.forEach(function (st) { n += st.reps; }); }); return n; }
+  function repCount(s) { var n = 0; if (s) s.exercises.forEach(function (ex) { ex.sets.forEach(function (st) { n += st.reps + (st.d && isFinite(st.dr) ? +st.dr : 0); }); }); return n; }
   /* контекст упражнения: вариант/оборудование. Сравнения идут только внутри одной «линии» с одинаковым контекстом */
   var END_DATE = '9999-12-31';
   function ctxOf(ex) { return ex && ex.ctx ? ex.ctx : ''; }
@@ -2633,31 +2669,41 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function setRow(ex, i, st, j) {
     var ed = ui.setEdit && ui.setEdit.i === i && ui.setEdit.j === j;
     if (ed) {
-      return '<li class="ed"><span class="n">' + (j + 1) + '</span><span class="v edv"><input id="se-kg" inputmode="decimal" aria-label="Вес, кг" value="' + fmtNum(st.kg) + '"><i>кг ×</i><input id="se-rp" inputmode="numeric" aria-label="Повторы" value="' + st.reps + '"></span>' +
+      return '<li class="ed"><span class="n">' + (j + 1) + '</span><span class="v edv"><input id="se-kg" inputmode="decimal" aria-label="Вес, кг" value="' + fmtNum(st.kg) + '"><i>кг ×</i><input id="se-rp" inputmode="numeric" aria-label="Повторы" value="' + st.reps + '">' + (st.d && isFinite(st.dk) && isFinite(st.dr) ? ' <i>→</i> ' + fmtNum(st.dk) + '<i>кг ×</i>' + st.dr : '') + '</span>' +
         '<button class="ib ghost" data-act="setsave" data-i="' + i + '" data-j="' + j + '" aria-label="Сохранить подход">OK</button></li>';
     }
-    return '<li><span class="n">' + (j + 1) + '</span><span class="v"><button class="setb" data-act="setedit" data-i="' + i + '" data-j="' + j + '" aria-label="Изменить подход ' + (j + 1) + '">' + fmtNum(st.kg) + '<i>кг ×</i>' + st.reps + '</button>' + setTags(st) + '</span>' +
+    return '<li><span class="n">' + (j + 1) + '</span><span class="v"><button class="setb" data-act="setedit" data-i="' + i + '" data-j="' + j + '" aria-label="Изменить подход ' + (j + 1) + '">' + fmtNum(st.kg) + '<i>кг ×</i>' + st.reps + (st.d && isFinite(st.dk) && isFinite(st.dr) && st.dr > 0 ? ' <i>→</i> ' + fmtNum(st.dk) + '<i>кг ×</i>' + st.dr : '') + '</button>' + setTags(st) + '</span>' +
       '<button class="ib ghost" data-act="delset" data-i="' + i + '" data-j="' + j + '" aria-label="Удалить подход ' + (j + 1) + '">' + ic('trash') + '</button></li>';
   }
   function warmRows(ex, i) {
     return (ex.warm || []).map(function (st, j) {
-      return '<li class="w"><span class="n">Р</span><span class="v">' + fmtNum(st.kg) + '<i>кг ×</i>' + st.reps + '<b class="tg">разминка</b></span>' +
+      return '<li class="w"><span class="n">Р</span><span class="v">' + fmtNum(st.kg) + '<i>кг ×</i>' + st.reps + '<b class="tg">разминка</b>' + (st.pain ? '<b class="tg p">дискомфорт</b>' : '') + '</span>' +
         '<button class="ib ghost" data-act="delset" data-w="1" data-i="' + i + '" data-j="' + j + '" aria-label="Удалить разминочный подход ' + (j + 1) + '">' + ic('trash') + '</button></li>';
     }).join('');
   }
-  function smOf(name) { if (!ui.sm[name]) ui.sm[name] = { t: '', rir: null, pain: false }; return ui.sm[name]; }
   function chipBtn(act, attrs, label, on) { return '<button class="chip" data-act="' + act + '" ' + attrs + ' aria-pressed="' + (!!on) + '"' + (on ? ' data-on="1"' : '') + '>' + label + '</button>'; }
-  function setMeta(ex) {
-    if (!advOn()) return '';
-    var m = smOf(ex.name), i = (cur() ? cur().exercises.indexOf(ex) : 0), h = '<div class="smeta"><div class="chiprow" role="group" aria-label="Тип подхода">';
-    [['', 'Рабочий'], ['w', 'Разминка'], ['d', 'Дроп']].forEach(function (o) { h += chipBtn('stype', 'data-n="' + esc(ex.name) + '" data-t="' + o[0] + '"', o[1], m.t === o[0]); });
-    h += chipBtn('spain', 'data-n="' + esc(ex.name) + '"', 'Дискомфорт', m.pain) + '</div>';
-    if (m.t !== 'w') {
-      h += '<div class="chiprow" role="group" aria-label="Запас повторов"><span class="lbl">Запас</span>';
-      [[null, '—'], [0, '0'], [1, '1'], [2, '2'], [3, '3'], [4, '4+']].forEach(function (o) { h += chipBtn('srir', 'data-n="' + esc(ex.name) + '" data-v="' + (o[0] === null ? '' : o[0]) + '"', o[1], m.rir === o[0]); });
-      h += '</div>';
+  function postSetRef(ex, i) {
+    var p = ui.postSet;
+    if (!p || p.date !== ui.date || p.name !== ex.name) return null;
+    var list = p.w ? (ex.warm || []) : ex.sets;
+    return list[p.j] ? { p: p, st: list[p.j] } : null;
+  }
+  function postSetPanel(ex, i) {
+    var ref = postSetRef(ex, i); if (!ref) return '';
+    var p = ref.p, st = ref.st, warm = !!p.w, type = warm ? 'w' : st.d ? 'd' : '';
+    var attrs = 'data-i="' + i + '" data-j="' + p.j + '" data-w="' + (warm ? 1 : 0) + '"';
+    var h = '<section class="postset" aria-label="Параметры записанного подхода"><div class="postset-head"><b>' + (warm ? 'Разминочный подход' : 'Подход ' + ((ex.warm ? ex.warm.length : 0) + p.j + 1) + ' записан') + '</b><span>Параметры можно менять после записи</span></div>' +
+      '<div class="postset-group"><span class="postset-label">Тип подхода</span><div class="chiprow" role="group" aria-label="Тип подхода">' +
+      chipBtn('posttype', attrs + ' data-t=""', 'Рабочий', type === '') + chipBtn('posttype', attrs + ' data-t="w"', 'Разминка', type === 'w') + chipBtn('posttype', attrs + ' data-t="d"', 'Дроп-сет', type === 'd') + '</div></div>';
+    if (!warm) {
+      h += '<div class="postset-group"><span class="postset-label">Повторы в запасе · 0 — до отказа</span><div class="chiprow" role="group" aria-label="Повторы в запасе">' +
+        chipBtn('postrir', attrs + ' data-v=""', '—', st.rir === undefined || st.rir === null) + chipBtn('postrir', attrs + ' data-v="0"', 'До отказа', st.rir === 0) + [[1, '1'], [2, '2'], [3, '3'], [4, '4+']].map(function (o) { return chipBtn('postrir', attrs + ' data-v="' + o[0] + '"', o[1], st.rir === o[0]); }).join('') + '</div></div>';
+      if (st.d) {
+        var dk = isFinite(st.dk) ? st.dk : Math.max(0, st.kg - stepFor(ex.name, st.kg)), dr = isFinite(st.dr) && st.dr > 0 ? st.dr : st.reps;
+        h += '<label class="drop-editor"><span class="postset-label">После снижения веса</span><span class="drop-values"><b>' + fmtNum(st.kg) + ' кг →</b><input id="post-dk" data-i="' + i + '" data-j="' + p.j + '" inputmode="decimal" aria-label="Вес после снижения, кг" value="' + fmtNum(dk) + '"><span>кг ×</span><input id="post-dr" data-i="' + i + '" data-j="' + p.j + '" inputmode="numeric" aria-label="Повторы после снижения веса" value="' + dr + '"><span>повт.</span></span></label>';
+      }
     }
-    return h + '</div>';
+    return h + '<div class="postset-footer"><span class="postset-label">Самочувствие после подхода</span>' + chipBtn('postpain', attrs, 'Дискомфорт', !!st.pain) + '</div></section>';
   }
   var EX_RANGES = [[4, 6], [6, 8], [8, 10], [8, 12], [10, 15], [12, 20]], EX_STEPS = [1, 1.25, 2.5, 5];
   function exCfg(ex) {
@@ -2969,7 +3015,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       '<p class="fnote" style="margin:6px 0" id="ex-catalog-status">' + esc(EX_CATALOG_STATUS) + '</p><button class="linkbtn" data-act="catalogretry" style="margin:0 0 8px">Обновить каталог</button><p class="fnote" style="margin:0 0 8px"><a href="https://github.com/smyrdev/exercises-dataset" target="_blank" rel="noopener">База упражнений (лицензия MIT)</a> · <a href="https://repdb.co" target="_blank" rel="noopener">Данные упражнений: RepDB</a></p><div class="alist" id="add-list">' + addRows() + '</div>';
     return '<section class="card catalog-panel" aria-label="Каталог упражнений">' + body + '</section>';
   }
-  function bestOf(sets) { var b = 0; sets.forEach(function (st) { b = Math.max(b, e1rm(st.kg, st.reps)); }); return b; }
+  function bestOf(sets) { var b = 0; wsOr(sets).forEach(function (st) { b = Math.max(b, e1rm(st.kg, st.reps)); }); return b; }
   function recentBest(name, date, n) {
     var ds = sortedDates().filter(function (d) { return d < date; }).reverse(), b = 0, c = 0, cx = lineCtx(name, date);
     for (var i = 0; i < ds.length && c < n; i++) {
@@ -2990,9 +3036,9 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (!ex.sets.length) return null;
     var prevAll = recentSessions(ex.name, date, 1000);
     if (!prevAll.length) return { lvl: 'good', title: 'Первая запись', sub: 'Это точка отсчёта. Дальше будет с чем сравнивать.' };
-    var rec = prevAll.slice(0, 3), sets = ex.sets, flat = [], i;
+    var rec = prevAll.slice(0, 3).map(wsOr), sets = wsOr(ex.sets), flat = [], i;
     rec.forEach(function (r) { r.forEach(function (st) { flat.push(st); }); });
-    var allSets = []; prevAll.forEach(function (r) { r.forEach(function (st) { allSets.push(st); }); });
+    var allSets = []; prevAll.forEach(function (r) { wsOr(r).forEach(function (st) { allSets.push(st); }); });
     var plain = sets.every(function (st) { return !(st.kg > 0); });
     var maxKg = 0; flat.forEach(function (st) { maxKg = Math.max(maxKg, st.kg); });
     var topKg = 0; sets.forEach(function (st) { topKg = Math.max(topKg, st.kg); });
@@ -3030,13 +3076,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function progBadge(ex) {
     var p = exProgress(ex, ui.date);
-    var mq = '';
-    if (p && p.lvl === 'beast') { var mk = 0; ex.sets.forEach(function (st) { if (!st.d) mk = Math.max(mk, st.kg); }); mq = '<span class="mvq">' + esc(petVoiceText(motivPick('record', ex.name + ui.date, { exercise: ex.name, kg: fmtNum(mk) }))) + '</span>'; }
     var markKey = p && p.lvl === 'beast' ? 'record-thumbs-up' : p && p.title === 'Первая запись' ? 'first-entry-thoughtful' : p && p.title === 'Держишь уровень' ? 'level-held-proud' : '';
     var mark = markKey
       ? '<img class="prog-mark prog-mark-hero" src="./assets/prog/knight-' + markKey + '-v1.png" alt="" aria-hidden="true">'
       : face(p ? p.lvl : 'ok');
-    return p ? '<div class="prog prog-' + p.lvl + '">' + mark + '<div><b>' + p.title + '</b><span>' + p.sub + '</span>' + mq + '</div></div>' : '';
+    return p ? '<div class="prog prog-' + p.lvl + '">' + mark + '<div><b>' + p.title + '</b><span>' + p.sub + '</span></div></div>' : '';
   }
 
 
@@ -3679,14 +3723,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     return null;
   }
   function exExtras(ex, i) {
-    var s = cur(), h = '<div class="exx">';
+    var s = cur(), h = '';
     if (s && s.exercises.length > 1) {
       var nxt = s.exercises[i + 1];
-      h += ex.ss ? '<button class="linkbtn" data-act="sslink" data-i="' + i + '">Суперсет ' + ex.ss + ': убрать</button>' : (nxt ? '<button class="linkbtn" data-act="sslink" data-i="' + i + '">Суперсет со следующим</button>' : '');
+      h = ex.ss ? '<div class="exx"><button class="linkbtn" data-act="sslink" data-i="' + i + '">Суперсет ' + ex.ss + ': убрать</button></div>' : (nxt ? '<div class="exx"><button class="linkbtn" data-act="sslink" data-i="' + i + '">Суперсет со следующим</button></div>' : '');
     }
-    h += '<button class="linkbtn" data-act="note" data-n="' + esc(ex.name) + '">' + (ex.note ? 'Заметка' : 'Добавить заметку') + (ui.noteOpen === ex.name ? ' ▴' : ' ▾') + '</button></div>';
-    if (ui.noteOpen === ex.name) h += '<textarea class="note" data-note="' + i + '" maxlength="200" rows="2" placeholder="Например: болело плечо, хват уже, пауза внизу">' + esc(ex.note || '') + '</textarea>';
-    else if (ex.note) h += '<p class="fnote">Заметка: ' + esc(ex.note) + '</p>';
     return h;
   }
   function recBar(ex, i, t, hit) {
@@ -3770,12 +3811,13 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     }
     (rest ? [] : exs).forEach(function (ex, i) {
       var prev = lastBefore(ex.name, ui.date), dr = ex.plan ? progDraft(ex) : draftFor(ex.name, ui.date), wn = weekPer(ui.date).per[ex.name] || 0;
-      h += '<article class="card ex"><header><h2>' + esc(ex.name) + (ex.ss ? ' <small class="ssb">' + ex.ss + '</small>' : '') + '</h2><span class="wk">' + wn + ' за нед.</span><button class="ib ghost" data-act="delex" data-i="' + i + '" aria-label="Убрать упражнение ' + esc(ex.name) + '">' + ic('trash') + '</button></header>' +
-        '<p class="purp">' + mmText(musclesFor(ex.name)) + ' <button class="linkbtn" data-act="mmedit" data-n="' + esc(ex.name) + '">изменить</button>' + (ex.sets.length || (ex.warm && ex.warm.length) ? '' : ' · <button class="linkbtn" data-act="swapex" data-i="' + i + '">заменить</button>') + '</p>' + (ex.var ? '<p class="fnote">Вместо: ' + esc(ex.var) + '</p>' : '') + swapPanel(ex, i) + ctxBlock(ex, i) + repeatBlock(ex, i) +
+      var muscleOpen = ui.muscleOpen === ex.name, savedCount = ex.sets.length + (ex.warm ? ex.warm.length : 0);
+      h += '<article class="card ex"><header class="ex-header"><button class="ex-title" data-act="muscle-toggle" data-i="' + i + '" aria-expanded="' + muscleOpen + '"><span><b>' + esc(ex.name) + (ex.ss ? ' <small class="ssb">' + ex.ss + '</small>' : '') + '</b><small>' + (muscleOpen ? 'Нажми, чтобы скрыть мышцы' : 'Нажми, чтобы посмотреть мышцы') + '</small></span><span aria-hidden="true">⌄</span></button><div class="ex-headtools"><span class="wk">' + wn + ' за нед.</span><button class="ib ghost" data-act="delex" data-i="' + i + '" aria-label="Убрать упражнение ' + esc(ex.name) + '">' + ic('trash') + '</button></div></header>' +
+        (muscleOpen ? '<p class="purp ex-muscles">' + mmText(musclesFor(ex.name)) + ' <button class="linkbtn" data-act="mmedit" data-n="' + esc(ex.name) + '">изменить</button></p>' : '') + (ex.sets.length || (ex.warm && ex.warm.length) ? '' : '<p class="ex-swap"><button class="linkbtn" data-act="swapex" data-i="' + i + '">Заменить упражнение</button></p>') + (ex.var ? '<p class="fnote">Вместо: ' + esc(ex.var) + '</p>' : '') + swapPanel(ex, i) + ctxBlock(ex, i) + repeatBlock(ex, i) +
         techBox(ex) +
-        (prev ? '<p class="prev">Прошлый раз, ' + fmtShort(prev.date) + ': ' + fmtSets(prev.sets) + rirTxt(prev.sets) + '</p>' : '') + tonLine(ex, prev) + (function () { var ln = lastNote(ex.name, ui.date); return ln ? '<p class="fnote">Заметка с ' + fmtShort(ln.date) + ': ' + esc(ln.note) + '</p>' : ''; })() +
-        ((ex.sets.length || (ex.warm && ex.warm.length)) ? '<ol class="sets">' + warmRows(ex, i) + ex.sets.map(function (st, j) { return setRow(ex, i, st, j); }).join('') + '</ol>' : '') + (ex.plan ? progPlanLine(ex, i) : goalLine(ex, i)) + (ex.plan ? '' : exCfg(ex)) + tipFor(ex.name) + (ex.plan ? '' : progBadge(ex)) +
-        '<div class="entry">' + stepper('kg', i, dr.kg, 'Вес, кг', 2.5) + stepper('rp', i, dr.reps, 'Повторы', 1) + '</div>' + setMeta(ex) +
+        (prev ? '<p class="prev">Прошлый раз · ' + fmtShort(prev.date) + ' · ' + prev.sets.length + ' ' + pl(prev.sets.length, 'подход', 'подхода', 'подходов') + '</p>' : '') + tonLine(ex, prev) + (function () { var ln = lastNote(ex.name, ui.date); return ln ? '<p class="fnote">Заметка с ' + fmtShort(ln.date) + ': ' + esc(ln.note) + '</p>' : ''; })() +
+        (ex.plan ? progPlanLine(ex, i) : goalLine(ex, i)) + (ex.plan ? '' : exCfg(ex)) + tipFor(ex.name) + (ex.plan ? '' : progBadge(ex)) + (savedCount ? '<div class="sets-heading"><span>Записанные подходы</span><span>' + savedCount + ' ' + pl(savedCount, 'подход', 'подхода', 'подходов') + '</span></div><ol class="sets">' + warmRows(ex, i) + ex.sets.map(function (st, j) { return setRow(ex, i, st, j); }).join('') + '</ol>' + postSetPanel(ex, i) : '') +
+        '<div class="entry">' + stepper('kg', i, dr.kg, 'Вес, кг', 2.5) + stepper('rp', i, dr.reps, 'Повторы', 1) + '</div>' +
         '<button class="pri wide" data-act="addset" data-i="' + i + '">' + ic('plus') + 'Записать подход</button>' + exExtras(ex, i) + '</article>';
     });
     if (!rest) h += progFold(exs);
@@ -4602,7 +4644,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
           if (st && isFinite(st.kg) && isFinite(st.reps) && +st.kg >= 0 && +st.reps >= 1) {
             var o2 = { kg: +st.kg, reps: Math.round(+st.reps) };
             if (st.rir !== null && st.rir !== undefined && isFinite(st.rir) && +st.rir >= 0 && +st.rir <= 5) o2.rir = Math.round(+st.rir);
-            if (st.d) o2.d = 1;
+            if (st.d) {
+              o2.d = 1;
+              if (isFinite(st.dk) && +st.dk >= 0 && +st.dk <= 1000) o2.dk = Math.round(+st.dk * 100) / 100;
+              if (isFinite(st.dr) && +st.dr >= 1 && +st.dr <= 200) o2.dr = Math.round(+st.dr);
+            }
             if (st.pain) o2.pain = 1;
             if (st.t === 'top' || st.t === 'bo') o2.t = st.t;
             if (isFinite(st.rs) && +st.rs >= 5 && +st.rs <= 600) o2.rs = Math.round(+st.rs);
@@ -4610,7 +4656,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
           }
         });
         var o1 = { name: ex.name.slice(0, 120), sets: sets };
-        if (Array.isArray(ex.warm)) { var wm = []; ex.warm.forEach(function (st) { if (st && isFinite(st.kg) && isFinite(st.reps) && +st.kg >= 0 && +st.reps >= 1) wm.push({ kg: +st.kg, reps: Math.round(+st.reps) }); }); if (wm.length) o1.warm = wm; }
+        if (Array.isArray(ex.warm)) { var wm = []; ex.warm.forEach(function (st) { if (st && isFinite(st.kg) && isFinite(st.reps) && +st.kg >= 0 && +st.reps >= 1) { var wst = { kg: +st.kg, reps: Math.round(+st.reps) }; if (st.pain) wst.pain = 1; wm.push(wst); } }); if (wm.length) o1.warm = wm; }
         if (typeof ex.ss === 'string' && /^[A-D]$/.test(ex.ss)) o1.ss = ex.ss;
         if (typeof ex.note === 'string' && ex.note.trim()) o1.note = ex.note.trim().slice(0, 200);
         if (ex.rec === 'a' || ex.rec === 'd') o1.rec = ex.rec;
@@ -5081,7 +5127,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     } else if (t === 'dyn') {
       h = back('progress') + title('Динамика') + '<span class="hb ghost"></span>';
     } else if (t === 'food') {
-      cls += ' left';
+      cls += ' left profile';
       h = title('Питание') + '<div class="hr">' + ib('data-act="pickdate"', 'calendar', 'Выбрать дату') + ib('data-act="goaledit"', 'sliders', 'Цели на день') + '</div>';
     } else if (ui.sub) {
       var ttl = { programs: 'Программа тренировок', history: 'История тренировок', awards: 'Награды', plan: 'Расписание недели', cycles: 'Циклы', data: 'Резервная копия', settings: 'Настройки', about: 'О приложении', goals: 'Мои цели', foods: 'База продуктов', support: 'Поддержка' };
@@ -5520,15 +5566,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var reps = parseInt(document.getElementById('rp-' + i).value, 10);
     if (isNaN(kg) || kg < 0 || kg > 1000) { setMsg('Проверь вес: нужно число от 0 до 1000.'); return; }
     if (isNaN(reps) || reps < 1 || reps > 200) { setMsg('Проверь повторы: нужно целое число от 1 до 200.'); return; }
-    var sm = smOf(ex.name);
     var ss0 = cur(); if (ss0 && !ss0.t0 && ui.date === todayStr()) ss0.t0 = Date.now();
-    undoSnap(sm.t === 'w' ? 'разминку' : 'подход');
-    if (sm.t === 'w') {
-      if (!ex.warm) ex.warm = [];
-      ex.warm.push({ kg: Math.round(kg * 100) / 100, reps: reps });
-      ui.drafts[ex.name] = { kg: fmtNum(kg), reps: String(reps) };
-      sm.t = ''; persistSession(ui.date); persistUi(); setMsg('Разминка записана. В объём и рекорды она не входит.'); render(); return;
-    }
+    undoSnap('подход');
     var p0 = exProgress(ex, ui.date), xp0 = totalXP(), lv0 = lvInfo(xp0).l, aw0 = earnedIds(), st0 = streakInfo(), first = setCount(s) === 0;
     var est = e1rm(kg, reps), allBest = bestEst(ex.name), todayBest = bestOf(ex.sets), prev = lastBefore(ex.name, ui.date);
     var lastBest = prev ? recentBest(ex.name, ui.date, 3) : 0;
@@ -5536,12 +5575,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var nowT = Date.now(), lastT = ex.lastTs && nowT - ex.lastTs < 600000 && nowT - ex.lastTs > 5000 ? Math.round((nowT - ex.lastTs) / 1000) : 0;
     if (lastT) ns.rs = lastT;
     ex.lastTs = nowT;
-    if (sm.rir !== null && sm.rir !== undefined) ns.rir = sm.rir;
-    if (sm.t === 'd') ns.d = 1;
-    if (sm.pain) ns.pain = 1;
     var cfgBo = state.exset[ex.name] && state.exset[ex.name].bo;
-    if (cfgBo && sm.t !== 'd') ns.t = ex.sets.some(function (x) { return x.t === 'top'; }) ? 'bo' : 'top';
-    ex.sets.push(ns); sm.t = ''; sm.pain = false;
+    if (cfgBo) ns.t = ex.sets.some(function (x) { return x.t === 'top'; }) ? 'bo' : 'top';
+    ex.sets.push(ns);
+    ui.postSet = { date: ui.date, name: ex.name, j: ex.sets.length - 1, w: false };
     ui.drafts[ex.name] = { kg: fmtNum(kg), reps: String(reps) };
     if (ns.t === 'top') { var stp = stepFor(ex.name, kg), bkg = Math.max(stp, Math.round(kg * cfgBo / stp) * stp); ui.drafts[ex.name] = { kg: fmtNum(Math.round(bkg * 100) / 100), reps: String(Math.min(60, reps + 2)) }; }
     progAfterSet(ex);
@@ -5556,6 +5593,70 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (first && st1.n > st0.n && st1.n > 1) setMsg('Серия: ' + st1.n + '. +30 XP', 'strong');
     else setMsg('+10 XP · ' + PRAISE[Math.floor(Math.random() * PRAISE.length)], 'good');
     render();
+  }
+
+  function postSetType(i, j, wasWarm, type) {
+    var s = cur(), ex = s && s.exercises[i], from = wasWarm ? (ex && ex.warm || []) : (ex && ex.sets || []), st = ex && from[j];
+    if (!st || ['w', 'd', ''].indexOf(type) < 0 || (type === 'w' && wasWarm)) return;
+    if (type === 'w' && !wasWarm) {
+      from.splice(j, 1);
+      if (!ex.warm) ex.warm = [];
+      var warm = { kg: st.kg, reps: st.reps }; if (st.pain) warm.pain = 1;
+      ex.warm.push(warm);
+      ui.postSet = { date: ui.date, name: ex.name, j: ex.warm.length - 1, w: true };
+      ui.setEdit = null;
+      progAfterSet(ex); persistSession(ui.date); persistUi(); render();
+      setMsg('Подход отмечен как разминка. Он исключён из объёма и рекордов.');
+      return;
+    }
+    if (type !== 'w' && wasWarm) {
+      from.splice(j, 1);
+      var work = { kg: st.kg, reps: st.reps }; if (st.pain) work.pain = 1;
+      if (type === 'd') { work.d = 1; work.dk = Math.max(0, work.kg - stepFor(ex.name, work.kg)); work.dr = work.reps; }
+      ex.sets.push(work);
+      ui.postSet = { date: ui.date, name: ex.name, j: ex.sets.length - 1, w: false };
+      progAfterSet(ex); persistSession(ui.date); persistUi(); render();
+      setMsg(type === 'd' ? 'Тип изменён. Укажи вес и повторы после снижения.' : 'Разминочный подход отмечен как рабочий.');
+      return;
+    }
+    if (type === 'd') {
+      if (!st.d) { st.dk = Math.max(0, st.kg - stepFor(ex.name, st.kg)); st.dr = st.reps; }
+      delete st.t;
+      st.d = 1;
+    } else { delete st.d; delete st.dk; delete st.dr; }
+    persistSession(ui.date); persistUi(); render();
+    if (type === 'd') setMsg('Укажи вес и повторы после снижения.');
+  }
+  function postSetPain(i, j, warm) {
+    var s = cur(), ex = s && s.exercises[i], st = ex && (warm ? (ex.warm || []) : ex.sets)[j];
+    if (!st) return;
+    if (st.pain) delete st.pain; else st.pain = 1;
+    persistSession(ui.date); persistUi(); render();
+  }
+  function postSetRir(i, j, value) {
+    var s = cur(), ex = s && s.exercises[i], st = ex && ex.sets[j];
+    if (!st) return;
+    if (value === '') delete st.rir; else st.rir = Math.max(0, Math.min(4, Math.round(+value)));
+    persistSession(ui.date); persistUi(); render();
+  }
+  function savePostDrop() {
+    var kgField = document.getElementById('post-dk'), repField = document.getElementById('post-dr');
+    if (!kgField || !repField) return;
+    var i = +kgField.dataset.i, j = +kgField.dataset.j, s = cur(), ex = s && s.exercises[i], st = ex && ex.sets[j];
+    if (!st || !st.d) return;
+    var kgRaw = kgField.value.trim(), kg = kgRaw === '' ? NaN : num(kgRaw), reps = parseInt(repField.value, 10);
+    if (!isFinite(kg) || kg < 0 || kg > 1000) { setMsg('Проверь вес после снижения: нужно число от 0 до 1000.'); return; }
+    if (!isFinite(reps) || reps < 1 || reps > 200) { setMsg('Проверь повторы после снижения: нужно число от 1 до 200.'); return; }
+    st.dk = Math.round(kg * 100) / 100; st.dr = reps;
+    var card = kgField.closest('.ex'), row = card && card.querySelector('.tonrow'), setButton = card && card.querySelector('.setb[data-j="' + j + '"]');
+    if (setButton) setButton.innerHTML = fmtNum(st.kg) + '<i>кг ×</i>' + st.reps + ' <i>→</i> ' + fmtNum(st.dk) + '<i>кг ×</i>' + st.dr;
+    if (row) {
+      var previous = lastBefore(ex.name, ui.date), pv = previous ? exTon(ex.name, previous.sets, previous.date) : 0, now = exTon(ex.name, ex.sets, ui.date), nowEl = row.querySelector('[data-ton-now]'), deltaEl = row.querySelector('[data-ton-delta]'), deltaBox = row.querySelector('.tdl');
+      if (nowEl) nowEl.textContent = now ? fmtInt(now) + ' кг' : '—';
+      if (deltaEl) deltaEl.textContent = now && pv ? tonDelta(now, pv) : '—';
+      if (deltaBox) deltaBox.className = 'tdl' + tonCls(now, pv);
+    }
+    persistSession(ui.date); persistUi();
   }
 
 
@@ -7491,6 +7592,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       try { inp.showPicker(); } catch (err) { try { inp.focus(); inp.click(); } catch (err2) { /* use the arrows */ } }
     }
     else if (a === 'addset') addSet(i);
+    else if (a === 'muscle-toggle') { var me = s && s.exercises[i]; if (me) ui.muscleOpen = ui.muscleOpen === me.name ? null : me.name; render(); }
+    else if (a === 'posttype') postSetType(i, +b.dataset.j, b.dataset.w === '1', b.dataset.t);
+    else if (a === 'postpain') postSetPain(i, +b.dataset.j, b.dataset.w === '1');
+    else if (a === 'postrir') postSetRir(i, +b.dataset.j, b.dataset.v);
     else if (a === 'fill') {
       document.getElementById('kg-' + i).value = fmtNum(+b.dataset.kg);
       document.getElementById('rp-' + i).value = b.dataset.reps;
@@ -7538,7 +7643,12 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       undoSnap('правку подхода');
       st2.kg = Math.round(nk * 100) / 100; st2.reps = nr; ui.setEdit = null; persistSession(ui.date); render();
     }
-    else if (a === 'delset') { undoSnap('удаление подхода'); (b.dataset.w ? s.exercises[i].warm : s.exercises[i].sets).splice(+b.dataset.j, 1); persistSession(ui.date); render(); }
+    else if (a === 'delset') {
+      var delWarm = b.dataset.w === '1', delJ = +b.dataset.j, delEx = s && s.exercises[i], ps = ui.postSet;
+      undoSnap('удаление подхода'); (delWarm ? delEx.warm : delEx.sets).splice(delJ, 1);
+      if (ps && ps.date === ui.date && ps.name === delEx.name && ps.w === delWarm) { if (ps.j === delJ) ui.postSet = null; else if (ps.j > delJ) ps.j--; }
+      persistSession(ui.date); persistUi(); render();
+    }
     else if (a === 'delex') { undoSnap('удаление упражнения'); s.exercises.splice(i, 1); persistSession(ui.date); render(); }
     else if (a === 'insopen') { ui.insReply = ui.insReply === b.dataset.k ? null : b.dataset.k; render(); }
     else if (a === 'insreply') insReply(b.dataset.n, b.dataset.v, b.dataset.t);
@@ -7677,6 +7787,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         if (u.planDay === null) delete state.plan.days[u.date];
         else if (u.planDay) state.plan.days[u.date] = u.planDay;
         try { ui.drafts = JSON.parse(u.drafts); } catch (e) { /* ok */ }
+        ui.postSet = null;
         ui.undo = null; restStop(); saveLocal(); persistUi(); setMsg('Действие отменено.');
       }
       render();
@@ -7714,9 +7825,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'ciset') { var fv = +b.dataset.v; ui.ci[b.dataset.f] = ui.ci[b.dataset.f] === fv ? null : fv; render(); }
     else if (a === 'cicancel') { ui.ci = null; render(); }
     else if (a === 'cisave') { var tmp = {}; tmp[ui.date] = ui.ci; var cl = cleanCheckins(tmp); if (cl[ui.date]) state.checkins[ui.date] = cl[ui.date]; else delete state.checkins[ui.date]; ui.ci = null; saveLocal(); render(); }
-    else if (a === 'stype') { var m1 = smOf(b.dataset.n); m1.t = b.dataset.t === m1.t ? '' : b.dataset.t; persistUi(); render(); }
-    else if (a === 'srir') { var m2 = smOf(b.dataset.n), rv = b.dataset.v === '' ? null : +b.dataset.v; m2.rir = m2.rir === rv ? null : rv; persistUi(); render(); }
-    else if (a === 'spain') { var m3 = smOf(b.dataset.n); m3.pain = !m3.pain; persistUi(); render(); }
     else if (a === 'excfg') { ui.exCfg = ui.exCfg === b.dataset.n ? null : b.dataset.n; render(); }
     else if (a === 'exrange') { var c1 = state.exset[b.dataset.n] || (state.exset[b.dataset.n] = {}); c1.lo = +b.dataset.lo; c1.hi = +b.dataset.hi; saveLocal(); render(); }
     else if (a === 'exbo') { var c4 = state.exset[b.dataset.n] || (state.exset[b.dataset.n] = {}); var bv = +b.dataset.v; if (bv) c4.bo = bv; else delete c4.bo; if (exEmpty(c4)) delete state.exset[b.dataset.n]; saveLocal(); render(); }
@@ -7922,6 +8030,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 
   document.addEventListener('change', function (e) {
     if (e.target.id === 'date-input' && e.target.value) { ui.date = e.target.value; render(); }
+    else if (e.target.id === 'post-dk' || e.target.id === 'post-dr') savePostDrop();
     else if (e.target.id === 'import-file') readImport(e.target);
     else if (e.target.id === 'cat-file') readCatalog(e.target);
     else if (e.target.id === 'lbl-file') lblFile(e.target);
