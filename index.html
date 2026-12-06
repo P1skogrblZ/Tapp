@@ -1783,6 +1783,15 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .meal-target b { color:var(--ink); }
 .meal-target button { width:30px; height:30px; padding:0; display:grid; place-items:center; border:0; border-radius:50%; background:var(--surface); color:var(--muted); }
 .meal-target button .ic { width:16px; height:16px; }
+.meal-entry-modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.meal-entry-mode { min-width:0; min-height:40px; padding:7px 5px; border:1px solid var(--line); border-radius:12px; background:var(--raise); color:var(--ink); font:600 12px/1.2 var(--text); }
+.meal-entry-mode.on { border-color:var(--red-hi); background:var(--red-soft); color:var(--red-hi); }
+.meal-manual-entry { display:flex; flex-direction:column; gap:9px; }
+.meal-manual-entry .entry { margin:0; }
+.meal-manual-entry input { min-width:0; }
+.meal-manual-entry .meal-manual-submit { width:100%; min-height:46px; }
+.meal-label-start { display:flex; flex-direction:column; gap:8px; align-items:flex-start; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--raise); }
+.meal-label-start p { margin:0; }
 
 /* Награды за подходы — герб маленького боевого духа */
 .ic.face { width:44px; height:44px; stroke-width:1.65; }
@@ -2016,7 +2025,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
 
   var state = { sessions: {}, body: [], measurements: [], cal: {}, mealSlots: {}, plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange' } };
-  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, mealPhoto: null, petHint: false };
+  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, mealPhoto: null, petHint: false };
   var msgTimer = null;
   var DRIVE_ENABLED_KEY = 'trainlog-drive-enabled';
   var DRIVE_SYNC_TIME_KEY = 'trainlog-drive-sync-time';
@@ -3256,13 +3265,30 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       '<div class="acts"><button class="pri" data-act="recsave">Сохранить рецепт</button><button class="sec" data-act="reclist">Отмена</button></div>';
     return h;
   }
+  function mealEntryModes(mode) {
+    return '<div class="meal-entry-modes" role="tablist" aria-label="Способ добавления еды">' +
+      [['database', 'Из базы'], ['label', 'Этикетка'], ['manual', 'Вручную']].map(function (x) {
+        return '<button type="button" class="meal-entry-mode' + (mode === x[0] ? ' on' : '') + '" data-act="' + (x[0] === 'label' ? 'meal-label' : 'meal-entry-mode') + '" data-mode="' + x[0] + '" aria-pressed="' + (mode === x[0]) + '">' + x[1] + '</button>';
+      }).join('') + '</div>';
+  }
+  function mealManualForm(dest) {
+    var d = ui.mealManual || { n: '', k: '', p: '', f: '', c: '', g: '' };
+    function fld(id, label, value, inputmode) { return '<div class="f"><span>' + label + '</span><input id="meal-manual-' + id + '" inputmode="' + (inputmode || 'decimal') + '" autocomplete="off" value="' + esc(value || '') + '" placeholder="0"></div>'; }
+    return '<div class="meal-manual-entry"><p class="fnote">Введи пищевую ценность порции. Если калории оставить пустыми, они будут рассчитаны по введённым БЖУ.</p>' +
+      '<div class="f"><span>Название, необязательно</span><input id="meal-manual-n" autocomplete="off" value="' + esc(d.n || '') + '" placeholder="Например, напиток"></div>' +
+      '<div class="entry">' + fld('k', 'Калории, ккал', d.k) + fld('p', 'Белки, г', d.p) + fld('f', 'Жиры, г', d.f) + fld('c', 'Углеводы, г', d.c) + fld('g', 'Порция, г, необязательно', d.g) + '</div>' +
+      '<button class="pri meal-manual-submit" data-act="mealmanualadd">' + ic('plus') + 'Добавить в ' + esc(dest.n) + '</button></div>';
+  }
   function foodPanel() {
     if (!ui.foodOpen) return '';
-    if (!localDb.products && !localDb.search && !localDb.error) loadLocalProducts();
     var dest = ui.meal !== null ? mealById(ui.date, ui.meal) : null;
-    var h = '<div class="food" id="food-picker"><div class="kc"><h3>База продуктов</h3><button class="ib ghost" data-act="foodtoggle" aria-label="Закрыть базу продуктов">' + ic('minus') + '</button></div>' +
-      (localDb.products ? '<p class="fnote">Поиск по ' + fmtInt(localDb.products.length) + ' продуктам из локальной базы.</p>' : localDb.error ? '<p class="fnote">Общий каталог не загрузился. <button class="linkbtn" data-act="foodload">Повторить загрузку</button></p>' : '<p class="fnote">Загружаю общий каталог продуктов…</p>') +
-      (dest ? '<div class="meal-target">' + ic(dest.i) + '<span>Добавляем в <b>' + esc(dest.n) + '</b></span><button data-act="mealsel" data-m="-1" aria-label="Сменить приём пищи">' + ic('x') + '</button></div>' : '');
+    var mode = dest && ['database', 'label', 'manual'].indexOf(ui.mealEntryMode) >= 0 ? ui.mealEntryMode : 'database';
+    var showDatabase = !dest || mode === 'database';
+    if (showDatabase && !localDb.products && !localDb.search && !localDb.error) loadLocalProducts();
+    var status = localDb.products ? '<p class="fnote">Поиск по ' + fmtInt(localDb.products.length) + ' продуктам из локальной базы.</p>' : localDb.error ? '<p class="fnote">Общий каталог не загрузился. <button class="linkbtn" data-act="foodload">Повторить загрузку</button></p>' : '<p class="fnote">Загружаю общий каталог продуктов…</p>';
+    var h = '<div class="food" id="food-picker"><div class="kc"><h3>' + (dest ? 'Добавить еду' : 'База продуктов') + '</h3><button class="ib ghost" data-act="foodtoggle" aria-label="Закрыть добавление еды">' + ic('minus') + '</button></div>' +
+      (dest ? '<div class="meal-target">' + ic(dest.i) + '<span>Добавляем в <b>' + esc(dest.n) + '</b></span><button data-act="mealsel" data-m="-1" aria-label="Сменить приём пищи">' + ic('x') + '</button></div>' + mealEntryModes(mode) : status);
+    if (showDatabase && dest) h += status;
     var f = ui.foodSel ? findFood(ui.foodSel) : null;
     if (ui.lbl) {
       h += lblHtml();
@@ -3281,6 +3307,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         '<button class="sec" data-act="scan">' + ic('scan') + 'Скан</button></div>' +
         '<button class="linkbtn" data-act="lblopen">' + 'Заполнить по фото этикетки</button>' + '<p class="fnote" id="nf-note">' + esc(ui.nfNote) + '</p>' + nfDupHtml() +
         '<div class="acts"><button class="pri" data-act="foodsave">Сохранить продукт</button><button class="sec" data-act="foodback">Отмена</button></div>';
+    } else if (dest && mode === 'manual') {
+      h += mealManualForm(dest);
+    } else if (dest && mode === 'label') {
+      h += '<div class="meal-label-start"><p class="fnote">Сфотографируй таблицу пищевой ценности, затем проверь распознанные КБЖУ.</p><button class="pri" data-act="meal-label-open">' + ic('scan') + 'Открыть камеру</button></div>';
     } else if (f) {
       var ch = '';
       if (f.u) for (var n = 1; n <= 3; n++) ch += '<button class="chip" data-act="foodunit" data-g="' + (f.ug * n) + '">' + n + ' ' + esc(f.u) + ' · ' + (f.ug * n) + ' г</button>';
@@ -3312,14 +3342,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       (g ? '<div class="bar" role="img" aria-label="' + name + ': ' + pc + '% от цели"><span style="width:' + pc + '%"></span></div>' : '') + '</div>';
   }
   function nutGoalLine() {
-    var g = state.goals;
-    if (!(g.kcal || g.protein || g.fat || g.carbs)) return '<p class="fnote">Цели питания выключены. Если захочешь, задай их здесь: <button class="linkbtn" data-act="goaledit">настроить цели</button></p>';
-    var parts = [];
-    if (g.kcal) parts.push(fmtInt(g.kcal) + ' ккал');
-    if (proteinGoal() > 0) parts.push('Б ' + fmtInt(proteinGoal()));
-    if (g.fat) parts.push('Ж ' + fmtInt(g.fat));
-    if (g.carbs) parts.push('У ' + fmtInt(g.carbs));
-    return '<p class="fnote">Цели на день: <b>' + parts.join(' · ') + '</b> <button class="linkbtn" data-act="goaledit">изменить</button></p>';
+    var g = state.goals, pg = proteinGoal();
+    var parts = ['К ' + (g.kcal ? fmtInt(g.kcal) + ' ккал' : '—'), 'Б ' + (pg ? fmtInt(pg) + ' г' : '—'), 'Ж ' + (g.fat ? fmtInt(g.fat) + ' г' : '—'), 'У ' + (g.carbs ? fmtInt(g.carbs) + ' г' : '—')];
+    var missing = !g.kcal || !pg || !g.fat || !g.carbs;
+    return '<p class="fnote"><b>Норма КБЖУ на день:</b> ' + parts.join(' · ') + (missing ? ' · «—» — цель не задана' : '') + ' <button class="linkbtn" data-act="goaledit">' + (missing ? 'задать или изменить' : 'изменить') + '</button></p>';
   }
   function goalEditor() {
     var d = ui.gd;
@@ -7660,14 +7686,14 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       var id = 'm-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
       if (!state.mealSlots) state.mealSlots = {};
       (state.mealSlots[ui.date] = state.mealSlots[ui.date] || []).push({ id: id, n: mn });
-      ui.meal = id; ui.mealAdd = false; ui.mealDraft = ''; ui.foodOpen = true; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.recMode = ''; ui.rec = null;
+      ui.meal = id; ui.mealAdd = false; ui.mealDraft = ''; ui.foodOpen = true; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.mealEntryMode = 'database'; ui.recMode = ''; ui.rec = null;
       persistCal(); render(); var fp = document.getElementById('food-picker'); if (fp) fp.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setMsg('Приём пищи добавлен.');
     }
     else if (a === 'mealsel') {
       var mval = b.dataset.m;
       if (mval === '-1') ui.meal = null;
-      else { var chosenMeal = mealById(ui.date, mval); if (!chosenMeal) return; var openingMeal = ui.meal !== chosenMeal.id; ui.meal = openingMeal ? chosenMeal.id : null; ui.foodOpen = openingMeal; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.recMode = ''; ui.rec = null; }
+      else { var chosenMeal = mealById(ui.date, mval); if (!chosenMeal) return; var openingMeal = ui.meal !== chosenMeal.id; ui.meal = openingMeal ? chosenMeal.id : null; ui.foodOpen = openingMeal; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.mealEntryMode = 'database'; ui.recMode = ''; ui.rec = null; }
       if (ui.mealPhoto) URL.revokeObjectURL(ui.mealPhoto.url);
       ui.mealPhoto = null; ui.lbl = null; lblCanvas = null;
       render();
@@ -8035,11 +8061,27 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'progdel') { state.programs = state.programs.filter(function (q) { return q.id !== b.dataset.id; }); persistPrograms(); render(); }
     else if (a === 'fold') { var fk = b.dataset.k; ui.fold[fk] = !isOpen(fk, b.dataset.def === '1'); render(); }
     else if (a === 'kquick') { if (addMeal({ k: +b.dataset.k, p: +b.dataset.p, f: +b.dataset.f, c: +b.dataset.c })) render(); }
-    else if (a === 'foodtoggle') { ui.foodOpen = !ui.foodOpen; if (!ui.foodOpen) { ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.recMode = ''; ui.rec = null; } render(); }
+    else if (a === 'foodtoggle') { ui.foodOpen = !ui.foodOpen; if (!ui.foodOpen) { ui.meal = null; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.mealEntryMode = 'database'; ui.lbl = null; lblCanvas = null; ui.recMode = ''; ui.rec = null; } render(); }
+    else if (a === 'meal-entry-mode') {
+      var mealMode = b.dataset.mode;
+      if (['database', 'manual'].indexOf(mealMode) < 0) return;
+      ui.mealEntryMode = mealMode; ui.foodSel = null; ui.foodNew = false; ui.lbl = null; lblCanvas = null; ui.recMode = ''; ui.rec = null; render();
+    }
+    else if (a === 'meal-label' || a === 'meal-label-open') {
+      ui.mealEntryMode = 'label'; ui.foodOpen = true; ui.foodSel = null; ui.foodNew = false; ui.lbl = null; lblCanvas = null; ui.recMode = ''; ui.rec = null; render(); foodCameraOpen('label');
+    }
     else if (a === 'foodload') { loadLocalProducts(true); render(); }
     else if (a === 'foodpick') { var pf = findFood(b.dataset.id); if (pf) { ui.foodSel = pf.id; ui.foodG = String(pf.ug || 100); render(); } }
     else if (a === 'foodback') { ui.foodSel = null; ui.foodNew = false; ui.nfNote = ''; ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; render(); }
     else if (a === 'foodunit') { ui.foodG = b.dataset.g; var uf = findFood(ui.foodSel); var gi = document.getElementById('food-g'); if (gi) gi.value = ui.foodG; var fr = document.getElementById('food-res'); if (fr && uf) fr.innerHTML = foodRes(uf); }
+    else if (a === 'mealmanualadd') {
+      var md = ui.mealManual || {}, rawK = String(md.k || '').trim(), rawP = String(md.p || '').trim(), rawF = String(md.f || '').trim(), rawC = String(md.c || '').trim(), rawG = String(md.g || '').trim();
+      var mk = rawK ? num(rawK) : 0, mp = rawP ? num(rawP) : 0, mf = rawF ? num(rawF) : 0, mc = rawC ? num(rawC) : 0, mg = rawG ? num(rawG) : 0;
+      if ([mk, mp, mf, mc, mg].some(isNaN) || (rawG && (!(mg > 0) || mg > 5000))) { setMsg('Проверь КБЖУ и порцию. Вес порции — от 1 до 5000 г.'); return; }
+      var manualEntry = { k: mk, p: mp, f: mf, c: mc, n: String(md.n || '').trim().slice(0, 60) || 'Вручную' };
+      if (rawG) manualEntry.g = mg;
+      if (addMeal(manualEntry)) { ui.mealManual = { n: '', k: '', p: '', f: '', c: '', g: '' }; render(); setMsg('Запись добавлена в приём пищи.'); }
+    }
     else if (a === 'foodadd') {
       var af = findFood(ui.foodSel), ag = foodGrams();
       if (!af) return;
@@ -8149,6 +8191,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (id === 'prot-in') ui.protIn = e.target.value;
     else if (id === 'fat-in') ui.fatIn = e.target.value;
     else if (id === 'carb-in') ui.carbIn = e.target.value;
+    else if (id.indexOf('meal-manual-') === 0 && ui.mealManual) ui.mealManual[id.slice(12)] = e.target.value;
     else if (id.indexOf('goal-') === 0 && ui.gd[id.slice(5)] !== undefined) ui.gd[id.slice(5)] = e.target.value;
     else if (id === 'rc-n' && ui.rec) ui.rec.n = e.target.value;
     else if (id === 'rc-por' && ui.rec) { ui.rec.por = e.target.value; var rt = document.getElementById('rc-tot'); if (rt) rt.innerHTML = recSummary(); }
@@ -8191,9 +8234,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (id.indexOf('kg-') === 0 || id.indexOf('rp-') === 0) { e.preventDefault(); addSet(+id.slice(3)); }
     else if (id === 'se-kg' || id === 'se-rp') { e.preventDefault(); var sb = document.querySelector('[data-act="setsave"]'); if (sb) sb.click(); }
     else if (id === 'cx-in') { e.preventDefault(); var cb = document.querySelector('[data-act="ctxsave"]'); if (cb) cb.click(); }
-    else if (id === 'new-ex' || id === 'bw-kg' || id === 'kcal-in' || id === 'prot-in' || id === 'fat-in' || id === 'carb-in' || id.indexOf('goal-') === 0 || id === 'rc-g' || id === 'rc-w' || id === 'food-g' || id === 'meal-name' || id === 'prog-name' || id === 'code-in' || id === 'nf-b') {
+    else if (id === 'new-ex' || id === 'bw-kg' || id === 'kcal-in' || id === 'prot-in' || id === 'fat-in' || id === 'carb-in' || id.indexOf('goal-') === 0 || id.indexOf('meal-manual-') === 0 || id === 'rc-g' || id === 'rc-w' || id === 'food-g' || id === 'meal-name' || id === 'prog-name' || id === 'code-in' || id === 'nf-b') {
       e.preventDefault();
-      var btn = document.querySelector('[data-act="' + ({ 'new-ex': 'addex', 'bw-kg': 'bwadd', 'kcal-in': 'kadd', 'prot-in': 'kadd', 'fat-in': 'kadd', 'carb-in': 'kadd', 'goal-k': 'goalsave', 'goal-p': 'goalsave', 'goal-f': 'goalsave', 'goal-c': 'goalsave', 'rc-g': 'ringadd', 'rc-w': 'recsave', 'food-g': 'foodadd', 'meal-name': 'mealsave', 'code-in': 'codefind', 'prog-name': 'progsave', 'nf-b': 'foodsave' })[id] + '"]');
+      var manualInput = id.indexOf('meal-manual-') === 0;
+      var btn = document.querySelector('[data-act="' + (manualInput ? 'mealmanualadd' : ({ 'new-ex': 'addex', 'bw-kg': 'bwadd', 'kcal-in': 'kadd', 'prot-in': 'kadd', 'fat-in': 'kadd', 'carb-in': 'kadd', 'goal-k': 'goalsave', 'goal-p': 'goalsave', 'goal-f': 'goalsave', 'goal-c': 'goalsave', 'rc-g': 'ringadd', 'rc-w': 'recsave', 'food-g': 'foodadd', 'meal-name': 'mealsave', 'code-in': 'codefind', 'prog-name': 'progsave', 'nf-b': 'foodsave' })[id]) + '"]');
       if (btn) btn.click();
     }
   });
