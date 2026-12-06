@@ -3350,7 +3350,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function goalEditor() {
     var d = ui.gd;
     function fld(id, label, v) { return '<div class="f"><span>' + label + '</span><input id="goal-' + id + '" inputmode="numeric" autocomplete="off" value="' + esc(v) + '"></div>'; }
-    return '<div class="goaled"><p class="sub">Цели на день</p><div class="entry" style="margin:0">' + fld('k', 'Ккал', d.k) + fld('p', 'Белок, г', d.p) + fld('f', 'Жиры, г', d.f) + fld('c', 'Углеводы, г', d.c) + '</div>' +
+    return '<div class="goaled" id="nutrition-goal-editor"><p class="sub">Цели на день</p><div class="entry" style="margin:0">' + fld('k', 'Ккал', d.k) + fld('p', 'Белок, г', d.p) + fld('f', 'Жиры, г', d.f) + fld('c', 'Углеводы, г', d.c) + '</div>' +
       '<p class="fnote">Пустое поле: белок рассчитывается по весу или целевому весу. Для расчёта калорий нужны рост, возраст и пол в профиле; для возраста до 18 лет калькулятор калорий не даёт рекомендаций.</p>' +
       '<p class="sub">Рассчитать по весу тела</p><div class="chips"><button class="chip" data-act="goalcalc" data-m="-1">Сушка</button><button class="chip" data-act="goalcalc" data-m="0">Поддержка</button><button class="chip" data-act="goalcalc" data-m="1">Набор</button></div>' +
       '<p class="fnote">Калории рассчитываются по Миффлину — Сан-Жеору с уровнем активности и целью из профиля. Это приблизительная оценка, не медицинская рекомендация.</p>' +
@@ -5516,7 +5516,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function viewFood() {
     var ak = nutAvgK(), isToday = ui.date === todayStr();
-    return (isToday ? '' : '<div class="dback"><span>' + stripLabel(ui.date) + '</span><button data-act="today">К сегодня</button></div>') + foodHead() +
+    return (isToday ? '' : '<div class="dback"><span>' + stripLabel(ui.date) + '</span><button data-act="today">К сегодня</button></div>') + foodHead() + (ui.goalEdit ? goalEditor() : '') +
       '<div class="sect7 food-day-title"><h2>Приёмы пищи</h2><span>' + fmtInt(dayKcal(ui.date)) + ' ккал за день</span></div>' + entryCards() + (ui.meal === null && ui.foodOpen ? foodPanel() + mealPhotoHtml() : '') +
       '<span id="nuth-anchor"></span>' + fold('nuth', false, 'clock', 'История питания', ak ? 'ср. ' + fmtInt(ak) : '', nutHistory()) +
       fold('nutp', false, 'trend', 'Графики', '', kcalSection());
@@ -5630,7 +5630,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (gk) body += '<p class="fnote">' + (p > 0 ? 'Белок ' + Math.round(p / goal * 100) + '% от цели' : 'Белок пока не записан') + '</p>';
     else if (p > 0 && goal > 0) body += '<p class="fnote"><b>' + PCAP[lvl] + '</b>, ' + Math.round(p / goal * 100) + '% от цели белка</p>';
     else if (p > 0) body += '<p class="fnote">Белок записан. Цель не задана.</p>';
-    body += ui.goalEdit ? goalEditor() : nutGoalLine();
+    body += ui.goalEdit && ui.tab !== 'food' ? goalEditor() : nutGoalLine();
     body += (meals.length ? '<div class="chiprow">' + meals.map(function (m) {
       return '<button class="chip" data-act="kquick" data-k="' + m.k + '" data-p="' + m.p + '" data-f="' + m.f + '" data-c="' + m.c + '">' + ic('plus') + (m.k ? fmtInt(m.k) : '') + (m.k && m.p ? ' · ' : '') + (m.p ? fmtNum(r1(m.p)) + ' г' : '') + '</button>';
     }).join('') + '</div>' : '') +
@@ -7880,7 +7880,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       var gg = state.goals;
       ui.gd = { k: gg.kcal ? String(gg.kcal) : '', p: gg.protein ? String(gg.protein) : '', f: gg.fat ? String(gg.fat) : '', c: gg.carbs ? String(gg.carbs) : '' };
       ui.goalEdit = true; render();
-      if (ui.tab === 'food') { var ne = document.getElementById('nutadd'); if (ne) ne.scrollIntoView({ block: 'start' }); }
+      if (ui.tab === 'food') { var ne = document.getElementById('nutrition-goal-editor'); if (ne) ne.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
     else if (a === 'goalno') { ui.goalEdit = false; render(); }
     else if (a === 'goalreset') { state.goals = cleanGoals(null); ui.goalEdit = false; persistGoals(); render(); }
