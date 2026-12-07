@@ -1786,7 +1786,15 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .meal-food-copy > span { color:var(--muted); font-size:11px; line-height:1.35; }
 .meal-food-copy > span i, .meal-card-macros i { font-style:normal; color:var(--dim); }
 .meal-food .edots { position:static; width:30px; height:34px; padding:0; border:0; background:transparent; color:var(--muted); }
-.meal-food .edel { top:38px; right:0; z-index:2; }
+.meal-food-menu { position:absolute; top:42px; right:0; z-index:3; display:flex; flex-direction:column; min-width:190px; padding:5px; border:1px solid var(--line); border-radius:12px; background:var(--card); box-shadow:0 8px 24px rgba(0,0,0,.2); }
+.meal-food-menu .linkbtn { display:flex; align-items:center; gap:7px; min-height:38px; padding:7px 9px; text-align:left; color:var(--ink); }
+.meal-quicks { display:flex; flex-direction:column; gap:7px; margin:10px 0 12px; padding:10px; border:1px solid var(--line); border-radius:14px; background:var(--raise); }
+.meal-quicks > .fnote { margin:0; font-weight:700; }
+.meal-quick-list { display:flex; flex-direction:column; gap:5px; }
+.meal-quick-row { display:flex; gap:6px; align-items:center; }
+.meal-quick-row .chip { flex:1; justify-content:flex-start; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.meal-quick-row .ib { flex:0 0 34px; width:34px; height:34px; }
+.meal-fav-editor { padding-top:8px; border-top:1px solid var(--line); }
 .meal-card-macros { margin:10px 0 0; color:var(--muted); font-size:12px; }
 .meal-add { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; min-height:42px; border-radius:13px; }
 .meal-add .ic { width:17px; height:17px; }
@@ -2106,8 +2114,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     return out.join(' · ');
   }
 
-  var state = { sessions: {}, body: [], measurements: [], cal: {}, mealSlots: {}, plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange' } };
-  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, mealPhoto: null, petHint: false };
+  var state = { sessions: {}, body: [], measurements: [], cal: {}, mealSlots: {}, mealFavorites: [], plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange', voice: 'short' } };
+  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, mealFavDraft: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, mealPhoto: null, petHint: false };
   var msgTimer = null;
   var DRIVE_ENABLED_KEY = 'trainlog-drive-enabled';
   var DRIVE_SYNC_TIME_KEY = 'trainlog-drive-sync-time';
@@ -2160,12 +2168,12 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var x = s || state, hasKeys = function (o) { return !!o && typeof o === 'object' && Object.keys(o).length > 0; }, hasItems = function (a) { return Array.isArray(a) && a.length > 0; };
     var goals = x.goals || {}, prof = x.prof || {}, pet = x.pet || {}, plan = x.plan || defaultPlan(), basePlan = defaultPlan();
     return hasKeys(x.sessions) || hasItems(x.body) || hasItems(x.measurements) || hasKeys(x.cal) || hasKeys(x.mealSlots) ||
-      hasItems(x.foods) || hasItems(x.recipes) || hasItems(x.programs) || !!x.prog || hasKeys(x.mmap) || hasKeys(x.exset) ||
+      hasItems(x.foods) || hasItems(x.recipes) || hasItems(x.mealFavorites) || hasItems(x.programs) || !!x.prog || hasKeys(x.mmap) || hasKeys(x.exset) ||
       hasKeys(x.checkins) || !!x.cycle || hasItems(x.cycles) ||
       ['protein', 'kcal', 'fat', 'carbs'].some(function (k) { return +goals[k] > 0; }) ||
       (JSON.stringify(plan.week || []) !== JSON.stringify(basePlan.week) || hasKeys(plan.days)) ||
       +prof.h > 0 || +prof.age > 0 || !!prof.sex || +prof.activity !== 1.375 || !!prof.g || (prof.avatar && prof.avatar !== 'k-steel') ||
-      (pet.hp !== undefined && +pet.hp !== 100) || !!pet.pause || !!pet.rev || !!pet.off || (pet.id && pet.id !== 'k-orange');
+      (pet.hp !== undefined && +pet.hp !== 100) || !!pet.pause || !!pet.rev || !!pet.off || (pet.id && pet.id !== 'k-orange') || (pet.voice && pet.voice !== 'short');
   }
   function scheduleSnap() { clearTimeout(snapTimer); snapTimer = setTimeout(snapNow, 2000); }
   function snapNow() {
@@ -2214,7 +2222,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     try {
       var v = JSON.parse(raw);
       if (!v || !v.sessions || typeof v.sessions !== 'object') throw new Error('shape');
-      state = { sessions: v.sessions, body: v.body || [], measurements: cleanMeasurements(v.measurements), cal: v.cal || {}, mealSlots: cleanMealSlots(v.mealSlots), plan: cleanPlan(v.plan), goals: cleanGoals(v.goals), foods: cleanFoods(v.foods), recipes: cleanRecipes(v.recipes), programs: cleanPrograms(v.programs), prog: cleanProg(v.prog), mmap: cleanMmap(v.mmap), exset: cleanExset(v.exset), checkins: cleanCheckins(v.checkins), cycle: cleanCycle(v.cycle), cycles: cleanCycles(v.cycles), prof: cleanProf(v.prof), pet: cleanPet(v.pet) };
+      state = { sessions: v.sessions, body: v.body || [], measurements: cleanMeasurements(v.measurements), cal: v.cal || {}, mealSlots: cleanMealSlots(v.mealSlots), mealFavorites: cleanMealFavorites(v.mealFavorites), plan: cleanPlan(v.plan), goals: cleanGoals(v.goals), foods: cleanFoods(v.foods), recipes: cleanRecipes(v.recipes), programs: cleanPrograms(v.programs), prog: cleanProg(v.prog), mmap: cleanMmap(v.mmap), exset: cleanExset(v.exset), checkins: cleanCheckins(v.checkins), cycle: cleanCycle(v.cycle), cycles: cleanCycles(v.cycles), prof: cleanProf(v.prof), pet: cleanPet(v.pet) };
     } catch (e) {
       loadProblem = 'corrupt'; noSave = true;
       try { localStorage.setItem('trainlog-corrupt', raw); } catch (e2) { /* no room */ }
@@ -2351,6 +2359,22 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       out.push({ id: String(r.id || 'r' + out.length).slice(0, 30), n: r.n.trim().slice(0, 60), portions: por, w: w, ing: ing.slice(0, 40) });
     });
     return out.slice(0, 200);
+  }
+  function cleanMealFavorites(a) {
+    var out = [], seen = {};
+    function v(x, mx) { return x !== null && x !== undefined && x !== '' && isFinite(x) ? Math.min(mx, Math.max(0, Math.round(+x * 10) / 10)) : 0; }
+    (Array.isArray(a) ? a : []).forEach(function (x) {
+      if (!x || typeof x.n !== 'string' || !x.n.trim() || out.length >= 24) return;
+      var id = String(x.id || 'mf' + out.length).slice(0, 40);
+      if (!/^[a-z0-9_-]+$/i.test(id) || seen[id]) return;
+      var k = v(x.k, 20000), p = v(x.p, 600), f = v(x.f, 1000), c = v(x.c, 2000);
+      if (!k && !p && !f && !c) return;
+      if (!k) k = Math.round(4 * p + 9 * f + 4 * c);
+      var item = { id: id, n: x.n.trim().replace(/\s+/g, ' ').slice(0, 48), k: k, p: p, f: f, c: c };
+      if (isFinite(x.g) && +x.g > 0 && +x.g <= 5000) item.g = Math.round(+x.g);
+      seen[id] = 1; out.push(item);
+    });
+    return out;
   }
 
   /* ---------- derived data ---------- */
@@ -2558,11 +2582,24 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     for (var i = 0; i < ds.length && out.length < 4; i++) {
       var a = state.cal[ds[i]];
       for (var j = a.length - 1; j >= 0 && out.length < 4; j--) {
-        var k = eK(a[j]), p = eP(a[j]), f = eF(a[j]), c = eC(a[j]), key = k + '/' + p + '/' + f + '/' + c;
-        if (!seen[key] && (k || p)) { seen[key] = 1; out.push({ k: k, p: p, f: f, c: c }); }
+        var e = a[j], k = eK(e), p = eP(e), f = eF(e), c = eC(e), key = (e.n || '') + '/' + k + '/' + p + '/' + f + '/' + c;
+        if (!seen[key] && (k || p || f || c)) { seen[key] = 1; out.push({ k: k, p: p, f: f, c: c, n: e.n || 'Запись питания', g: e.g || 0, date: ds[i], index: j }); }
       }
     }
     return out;
+  }
+  function mealQuickHtml() {
+    var favs = state.mealFavorites || [], recent = recentMeals(), h = '';
+    if (!favs.length && !recent.length && !ui.mealFavDraft) return '';
+    h = '<div class="meal-quicks"><p class="fnote">Быстро добавить</p>';
+    if (favs.length) h += '<div class="meal-quick-list">' + favs.map(function (m) {
+      return '<div class="meal-quick-row"><button class="chip" data-act="meal-fav-add" data-id="' + esc(m.id) + '">' + ic('plus') + esc(m.n) + ' · ' + fmtInt(m.k) + ' ккал</button><button class="ib ghost" data-act="meal-fav-remove" data-id="' + esc(m.id) + '" aria-label="Убрать ' + esc(m.n) + ' из быстрых добавлений">' + ic('x') + '</button></div>';
+    }).join('') + '</div>';
+    if (recent.length) h += '<div class="chiprow">' + recent.map(function (m) {
+      return '<button class="chip" data-act="meal-recent-add" data-date="' + esc(m.date) + '" data-k="' + m.index + '">' + ic('plus') + esc(m.n) + ' · ' + fmtInt(m.k) + ' ккал</button>';
+    }).join('') + '</div>';
+    if (ui.mealFavDraft) h += '<div class="meal-fav-editor"><label class="f"><span>Название быстрого добавления</span><input id="meal-fav-name" maxlength="48" autocomplete="off" value="' + esc(ui.mealFavDraft.name || '') + '"></label><div class="acts"><button class="sec" data-act="meal-fav-save">Сохранить</button><button class="linkbtn" data-act="meal-fav-cancel">Отмена</button></div></div>';
+    return h + '</div>';
   }
   /* ---------- motivation: streak, XP, levels, awards ---------- */
   var RANKS = ['Новичок', 'Любитель', 'Боец', 'Атлет', 'Мастер', 'Легенда'];
@@ -3374,6 +3411,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var status = localDb.products ? '<p class="fnote">Поиск по ' + fmtInt(localDb.products.length) + ' продуктам из локальной базы.</p>' : localDb.error ? '<p class="fnote">Общий каталог не загрузился. <button class="linkbtn" data-act="foodload">Повторить загрузку</button></p>' : '<p class="fnote">Загружаю общий каталог продуктов…</p>';
     var h = '<div class="food" id="food-picker"><div class="kc"><h3>' + (dest ? 'Добавить еду' : 'База продуктов') + '</h3><button class="ib ghost" data-act="foodtoggle" aria-label="Закрыть добавление еды">' + ic('minus') + '</button></div>' +
       (dest ? '<div class="meal-target">' + ic(dest.i) + '<span>Добавляем в <b>' + esc(dest.n) + '</b></span><button data-act="mealsel" data-m="-1" aria-label="Сменить приём пищи">' + ic('x') + '</button></div>' + mealEntryModes(mode) : status);
+    if (dest || ui.mealFavDraft) h += mealQuickHtml();
     if (showDatabase && dest) h += status;
     var f = ui.foodSel ? findFood(ui.foodSel) : null;
     if (ui.lbl) {
@@ -3435,11 +3473,13 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function goalEditor() {
     var d = ui.gd;
+    var ageLimited = state.prof.age < 19;
     function fld(id, label, v) { return '<div class="f"><span>' + label + '</span><input id="goal-' + id + '" inputmode="numeric" autocomplete="off" value="' + esc(v) + '"></div>'; }
     return '<div class="goaled" id="nutrition-goal-editor"><p class="sub">Цели на день</p><div class="entry" style="margin:0">' + fld('k', 'Ккал', d.k) + fld('p', 'Белок, г', d.p) + fld('f', 'Жиры, г', d.f) + fld('c', 'Углеводы, г', d.c) + '</div>' +
       '<p class="fnote">Пустое поле: белок рассчитывается по весу или целевому весу. Для расчёта калорий нужны рост, возраст и пол в профиле; до 19 лет взрослый калькулятор калорий не даёт рекомендаций.</p>' +
-      '<p class="sub">Рассчитать по весу тела</p><div class="chips"><button class="chip" data-act="goalcalc" data-m="-1">Сушка</button><button class="chip" data-act="goalcalc" data-m="0">Поддержка</button><button class="chip" data-act="goalcalc" data-m="1">Набор</button></div>' +
-      '<p class="fnote">Калории рассчитываются по Миффлину — Сан-Жеору с уровнем активности и целью из профиля. Это приблизительная оценка, не медицинская рекомендация.</p>' +
+      (ageLimited ? '<p class="fnote"><b>Автоматический калькулятор доступен только с 19 лет.</b> Для подросткового питания обсуди подходящую норму со взрослым и специалистом. Значения можно внести вручную.</p>' :
+        '<p class="sub">Рассчитать по весу тела</p><div class="chips"><button class="chip" data-act="goalcalc" data-m="-1">Снижение веса</button><button class="chip" data-act="goalcalc" data-m="0">Поддержание</button><button class="chip" data-act="goalcalc" data-m="1">Набор массы</button></div>' +
+        '<p class="fnote">Калории рассчитываются по Миффлину — Сан-Жеору с уровнем активности и целью из профиля. Это приблизительная оценка, не медицинская рекомендация.</p>') +
       '<div class="acts"><button class="pri" data-act="goalsave">Сохранить</button><button class="sec" data-act="goalno">Отмена</button><button class="linkbtn" data-act="goalreset">Сбросить</button></div></div>';
   }
   /* ---------- v3.1: pill style ---------- */
@@ -3880,7 +3920,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   /* ---------- 3.4: суперсеты, заметки, итог, рекомендации, разгрузка ---------- */
   function undoSnap(label) {
     var s0 = state.sessions[ui.date];
-    ui.undo = { date: ui.date, label: label, json: s0 ? JSON.stringify(s0) : null, drafts: JSON.stringify(ui.drafts) };
+    var hasCal = Object.prototype.hasOwnProperty.call(state.cal, ui.date);
+    ui.undo = { date: ui.date, label: label, json: s0 ? JSON.stringify(s0) : null, drafts: JSON.stringify(ui.drafts), calHad: hasCal, calJson: hasCal ? JSON.stringify(state.cal[ui.date]) : null };
   }
   function undoBar() {
     return ui.undo && ui.undo.date === ui.date ? '<button class="sec wide undob" data-act="undo">Отменить: ' + esc(ui.undo.label) + '</button>' : '';
@@ -4563,7 +4604,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var sessions = st.sessions || {}, body = st.body || [], measurements = st.measurements || [], cal = st.cal || {};
     Object.keys(sessions).forEach(function (d) { if (setCount(sessions[d]) > 0) n++; });
     var sc = 0; Object.keys(sessions).forEach(function (d) { sc += setCount(sessions[d]); });
-    return 'тренировок: ' + n + ', подходов: ' + sc + ', записей веса: ' + body.length + ', замеров тела: ' + measurements.length + ', дней питания: ' + Object.keys(cal).length + ', продуктов: ' + (st.foods || []).length + ', рецептов: ' + (st.recipes || []).length + ', программ: ' + (st.programs || []).length;
+    return 'тренировок: ' + n + ', подходов: ' + sc + ', записей веса: ' + body.length + ', замеров тела: ' + measurements.length + ', дней питания: ' + Object.keys(cal).length + ', продуктов: ' + (st.foods || []).length + ', быстрых приёмов: ' + (st.mealFavorites || []).length + ', рецептов: ' + (st.recipes || []).length + ', программ: ' + (st.programs || []).length;
   }
   function sameRecord(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function mergeMapRecords(title, current, incoming, labelFor) {
@@ -4623,6 +4664,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     arr('measurements', 'Замеры по датам', function (x) { return x.date; }, dateLabel);
     arr('foods', 'Продукты по ID', function (x) { return x.id; }, named);
     arr('recipes', 'Рецепты по ID', function (x) { return x.id; }, named);
+    arr('mealFavorites', 'Быстрые приёмы пищи', function (x) { return x.id; }, named);
     arr('programs', 'Программы по ID', function (x) { return x.id; }, named);
     map('mmap', 'Группы мышц упражнений', function (k) { return k; });
     map('exset', 'Настройки упражнений', function (k) { return k; });
@@ -4668,8 +4710,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (exact) { var exactTime = Date.parse(exact); if (isFinite(exactTime)) t = exactTime; }
     if (DATE_RE.test(raw)) { var dateTime = pd(raw).getTime(); if (dateTime > t) t = dateTime; }
     else if (raw) { var parsed = Date.parse(raw); if (isFinite(parsed) && parsed > t) t = parsed; }
-    if (isFinite(snapInfo.t) && snapInfo.t > t) t = snapInfo.t;
-    snapCache.forEach(function (x) { if (x.has && isFinite(x.t) && x.t > t) t = x.t; });
     return t;
   }
   function fmtBackupTime(t) {
@@ -4715,7 +4755,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function dataCard() {
     var lb = lastBackup(), latestBackup = lastBackupTime();
     var h = ''  +
-      '<p class="note0">' + (driveUi.enabled && TappDrive && TappDrive.configured() ? 'Основные записи остаются на устройстве. После твоего подтверждения в Google Drive сохраняется только зашифрованная копия.' : 'Записи хранятся на этом устройстве. Если очистить данные браузера или удалить приложение, они пропадут. Синхронизация выключена; сохраняй резервную копию в файл.') + ' ' + (latestBackup ? 'Последняя успешно созданная копия: ' + fmtBackupTime(latestBackup) + '.' : 'Копий пока не было.') + '</p>' +
+      '<p class="note0">' + (driveUi.enabled && TappDrive && TappDrive.configured() ? 'Основные записи остаются на устройстве. После твоего подтверждения в Google Drive сохраняется только зашифрованная копия.' : 'Записи хранятся на этом устройстве. Если очистить данные браузера или удалить приложение, они пропадут. Синхронизация выключена; сохраняй резервную копию в файл.') + ' ' + (latestBackup ? 'Последняя копия в файл: ' + fmtBackupTime(latestBackup) + '.' : 'Копию в файл ещё не сохраняли.') + '</p>' +
       '<p class="note0">Сейчас в журнале: ' + summary(state) + '.</p>' + autoBlock() + driveCard();
     if (ui.importPending) {
       var importPreview = mergeData(state, ui.importPending);
@@ -4807,7 +4847,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function sanitize(o) {
     if (!o || typeof o !== 'object' || !o.sessions || typeof o.sessions !== 'object') throw new Error('bad file');
-    var out = { sessions: {}, body: [], measurements: cleanMeasurements(o.measurements), cal: {}, mealSlots: cleanMealSlots(o.mealSlots), plan: cleanPlan(o.plan), goals: cleanGoals(o.goals), foods: cleanFoods(o.foods), recipes: cleanRecipes(o.recipes), programs: cleanPrograms(o.programs), prog: cleanProg(o.prog), mmap: cleanMmap(o.mmap), exset: cleanExset(o.exset), checkins: cleanCheckins(o.checkins), cycle: cleanCycle(o.cycle), cycles: cleanCycles(o.cycles), prof: cleanProf(o.prof), pet: cleanPet(o.pet) };
+    var out = { sessions: {}, body: [], measurements: cleanMeasurements(o.measurements), cal: {}, mealSlots: cleanMealSlots(o.mealSlots), mealFavorites: cleanMealFavorites(o.mealFavorites), plan: cleanPlan(o.plan), goals: cleanGoals(o.goals), foods: cleanFoods(o.foods), recipes: cleanRecipes(o.recipes), programs: cleanPrograms(o.programs), prog: cleanProg(o.prog), mmap: cleanMmap(o.mmap), exset: cleanExset(o.exset), checkins: cleanCheckins(o.checkins), cycle: cleanCycle(o.cycle), cycles: cleanCycles(o.cycles), prof: cleanProf(o.prof), pet: cleanPet(o.pet) };
     Object.keys(o.sessions).forEach(function (d) {
       var s = o.sessions[d];
       if (!DATE_RE.test(d) || !s || !Array.isArray(s.exercises)) return;
@@ -4979,7 +5019,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     function ds(x) { return typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : ''; }
     var hp = o.hp !== null && o.hp !== undefined && o.hp !== '' && isFinite(o.hp) ? Math.max(0, Math.min(100, Math.round(+o.hp))) : 100;
     var id = AVATARS && AVATARS.some(function (a) { return a.id === o.id; }) ? o.id : 'k-orange';
-    return { hp: hp, last: ds(o.last), pause: ds(o.pause), rev: ds(o.rev), off: !!o.off, id: id };
+    var voice = ['short', 'auto', 'off'].indexOf(o.voice) >= 0 ? o.voice : 'short';
+    return { hp: hp, last: ds(o.last), pause: ds(o.pause), rev: ds(o.rev), off: !!o.off, id: id, voice: voice };
   }
   function petDelta(d) {
     var sets = setCount(state.sessions[d]), planned = state.plan.days[d] || state.plan.week[wIdx(d)], dh;
@@ -5074,12 +5115,12 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function petCard() {
     if (!petOn()) return '';
-    var s = petState(), paused = state.pet.pause && state.pet.pause >= todayStr(), cur = AVATARS.filter(function (x) { return x.id === state.pet.id; })[0];
+    var s = petState(), paused = state.pet.pause && state.pet.pause >= todayStr(), cur = AVATARS.filter(function (x) { return x.id === state.pet.id; })[0], quote = petHomeLine();
     var name = cur ? cur.name : 'Стальной', material = cur ? cur.material : 'Сталь', hintOpen = !!ui.petHint;
     return '<section class="card petcard" aria-label="Боевой дух"><div class="pethead"><div><h2>Боевой дух</h2><p class="pet-kicker">Твой спутник тренировок</p></div><div class="pet-head-tools"><span class="petlv ' + s.st + '">' + s.label + '</span><button type="button" class="pet-settings-shortcut sec" data-act="sub" data-t="profile" data-s="settings" aria-label="Настроить боевой дух" title="Настроить боевой дух">' + ic('gear') + '</button></div></div>' +
       '<div class="pet-scene"><div class="pet-figure"><div class="pet-health"><div class="pet-healthline"><span>Здоровье</span><b>' + s.hp + ' / 100</b></div><div class="hpbar ' + s.st + '" role="img" aria-label="Здоровье ' + s.hp + ' из 100"><i style="width:' + s.hp + '%"></i></div></div>' +
       '<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="' + hintOpen + '" aria-label="Нажми на образ ' + esc(name) + ', чтобы узнать, как поддержать бодрость"><span class="pet-avatar-frame" data-spirit="' + esc(state.pet.id) + '"><img src="' + s.file + '" alt="' + esc(name) + ', ' + esc(s.label) + '"></span><span class="pet-tap-label">Нажми на меня</span></button>' +
-      '<small class="pet-material">Доспех: ' + esc(material) + '</small></div><div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(petSpeech(s, paused)) + '»</p></div></div>' +
+      '<small class="pet-material">Доспех: ' + esc(material) + '</small></div>' + (quote ? '<div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(quote) + '»</p></div>' : '') + '</div>' +
       (hintOpen ? '<div class="pet-hint" role="status"><b>Как поддержать бодрость</b><span>' + esc(petSupportHint(s, paused)) + '</span></div>' : '') + '</section>';
   }
   function petSettings() {
@@ -5088,7 +5129,9 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       var on = x.id === p.id;
       return '<button class="ppick' + (on ? ' on' : '') + '" data-spirit="' + esc(x.id) + '" data-act="petpick" data-id="' + x.id + '" aria-pressed="' + on + '" aria-label="' + esc(x.name + ', материал ' + x.material) + '" title="' + esc(x.material) + '"><img src="./assets/avatars/' + x.id + '-standing-v1.png" alt="" loading="lazy"></button>';
     }).join('');
+    var voices = [['short', 'Короткие'], ['auto', 'Автоматические'], ['off', 'Без реплик']].map(function (x) { return '<button class="chip' + (p.voice === x[0] ? ' on' : '') + '" data-act="petvoice" data-v="' + x[0] + '" aria-pressed="' + (p.voice === x[0]) + '">' + x[1] + '</button>'; }).join('');
     return '<div class="setg"><p class="sub">Боевой дух</p><p class="fnote">Выбери образ и материал доспеха. Боевой дух меняется отдельно от аватара профиля.</p><div class="ppicks" role="group" aria-label="Выбор образа боевого духа">' + pick + '</div><div class="chips">' + chipBtn('petset', 'data-v="1"', 'Показывать боевой дух', !p.off) + chipBtn('petset', 'data-v="0"', 'Скрыть', p.off) + '</div>' +
+      '<p class="fnote">Реплики</p><div class="chips" role="group" aria-label="Настройка реплик боевого духа">' + voices + '</div>' +
       '<p class="fnote">Здоровье зависит от тренировок по расписанию и питания. Восстановление тоже входит в план.</p>' +
       (paused ? '<p class="fnote">Пауза до ' + fmtDMY(p.pause) + '. Боевой дух не теряет здоровье.</p><div class="acts"><button class="sec" data-act="petresume">Снять паузу</button></div>'
         : '<div class="entry" style="margin:0"><div class="f"><span>Пауза до (отпуск, болезнь)</span><input id="pet-pause" type="date" min="' + todayStr() + '"></div></div><div class="acts"><button class="sec" data-act="petpause">Поставить паузу</button></div>') + '</div>';
@@ -5367,6 +5410,17 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   /* ----- Главная ----- */
   function petHomeLine() {
     var today = todayStr(), yesterday = addDays(today, -1), pet = petState();
+    if (state.pet.voice === 'off') return '';
+    if (state.pet.voice === 'short') {
+      if (state.pet.pause && state.pet.pause >= today) return petSpeech(pet, true);
+      var current = state.sessions[today], countNow = setCount(current);
+      if (countNow) {
+        var bestName = '';
+        current.exercises.some(function (ex) { var p = exProgress(ex, today); if (p && p.lvl === 'beast') { bestName = ex.name; return true; } return false; });
+        return bestName ? 'Новый рекорд: ' + bestName + '.' : 'Качалка — долг рыцаря.';
+      }
+      return dayType(today) === 'train' ? 'Качалка — долг рыцаря.' : 'Броня тоже чинится во сне.';
+    }
     if (state.pet.pause && state.pet.pause >= today) return petSpeech(pet, true);
     var s = state.sessions[today], count = setCount(s), streak = streakInfo();
     if (count) {
@@ -5388,7 +5442,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var si = strengthPts(), up = si && si.pct > 0;
     if (petOn()) {
       var line = petHomeLine();
-      return '<section class="hero"><h2>Сегодня</h2><div class="pet-home-quote"><span>Боевой дух говорит</span><p>«' + esc(line) + '»</p></div></section>';
+      return '<section class="hero"><h2>Сегодня</h2>' + (line ? '<div class="pet-home-quote"><span>Боевой дух говорит</span><p>«' + esc(line) + '»</p></div>' : '') + '</section>';
     }
     return '<section class="hero"><h2>Сегодня</h2><p>' + (up ? 'Расчётная сила за месяц растёт' + ic('arrowup') : dayHint()) + '</p></section>';
   }
@@ -5578,7 +5632,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (eC(e)) mac.push('У ' + fmtNum(r1(eC(e))) + ' г');
     return '<article class="meal-food"><span class="meal-food-icon">' + ic(e && e.n ? 'fork' : 'calc') + '</span><div class="meal-food-copy"><b>' + esc(nm) + (e && e.g ? '<small> · ' + fmtInt(e.g) + ' г</small>' : '') + '</b><span>' + mac.join(' <i>·</i> ') + '</span></div>' +
       '<button class="edots" data-act="kmenu" data-k="' + i + '" aria-label="Действия">' + ic('dots') + '</button>' +
-      (ui.kmenu === i ? '<button class="edel" data-act="kdel" data-k="' + i + '">' + ic('trash') + 'Удалить</button>' : '') + '</article>';
+      (ui.kmenu === i ? '<div class="meal-food-menu"><button class="linkbtn" data-act="kfav" data-k="' + i + '">' + ic('bookmark') + 'В быстрые добавления</button><button class="linkbtn" data-act="kdel" data-k="' + i + '">' + ic('trash') + 'Удалить запись</button></div>' : '') + '</article>';
   }
   function entryCards() {
     var arr = state.cal[ui.date] || [], meals = mealList(ui.date), out = '<div class="meal-list">';
@@ -5602,7 +5656,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function viewFood() {
     var ak = nutAvgK(), isToday = ui.date === todayStr();
-    return (isToday ? '' : '<div class="dback"><span>' + stripLabel(ui.date) + '</span><button data-act="today">К сегодня</button></div>') + foodHead() + (ui.goalEdit ? goalEditor() : '') +
+    return (isToday ? '' : '<div class="dback"><span>' + stripLabel(ui.date) + '</span><button data-act="today">К сегодня</button></div>') + foodHead() + undoBar() + (ui.goalEdit ? goalEditor() : '') +
       '<div class="sect7 food-day-title"><h2>Приёмы пищи</h2><span>' + fmtInt(dayKcal(ui.date)) + ' ккал за день</span></div>' + entryCards() + (ui.meal === null && ui.foodOpen ? foodPanel() + mealPhotoHtml() : '') +
       '<span id="nuth-anchor"></span>' + fold('nuth', false, 'clock', 'История питания', ak ? 'ср. ' + fmtInt(ak) : '', nutHistory()) +
       fold('nutp', false, 'trend', 'Графики', '', kcalSection());
@@ -5718,7 +5772,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (p > 0) body += '<p class="fnote">Белок записан. Цель не задана.</p>';
     body += ui.goalEdit && ui.tab !== 'food' ? goalEditor() : nutGoalLine();
     body += (meals.length ? '<div class="chiprow">' + meals.map(function (m) {
-      return '<button class="chip" data-act="kquick" data-k="' + m.k + '" data-p="' + m.p + '" data-f="' + m.f + '" data-c="' + m.c + '">' + ic('plus') + (m.k ? fmtInt(m.k) : '') + (m.k && m.p ? ' · ' : '') + (m.p ? fmtNum(r1(m.p)) + ' г' : '') + '</button>';
+      return '<button class="chip" data-act="kquick" data-k="' + m.k + '" data-p="' + m.p + '" data-f="' + m.f + '" data-c="' + m.c + '" data-n="' + esc(m.n) + '" data-g="' + m.g + '">' + ic('plus') + esc(m.n) + ' · ' + fmtInt(m.k) + ' ккал</button>';
     }).join('') + '</div>' : '') +
       '<div class="mrow"><input id="kcal-in" inputmode="numeric" autocomplete="off" aria-label="Калории, ккал" placeholder="Ккал" value="' + esc(ui.kcalIn) + '">' +
       '<input id="prot-in" inputmode="decimal" autocomplete="off" aria-label="Белок, г" placeholder="Белок" value="' + esc(ui.protIn) + '">' +
@@ -7682,6 +7736,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (cb) entry.c = r1(cb);
     if (o.n) { entry.n = String(o.n).slice(0, 60); if (o.g) entry.g = Math.round(o.g); }
     var slot = ui.meal !== null ? mealId(ui.meal) : null; if (slot !== null) entry.m = slot;
+    undoSnap('добавление еды');
     (state.cal[ui.date] = state.cal[ui.date] || []).push(entry);
     persistCal();
     var goal = proteinGoal(), after = dayProtein(ui.date), before = after - p;
@@ -8074,6 +8129,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       var u = ui.undo;
       if (u && u.date === ui.date) {
         if (u.json) state.sessions[u.date] = JSON.parse(u.json); else delete state.sessions[u.date];
+        if (u.calHad) state.cal[u.date] = JSON.parse(u.calJson || '[]'); else delete state.cal[u.date];
         if (u.planDay === null) delete state.plan.days[u.date];
         else if (u.planDay) state.plan.days[u.date] = u.planDay;
         try { ui.drafts = JSON.parse(u.drafts); } catch (e) { /* ok */ }
@@ -8127,6 +8183,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'info') { ui.info = ui.info === b.dataset.k ? '' : b.dataset.k; render(); }
     else if (a === 'pet-tap') { ui.petHint = !ui.petHint; render(); }
     else if (a === 'petpick') { if (AVATARS.some(function (x) { return x.id === b.dataset.id; })) { state.pet.id = b.dataset.id; saveLocal(); render(); } }
+    else if (a === 'petvoice') { if (['short', 'auto', 'off'].indexOf(b.dataset.v) >= 0) { state.pet.voice = b.dataset.v; saveLocal(); render(); } }
     else if (a === 'petset') { state.pet.off = b.dataset.v !== '1'; saveLocal(); render(); }
     else if (a === 'petpause') { var pdv = document.getElementById('pet-pause'), pauseDate = pdv && pdv.value; if (pauseDate && DATE_RE.test(pauseDate) && pauseDate >= todayStr()) { state.pet.pause = pauseDate; saveLocal(); render(); setMsg('Пауза до ' + fmtDMY(pauseDate) + '. Боевой дух не теряет здоровье.'); } else setMsg('Выбери дату окончания паузы: сегодня или позже.'); }
     else if (a === 'petresume') { state.pet.pause = ''; state.pet.last = addDays(todayStr(), -1); saveLocal(); render(); }
@@ -8182,7 +8239,29 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'swapall') { ui.swapAll = ui.swapAll === false; render(); }
     else if (a === 'progdel') { state.programs = state.programs.filter(function (q) { return q.id !== b.dataset.id; }); persistPrograms(); render(); }
     else if (a === 'fold') { var fk = b.dataset.k; ui.fold[fk] = !isOpen(fk, b.dataset.def === '1'); render(); }
-    else if (a === 'kquick') { if (addMeal({ k: +b.dataset.k, p: +b.dataset.p, f: +b.dataset.f, c: +b.dataset.c })) render(); }
+    else if (a === 'kquick') { if (addMeal({ k: +b.dataset.k, p: +b.dataset.p, f: +b.dataset.f, c: +b.dataset.c, n: b.dataset.n, g: +b.dataset.g })) render(); }
+    else if (a === 'meal-recent-add') {
+      var sourceRows = state.cal[b.dataset.date] || [], sourceFood = sourceRows[+b.dataset.k];
+      if (sourceFood && addMeal({ k: eK(sourceFood), p: eP(sourceFood), f: eF(sourceFood), c: eC(sourceFood), n: sourceFood.n, g: sourceFood.g })) { render(); setMsg('Добавлено из недавних записей.'); }
+    }
+    else if (a === 'meal-fav-add') {
+      var savedFood = (state.mealFavorites || []).filter(function (x) { return x.id === b.dataset.id; })[0];
+      if (savedFood && addMeal(savedFood)) { render(); setMsg('Добавлено: ' + savedFood.n + '.'); }
+    }
+    else if (a === 'meal-fav-remove') { state.mealFavorites = (state.mealFavorites || []).filter(function (x) { return x.id !== b.dataset.id; }); saveLocal(); render(); }
+    else if (a === 'kfav') {
+      var sourceIndex = +b.dataset.k, sourceEntry = (state.cal[ui.date] || [])[sourceIndex];
+      if (sourceEntry) { ui.mealFavDraft = { date: ui.date, index: sourceIndex, name: sourceEntry.n || '' }; ui.foodOpen = true; ui.meal = mealId(sourceEntry.m); ui.kmenu = null; render(); }
+    }
+    else if (a === 'meal-fav-cancel') { ui.mealFavDraft = null; render(); }
+    else if (a === 'meal-fav-save') {
+      var draft = ui.mealFavDraft, favName = (document.getElementById('meal-fav-name') || {}).value || '', favEntry = draft && (state.cal[draft.date] || [])[draft.index];
+      favName = favName.trim().replace(/\s+/g, ' ').slice(0, 48);
+      if (!draft || !favEntry || !favName) { setMsg('Укажи название быстрого добавления.'); return; }
+      if ((state.mealFavorites || []).length >= 24) { setMsg('Список быстрых добавлений заполнен. Удали ненужный вариант и попробуй снова.'); return; }
+      state.mealFavorites = cleanMealFavorites((state.mealFavorites || []).concat([{ id: 'mf' + Date.now().toString(36), n: favName, k: eK(favEntry), p: eP(favEntry), f: eF(favEntry), c: eC(favEntry), g: favEntry.g }]));
+      ui.mealFavDraft = null; saveLocal(); render(); setMsg('Сохранено в быстрые добавления.');
+    }
     else if (a === 'foodtoggle') { ui.foodOpen = !ui.foodOpen; if (!ui.foodOpen) { ui.meal = null; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.mealEntryMode = 'database'; ui.lbl = null; lblCanvas = null; ui.recMode = ''; ui.rec = null; } render(); }
     else if (a === 'meal-entry-mode') {
       var mealMode = b.dataset.mode;
@@ -8235,7 +8314,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'codefind') handleCode(ui.codeIn);
     else if (a === 'kdel') {
       var ka = state.cal[ui.date];
-      ui.kmenu = null; if (ka) { ka.splice(+b.dataset.k, 1); if (!ka.length) delete state.cal[ui.date]; }
+      ui.kmenu = null; if (ka && ka[+b.dataset.k]) { undoSnap('удаление еды'); ka.splice(+b.dataset.k, 1); if (!ka.length) delete state.cal[ui.date]; }
       persistCal();
       render();
     }
