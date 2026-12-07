@@ -3176,7 +3176,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function progBadge(ex) {
     var p = exProgress(ex, ui.date);
-    var markKey = p && p.lvl === 'beast' ? 'record-thumbs-up' : p && p.title === 'Первая запись' ? 'first-entry-thoughtful' : p && p.title === 'Держишь уровень' ? 'level-held-proud' : '';
+    var markKey = p && p.lvl === 'beast' ? 'record-thumbs-up' : p && p.title === 'Первая запись' ? 'first-entry-thoughtful' : p && p.title === 'Держишь уровень' ? 'level-held-proud' : p && p.lvl !== 'ok' ? 'record-thumbs-up' : '';
     var mark = markKey
       ? '<img class="prog-mark prog-mark-hero" src="./assets/prog/knight-' + markKey + '-v1.png" alt="" aria-hidden="true">'
       : face(p ? p.lvl : 'ok');
@@ -3916,9 +3916,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var s = cur(), exs = s ? s.exercises : [];
     var d = pd(ui.date), rest = dayType(ui.date) === 'rest', rest0 = rest;
     var h = pendCard() + heroCard() + homeStats() + progressCard() + '<div class="sect7"><h2>Тренировка</h2></div>' + dayStrip() + '<section class="card day">' +
-      weekStrip() + dayLine(s) + (rest ? '' : '<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>') + '<div class="links">' + typeLink() + (rest0 ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
-
-    if (!rest && ui.exercisePanel) h += addCard();
+      weekStrip() + dayLine(s) + (rest ? '' : '<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>' + (ui.exercisePanel ? addCard() : '')) + '<div class="links">' + typeLink() + (rest0 ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
     h += undoBar() + cyCard() + progTodayCard() + progBanner(s);
     if (!rest) h += ciCard() + (ui.dlHide ? '' : deloadHint());
     if (rest) h += restCard() + (state.prog ? progFold([]) : '');
@@ -7593,7 +7591,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function addExerciseDirect(name) {
     var nx = { name: name, sets: [] }, cx0 = lineCtx(name, ui.date);
     if (cx0) nx.ctx = cx0;
-    ensure(ui.date).exercises.push(nx);
+    ensure(ui.date).exercises.unshift(nx);
     persistSession(ui.date);
   }
   function addExercise(raw) {
