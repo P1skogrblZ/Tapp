@@ -465,15 +465,24 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .goal b { white-space: nowrap; font-family: var(--display); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .goal span { color: var(--muted); font-size: 12px; margin-left: auto; text-align: right; max-width: 48%; }
 .goal.hit { border-style: solid; border-color: var(--red); }
-.rtimer { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(128px + env(safe-area-inset-bottom, 0px)); z-index: 21; width: min(92vw, 420px); background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 28px rgba(0, 0, 0, .6); }
+.rtimer { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(128px + env(safe-area-inset-bottom, 0px)); z-index: 21; width: min(92vw, 420px); padding: 9px 10px 10px; display: grid; gap: 8px; border: 1px solid var(--line); border-radius: 18px; background: var(--raise); box-shadow: 0 8px 28px rgba(0, 0, 0, .6); }
 .rtimer[hidden] { display: none; }
-.rtimer .t { font-family: var(--display); font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 72px; }
-.rtimer .l { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-@media (max-width: 440px) { .rtimer .l { display: none; } .rtimer .sp { flex: 1; } }
-.rtimer button { min-height: 40px; padding: 0 12px; }
+.rtimer-head { display: flex; align-items: center; gap: 11px; min-height: 62px; }
+.rtimer-gauge { position: relative; flex: none; width: 58px; height: 58px; }
+.rtimer-gauge svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.rtimer-gauge circle { fill: none; stroke-width: 4; }
+.rtimer-gauge .track { stroke: var(--line); }
+.rtimer-gauge .arc { stroke: var(--red-hi); stroke-linecap: round; stroke-dasharray: 150.8; stroke-dashoffset: 150.8; transition: stroke-dashoffset .2s linear; }
+.rtimer .t { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rtimer-info { display: flex; flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 3px; }
+.rtimer .l { overflow: hidden; color: var(--ink); font-size: 13px; font-weight: 750; letter-spacing: .04em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.rtimer-info small { color: var(--muted); font-size: 11px; }
+.rtimer-actions { display: grid; grid-template-columns: minmax(48px, .8fr) minmax(88px, 1.5fr) minmax(48px, .8fr) minmax(72px, 1fr); gap: 6px; }
+.rtimer-actions button { min-width: 0; min-height: 36px; padding: 0 5px; border-radius: 13px; font-size: 12px; line-height: 1; white-space: nowrap; }
+.rtimer-actions .rest-pause { border-color: var(--red-hi); background: var(--red-hi); color: var(--on-red); font-weight: 750; }
 .rtimer.go { border-color: var(--red); }
 .rtimer.go .t { color: var(--red-hi); }
-.rtimer .bar { position: absolute; left: 12px; right: 12px; bottom: 5px; height: 3px; margin: 0; }
+@media (max-width: 360px) { .rtimer { width: 94vw; padding: 8px; gap: 6px; } .rtimer-head { min-height: 56px; } .rtimer-gauge { width: 52px; height: 52px; } .rtimer-actions { grid-template-columns: minmax(42px, .8fr) minmax(76px, 1.5fr) minmax(42px, .8fr) minmax(64px, 1fr); gap: 4px; } .rtimer-actions button { min-height: 34px; padding: 0 3px; font-size: 11px; } .rtimer-info small { font-size: 10px; } }
 .progrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: stretch; }
 .progbtn { min-height: 54px; padding: 8px 12px; background: var(--raise); border-color: var(--line); flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; font-weight: 600; width: 100%; }
 .progbtn span { font-size: 12px; font-weight: 500; color: var(--muted); }
@@ -6307,7 +6316,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function progOwn(exs) { return ownProgBody(exs); }
   /* ---------- rest timer ---------- */
-  var REST_KEY = 'trainlog-rest', restSec = 90, rest = { end: 0, total: 0, done: false, iv: 0, hide: 0 };
+  var REST_KEY = 'trainlog-rest', restSec = 90, rest = { end: 0, total: 0, done: false, paused: false, remaining: 0, iv: 0, hide: 0 };
   try { var rv = parseInt(localStorage.getItem(REST_KEY), 10); if (rv === 0 || [45, 60, 90, 120, 180].indexOf(rv) >= 0) restSec = rv; } catch (e) { /* default */ }
   function restLabel() { return restSec ? restSec + ' с' : 'выкл'; }
   function mmss(ms) { var t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ':' + pad(t % 60); }
@@ -6315,16 +6324,17 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var el = document.getElementById('rest');
     if (!el) {
       el = document.createElement('div'); el.id = 'rest'; el.className = 'rtimer'; el.hidden = true; el.setAttribute('role', 'timer');
-      el.innerHTML = '<div class="t" id="rest-t">0:00</div><div class="l" id="rest-l">Отдых</div><div class="sp"></div>' +
-        '<button class="sec" data-act="restadd" data-n="-15" aria-label="Минус 15 секунд">−15</button>' +
-        '<button class="sec" data-act="restadd" data-n="15" aria-label="Плюс 15 секунд">+15</button>' +
-        '<button class="sec" data-act="restskip" aria-label="Пропустить отдых">Пропуск</button>' +
-        '<div class="bar"><span id="rest-b" style="width:0"></span></div>';
+      el.innerHTML = '<div class="rtimer-head"><div class="rtimer-gauge" aria-hidden="true"><svg viewBox="0 0 56 56"><circle class="track" cx="28" cy="28" r="24"></circle><circle class="arc" id="rest-ring" cx="28" cy="28" r="24"></circle></svg><div class="t" id="rest-t">0:00</div></div><div class="rtimer-info"><div class="l" id="rest-l">Отдых</div><small>До следующего подхода</small></div></div>' +
+        '<div class="rtimer-actions"><button class="sec" data-act="restadd" data-n="-15" aria-label="Минус 15 секунд">−15 сек</button>' +
+        '<button class="rest-pause" data-act="resttoggle" aria-label="Пауза таймера отдыха">Ⅱ Пауза</button>' +
+        '<button class="sec" data-act="restadd" data-n="15" aria-label="Плюс 15 секунд">+15 сек</button>' +
+        '<button class="sec" data-act="restskip" aria-label="Пропустить отдых">Пропуск</button></div>';
       document.body.appendChild(el);
     }
     return el;
   }
-  function restStop() { try { localStorage.removeItem(RESTEND_KEY); } catch (e) { /* ok */ } clearInterval(rest.iv); rest.iv = 0; clearTimeout(rest.hide); var el = document.getElementById('rest'); if (el) { el.hidden = true; el.classList.remove('go'); } }
+  function restStop() { try { localStorage.removeItem(RESTEND_KEY); } catch (e) { /* ok */ } clearInterval(rest.iv); rest.iv = 0; clearTimeout(rest.hide); rest.paused = false; rest.remaining = 0; rest.done = false; var el = document.getElementById('rest'); if (el) { el.hidden = true; el.classList.remove('go'); } }
+  function restSave() { try { localStorage.setItem(RESTEND_KEY, JSON.stringify({ end: rest.paused ? Date.now() + rest.remaining : rest.end, total: rest.total, paused: rest.paused, remaining: rest.paused ? rest.remaining : 0 })); } catch (e) { /* ok */ } }
   var FX_KEY = 'trainlog-fx';
   function fxOn(k) { try { var v = localStorage.getItem(FX_KEY); return v === null ? true : v.indexOf(k) >= 0; } catch (e) { return true; } }
   function fxToggle(k) { try { var v = localStorage.getItem(FX_KEY), cur_ = v === null ? 'vs' : v; cur_ = cur_.indexOf(k) >= 0 ? cur_.replace(k, '') : cur_ + k; localStorage.setItem(FX_KEY, cur_); } catch (e) { /* не сохранилось */ } }
@@ -6339,8 +6349,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     } catch (e) { /* no audio */ }
   }
   function restTick() {
-    var el = restEl(), left = rest.end - Date.now();
-    document.getElementById('rest-b').style.width = Math.min(100, Math.max(0, Math.round((1 - left / rest.total) * 100))) + '%';
+    var el = restEl(), left = rest.paused ? rest.remaining : rest.end - Date.now(), progress = Math.min(1, Math.max(0, 1 - left / rest.total));
+    document.getElementById('rest-ring').style.strokeDashoffset = String(150.8 * (1 - progress));
     if (left <= 0) {
       if (!rest.done) {
         rest.done = true; el.classList.add('go');
@@ -6348,24 +6358,27 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         buzz(); clearInterval(rest.iv); rest.iv = 0; rest.hide = setTimeout(restStop, 7000);
       }
     } else document.getElementById('rest-t').textContent = mmss(left);
+    var toggle = el.querySelector('[data-act="resttoggle"]');
+    if (toggle) { toggle.textContent = rest.done ? '↻ Снова' : rest.paused ? '▶ Продолжить' : 'Ⅱ Пауза'; toggle.setAttribute('aria-label', rest.done ? 'Запустить отдых снова' : rest.paused ? 'Продолжить таймер отдыха' : 'Пауза таймера отдыха'); }
   }
   function restFor(name) { var c = name ? state.exset[name] : null; return c && c.rest !== undefined ? c.rest : restSec; }
   function startRest(name) {
     var rs = progRestFor(name, restFor(name));
     if (!rs) return;
     restStop();
-    rest.total = rs * 1000; rest.end = Date.now() + rest.total; rest.done = false;
+    rest.total = rs * 1000; rest.end = Date.now() + rest.total; rest.done = false; rest.paused = false; rest.remaining = 0;
     var el = restEl(); el.hidden = false; el.classList.remove('go'); document.getElementById('rest-l').textContent = 'Отдых';
-    try { localStorage.setItem(RESTEND_KEY, JSON.stringify({ end: rest.end, total: rest.total })); } catch (e) { /* ok */ }
+    restSave();
     restTick(); rest.iv = setInterval(restTick, 250);
   }
   function resumeRest() {
     try {
       var o = JSON.parse(localStorage.getItem(RESTEND_KEY) || 'null');
-      if (!o || !isFinite(o.end) || !isFinite(o.total) || o.end <= Date.now() || o.total > 600000) { localStorage.removeItem(RESTEND_KEY); return; }
-      rest.total = o.total; rest.end = o.end; rest.done = false;
+      var paused = !!(o && o.paused);
+      if (!o || !isFinite(o.total) || o.total <= 0 || o.total > 600000 || (paused ? !isFinite(o.remaining) || o.remaining <= 0 : !isFinite(o.end) || o.end <= Date.now())) { localStorage.removeItem(RESTEND_KEY); return; }
+      rest.total = o.total; rest.paused = paused; rest.remaining = paused ? o.remaining : 0; rest.end = paused ? Date.now() + rest.remaining : o.end; rest.done = false;
       var el = restEl(); el.hidden = false; el.classList.remove('go'); document.getElementById('rest-l').textContent = 'Отдых';
-      restTick(); rest.iv = setInterval(restTick, 250);
+      restTick(); if (!rest.paused) rest.iv = setInterval(restTick, 250);
     } catch (e) { /* ok */ }
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden && rest.iv) restTick(); });
@@ -6378,8 +6391,16 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     }
   });
   function restAdd(n) {
-    if (rest.done || !rest.iv) { if (rest.done) startRest(); return; }
-    rest.end += n * 1000; rest.total = Math.max(1000, rest.total + n * 1000); restTick();
+    if (rest.done) { startRest(); return; }
+    if (rest.paused) { rest.remaining = Math.max(1000, rest.remaining + n * 1000); rest.total = Math.max(1000, rest.total + n * 1000); rest.end = Date.now() + rest.remaining; restSave(); restTick(); return; }
+    if (!rest.iv) return;
+    rest.end += n * 1000; rest.total = Math.max(1000, rest.total + n * 1000); restSave(); restTick();
+  }
+  function restToggle() {
+    if (rest.done) { startRest(); return; }
+    if (rest.paused) { rest.paused = false; rest.end = Date.now() + Math.max(1000, rest.remaining); rest.remaining = 0; restSave(); rest.iv = setInterval(restTick, 250); restTick(); return; }
+    if (!rest.iv) return;
+    rest.remaining = Math.max(1000, rest.end - Date.now()); rest.paused = true; clearInterval(rest.iv); rest.iv = 0; restSave(); restTick();
   }
   function cycleRest() {
     var o = [45, 60, 90, 120, 180, 0]; restSec = o[(o.indexOf(restSec) + 1) % o.length];
@@ -8051,6 +8072,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'restcycle') cycleRest();
     else if (a === 'restskip') restStop();
     else if (a === 'restadd') restAdd(+b.dataset.n);
+    else if (a === 'resttoggle') restToggle();
     else if (a === 'startprog') startProgram(b.dataset.id);
     else if (a === 'progsave') saveProgram();
     else if (a === 'progday') { ui.progDay = ui.progDay === b.dataset.k ? null : b.dataset.k; render(); }
