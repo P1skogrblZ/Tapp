@@ -1829,16 +1829,22 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   overflow:hidden; border:1px solid var(--line); border-radius:24px; background:var(--surface); color:var(--ink);
 }
 .nutrition-scene {
-  position:relative; isolation:isolate; display:flex; justify-content:center; align-items:center; gap:12px;
-  min-height:148px; padding:12px 20px; background:radial-gradient(ellipse at 54% 105%,var(--red-soft),transparent 68%);
+  --hearth-shade:rgba(20,17,23,.25);
+  position:relative; isolation:isolate; display:flex; justify-content:center; align-items:center;
+  gap:clamp(6px,2vw,16px); padding:10px 18px; min-height:148px; aspect-ratio:2.5; max-height:208px;
+  background-color:var(--surface);
+  background-image:linear-gradient(var(--hearth-shade),var(--hearth-shade)),url("./assets/nutrition-hearth.webp");
+  background-size:cover; background-position:center 83%;
 }
-.nutrition-scene::before {
-  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; opacity:.6;
-  background:repeating-radial-gradient(circle at 60% 50%,transparent 0 38px,var(--red-soft) 39px,transparent 40px 61px);
-  mask-image:linear-gradient(100deg,transparent,#000 50%,transparent);
+:root:is([data-theme="beige"],[data-theme="stone"]) .nutrition-scene { --hearth-shade:rgba(49,34,25,.05); }
+.nutrition-companion {
+  height:clamp(100px,26vw,126px); width:auto; max-width:27%; object-fit:contain; align-self:flex-end;
+  margin-bottom:3px; filter:drop-shadow(0 2px 2px rgba(18,12,9,.5));
 }
-.nutrition-companion { height:106px; width:auto; max-width:27%; object-fit:contain; align-self:flex-end; margin-bottom:5px; filter:drop-shadow(0 3px 2px rgba(0,0,0,.16)); }
-.nutrition-summary .fring { width:clamp(118px,32vw,144px); height:auto; aspect-ratio:1; border-radius:50%; background:var(--surface); }
+.nutrition-summary .fring {
+  width:clamp(112px,30vw,136px); height:auto; aspect-ratio:1; border-radius:50%; background:var(--surface);
+  box-shadow:0 0 0 1px var(--line),0 3px 10px rgba(24,16,12,.28);
+}
 .nutrition-summary .fring .rp { stroke:var(--red); filter:none; }
 .nutrition-summary .frc b { font-size:clamp(25px,7.5vw,32px); }
 .nutrition-summary .frc span { font-size:14px; }

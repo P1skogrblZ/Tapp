@@ -1,11 +1,11 @@
 /* Офлайн-режим для T/app.
    Страница: сначала сеть (чтобы обновления приходили сами), при отсутствии связи берётся копия из памяти.
    Остальные файлы приложения кэшируются при первом запросе; большие изображения не скачиваются при установке. */
-const SHELL_CACHE = 'trainlog-shell-v96';
+const SHELL_CACHE = 'trainlog-shell-v97';
 const FONT_CACHE = 'trainlog-fonts-v1';
 const CATALOG_CACHE = 'trainlog-exercise-catalog-v1';
 const SHELL = [
-  'assets/avatars/k-orange-thought-v1.png',
+  'assets/nutrition-hearth.webp', 'assets/avatars/k-orange-thought-v1.png',
   'assets/avatars/k-steel-thought-v1.png',
   'assets/avatars/k-crimson-thought-v1.png',
   'assets/avatars/k-ember-thought-v1.png',
