@@ -760,6 +760,16 @@ input, select { border-radius: 14px; }
 .mh2 { margin: 12px 0 0; font-weight: 600; font-size: 14px; color: var(--muted); }
 
 .nav { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 6px; border: 1px solid #2E2E32; border-radius: 36px; background: rgba(27, 27, 30, .9); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); box-shadow: 0 14px 34px rgba(0, 0, 0, .55); max-width: 616px; margin: 0 auto; }
+.entry-pad { position:fixed; z-index:35; left:50%; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); width:min(440px, calc(100vw - 24px)); transform:translateX(-50%); padding:10px; border:1px solid var(--line); border-radius:20px; background:rgba(21,21,23,.97); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); box-shadow:0 12px 34px rgba(0,0,0,.4); }
+.entry-pad-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 2px 8px; color:var(--muted); font-size:13px; }
+.entry-pad-head button { min-height:34px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--red-soft); color:var(--red-hi); font-size:13px; }
+.entry-pad-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.entry-pad-grid button { min-height:43px; padding:0; border:1px solid var(--line); border-radius:11px; background:var(--raise); color:var(--ink); font:600 21px var(--display); }
+.entry-pad-grid button:disabled { visibility:hidden; }
+body.pad-open .nav { display:none !important; }
+body.pad-open .rtimer { bottom:calc(252px + env(safe-area-inset-bottom, 0px)); }
+.sets li:not(.ed) { grid-template-columns:30px minmax(0,1fr) 40px 40px; }
+.sets .set-more[aria-expanded="true"] { color:var(--red-hi); border-color:var(--red-hi); }
 .nav > div { gap: 2px; }
 .nav button { min-height: 58px; border-radius: 30px; font:500 12px var(--text); }
 .nav button[aria-current="page"] { background: var(--pill); color: var(--ink); box-shadow: none; }
@@ -2006,6 +2016,15 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 <div class="toast" id="msg" role="status" aria-live="polite" hidden></div>
 <div class="qasheet" id="qa" hidden></div>
 <nav class="nav" id="nav" aria-label="Разделы"></nav>
+<section class="entry-pad" id="entry-pad" aria-label="Цифровая клавиатура" hidden>
+  <div class="entry-pad-head"><span id="entry-pad-title">Ввод значения</span><button type="button" data-act="entrypad-done">Готово</button></div>
+  <div class="entry-pad-grid" role="group" aria-label="Цифры">
+    <button type="button" data-act="entrypad-key" data-k="1" aria-label="1">1</button><button type="button" data-act="entrypad-key" data-k="2" aria-label="2">2</button><button type="button" data-act="entrypad-key" data-k="3" aria-label="3">3</button>
+    <button type="button" data-act="entrypad-key" data-k="4" aria-label="4">4</button><button type="button" data-act="entrypad-key" data-k="5" aria-label="5">5</button><button type="button" data-act="entrypad-key" data-k="6" aria-label="6">6</button>
+    <button type="button" data-act="entrypad-key" data-k="7" aria-label="7">7</button><button type="button" data-act="entrypad-key" data-k="8" aria-label="8">8</button><button type="button" data-act="entrypad-key" data-k="9" aria-label="9">9</button>
+    <button type="button" id="entrypad-decimal" data-act="entrypad-key" data-k="," aria-label="Запятая">,</button><button type="button" data-act="entrypad-key" data-k="0" aria-label="0">0</button><button type="button" data-act="entrypad-key" data-k="back" aria-label="Удалить цифру">⌫</button>
+  </div>
+</section>
 <input type="file" id="import-file" accept=".json,application/json" hidden>
 <input type="file" id="lbl-file" accept="image/*" hidden>
 <input type="file" id="lbl-camera-file" accept="image/*" capture="environment" hidden>
@@ -2026,6 +2045,40 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 
   var app = document.getElementById('app');
   var nav = document.getElementById('nav');
+  var entryPad = document.getElementById('entry-pad'), entryPadTitle = document.getElementById('entry-pad-title'), entryPadDecimal = document.getElementById('entrypad-decimal'), entryPadInputId = '';
+
+  function showEntryPad(input, scroll) {
+    if (!input || !input.dataset.entryPad) return;
+    entryPadInputId = input.id;
+    entryPadTitle.textContent = input.getAttribute('aria-label') || 'Ввод значения';
+    entryPadDecimal.disabled = input.dataset.entryPad !== 'decimal';
+    entryPad.hidden = false;
+    document.body.classList.add('pad-open');
+    if (scroll) setTimeout(function () { if (document.activeElement === input) input.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
+  }
+  function hideEntryPad(blur) {
+    var input = entryPadInputId && document.getElementById(entryPadInputId);
+    entryPadInputId = '';
+    entryPad.hidden = true;
+    document.body.classList.remove('pad-open');
+    if (blur && input && document.activeElement === input) input.blur();
+  }
+  function entryPadKey(key) {
+    var input = entryPadInputId && document.getElementById(entryPadInputId);
+    if (!input) { hideEntryPad(false); return; }
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+    var value = input.value || '', start = input.selectionStart === null ? value.length : input.selectionStart, end = input.selectionEnd === null ? value.length : input.selectionEnd;
+    if (key === 'back') { if (start === end && start > 0) start--; value = value.slice(0, start) + value.slice(end); }
+    else {
+      if (key === ',') { if (input.dataset.entryPad !== 'decimal' || /[,.]/.test(value)) return; if (!value && start === 0) key = '0,'; }
+      if (value.length >= 8) return;
+      value = value.slice(0, start) + key + value.slice(end);
+      start += key.length;
+    }
+    input.value = value;
+    try { input.setSelectionRange(start, start); } catch (e2) { /* input may not support selection */ }
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
 
   function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -2166,7 +2219,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     }
   }
   function persistUi() {
-    try { localStorage.setItem(SESS_KEY, JSON.stringify({ ts: Date.now(), date: ui.date, drafts: ui.drafts, sm: ui.sm, postSet: ui.postSet })); } catch (e) { /* не страшно */ }
+    try { localStorage.setItem(SESS_KEY, JSON.stringify({ ts: Date.now(), date: ui.date, drafts: ui.drafts, sm: ui.sm })); } catch (e) { /* не страшно */ }
   }
   function restoreUi() {
     try {
@@ -2174,7 +2227,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       if (!o || !isFinite(o.ts) || Date.now() - o.ts > 8 * 3600000) return false;
       if (o.drafts && typeof o.drafts === 'object') Object.keys(o.drafts).forEach(function (k) { var d = o.drafts[k]; if (d && typeof d.kg === 'string' && typeof d.reps === 'string') ui.drafts[k] = { kg: d.kg.slice(0, 8), reps: d.reps.slice(0, 5) }; });
       if (o.sm && typeof o.sm === 'object') Object.keys(o.sm).forEach(function (k) { var m = o.sm[k]; if (m && typeof m === 'object') ui.sm[k] = { t: m.t === 'd' ? 'd' : '', rir: isFinite(m.rir) && m.rir !== null && +m.rir >= 0 && +m.rir <= 5 ? Math.round(+m.rir) : null, pain: !!m.pain }; });
-      if (o.postSet && typeof o.postSet.name === 'string' && DATE_RE.test(o.postSet.date) && isFinite(o.postSet.j) && +o.postSet.j >= 0) ui.postSet = { date: o.postSet.date, name: o.postSet.name.slice(0, 120), j: Math.floor(+o.postSet.j), w: !!o.postSet.w };
       if (typeof o.date === 'string' && DATE_RE.test(o.date) && Date.now() - o.ts < 3 * 3600000) ui.date = o.date;
       return true;
     } catch (e) { return false; }
@@ -2773,15 +2825,19 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   function setRow(ex, i, st, j) {
     var ed = ui.setEdit && ui.setEdit.i === i && ui.setEdit.j === j;
     if (ed) {
-      return '<li class="ed"><span class="n">' + (j + 1) + '</span><span class="v edv"><input id="se-kg" inputmode="decimal" aria-label="Вес, кг" value="' + fmtNum(st.kg) + '"><i>кг ×</i><input id="se-rp" inputmode="numeric" aria-label="Повторы" value="' + st.reps + '">' + (st.d && isFinite(st.dk) && isFinite(st.dr) ? ' <i>→</i> ' + fmtNum(st.dk) + '<i>кг ×</i>' + st.dr : '') + '</span>' +
+      return '<li class="ed"><span class="n">' + (j + 1) + '</span><span class="v edv"><input id="se-kg" inputmode="none" data-entry-pad="decimal" aria-label="Вес, кг" value="' + fmtNum(st.kg) + '"><i>кг ×</i><input id="se-rp" inputmode="none" data-entry-pad="integer" aria-label="Повторы" value="' + st.reps + '">' + (st.d && isFinite(st.dk) && isFinite(st.dr) ? ' <i>→</i> ' + fmtNum(st.dk) + '<i>кг ×</i>' + st.dr : '') + '</span>' +
         '<button class="ib ghost" data-act="setsave" data-i="' + i + '" data-j="' + j + '" aria-label="Сохранить подход">OK</button></li>';
     }
+    var open = ui.postSet && ui.postSet.date === ui.date && ui.postSet.name === ex.name && ui.postSet.j === j && !ui.postSet.w;
     return '<li><span class="n">' + (j + 1) + '</span><span class="v"><button class="setb" data-act="setedit" data-i="' + i + '" data-j="' + j + '" aria-label="Изменить подход ' + (j + 1) + '">' + fmtNum(st.kg) + '<i>кг ×</i>' + st.reps + (st.d && isFinite(st.dk) && isFinite(st.dr) && st.dr > 0 ? ' <i>→</i> ' + fmtNum(st.dk) + '<i>кг ×</i>' + st.dr : '') + '</button>' + setTags(st) + '</span>' +
+      '<button class="ib ghost set-more" data-act="postopen" data-i="' + i + '" data-j="' + j + '" aria-expanded="' + !!open + '" aria-label="Параметры подхода ' + (j + 1) + '">' + ic('dots') + '</button>' +
       '<button class="ib ghost" data-act="delset" data-i="' + i + '" data-j="' + j + '" aria-label="Удалить подход ' + (j + 1) + '">' + ic('trash') + '</button></li>';
   }
   function warmRows(ex, i) {
     return (ex.warm || []).map(function (st, j) {
+      var open = ui.postSet && ui.postSet.date === ui.date && ui.postSet.name === ex.name && ui.postSet.j === j && ui.postSet.w;
       return '<li class="w"><span class="n">Р</span><span class="v">' + fmtNum(st.kg) + '<i>кг ×</i>' + st.reps + '<b class="tg">разминка</b>' + (st.pain ? '<b class="tg p">дискомфорт</b>' : '') + '</span>' +
+        '<button class="ib ghost set-more" data-act="postopen" data-w="1" data-i="' + i + '" data-j="' + j + '" aria-expanded="' + !!open + '" aria-label="Параметры разминки ' + (j + 1) + '">' + ic('dots') + '</button>' +
         '<button class="ib ghost" data-act="delset" data-w="1" data-i="' + i + '" data-j="' + j + '" aria-label="Удалить разминочный подход ' + (j + 1) + '">' + ic('trash') + '</button></li>';
     }).join('');
   }
@@ -2804,7 +2860,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         chipBtn('postrir', attrs + ' data-v=""', '—', st.rir === undefined || st.rir === null) + chipBtn('postrir', attrs + ' data-v="0"', 'До отказа', st.rir === 0) + [[1, '1'], [2, '2'], [3, '3'], [4, '4+']].map(function (o) { return chipBtn('postrir', attrs + ' data-v="' + o[0] + '"', o[1], st.rir === o[0]); }).join('') + '</div></div>';
       if (st.d) {
         var dk = isFinite(st.dk) ? st.dk : Math.max(0, st.kg - stepFor(ex.name, st.kg)), dr = isFinite(st.dr) && st.dr > 0 ? st.dr : st.reps;
-        h += '<label class="drop-editor"><span class="postset-label">После снижения веса</span><span class="drop-values"><b>' + fmtNum(st.kg) + ' кг →</b><input id="post-dk" data-i="' + i + '" data-j="' + p.j + '" inputmode="decimal" aria-label="Вес после снижения, кг" value="' + fmtNum(dk) + '"><span>кг ×</span><input id="post-dr" data-i="' + i + '" data-j="' + p.j + '" inputmode="numeric" aria-label="Повторы после снижения веса" value="' + dr + '"><span>повт.</span></span></label>';
+      h += '<label class="drop-editor"><span class="postset-label">После снижения веса</span><span class="drop-values"><b>' + fmtNum(st.kg) + ' кг →</b><input id="post-dk" data-i="' + i + '" data-j="' + p.j + '" inputmode="none" data-entry-pad="decimal" aria-label="Вес после снижения, кг" value="' + fmtNum(dk) + '"><span>кг ×</span><input id="post-dr" data-i="' + i + '" data-j="' + p.j + '" inputmode="none" data-entry-pad="integer" aria-label="Повторы после снижения веса" value="' + dr + '"><span>повт.</span></span></label>';
       }
     }
     return h + '<div class="postset-footer"><span class="postset-label">Самочувствие после подхода</span>' + chipBtn('postpain', attrs, 'Дискомфорт', !!st.pain) + '</div></section>';
@@ -2844,7 +2900,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var id = (kind === 'kg' ? 'kg-' : 'rp-') + i;
     return '<div class="f"><span>' + label + '</span><div class="stp">' +
       '<button class="ib" data-act="step" data-f="' + kind + '" data-i="' + i + '" data-d="' + (-step) + '" aria-label="Меньше, ' + label + '">' + ic('minus') + '</button>' +
-      '<input id="' + id + '" inputmode="' + (kind === 'kg' ? 'decimal' : 'numeric') + '" autocomplete="off" placeholder="0" aria-label="' + label + '" value="' + esc(val) + '">' +
+      '<input id="' + id + '" inputmode="none" data-entry-pad="' + (kind === 'kg' ? 'decimal' : 'integer') + '" autocomplete="off" placeholder="0" aria-label="' + label + '" value="' + esc(val) + '">' +
       '<button class="ib" data-act="step" data-f="' + kind + '" data-i="' + i + '" data-d="' + step + '" aria-label="Больше, ' + label + '">' + ic('plus') + '</button>' +
       '</div></div>';
   }
@@ -4981,7 +5037,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     s14: ['Две недели без пропусков. Ты несокрушим.', 'Четырнадцать дней в строю. Такую броню не пробить.', 'Две недели подряд. Кузнецы тебе завидуют.', 'Две недели без перерыва. Это уже характер.'],
     s30: ['30 дней. Тебя выковали заново.', 'Месяц в строю. Броня стала частью тебя.', 'Тридцать дней без пропусков. Легенда в процессе.', 'Месяц подряд. Это уже не привычка, а закалка.'],
     skip: ['Боевой дух ждёт у ворот. Вернёшься сегодня?', 'Доспехи остывают. Один подход, и они снова горячи.', 'Пропуск не беда. Боевой дух ждёт, когда ты вернёшься в строй.', 'Ворота открыты. Один подход, и ты снова в бою.'],
-    rest: ['Броня куётся не в бою. Отдых тоже часть битвы.', 'Броня тоже чинится во сне.', 'Сегодня боевой дух точит меч. Отдыхай без вины.', 'Отдых тоже часть закалки. Силы копятся.'],
+    rest: ['Броня куётся не в бою. Отдых тоже часть битвы.', 'Сегодня боевой дух точит меч. Отдыхай без вины.', 'Отдых тоже часть закалки. Силы копятся.', 'Качалка — долг рыцаря.'],
     deload: ['Силы копятся перед боем.', 'Разгрузка: боевой дух готовит новые доспехи.', 'Лёгкая неделя. Броня набирает прочность.', 'Сейчас боевой дух копит силы. Скоро бой.'],
     grow: ['{muscle}: +{pc}% за месяц. Броня крепчает.', '{muscle}: +{pc}% за месяц. Кузнец потрудился на славу.', '{muscle}: +{pc}% за месяц. Эта часть брони стала толще.', 'Броня на участке «{muscle}» выросла на {pc}% за месяц.'],
     nutri: ['Боевой дух сыт и бодр. Так и держать.', 'Белок в норме. Броня получает материал.', 'Питание в цели. Кузнецу хватает металла.', 'Боевой дух сыт и доволен. Броня растёт.'],
@@ -5062,6 +5118,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       var el = document.getElementById(fid);
       if (el) { el.focus(); try { if (ss !== null) el.setSelectionRange(ss, se); } catch (e) { /* ignore */ } }
     }
+    if (entryPadInputId) { var padTarget = document.getElementById(entryPadInputId); if (padTarget && padTarget.dataset.entryPad) showEntryPad(padTarget, false); else hideEntryPad(false); }
     if (ui.lbl && ui.lbl.stage === 'crop') lblCropDraw();
   }
 
@@ -5696,7 +5753,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var cfgBo = state.exset[ex.name] && state.exset[ex.name].bo;
     if (cfgBo) ns.t = ex.sets.some(function (x) { return x.t === 'top'; }) ? 'bo' : 'top';
     ex.sets.push(ns);
-    ui.postSet = { date: ui.date, name: ex.name, j: ex.sets.length - 1, w: false };
+    ui.postSet = null;
+    hideEntryPad(true);
     ui.drafts[ex.name] = { kg: fmtNum(kg), reps: String(reps) };
     if (ns.t === 'top') { var stp = stepFor(ex.name, kg), bkg = Math.max(stp, Math.round(kg * cfgBo / stp) * stp); ui.drafts[ex.name] = { kg: fmtNum(Math.round(bkg * 100) / 100), reps: String(Math.min(60, reps + 2)) }; }
     progAfterSet(ex);
@@ -7681,7 +7739,13 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     for (var i = 0; i < els.length; i++) { var t0 = +els[i].getAttribute('data-live'); if (t0) els[i].textContent = hms((Date.now() - t0) / 60000); }
   }, 1000);
   document.addEventListener('keydown', function (e) { var t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && t.dataset.act) { e.preventDefault(); t.click(); } });
+  document.addEventListener('focusin', function (e) {
+    var input = e.target && e.target.closest ? e.target.closest('[data-entry-pad]') : null;
+    if (input) showEntryPad(input, entryPadInputId !== input.id);
+    else if (entryPadInputId && !(e.target && e.target.closest && e.target.closest('#entry-pad'))) hideEntryPad(false);
+  });
   document.addEventListener('click', function (e) {
+    if (entryPadInputId && !e.target.closest('#entry-pad') && !e.target.closest('[data-entry-pad]')) hideEntryPad(true);
     var b = e.target.closest('[data-act]');
     if (!b) return;
     var a = b.dataset.act, i = +b.dataset.i, s = cur();
@@ -7802,11 +7866,19 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     }
     else if (a === 'dayshift') { var dd = pd(ui.date); dd.setDate(dd.getDate() + (+b.dataset.n)); ui.date = dstr(dd); render(); }
     else if (a === 'weekshift') { var wd = pd(ui.date); wd.setDate(wd.getDate() + (+b.dataset.n) * 7); ui.date = dstr(wd); render(); }
+    else if (a === 'entrypad-key') entryPadKey(b.dataset.k);
+    else if (a === 'entrypad-done') hideEntryPad(true);
     else if (a === 'pickdate') {
       var inp = document.getElementById('date-input');
       try { inp.showPicker(); } catch (err) { try { inp.focus(); inp.click(); } catch (err2) { /* use the arrows */ } }
     }
     else if (a === 'addset') addSet(i);
+    else if (a === 'postopen') {
+      var postEx = s && s.exercises[i], postJ = +b.dataset.j, postWarm = b.dataset.w === '1', currentPost = ui.postSet;
+      if (!postEx) return;
+      ui.postSet = currentPost && currentPost.date === ui.date && currentPost.name === postEx.name && currentPost.j === postJ && currentPost.w === postWarm ? null : { date: ui.date, name: postEx.name, j: postJ, w: postWarm };
+      render();
+    }
     else if (a === 'muscle-toggle') { var me = s && s.exercises[i]; if (me) ui.muscleOpen = ui.muscleOpen === me.name ? null : me.name; render(); }
     else if (a === 'posttype') postSetType(i, +b.dataset.j, b.dataset.w === '1', b.dataset.t);
     else if (a === 'postpain') postSetPain(i, +b.dataset.j, b.dataset.w === '1');
@@ -7850,7 +7922,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       }
       render();
     }
-    else if (a === 'setedit') { ui.setEdit = { i: i, j: +b.dataset.j }; render(); var ek = document.getElementById('se-kg'); if (ek) ek.select(); }
+    else if (a === 'setedit') { ui.postSet = null; ui.setEdit = { i: i, j: +b.dataset.j }; render(); var ek = document.getElementById('se-kg'); if (ek) ek.select(); }
     else if (a === 'setsave') {
       var j2 = +b.dataset.j, st2 = s.exercises[i].sets[j2], nk = num(document.getElementById('se-kg').value), nr = parseInt(document.getElementById('se-rp').value, 10);
       if (isNaN(nk) || nk < 0 || nk > 1000) { setMsg('Проверь вес: нужно число от 0 до 1000.'); return; }
