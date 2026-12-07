@@ -2051,7 +2051,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   /* ---------- messages ---------- */
   function setMsg(t, lvl) {
     var el = document.getElementById('msg');
-    var mark = lvl && t ? (lvl === 'beast' ? '<img class="xp-mark" src="./assets/prog/knight-record-thumbs-up-v1.png" alt="" aria-hidden="true">' : face(lvl)) : '';
+    var mark = lvl && t ? (t.indexOf('XP') >= 0 ? '<img class="xp-mark" src="./assets/prog/knight-record-thumbs-up-v1.png" alt="" aria-hidden="true">' : face(lvl)) : '';
     el.innerHTML = mark + '<span>' + esc(t) + '</span>';
     el.hidden = !t;
     clearTimeout(msgTimer);
