@@ -1,10 +1,20 @@
 /* Офлайн-режим для T/app.
    Страница: сначала сеть (чтобы обновления приходили сами), при отсутствии связи берётся копия из памяти.
    Остальные файлы приложения кэшируются при первом запросе; большие изображения не скачиваются при установке. */
-const SHELL_CACHE = 'trainlog-shell-v95';
+const SHELL_CACHE = 'trainlog-shell-v96';
 const FONT_CACHE = 'trainlog-fonts-v1';
 const CATALOG_CACHE = 'trainlog-exercise-catalog-v1';
 const SHELL = [
+  'assets/avatars/k-orange-thought-v1.png',
+  'assets/avatars/k-steel-thought-v1.png',
+  'assets/avatars/k-crimson-thought-v1.png',
+  'assets/avatars/k-ember-thought-v1.png',
+  'assets/avatars/k-iron-thought-v1.png',
+  'assets/avatars/q-steel-thought-v1.png',
+  'assets/avatars/q-crimson-thought-v1.png',
+  'assets/avatars/q-silver-thought-v1.png',
+  'assets/avatars/q-blood-thought-v1.png',
+  'assets/avatars/q-flame-thought-v1.png',
   'assets/trainlog-icon-sheet.webp', 'assets/avatars/k-orange-perch-v1.png',
   './', 'index.html', 'drive-sync.js', 'manifest.webmanifest', 'favicon.svg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
