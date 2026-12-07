@@ -140,6 +140,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--red-hi); ou
 .tile .ic.face { width: 30px; height: 30px; }
 .toast { display: flex; align-items: center; gap: 10px; }
 .toast .ic.face { width: 30px; height: 30px; color: var(--on-red); stroke-width: 1.7; }
+.toast .xp-mark { flex: none; display: block; width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
 .toast[hidden] { display: none; }
 
 .ex header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -2050,7 +2051,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   /* ---------- messages ---------- */
   function setMsg(t, lvl) {
     var el = document.getElementById('msg');
-    el.innerHTML = (lvl && t ? face(lvl) : '') + '<span>' + esc(t) + '</span>';
+    var mark = lvl && t ? (lvl === 'beast' ? '<img class="xp-mark" src="./assets/prog/knight-record-thumbs-up-v1.png" alt="" aria-hidden="true">' : face(lvl)) : '';
+    el.innerHTML = mark + '<span>' + esc(t) + '</span>';
     el.hidden = !t;
     clearTimeout(msgTimer);
     if (t) msgTimer = setTimeout(function () { el.hidden = true; el.textContent = ''; }, 4500);
