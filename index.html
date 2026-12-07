@@ -335,6 +335,9 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .cell .n { font-size: 18px; }
 .cell .ic { width: 14px; height: 14px; }
 .weeknote { margin: 8px 0 0; }
+.week-head { display:grid; grid-template-columns:40px minmax(0,1fr) 40px; align-items:center; gap:4px; margin-top:10px; text-align:center; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+.week-head .week-nav { width:40px; min-height:40px; height:40px; padding:0; }
+.week-head + .week { margin-top:4px; }
 .dayl { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
 .dayl b { color: var(--ink); font-family: var(--display); font-size: 20px; font-weight: 600; }
 .linkbtn { min-height: 36px; padding: 0 2px; color: var(--muted); font-weight: 500; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; }
@@ -1840,9 +1843,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 
 /* Muscle load levels use clearly separated colors and outlines in every theme. */
 :root { --muscle-low-level:#F29A35; --muscle-mid-level:#E53935; --muscle-high-level:#B31B42; }
-.knight-overlay .mu1 { fill:var(--muscle-low-level) !important; stroke:#75410E !important; stroke-width:1.8px !important; }
-.knight-overlay .mu2 { fill:var(--muscle-mid-level) !important; stroke:#731C18 !important; stroke-width:1.8px !important; }
-.knight-overlay .mu3 { fill:var(--muscle-high-level) !important; stroke:#5E1225 !important; stroke-width:2.1px !important; filter:drop-shadow(0 0 2px rgba(179,27,66,.48)) !important; }
+.knight-overlay .mu1, .knight-overlay .mu2, .knight-overlay .mu3 { stroke:#08090B !important; stroke-width:1.6px !important; stroke-linejoin:round !important; stroke-linecap:round !important; vector-effect:non-scaling-stroke; paint-order:stroke fill; filter:none !important; }
+.knight-overlay .mu1 { fill:var(--muscle-low-level) !important; }
+.knight-overlay .mu2 { fill:var(--muscle-mid-level) !important; }
+.knight-overlay .mu3 { fill:var(--muscle-high-level) !important; }
 .mmleg .mu1 { background:var(--muscle-low-level) !important; }
 .mmleg .mu2 { background:var(--muscle-mid-level) !important; }
 .mmleg .mu3 { background:var(--muscle-high-level) !important; }
@@ -3176,7 +3180,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   }
   function progBadge(ex) {
     var p = exProgress(ex, ui.date);
-    var markKey = p && p.lvl === 'beast' ? 'record-thumbs-up' : p && p.title === 'Первая запись' ? 'first-entry-thoughtful' : p && p.title === 'Держишь уровень' ? 'level-held-proud' : p && p.lvl !== 'ok' ? 'record-thumbs-up' : '';
+    var markKey = p && p.title === 'Больше повторений' ? 'level-held-proud' : p && p.lvl === 'beast' ? 'record-thumbs-up' : p && p.title === 'Первая запись' ? 'first-entry-thoughtful' : p && p.title === 'Держишь уровень' ? 'level-held-proud' : p && p.lvl !== 'ok' ? 'record-thumbs-up' : '';
     var mark = markKey
       ? '<img class="prog-mark prog-mark-hero" src="./assets/prog/knight-' + markKey + '-v1.png" alt="" aria-hidden="true">'
       : face(p ? p.lvl : 'ok');
@@ -3478,7 +3482,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       return '<button class="cell ' + t + (dn ? ' done' : '') + (d === ui.date ? ' sel' : '') + (d === today ? ' today' : '') + '" data-act="gotodate" data-d="' + d + '" aria-label="' + label + '"' + (d === ui.date ? ' aria-current="date"' : '') + '>' +
         '<span class="w">' + WDM[i] + '</span><span class="n">' + pd(d).getDate() + '</span>' + ic(t === 'train' ? 'dumbbell' : 'moon') + '</button>';
     }).join('');
-    return '<div class="week" role="group" aria-label="Неделя">' + cells + '</div>';
+    return '<div class="week-head" role="group" aria-label="Переключение недели"><button class="ib ghost week-nav" data-act="weekshift" data-n="-1" aria-label="Предыдущая неделя">' + ic('left') + '</button><b>' + fmtShort(ds[0]) + ' — ' + fmtShort(ds[6]) + '</b><button class="ib ghost week-nav" data-act="weekshift" data-n="1" aria-label="Следующая неделя">' + ic('right') + '</button></div><div class="week" role="group" aria-label="Неделя">' + cells + '</div>';
   }
   function dayLine(s) {
     var ds = weekDates(ui.date), done = 0, planned = 0, ws = 0, n = setCount(s);
@@ -7797,6 +7801,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       render();
     }
     else if (a === 'dayshift') { var dd = pd(ui.date); dd.setDate(dd.getDate() + (+b.dataset.n)); ui.date = dstr(dd); render(); }
+    else if (a === 'weekshift') { var wd = pd(ui.date); wd.setDate(wd.getDate() + (+b.dataset.n) * 7); ui.date = dstr(wd); render(); }
     else if (a === 'pickdate') {
       var inp = document.getElementById('date-input');
       try { inp.showPicker(); } catch (err) { try { inp.focus(); inp.click(); } catch (err2) { /* use the arrows */ } }
