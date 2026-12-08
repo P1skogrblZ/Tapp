@@ -768,6 +768,19 @@ input, select { border-radius: 14px; }
 .entry-pad-grid button { min-height:52px; padding:0; border:1px solid var(--line); border-radius:15px; background:linear-gradient(180deg, var(--raise), var(--surface)); color:var(--ink); font:600 22px var(--display); box-shadow:inset 0 1px rgba(255,255,255,.035), 0 2px 4px rgba(0,0,0,.12); }
 .entry-pad-grid button:active { border-color:var(--red-hi); background:var(--red-soft); color:var(--red-hi); }
 .entry-pad-grid button:disabled { visibility:hidden; }
+.entry-pad #search-keys, .entry-pad .native-search-keys, .search-layout .entry-pad-grid { display:none; }
+.search-layout #search-keys, .search-layout .native-search-keys { display:block; }
+.entry-pad.search-layout { padding-inline:max(5px,env(safe-area-inset-left)); }
+.search-layout .entry-pad-head { padding:0 6px 6px; gap:5px; }
+.search-layout .entry-pad-head span { flex:1; font-size:13px; }
+.search-layout .entry-pad-head .native-search-keys { color:var(--muted); background:transparent; border-color:transparent; padding-inline:6px; }
+#new-ex { scroll-margin-top:calc(16px + env(safe-area-inset-top,0px)); }
+.search-key-row { display:flex; gap:2px; margin-top:5px; justify-content:center; }
+.search-key-row button { flex:1; min-width:0; max-width:9.5%; min-height:clamp(35px,5.6dvh,46px); padding:0; border:1px solid var(--line); border-radius:8px; background:var(--raise); color:var(--ink); font:500 18px var(--text); touch-action:manipulation; }
+.search-key-row .modifier { color:var(--red-hi); background:var(--red-soft); }
+.search-key-row.commands button { max-width:none; font-size:14px; }
+.search-key-row.commands .space { flex:4; }
+.search-key-row button:active { background:var(--red); color:var(--on-red); }
 body.pad-open .nav { display:none !important; }
 body.pad-open .rtimer { bottom:calc(370px + env(safe-area-inset-bottom, 0px)); }
 .sets li:not(.ed) { grid-template-columns:30px minmax(0,1fr) 40px 40px; }
@@ -2094,7 +2107,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 <div class="qasheet" id="qa" hidden></div>
 <nav class="nav" id="nav" aria-label="Разделы"></nav>
 <section class="entry-pad" id="entry-pad" aria-label="Цифровая клавиатура" hidden>
-  <div class="entry-pad-head"><span id="entry-pad-title">Ввод значения</span><button type="button" data-act="entrypad-done">Готово</button></div>
+  <div class="entry-pad-head"><span id="entry-pad-title">Ввод значения</span><button type="button" class="native-search-keys" data-act="native-search-keys" aria-label="Открыть системную клавиатуру">Системная</button><button type="button" data-act="entrypad-done">Готово</button></div>
+  <div id="search-keys"></div>
   <div class="entry-pad-grid" role="group" aria-label="Цифры">
     <button type="button" data-act="entrypad-key" data-k="1" aria-label="1">1</button><button type="button" data-act="entrypad-key" data-k="2" aria-label="2">2</button><button type="button" data-act="entrypad-key" data-k="3" aria-label="3">3</button>
     <button type="button" data-act="entrypad-key" data-k="4" aria-label="4">4</button><button type="button" data-act="entrypad-key" data-k="5" aria-label="5">5</button><button type="button" data-act="entrypad-key" data-k="6" aria-label="6">6</button>
@@ -2124,14 +2138,31 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   var nav = document.getElementById('nav');
   var entryPad = document.getElementById('entry-pad'), entryPadTitle = document.getElementById('entry-pad-title'), entryPadDecimal = document.getElementById('entrypad-decimal'), entryPadInputId = '';
 
+  var nativeSearchKeys = false, searchLanguage = 'ru', searchSymbols = false, searchUpper = false;
+  function paintSearchKeys() {
+    var rows = searchSymbols ? ['1234567890','-+()/.,:'] : searchLanguage === 'ru' ? ['йцукенгшщзхъ','фывапролджэ','ячсмитьбюё'] : ['qwertyuiop','asdfghjkl','zxcvbnm'];
+    function key(value, label, name, extra) {
+      return '<button type="button" class="' + (extra || '') + '" data-act="entrypad-key" data-k="' + esc(value) + '" aria-label="' + esc(name || label) + '">' + esc(label) + '</button>';
+    }
+    var panel = document.getElementById('search-keys');
+    panel.innerHTML = rows.map(function (row, i) {
+      var letters = Array.from(searchUpper ? row.toUpperCase() : row).map(function (letter) {return key(letter, letter);}).join('');
+      if (i === rows.length-1) letters = (searchSymbols ? '' : key('shift','⇧','Сменить регистр','modifier')) + letters + key('back','⌫','Удалить символ','modifier');
+      return '<div class="search-key-row">' + letters + '</div>';
+    }).join('') + '<div class="search-key-row commands">' + key('symbols',searchSymbols ? (searchLanguage === 'ru' ? 'АБВ' : 'ABC') : '123','Буквы или цифры','modifier') + key('language',searchLanguage === 'ru' ? 'EN' : 'РУ','Сменить язык','modifier') + key(' ','Пробел','','space') + '</div>';
+  }
   function showEntryPad(input, scroll) {
     if (!input || !input.dataset.entryPad) return;
+    var search = input.dataset.entryPad === 'search';
+    entryPad.classList.toggle('search-layout', search);
+    entryPad.setAttribute('aria-label', search ? 'Клавиатура поиска упражнений' : 'Цифровая клавиатура');
+    if (search && entryPadInputId !== input.id) paintSearchKeys();
     entryPadInputId = input.id;
-    entryPadTitle.textContent = input.getAttribute('aria-label') || 'Ввод значения';
+    entryPadTitle.textContent = search ? 'Поиск упражнений' : input.getAttribute('aria-label') || 'Ввод значения';
     entryPadDecimal.disabled = input.dataset.entryPad !== 'decimal';
     entryPad.hidden = false;
     document.body.classList.add('pad-open');
-    if (scroll) setTimeout(function () { if (document.activeElement === input) input.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
+    if (scroll) setTimeout(function () { if (document.activeElement === input) input.scrollIntoView({ behavior: 'smooth', block: search ? 'start' : 'center' }); }, 80);
   }
   function hideEntryPad(blur) {
     var input = entryPadInputId && document.getElementById(entryPadInputId);
@@ -2144,14 +2175,22 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var input = entryPadInputId && document.getElementById(entryPadInputId);
     if (!input) { hideEntryPad(false); return; }
     try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+    var search = input.dataset.entryPad === 'search';
+    if (search && (key === 'shift' || key === 'symbols' || key === 'language')) {
+      if (key === 'shift') searchUpper = !searchUpper;
+      if (key === 'symbols') searchSymbols = !searchSymbols;
+      if (key === 'language') {searchLanguage = searchLanguage === 'ru' ? 'en' : 'ru'; searchSymbols = false;}
+      paintSearchKeys(); return;
+    }
     var value = input.value || '', start = input.selectionStart === null ? value.length : input.selectionStart, end = input.selectionEnd === null ? value.length : input.selectionEnd;
     if (key === 'back') { if (start === end && start > 0) start--; value = value.slice(0, start) + value.slice(end); }
     else {
-      if (key === ',') { if (input.dataset.entryPad !== 'decimal' || /[,.]/.test(value)) return; if (!value && start === 0) key = '0,'; }
-      if (value.length >= 8) return;
+      if (!search && key === ',') { if (input.dataset.entryPad !== 'decimal' || /[,.]/.test(value)) return; if (!value && start === 0) key = '0,'; }
+      if (!search && value.length >= 8) return;
       value = value.slice(0, start) + key + value.slice(end);
       start += key.length;
     }
+    if (search && searchUpper && key !== 'back') { searchUpper = false; paintSearchKeys(); }
     input.value = value;
     try { input.setSelectionRange(start, start); } catch (e2) { /* input may not support selection */ }
     input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -3285,8 +3324,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var chips = '<div class="gchips" role="group" aria-label="Группа мышц">' + ADD_GROUPS.map(function (g) {
       return '<button class="chip' + ((ui.addG || '') === g[0] && !ui.newEx ? ' on' : '') + '" data-act="addg" data-g="' + g[0] + '">' + g[1] + '</button>';
     }).join('') + '</div>';
-    var body = '<div class="asearch">' + ic('scan') + '<input id="new-ex" autocomplete="off" aria-label="Найти или создать упражнение" placeholder="Найти или создать упражнение" value="' + esc(ui.newEx) + '"></div>' + chips +
-      '<p class="fnote" style="margin:6px 0" id="ex-catalog-status">' + esc(EX_CATALOG_STATUS) + '</p><button class="linkbtn" data-act="catalogretry" style="margin:0 0 8px">Обновить каталог</button><p class="fnote" style="margin:0 0 8px"><a href="https://github.com/smyrdev/exercises-dataset" target="_blank" rel="noopener">База упражнений (лицензия MIT)</a> · <a href="https://repdb.co" target="_blank" rel="noopener">Данные упражнений: RepDB</a></p><div class="alist" id="add-list">' + addRows() + '</div>';
+    var body = '<div class="asearch">' + ic('scan') + '<input id="new-ex" ' + (window.matchMedia('(pointer: coarse)').matches && !nativeSearchKeys ? 'readonly inputmode="none" data-entry-pad="search" aria-controls="entry-pad"' : '') + ' autocomplete="off" aria-label="Найти или создать упражнение" placeholder="Найти или создать упражнение" value="' + esc(ui.newEx) + '"></div>' + chips + '<div class="alist" id="add-list">' + addRows() + '</div>' +
+      '<p class="fnote" style="margin:6px 0" id="ex-catalog-status">' + esc(EX_CATALOG_STATUS) + '</p><button class="linkbtn" data-act="catalogretry" style="margin:0 0 8px">Обновить каталог</button><p class="fnote" style="margin:0 0 8px"><a href="https://github.com/smyrdev/exercises-dataset" target="_blank" rel="noopener">База упражнений (лицензия MIT)</a> · <a href="https://repdb.co" target="_blank" rel="noopener">Данные упражнений: RepDB</a></p>';
     return '<section class="card catalog-panel" aria-label="Каталог упражнений">' + body + '</section>';
   }
   function bestOf(sets) { var b = 0; wsOr(sets).forEach(function (st) { b = Math.max(b, e1rm(st.kg, st.reps)); }); return b; }
@@ -5325,6 +5364,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       var el = document.getElementById(fid);
       if (el) { el.focus(); try { if (ss !== null) el.setSelectionRange(ss, se); } catch (e) { /* ignore */ } }
     }
+    if (!document.getElementById('new-ex')) nativeSearchKeys = false;
     if (entryPadInputId) { var padTarget = document.getElementById(entryPadInputId); if (padTarget && padTarget.dataset.entryPad) showEntryPad(padTarget, false); else hideEntryPad(false); }
     if (ui.lbl && ui.lbl.stage === 'crop') lblCropDraw();
   }
@@ -7583,6 +7623,15 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       if (h100 >= 0 && hSrv >= 0) { col = h100 < hSrv ? 0 : 1; colKnown = true; return true; }
       return false;
     });
+    var gramColumns = null;
+    text.split(/\n+/).some(function (line) {
+      var labels = Array.from(line.matchAll(/(?:на|per)\s*(\d+(?:\.\d+)?)\s*(мл|ml|г|g|r)?/g));
+      if (labels.length !== 2 || !labels.some(function (m) {return m[2];})) return false;
+      var amounts = labels.map(function (m) {return Number(m[1]);});
+      var index = amounts.indexOf(100);
+      if (index < 0 || !(amounts[1-index] > 0) || amounts[1-index] === 100) return false;
+      gramColumns = amounts; i100 = 0; both = colKnown = true; col = index; return true;
+    });
     var res = { f: {}, basis: i100 >= 0 ? '100' : iSrv >= 0 ? 'serv' : '100', basisKnown: i100 >= 0 || iSrv >= 0, ml: /на\s*100\s*мл|per\s*100\s*ml/.test(text), servG: 0, notes: [] };
     var sm = text.match(/(?:порци[яию]|serving(?: size)?)[^;\n]{0,45}?(\d+(?:\.\d+)?)\s*(мл|ml|г|g)(?![а-яa-z])/);
     if (sm) { res.servG = parseFloat(sm[1]); if (res.basis === 'serv') res.ml = /^(мл|ml)$/.test(sm[2]); }
@@ -7602,13 +7651,20 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       if (k === 'k') {
         var kcal = nums.filter(function (x) { return x.u === 'ккал' || x.u === 'kcal'; });
         var kj = nums.filter(function (x) { return x.u === 'кдж' || x.u === 'kj'; });
-        if (kcal.length === expected) { pick = kcal[col]; v = pick.v; conf = 0.9; }
+        if (kcal.length === expected && kcal.length + kj.length === nums.length) { pick = kcal[col]; v = pick.v; conf = 0.9; }
+        else if (gramColumns && nums.length === 2 && kcal.length === 1 && !kj.length && /калорийн|calories/.test(row) && nums.every(function (x) {return !x.u || /ккал|kcal/.test(x.u);})) {
+          pick = nums[col]; v = pick.v; conf = 0.75;
+        }
         else if (!kcal.length && !kj.length && nums.length === expected && /^calories?\b/.test(row.trim())) { pick = nums[col]; v = pick.v; conf = 0.8; }
-        else if (!kcal.length && kj.length === expected) { pick = kj[col]; v = pick.v / 4.184; conf = 0.8; }
+        else if (!kcal.length && kj.length === expected && nums.length === expected) { pick = kj[col]; v = pick.v / 4.184; conf = 0.8; }
         else return;
         if (v > 900 && res.basis !== 'serv') return;
       } else {
         if (nums.length !== expected) return;
+        if (gramColumns && nums.every(function (x) {return !x.u || /^(г|g|r|т|t)$/.test(x.u);})) {
+          var projected = nums[1-col].v * 100 / gramColumns[1-col];
+          if (Math.abs(nums[col].v - projected) > Math.max(1, projected*.2)) return;
+        }
         pick = nums[col]; v = pick.v; conf = pick.u ? 0.86 : 0.6;
         if (pick.u === 'мг' || pick.u === 'mg') v = v / 1000; else if (pick.u === 'мкг') v = v / 1e6; else if (!pick.u) conf = 0.6;
         if (v > 100 && res.basis !== 'serv') return;
@@ -7622,7 +7678,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     if (!res.basisKnown) res.notes.push('Не нашёл, на сколько указаны значения (на 100 г или на порцию). Считаю, что на 100 г: проверь.');
     return res;
   }
-  var lblCanvas = null, lblTessP = null, lblCropDrag = false;
+  var lblCanvas = null, lblTable = null, lblTessP = null, lblCropDrag = false;
   function lblQuality(cv) {
     var issues = [], w = cv.width, h = cv.height;
     if (Math.min(w, h) < 320) issues.push('Мелкий фрагмент: постарайся выделить область крупнее.');
@@ -7698,6 +7754,66 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     c.getContext('2d').drawImage(lblCanvas, sx, sy, sw, sh, 0, 0, c.width, c.height);
     return c;
   }
+  // Find parallel row dividers before OCR so ingredients and addresses stay outside the table.
+  function lblTablePhoto(source) {
+    var scale = Math.min(1, 780 / Math.max(source.width, source.height));
+    var sample = document.createElement('canvas');
+    sample.width = Math.round(source.width * scale); sample.height = Math.round(source.height * scale);
+    var w = sample.width, h = sample.height, ctx = sample.getContext('2d');
+    ctx.drawImage(source, 0, 0, w, h);
+    var rgb = ctx.getImageData(0, 0, w, h).data, gray = new Uint8Array(w * h), edges = new Uint8Array(w * h);
+    for (var i = 0; i < gray.length; i++) gray[i] = (rgb[i*4] + 2 * rgb[i*4+1] + rgb[i*4+2]) / 4;
+    for (var n = 3*w; n < gray.length-3*w; n++) edges[n] = Math.min(gray[n-3*w], gray[n+3*w]) - gray[n] > 28;
+    var best = null, score = 0;
+    for (var step = -10; step <= 10; step++) {
+      var slope = step / 64, runs = [], offsets = new Int32Array(w);
+      for (var x = 0; x < w; x++) offsets[x] = Math.round(x*slope)*w + x;
+      for (var y = 0; y < h; y++) {
+        var start = -1, last = -1, ink = 0;
+        for (x = 0; x <= w; x++) {
+          if (x < w && (edges[(y-1)*w + offsets[x]] || edges[y*w + offsets[x]] || edges[(y+1)*w + offsets[x]])) { if (start < 0) { start = x; ink = 0; } last = x; ink++; }
+          else if (start >= 0 && (x-last > 3 || x === w)) {
+            if (ink > (last-start)*.92 && last-start > Math.max(34,w*.19)) runs.push({y:y, l:start, r:last});
+            start = -1;
+          }
+        }
+      }
+      runs.forEach(function (base) {
+        var width = base.r-base.l, rows = [base];
+        runs.forEach(function (line) {
+          var dy = line.y-rows[rows.length-1].y;
+          if (dy < 4 || dy > width*.25 || Math.abs(line.l-base.l) > width*.12 || Math.abs(line.r-base.r) > width*.14) return;
+          rows.push(line);
+        });
+        if (rows.length < 5) return;
+        var rank = rows.reduce(function (a,r) {return a+r.r-r.l;},0);
+        if (rank > score) { score = rank; best = {rows:rows, slope:slope}; }
+      });
+    }
+    if (!best) return null;
+    var rows = best.rows, left = Math.min.apply(null,rows.map(function (r) {return r.l;})), right = Math.max.apply(null,rows.map(function (r) {return r.r;}));
+    var width = right-left, x0 = Math.max(0,(left-2)/scale), y0 = (rows[0].y-width*.13)/scale;
+    var table = document.createElement('canvas'), factor = Math.min(2, 1500/((width+4)/scale));
+    table.width = Math.ceil((width+4)/scale*factor); table.height = Math.ceil(((rows[rows.length-1].y+width*.10)/scale-y0)*factor);
+    var out = table.getContext('2d'); out.fillStyle = '#fff'; out.fillRect(0,0,table.width,table.height);
+    out.setTransform(factor,-best.slope*factor,0,factor,-x0*factor,-y0*factor);
+    out.drawImage(source,0,0);
+    return table;
+  }
+  function lblOcrRows(result) {
+    var words = result.data.words;
+    if (!words || !words.length) return result.data.text;
+    // Sparse OCR often emits one line per cell. Rebuild printed rows by their baseline.
+    var rows = [];
+    words.slice().sort(function (a,b) { return a.bbox.y1-b.bbox.y1; }).forEach(function (word) {
+      var box = word.bbox, row = rows[rows.length-1], height = box.y1-box.y0;
+      if (!row || box.y1-row.y > Math.max(3, Math.min(row.height,height)*.52)) {
+        row = { y:box.y1, height:height, words:[] }; rows.push(row);
+      }
+      row.words.push(word);
+    });
+    return rows.map(function (row) { return row.words.sort(function (a,b) {return a.bbox.x0-b.bbox.x0;}).map(function (w) {return w.text;}).join(' '); }).join('\n');
+  }
   function lblOcrScore(result) {
     var data = result && result.data || {}, parsed = parseLabel(data.text || ''), primary = ['k', 'p', 'f', 'c'], found = 0, score = (Number(data.confidence) || 0) / 100;
     primary.forEach(function (k) { if (parsed.f[k]) found++; });
@@ -7740,6 +7856,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       try { cctx.drawImage(source, 0, 0, cv.width, cv.height); } catch (e) { ui.lbl = { stage: 'pick', text: '', msg: '', res: null, issues: ['Фото не удалось подготовить для распознавания.'] }; render(); return; }
     }
     lblCanvas = cv;
+    lblTable = lblTablePhoto(source);
     var q = lblQuality(cv);
     ui.lbl = { stage: 'crop', crop: null, quality: q, text: '', msg: '', res: null, issues: q.issues };
     if (runNow) lblRun(); else render();
@@ -7769,7 +7886,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     function active() { return ui.lbl === job && ui.foodOpen; }
     function progress(text) { if (active()) lblProg(text); }
     try {
-      var crop = lblCropImage();
+      var crop = job.crop || previous.fullImage ? lblCropImage() : lblTable || lblCropImage();
       progress('Загружаю модуль распознавания…');
       var T = await loadTess(), root = new URL('./assets/ocr-v1/', document.baseURI).href;
       if (!active()) return;
@@ -7791,6 +7908,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         await worker.setParameters({ tessedit_pageseg_mode: '11' });
         var second = await worker.recognize(lblPrep(crop, true));
         if (!active() || expired) return;
+        [first, second].forEach(function (result) {
+          var rows = {data:{text:lblOcrRows(result), confidence:result.data.confidence}};
+          if (lblOcrScore(rows) >= lblOcrScore(result)) result.data.text = rows.data.text;
+        });
         var best = lblMergeOcr(first, second), other = best === first ? second : first;
         lblReview(best.data.text, best.data.confidence / 100, 'ocr', parseLabel(other.data.text));
       };
@@ -7810,7 +7931,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     var quality = isFinite(Number(oc)) ? Math.max(0, Math.min(1, Number(oc))) : 1;
     Object.keys(res.f).forEach(function (k) { res.f[k].conf = Math.round(res.f[k].conf * quality * 100) / 100; });
     var conflicts = [];
-    if (alternate && res.basis === alternate.basis && res.ml === alternate.ml && res.servG === alternate.servG) {
+    if (alternate && res.basisKnown === alternate.basisKnown && res.basis === alternate.basis && res.ml === alternate.ml && res.servG === alternate.servG) {
       ['k','p','f','c'].forEach(function (k) {
         var a = res.f[k], b = alternate.f[k];
         if (a && b && Math.abs(a.v - b.v) > 0.01) { delete res.f[k]; conflicts.push(LBL_NAMES[k]); }
@@ -7861,7 +7982,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       lblBasisButton('g', 'на 100 г', basis === 'g') + lblBasisButton('ml', 'на 100 мл', basis === 'ml') + lblBasisButton('serv', 'на порцию', basis === 'serv') + '</div>';
     if (basis === 'serv') h += '<div class="f lbl-serving"><span>Масса или объём порции, ' + (R.ml ? 'мл' : 'г') + '</span><input id="lbl-g" inputmode="decimal" autocomplete="off" value="' + esc(R.servG || '') + '" placeholder="Например, 250"></div>';
     h += '<div class="entry lbl-macros">' + [['k', 'Калории', 'ккал', '0'], ['p', 'Белки', 'г', '0'], ['f', 'Жиры', 'г', '0'], ['c', 'Углеводы', 'г', '0']].map(function (x) {
-      return '<label class="f"><span>' + x[1] + ', ' + x[2] + '</span>' + (!R.f[x[0]] ? '<small>Заполни по этикетке</small>' : R.f[x[0]].conf < 0.7 ? '<small>Сверь с этикеткой</small>' : '') + '<input id="lbl-' + x[0] + '" inputmode="decimal" autocomplete="off" value="' + esc(lblFieldValue(x[0], R)) + '" placeholder="0" aria-label="' + x[1] + '"></label>';
+      return '<label class="f"><span>' + x[1] + ', ' + x[2] + '</span>' + (!R.f[x[0]] ? '<small>Заполни по этикетке</small>' : R.f[x[0]].conf < 0.7 ? '<small>Сверь с этикеткой</small>' : '') + '<input id="lbl-' + x[0] + '" inputmode="decimal" autocomplete="off" value="' + esc(lblFieldValue(x[0], R)) + '" placeholder="—" aria-label="' + x[1] + '"></label>';
     }).join('') + '</div></section>' +
       '<div class="acts"><button class="sec" data-act="lblpick">Выбрать фото</button><button class="sec" data-act="lblopen">Переснять</button><button class="pri" data-act="lblapply">Перейти к продукту</button></div>' +
       (L.method === 'ocr' && lblCanvas ? '<button class="linkbtn" data-act="lbl-recrop">Выделить таблицу заново</button>' : '');
@@ -8139,6 +8260,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'journey-save') moveJourney();
     else if (a === 'dayshift') { var dd = pd(ui.date); dd.setDate(dd.getDate() + (+b.dataset.n)); ui.date = dstr(dd); render(); }
     else if (a === 'weekshift') { var wd = pd(ui.date); wd.setDate(wd.getDate() + (+b.dataset.n) * 7); ui.date = dstr(wd); render(); }
+    else if (a === 'native-search-keys') {
+      var searchField = document.getElementById('new-ex');
+      if (searchField) { nativeSearchKeys = true; hideEntryPad(true); delete searchField.dataset.entryPad; searchField.readOnly = false; searchField.inputMode = 'text'; searchField.focus(); }
+    }
     else if (a === 'entrypad-key') entryPadKey(b.dataset.k);
     else if (a === 'entrypad-done') hideEntryPad(true);
     else if (a === 'pickdate') {
@@ -8512,12 +8637,12 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     else if (a === 'foodedit') { var ef = state.foods.filter(function (x) { return x.id === b.dataset.id; })[0]; if (ef) { ui.nf = nfFrom(ef); ui.nfEditId = ef.id; ui.nfMore = nfHasExtra(ui.nf); ui.nfDup = null; ui.nfForce = false; ui.foodNew = true; ui.foodSel = null; ui.nfNote = ''; render(); } }
     else if (a === 'catexp') { var kv = b.dataset.v; dlText('trainlog-foods-' + todayStr() + '.' + kv, catText(kv), kv === 'json' ? 'application/json' : kv === 'csv' ? 'text/csv' : 'text/plain'); setMsg('Каталог сохранён: ' + state.foods.length + ' продуктов, формат ' + kv.toUpperCase() + '.'); }
     else if (a === 'catimp') document.getElementById('cat-file').click();
-    else if (a === 'lblopen') { ui.foodOpen = true; lblCanvas = null; ui.lbl = null; render(); foodLabelCameraOpen(); }
+    else if (a === 'lblopen') { ui.foodOpen = true; foodLabelCameraOpen(); }
     else if (a === 'lblclose') { ui.lbl = null; lblCanvas = null; render(); }
     else if (a === 'lblpick') { var lblPicker = document.getElementById('lbl-file'); if (lblPicker) { lblPicker.value = ''; lblPicker.click(); } }
     else if (a === 'lblbasis') { lblReadFields(); var lr = ui.lbl && ui.lbl.res; if (lr) { if (b.dataset.v === 'serv') lr.basis = 'serv'; else { lr.basis = '100'; lr.ml = b.dataset.v === 'ml'; } render(); } }
     else if (a === 'lblforce') { if (lblCanvas) lblRun(); }
-    else if (a === 'lbl-all') { if (lblCanvas) { ui.lbl.crop = null; lblRun(); } }
+    else if (a === 'lbl-all') { if (lblCanvas) { ui.lbl.crop = null; ui.lbl.fullImage = true; lblRun(); } }
     else if (a === 'lblcrop-run') { if (lblCanvas && lblCropValid()) lblRun(); }
     else if (a === 'lbl-recrop') { if (lblCanvas) { ui.lbl = { stage: 'crop', crop: null, quality: lblQuality(lblCanvas), text: '', msg: '', res: null, issues: [] }; render(); } }
     else if (a === 'lblapply') lblApply();
