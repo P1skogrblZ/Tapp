@@ -1,0 +1,4 @@
+Tesseract.js 5.1.1 and Tesseract.js-core 5.1.1 are distributed via npm.
+Language files: @tesseract.js-data/rus and @tesseract.js-data/eng 1.0.0,
+4.0.0_best_int models from https://github.com/tesseract-ocr/tessdata_fast
+(Apache License 2.0, see LICENSE-core).
