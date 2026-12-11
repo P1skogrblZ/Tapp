@@ -3262,9 +3262,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       ex.displayName = ordinal === 1 ? ru : ru + ' (вариант ' + ordinal + ')';
     });
   }
+  var catalogFetching = false;
   function catLoad(forceRefresh) {
-    if (window.__trainlogCatalogLoading) return window.__trainlogCatalogLoading;
+    if (window.__trainlogCatalogLoading && (catalogFetching || !forceRefresh)) return window.__trainlogCatalogLoading;
     EX_CATALOG_STATUS = forceRefresh ? 'Обновляем базы упражнений…' : 'Загружаем базы упражнений…';
+    catalogFetching = true;
     window.__trainlogCatalogLoading = Promise.all(EX_CATALOG_URLS.map(function(url, index) {
       return catFetch(url, !!forceRefresh).then(function(result){
         var list = catExtractList(result.data).filter(function(rec){ return rec && typeof rec === 'object' && String(rec.name || rec.name_en || '').trim(); });
@@ -3294,9 +3296,11 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
         return label + ': ' + (src && src.count ? src.count + (src.cached ? ' (офлайн-кэш)' : '') : 'ошибка загрузки' + (src && src.error ? ' (' + src.error + ')' : ''));
       }).join(' · ');
       EX_CATALOG_STATUS = EX_CATALOG.length ? ('Загружено ' + EX_CATALOG.length + ' уникальных упражнений. ' + sourceText) : ('Каталог не загрузился. ' + sourceText);
-      if (ui.loaded) render();
+      var listElement = document.getElementById('add-list'), status = document.getElementById('ex-catalog-status');
+      if (listElement) listElement.innerHTML = addRows();
+      if (status) status.textContent = EX_CATALOG_STATUS;
       return EX_CATALOG;
-    });
+    }).finally(function () { catalogFetching = false; });
     return window.__trainlogCatalogLoading;
   }
   function catalogExercise(name) { return EX_CATALOG_BY_NAME[catClean(name)] || null; }
@@ -8380,7 +8384,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
     }
     else if (a === 'addg') { ui.addG = b.dataset.g; ui.newEx = ''; ui.addLimit = 40; render(); }
     else if (a === 'addmore') { ui.addLimit = (ui.addLimit || 40) + 40; var al = document.getElementById('add-list'); if (al) al.innerHTML = addRows(); }
-    else if (a === 'catalogretry') { window.__trainlogCatalogLoading = null; EX_CATALOG_STATUS = 'Повторно загружаем базы…'; render(); catLoad(true); }
+    else if (a === 'catalogretry') { catLoad(true); var statusEl = document.getElementById('ex-catalog-status'); if (statusEl) statusEl.textContent = EX_CATALOG_STATUS; }
     else if (a === 'addquick') { if (addExercise(b.dataset.n)) revealAddedExercise(); }
     else if (a === 'addex') { if (addExercise(ui.newEx)) revealAddedExercise(); }
     else if (a === 'metric') { ui.metric = b.dataset.m; render(); }

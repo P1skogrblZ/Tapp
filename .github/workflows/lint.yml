@@ -15,3 +15,4 @@ jobs:
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm run lint
       - run: npm run check:drive-sync
+      - run: node scripts/check-exercise-names.mjs
