@@ -20,7 +20,6 @@
 html { -webkit-text-size-adjust: 100%; background: #0A0A0B; overscroll-behavior-y: none; }
 body { margin: 0; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 button, [role="button"], a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
-button:active { transform: scale(.98); }
 input, select, textarea { font-size: 16px !important; }
 [hidden] { display: none !important; }
 img { max-width: 100%; }
@@ -302,7 +301,6 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .food-cam-actions { min-height:72px; display:flex; align-items:center; justify-content:center; position:relative; }
 .food-cam-gallery { position:absolute; left:16px; }
 .food-cam-shutter { width:68px; height:68px; padding:0; border:5px solid rgba(255,255,255,.72); border-radius:50%; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.3); }
-.food-cam-shutter:active { transform:scale(.94); }
 .food-cam-help { margin:0; min-height:18px; color:rgba(255,255,255,.92); text-align:center; font-size:13px; line-height:1.35; text-shadow:0 1px 4px #000; }
 .food-cam-error { color:#fff; }
 
@@ -586,7 +584,7 @@ body { background: radial-gradient(110% 340px at 108% -40px, rgba(255, 106, 26, 
 .card { background: linear-gradient(170deg, #1B1B1E 0%, #121214 100%); border-color: #27272B; border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045); }
 .tile, .aw, .mac, .stat { border-radius: 14px; }
 .pri { background: linear-gradient(180deg, #FF7B2E 0%, #F4600C 100%); border-radius: 14px; box-shadow: 0 8px 20px -8px rgba(255, 106, 26, .6), inset 0 1px 0 rgba(255, 255, 255, .28); }
-.pri:active { filter: brightness(.9); transform: translateY(1px); }
+.pri:active { filter: brightness(.9); }
 .mrow .ib { background: linear-gradient(180deg, #FF7B2E 0%, #F4600C 100%); border: 0; }
 .cell.done { background: linear-gradient(180deg, #FF7B2E 0%, #F4600C 100%); border-color: transparent; }
 .bar { background: #26262A; }
@@ -1953,6 +1951,17 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .journey-ring {margin-left:auto;display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--red) var(--pct),var(--line) 0)}.journey-ring b {border-radius:50%;background:var(--surface);width:38px;height:38px;display:grid;place-items:center;font-size:12px}.journey-scene .journey-reward {font-size:11px;margin-top:4px}
 .journey-week {display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line)}.journey-week button {min-width:0;min-height:44px;background:transparent;color:inherit;border:0;display:grid;place-content:center;gap:2px}.journey-week b {font-size:11px}.journey-week span .ic {width:15px;height:15px;display:block;margin:auto}.journey-week span {color:var(--red)}.journey-week [aria-current] b {text-decoration:underline;text-underline-offset:3px}
 .fin {justify-content:flex-start}.fin>* {flex-shrink:0}.fin details summary {cursor:pointer}.finish-knight {width:72px;height:84px;object-fit:contain}.card.ex,.card.day,.training-add {scroll-margin-top:60px}.nutrition-balance {margin:0;padding:8px 16px;color:var(--ink);font-weight:600}.lbl-macros small {font-size:12px;color:var(--ink)}
+/* Press depth varies with the size of the control. */
+button { --press-scale: .97; --release-ms: 145; }
+button:is(.wide, .arow, .fh, .ex-title, .mi) { --press-scale: .986; }
+button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
+.entry-pad-grid button, .search-key-row button, .stp button { --press-scale: .93; --release-ms: 95; }
+@media (prefers-reduced-motion: no-preference) {
+  button:enabled:not([aria-disabled="true"]):active { scale: var(--press-scale); }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:enabled:not([aria-disabled="true"]):active { filter: brightness(.9); }
+}
 </style>
 </head>
 <body>
@@ -5351,6 +5360,34 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
       (paused ? '<p class="fnote">Пауза до ' + fmtDMY(p.pause) + '. Боевой дух не теряет здоровье.</p><div class="acts"><button class="sec" data-act="petresume">Снять паузу</button></div>'
         : '<div class="entry" style="margin:0"><div class="f"><span>Пауза до (отпуск, болезнь)</span><input id="pet-pause" type="date" min="' + todayStr() + '"></div></div><div class="acts"><button class="sec" data-act="petpause">Поставить паузу</button></div>') + '</div>';
   }
+  // Some actions redraw the pressed control before the next frame.
+  var pressAnimations = new WeakMap();
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('pointerdown', function (event) {
+    var button = event.target.closest && event.target.closest('button');
+    var animation = button && pressAnimations.get(button);
+    if (animation) animation.cancel();
+  }, {capture:true, passive:true});
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest && event.target.closest('button:enabled:not([aria-disabled="true"])');
+    if (!button || reducedMotion.matches || !button.animate) return;
+    var action = button.dataset.act;
+    var replacement = '';
+    if (action === 'tab') replacement = '.nav [data-act="tab"][data-t="' + CSS.escape(button.dataset.t) + '"]';
+    if (action === 'addset') replacement = '[data-act="addset"][data-i="' + CSS.escape(button.dataset.i) + '"]';
+    if (action === 'entrypad-key') replacement = '#entry-pad [data-k="' + CSS.escape(button.dataset.k) + '"]';
+    requestAnimationFrame(function () {
+      var target = button.isConnected ? button : replacement && document.querySelector(replacement);
+      if (!target || target.disabled || target.matches(':active') || reducedMotion.matches) return;
+      var previous = pressAnimations.get(target);
+      if (previous) previous.cancel();
+      var style = getComputedStyle(target);
+      var animation = target.animate([{scale:style.getPropertyValue('--press-scale').trim()}, {scale:'1'}], {
+        duration: Number(style.getPropertyValue('--release-ms')), easing:'cubic-bezier(.18,.78,.28,1)'
+      });
+      pressAnimations.set(target, animation);
+    });
+  }, true);
   function render() {
     try { petRevive(); } catch (e) { /* не страшно */ }
     insCache = null;
