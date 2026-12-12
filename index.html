@@ -1962,6 +1962,11 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
 @media (prefers-reduced-motion: reduce) {
   button:enabled:not([aria-disabled="true"]):active { filter: brightness(.9); }
 }
+.meal-repeat { display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; padding:12px; gap:12px; border:1px solid var(--line); border-radius:14px; background:var(--raise); color:var(--ink); }
+.meal-repeat span { min-width:0; }
+.meal-repeat small { display:block; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--muted); }
+.meal-portions { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px; }
+.meal-portions button { flex:none; }
 </style>
 </head>
 <body>
@@ -2692,26 +2697,46 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
   }
   var PCAP = { sleep: 'Белок не записан', low: 'Только начали', ok: 'Набираем', good: 'Хороший темп', strong: 'Почти у цели', beast: 'Цель по белку выполнена' };
   function face(lvl, cls) { return ic('f-' + lvl, 'face fl-' + lvl + (cls ? ' ' + cls : '')); }
-  function recentMeals() {
+  function recentMeals(slot) {
     var out = [], seen = {}, ds = Object.keys(state.cal).sort().reverse();
     for (var i = 0; i < ds.length && out.length < 4; i++) {
+      if (slot !== undefined && ds[i] > ui.date) continue;
       var a = state.cal[ds[i]];
       for (var j = a.length - 1; j >= 0 && out.length < 4; j--) {
         var e = a[j], k = eK(e), p = eP(e), f = eF(e), c = eC(e), key = (e.n || '') + '/' + k + '/' + p + '/' + f + '/' + c;
-        if (!seen[key] && (k || p || f || c)) { seen[key] = 1; out.push({ k: k, p: p, f: f, c: c, n: e.n || 'Запись питания', g: e.g || 0, date: ds[i], index: j }); }
+        if (slot !== undefined && mealId(e.m) !== slot) continue;
+        if (!seen[key + '/' + (e.g || 0)] && (k || p || f || c)) { seen[key + '/' + (e.g || 0)] = 1; out.push({ k: k, p: p, f: f, c: c, n: e.n || 'Запись питания', g: e.g || 0, date: ds[i], index: j }); }
       }
     }
     return out;
   }
+  function previousMeal(slot) {
+    var dates = Object.keys(state.cal).filter(function (d) { return d < ui.date; }).sort().reverse();
+    for (var i = 0; i < dates.length; i++) {
+      var rows = state.cal[dates[i]].filter(function (e) { return mealId(e.m) === slot; });
+      if (rows.length) return {date:dates[i], rows:rows};
+    }
+    return null;
+  }
+  function mealHistoryHtml(dest) {
+    var recent = recentMeals(dest.id);
+    var previous = !(state.cal[ui.date] || []).some(function (e) { return mealId(e.m) === dest.id; }) && previousMeal(dest.id);
+    var h = '<div id="meal-history-options"' + (ui.foodQ.trim() ? ' hidden' : '') + '>';
+    if (previous) {
+      var names = previous.rows.map(function (e) { return e.n || 'Запись вручную'; });
+      h += '<button class="meal-repeat" data-act="meal-repeat" data-date="' + previous.date + '"><span><b>Повторить ' + esc(dest.n.toLowerCase()) + ' за ' + fmtShort(previous.date) + '</b><small>' + esc(names.join(', ')) + '</small></span>' + ic('plus') + '</button>';
+    }
+    if (recent.length) h += '<p class="fnote">Недавние порции</p><div class="meal-portions">' + recent.map(function (m) {
+      return '<button class="chip" data-act="meal-recent-add" data-date="' + m.date + '" data-k="' + m.index + '">' + ic('plus') + '<span>' + esc(m.n) + ' · ' + (m.g ? fmtNum(m.g) + ' г' : fmtInt(m.k) + ' ккал') + '</span></button>';
+    }).join('') + '</div>';
+    return h + mealQuickHtml() + '</div>';
+  }
   function mealQuickHtml() {
-    var favs = state.mealFavorites || [], recent = recentMeals(), h = '';
-    if (!favs.length && !recent.length && !ui.mealFavDraft) return '';
-    h = '<details class="meal-quicks"' + (ui.mealFavDraft ? ' open' : '') + '><summary>Избранное и недавние</summary>';
+    var favs = state.mealFavorites || [], h = '';
+    if (!favs.length && !ui.mealFavDraft) return '';
+    h = '<details class="meal-quicks"' + (ui.mealFavDraft ? ' open' : '') + '><summary>Избранное</summary>';
     if (favs.length) h += '<div class="meal-quick-list">' + favs.map(function (m) {
       return '<div class="meal-quick-row"><button class="chip" data-act="meal-fav-add" data-id="' + esc(m.id) + '">' + ic('plus') + esc(m.n) + ' · ' + fmtInt(m.k) + ' ккал</button><button class="ib ghost" data-act="meal-fav-remove" data-id="' + esc(m.id) + '" aria-label="Убрать ' + esc(m.n) + ' из быстрых добавлений">' + ic('x') + '</button></div>';
-    }).join('') + '</div>';
-    if (recent.length) h += '<div class="chiprow">' + recent.map(function (m) {
-      return '<button class="chip" data-act="meal-recent-add" data-date="' + esc(m.date) + '" data-k="' + m.index + '">' + ic('plus') + esc(m.n) + ' · ' + fmtInt(m.k) + ' ккал</button>';
     }).join('') + '</div>';
     if (ui.mealFavDraft) h += '<div class="meal-fav-editor"><label class="f"><span>Название быстрого добавления</span><input id="meal-fav-name" maxlength="48" autocomplete="off" value="' + esc(ui.mealFavDraft.name || '') + '"></label><div class="acts"><button class="sec" data-act="meal-fav-save">Сохранить</button><button class="linkbtn" data-act="meal-fav-cancel">Отмена</button></div></div>';
     return h + '</details>';
@@ -3560,8 +3585,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     var showDatabase = !dest || mode === 'database';
     if (showDatabase && !localDb.products && !localDb.search && !localDb.error) loadLocalProducts();
     var status = localDb.products ? '<p class="fnote">Продуктов в базе · ' + fmtInt(localDb.products.length) + '</p>' : localDb.error ? '<p class="fnote">Общий каталог не загрузился. <button class="linkbtn" data-act="foodload">Повторить загрузку</button></p>' : '<p class="fnote">Загружаю общий каталог продуктов…</p>';
-    var h = '<div class="food" id="food-picker"><div class="kc"><h3>' + (dest ? 'Добавить еду' : 'База продуктов') + '</h3><button class="ib ghost" data-act="foodtoggle" aria-label="Закрыть добавление еды">' + ic('minus') + '</button></div>' +
-      (dest ? '<div class="meal-target">' + ic(dest.i) + '<span>Добавляем в <b>' + esc(dest.n) + '</b></span><button data-act="mealsel" data-m="-1" aria-label="Сменить приём пищи">' + ic('x') + '</button></div>' + mealEntryModes(mode) : '');
+    var h = '<div class="food" id="food-picker">' + (dest ? mealEntryModes(mode) : '<div class="kc"><h3>База продуктов</h3><button class="ib ghost" data-act="foodtoggle" aria-label="Закрыть">' + ic('minus') + '</button></div>');
     if (ui.mealFavDraft) h += mealQuickHtml();
     var f = ui.foodSel ? findFood(ui.foodSel) : null;
     if (ui.lbl) {
@@ -3598,7 +3622,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
         '<button class="pri wide" data-act="foodadd">' + ic('plus') + 'Добавить в приём пищи</button>';
     } else {
       h += '<label class="food-search">' + ic('search') + '<input id="food-q" type="search" aria-label="Поиск продукта" autocomplete="off" placeholder="Найти продукт" value="' + esc(ui.foodQ) + '"></label>' +
-        status + (dest && !ui.mealFavDraft ? mealQuickHtml() : '') +
+        ((localDb.products && dest) ? '' : status) + (dest && !ui.mealFavDraft ? mealHistoryHtml(dest) : '') +
         '<div class="fl" id="food-list">' + foodRows() + '</div>' +
         '<div class="acts"><button class="sec" data-act="foodnew">' + ic('plus') + 'Свой продукт</button><button class="sec" data-act="reclist">' + ic('list') + 'Мои рецепты' + (state.recipes.length ? ' (' + state.recipes.length + ')' : '') + '</button></div>';
     }
@@ -5902,7 +5926,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       out += '<section class="meal-card' + (ui.meal === m.id ? ' active' : '') + '"><header class="meal-card-head"><span class="meal-card-icon">' + ic(m.i) + '</span><div class="meal-card-title"><h3>' + esc(m.n) + '</h3><span>' + (rows.length ? rows.length + ' ' + pl(rows.length, 'продукт', 'продукта', 'продуктов') : 'Пока нет еды') + '</span></div><div class="meal-card-total"><b>' + fmtInt(k) + '</b><span>ккал</span></div></header>' +
         (rows.length ? '<div class="meal-foods">' + rows.join('') + '</div>' : '') +
         (p || f || c ? '<p class="meal-card-macros">' + macroValues({ p: p, f: f, c: c }, 1) + ' г</p>' : '') +
-        '<button class="sec wide meal-add" data-act="mealsel" data-m="' + m.id + '" aria-expanded="' + (ui.meal === m.id) + '">' + ic(ui.meal === m.id ? 'x' : 'plus') + (ui.meal === m.id ? 'Закрыть добавление' : 'Добавить еду') + '</button>' + (ui.meal === m.id ? foodPanel() + mealPhotoHtml() : '') + '</section>';
+        '<button class="sec wide meal-add" data-act="mealsel" data-m="' + m.id + '" aria-expanded="' + (ui.meal === m.id) + '">' + ic(ui.meal === m.id ? 'check' : 'plus') + (ui.meal === m.id ? 'Готово' : 'Добавить еду') + '</button>' + (ui.meal === m.id ? foodPanel() + mealPhotoHtml() : '') + '</section>';
     });
     var other = [];
     arr.forEach(function (e, i) { if (mealId(e && e.m) === null) other.push(mealEntryRow(e, i)); });
@@ -8634,6 +8658,13 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     else if (a === 'progdel') { state.programs = state.programs.filter(function (q) { return q.id !== b.dataset.id; }); persistPrograms(); render(); }
     else if (a === 'fold') { var fk = b.dataset.k; ui.fold[fk] = !isOpen(fk, b.dataset.def === '1'); render(); }
     else if (a === 'kquick') { if (addMeal({ k: +b.dataset.k, p: +b.dataset.p, f: +b.dataset.f, c: +b.dataset.c, n: b.dataset.n, g: +b.dataset.g })) render(); }
+    else if (a === 'meal-repeat') {
+      var previous = previousMeal(ui.meal), todayRows = state.cal[ui.date] || [];
+      if (!previous || previous.date !== b.dataset.date || todayRows.some(function (e) { return mealId(e.m) === ui.meal; })) return;
+      undoSnap('повтор приёма пищи');
+      state.cal[ui.date] = todayRows.concat(previous.rows.map(function (e) { return Object.assign({}, e, {m:ui.meal}); }));
+      ui.meal = null; ui.foodOpen = false; persistCal(); render(); setMsg('Приём пищи записан.');
+    }
     else if (a === 'meal-recent-add') {
       var sourceRows = state.cal[b.dataset.date] || [], sourceFood = sourceRows[+b.dataset.k];
       if (sourceFood && addMeal({ k: eK(sourceFood), p: eP(sourceFood), f: eF(sourceFood), c: eC(sourceFood), n: sourceFood.n, g: sourceFood.g })) { render(); setMsg('Добавлено из недавних записей.'); }
@@ -8807,7 +8838,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     else if (id === 'rc-q' && ui.rec) { ui.rec.q = e.target.value; var rl = document.getElementById('rc-list'); if (rl) rl.innerHTML = recRows(); }
     else if (id === 'mp-q' && ui.mealPhoto) { ui.mealPhoto.q = e.target.value; clearTimeout(foodT); foodT = setTimeout(function () { var ml = document.getElementById('mp-list'); if (ml) ml.innerHTML = photoFoodRows(); }, 120); }
     else if (id === 'mp-g' && ui.mealPhoto) ui.mealPhoto.grams = e.target.value;
-    else if (id === 'food-q') { ui.foodQ = e.target.value; clearTimeout(foodT); foodT = setTimeout(function () { var fl = document.getElementById('food-list'); if (fl) fl.innerHTML = foodRows(); }, 140); }
+    else if (id === 'food-q') { ui.foodQ = e.target.value; var options = document.getElementById('meal-history-options'); if (options) options.hidden = !!ui.foodQ.trim(); clearTimeout(foodT); foodT = setTimeout(function () { var fl = document.getElementById('food-list'); if (fl) fl.innerHTML = foodRows(); }, 140); }
     else if (id === 'food-g') { ui.foodG = e.target.value; var cf = findFood(ui.foodSel), rs = document.getElementById('food-res'); if (cf && rs) rs.innerHTML = foodRes(cf); }
     else if (id === 'nf-n') { ui.nf.n = e.target.value; ui.nfDup = null; ui.nfForce = false; }
     else if (id === 'nf-fi' || id === 'nf-su' || id === 'nf-sa' || id === 'nf-sf' || id === 'nf-br' || id === 'nf-cat') { ui.nf[id.slice(3)] = e.target.value; ui.nfDup = null; }
