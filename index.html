@@ -757,7 +757,7 @@ input, select { border-radius: 14px; }
 .mealban button { min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--pill); border: 0; font-size: 13px; }
 .mh2 { margin: 12px 0 0; font-weight: 600; font-size: 14px; color: var(--muted); }
 
-.nav { left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) - 25px); padding: 6px; border: 1px solid #2E2E32; border-radius: 36px; background: rgba(27, 27, 30, .9); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); box-shadow: 0 14px 34px rgba(0, 0, 0, .55); max-width: 616px; margin: 0 auto; }
+.nav { left: 12px; right: 12px; bottom: max(6px, calc(env(safe-area-inset-bottom, 0px) - 25px)); padding: 6px; border: 1px solid #2E2E32; border-radius: 36px; background: rgba(27, 27, 30, .9); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); box-shadow: 0 14px 34px rgba(0, 0, 0, .55); max-width: 616px; margin: 0 auto; }
 .entry-pad { position:fixed; z-index:35; left:0; right:0; bottom:0; width:min(640px, 100vw); margin:0 auto; padding:8px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); border:1px solid var(--line); border-bottom:0; border-radius:28px 28px 0 0; background:linear-gradient(180deg, var(--surface), var(--bg)); -webkit-backdrop-filter:blur(20px) saturate(1.3); backdrop-filter:blur(20px) saturate(1.3); box-shadow:0 -16px 38px rgba(0,0,0,.32); }
 .entry-pad::before { content:''; display:block; width:38px; height:4px; margin:0 auto 10px; border-radius:999px; background:var(--line); }
 .entry-pad-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 2px 12px; color:var(--ink); font-size:14px; font-weight:600; }
@@ -1346,7 +1346,7 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 :root[data-theme] .menu .mi .chev { color: var(--dim); }
 
 /* нижняя панель и меню «+» */
-.nav { left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) - 25px); max-width: 616px; margin: 0 auto; padding: 8px 6px; border-radius: 34px; background: rgba(17, 17, 19, .94); border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 16px 40px rgba(0, 0, 0, .6); }
+.nav { left: 12px; right: 12px; bottom: max(6px, calc(env(safe-area-inset-bottom, 0px) - 25px)); max-width: 616px; margin: 0 auto; padding: 8px 6px; border-radius: 34px; background: rgba(17, 17, 19, .94); border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 16px 40px rgba(0, 0, 0, .6); }
 .nav > div { grid-template-columns: 1fr 1fr 78px 1fr 1fr; gap: 0; }
 .nav button { flex-direction: column; gap: 4px; min-height: 58px; color: #b4b4ba; font: 500 12px var(--text); border-radius: 26px; background: transparent; }
 .nav button .ic { width: 26px; height: 26px; stroke-width: 1.7; }
@@ -1458,7 +1458,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 :root[data-theme] .hb, :root[data-theme] .pseg button, :root[data-theme] .nav button { color: var(--ink); }
 :root[data-theme] .nav button[aria-current="page"] { color: var(--red-hi); }
 :root[data-theme] .nav .qab, :root[data-theme] .nav .qai { color: var(--ink); }
-:root[data-theme] .hero p, :root[data-theme] .sc-t span, :root[data-theme] .stile span,
+:root[data-theme] .hero > p, :root[data-theme] .sc-t span, :root[data-theme] .stile span,
 :root[data-theme] .avgroup, :root[data-theme] .avatar-option span, :root[data-theme] .sub,
 :root[data-theme] .fnote, :root[data-theme] .sect7 > span { color: var(--muted); }
 :root[data-theme] .hero p .ic, :root[data-theme] .stile .ic, :root[data-theme] .pt .ic,
@@ -2246,7 +2246,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
   var DRIVE_SYNC_TIME_KEY = 'trainlog-drive-sync-time';
   var driveUi = { enabled: false, ready: false, busy: false, status: '', pending: null };
   try { driveUi.enabled = localStorage.getItem(DRIVE_ENABLED_KEY) === '1'; } catch (e) { /* local-only remains available */ }
-  var installEvt = null;
+  var installEvt = null, installedHere = false;
   var screenWakeLock = null;
 
   /* ---------- messages ---------- */
@@ -5984,6 +5984,11 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     if (g.date) sub += (sub ? ' • ' : '') + 'до ' + fmtDMY(g.date);
     return '<button class="gcard" data-act="sub" data-t="profile" data-s="settings" data-focus="goal-sect" aria-label="Изменить цель"><span class="gic">' + ic('target') + '</span><div><b>' + GT[g.t][0] + '</b><span>' + sub + '</span><div class="gprog" role="img" aria-label="Прогресс цели ' + Math.round(goalPct() * 100) + '%"><i style="width:' + Math.round(goalPct() * 100) + '%"></i></div></div></button>';
   }
+  function androidInstallPanel() {
+    if (!/Android/i.test(navigator.userAgent) || installedHere || isStandalone()) return '';
+    if (installEvt) return '<button class="sec wide" data-act="install">' + ic('download') + 'Установить приложение</button>';
+    return '<details class="meal-quicks"><summary>Как установить на Android</summary><p class="fnote">Открой эту страницу в Chrome. В меню ⋮ выбери «Установить приложение» или «Добавить на главный экран» и подтверди установку. Затем открой «Тренировки» с главного экрана телефона.</p></details>';
+  }
   function viewProfile() {
     if (ui.sub) return profileSub();
     var nm = userName(), p = state.prof, w = lastWeight(), g = p.g;
@@ -5993,7 +5998,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     var aw = allStats(), earned = AWARDS.filter(function (x) { return x.v(aw) >= x.g; }).length, lb = hasData() ? lastBackup() : '';
     return '<div class="pav"><div class="ava7">' + avatarSvg() + '</div><button class="avedit" data-act="sub" data-t="profile" data-s="settings" aria-label="Изменить профиль">' + ic('edit') + '</button></div>' +
       '<h2 class="pname">' + esc(nm || 'Атлет') + '</h2><p class="pgoal">' + (g && g.t ? 'Цель: ' + GT[g.t][1] : 'Цель не задана') + '</p>' +
-      '<div class="ptls">' + tile(w === null ? null : fmtNum(w), 'кг', 'Вес') + tile(p.h ? String(p.h) : null, 'см', 'Рост') + tile(p.age ? String(p.age) : null, p.age ? pl(p.age, 'год', 'года', 'лет') : '', 'Возраст') + '</div>' +
+      androidInstallPanel() + '<div class="ptls">' + tile(w === null ? null : fmtNum(w), 'кг', 'Вес') + tile(p.h ? String(p.h) : null, 'см', 'Рост') + tile(p.age ? String(p.age) : null, p.age ? pl(p.age, 'год', 'года', 'лет') : '', 'Возраст') + '</div>' +
       '<div class="sect7"><h2>Мои цели</h2><button class="more" data-act="sub" data-s="goals">Подробнее' + ic('right') + '</button></div>' + goalCard() + petCard() +
       '<div class="sect7"><h2>Тренировки</h2></div><section class="card menu">' + row('programs', 'prog2', 'Программа тренировок', state.prog && PD[state.prog.id] ? PD[state.prog.id].display_name : state.programs.length ? 'моих: ' + state.programs.length : '') + row('history', 'clock', 'История тренировок', done ? done + ' шт.' : '') + row('awards', 'trophy', 'Награды', earned + ' из ' + AWARDS.length) +
       row('cycles', 'repeat', 'Циклы', state.cycle ? (function () { var i = cyInfo(todayStr()); return i && i.wk ? 'неделя ' + i.wk + ' из ' + i.total : i && i.over ? 'закончился' : 'скоро'; })() : state.cycles.length ? 'прошлых: ' + state.cycles.length : '') +
@@ -8913,7 +8918,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
 
   /* ---------- start ---------- */
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; if (ui.loaded && ui.tab === 'profile') render(); });
-  window.addEventListener('appinstalled', function () { installEvt = null; if (ui.loaded) render(); });
+  window.addEventListener('appinstalled', function () { installedHere = true; installEvt = null; if (ui.loaded) render(); });
 
   function init() {
     applyTheme(currentTheme());
