@@ -346,6 +346,7 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .ex .wk { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
 .ex header { gap: 6px; }
 .ex header.ex-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.ex-title, .ex .sets li { scroll-margin-top:calc(12vh + env(safe-area-inset-top,0px)); }
 .ex-title { width: 100%; min-width: 0; min-height: 64px; padding: 9px 12px; justify-content: space-between; gap: 10px; text-align: left; border: 1px solid var(--line); border-radius: 14px; background: var(--raise); }
 .ex-title > span:first-child { min-width: 0; display: grid; gap: 2px; }
 .ex-title b { font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
@@ -5458,7 +5459,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     }).join('')) + '</div>';
     if (fid) {
       var el = document.getElementById(fid);
-      if (el) { el.focus(); try { if (ss !== null) el.setSelectionRange(ss, se); } catch (e) { /* ignore */ } }
+      if (el) { el.focus({preventScroll:true}); try { if (ss !== null) el.setSelectionRange(ss, se); } catch (e) { /* ignore */ } }
     }
     if (!document.getElementById('new-ex')) nativeSearchKeys = false;
     if (entryPadInputId) { var padTarget = document.getElementById(entryPadInputId); if (padTarget && padTarget.dataset.entryPad) showEntryPad(padTarget, false); else hideEntryPad(false); }
@@ -6132,7 +6133,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     else if (p1 && p1.lvl !== 'ok' && p1.title !== 'Первая запись' && (!p0 || p0.title !== p1.title || p0.lvl !== p1.lvl)) setMsg(p1.title + '! ' + p1.sub.split('.')[0] + '. ' + gained, p1.lvl);
     else if (first && st1.n > st0.n && st1.n > 1) setMsg('Серия: ' + st1.n + '. ' + gained, 'strong');
     else setMsg('Подход записан · ' + gained, 'good');
-    render();
+    render(); revealWorkoutEntry(ex, ns);
   }
 
   function postSetType(i, j, wasWarm, type) {
@@ -6449,18 +6450,18 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     if (tag && !same && setCount(sess) > 0) { setMsg('На сегодня уже записана другая тренировка. Заверши её или удали подходы.'); return; }
     undoSnap('запуск тренировки по программе');
     if (tag && !same) sess.exercises = sess.exercises.filter(function (x) { return !(x.plan && !x.sets.length); });
-    var n = 0;
+    var n = 0, firstWorkoutEx;
     progExList(act, p, wi, w).forEach(function (it) {
       var ex = sess.exercises.filter(function (x) { return x.name === it.name; })[0];
-      if (ex) { ex.plan = it.plan; if (it.ss && !ex.ss) ex.ss = it.ss; return; }
+      if (ex) { firstWorkoutEx = firstWorkoutEx || ex; ex.plan = it.plan; if (it.ss && !ex.ss) ex.ss = it.ss; return; }
       var nx = { name: it.name, sets: [], plan: it.plan }, cx0 = lineCtx(it.name, date);
       if (it.ss) nx.ss = it.ss; if (cx0) nx.ctx = cx0;
-      sess.exercises.push(nx); n++;
+      sess.exercises.push(nx); firstWorkoutEx = firstWorkoutEx || nx; n++;
     });
     sess.prog = { id: act.id, w: w, d: wi, s: act.start };
     if (dayType(date) === 'rest') { state.plan.days[date] = 'train'; persistPlan(); }
     persistSession(date);
-    ui.tab = 'today'; ui.sub = ''; render(); window.scrollTo(0, 0);
+    ui.tab = 'today'; ui.sub = ''; render(); if (firstWorkoutEx) revealWorkoutEntry(firstWorkoutEx);
     setMsg('«' + p.workouts[wi].name + '»: ' + (n ? 'добавлено упражнений ' + n + '. ' : '') + 'Тренировка засчитается после записанных подходов.');
   }
   function progWorkSave(i) {
@@ -6865,7 +6866,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     });
     if (dayType(ui.date) === 'rest') { if ('train' === state.plan.week[wIdx(ui.date)]) delete state.plan.days[ui.date]; else state.plan.days[ui.date] = 'train'; persistPlan(); }
     persistSession(ui.date);
-    ui.fold.prog = false; ui.tab = 'today'; ui.sub = ''; render(); window.scrollTo(0, 0);
+    ui.fold.prog = false; ui.tab = 'today'; ui.sub = ''; render(); if (n) revealWorkoutEntry(sess.exercises[sess.exercises.length - n]);
     setMsg(n ? 'Программа «' + q.n + '»: добавлено упражнений ' + n + '.' : 'Все упражнения программы уже в тренировке.');
   }
   function saveProgram() {
@@ -8135,11 +8136,21 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     if (dayType(ui.date) === 'rest') { state.plan.days[ui.date] = 'train'; persistPlan(); }
     ensure(ui.date).exercises.unshift(nx);
     persistSession(ui.date);
+    return nx;
   }
-  function revealAddedExercise() {
+  function revealWorkoutEntry(ex, set) {
+    var session = cur(), i = session ? session.exercises.indexOf(ex) : -1;
+    if (ui.tab !== 'today' || i < 0) return;
+    var selector = set ? '.setb[data-i="' + i + '"][data-j="' + ex.sets.indexOf(set) + '"]' : '.ex-title[data-i="' + i + '"]';
+    var control = app.querySelector(selector);
+    if (!control) return;
+    var anchor = set ? control.closest('li') : control;
+    control.focus({preventScroll:true});
+    anchor.scrollIntoView({block:'start', behavior:'instant'});
+  }
+  function revealAddedExercise(ex) {
     ui.exercisePanel = false; ui.newEx = ''; hideEntryPad(true); render();
-    var title = document.querySelector('.card.ex .ex-title[data-i="0"]');
-    if (title) { title.focus({preventScroll:true}); title.closest('article').scrollIntoView({block:'start'}); }
+    revealWorkoutEntry(ex);
   }
   function addExercise(raw) {
     var name = String(raw).trim().replace(/\s+/g, ' ');
@@ -8147,7 +8158,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     var sess = ensure(ui.date);
     if (sess.exercises.some(function (x) { return exerciseLabel(x.name).toLowerCase() === exerciseLabel(name).toLowerCase(); })) { setMsg('Это упражнение уже есть в тренировке.'); return false; }
     var known = PRESETS.concat(usedNames()).filter(function (n) { return n.toLowerCase() === name.toLowerCase(); })[0];
-    if (known || state.mmap[name] || catalogExercise(name)) { addExerciseDirect(known || name); return true; }
+    if (known || state.mmap[name] || catalogExercise(name)) { revealAddedExercise(addExerciseDirect(known || name)); return true; }
     var g = guessMuscles(name);
     hideEntryPad(true);
     ui.pend = { name: name, p: g.p.slice(), s: g.s.slice(), auto: g.known ? g : null, edit: false };
@@ -8427,7 +8438,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       if (isNaN(nk) || nk < 0 || nk > 1000) { setMsg('Проверь вес: нужно число от 0 до 1000.'); return; }
       if (isNaN(nr) || nr < 1 || nr > 200) { setMsg('Проверь повторы: нужно целое число от 1 до 200.'); return; }
       undoSnap('правку подхода');
-      st2.kg = Math.round(nk * 100) / 100; st2.reps = nr; ui.setEdit = null; persistSession(ui.date); render();
+      st2.kg = Math.round(nk * 100) / 100; st2.reps = nr; ui.setEdit = null; hideEntryPad(true); persistSession(ui.date); render(); revealWorkoutEntry(s.exercises[i], st2);
     }
     else if (a === 'delset') {
       var delWarm = b.dataset.w === '1', delJ = +b.dataset.j, delEx = s && s.exercises[i], ps = ui.postSet;
@@ -8462,17 +8473,17 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
         persistMmap();
       }
       if (!pq.edit) {
-        if (!ensure(ui.date).exercises.some(function (x) { return x.name.toLowerCase() === pq.name.toLowerCase(); })) addExerciseDirect(pq.name);
+        var addedEx = ensure(ui.date).exercises.find(function (x) { return x.name.toLowerCase() === pq.name.toLowerCase(); }) || addExerciseDirect(pq.name);
         ui.newEx = ''; ui.exercisePanel = false;
       }
-      ui.pend = null; if (pq.edit) render(); else revealAddedExercise();
+      ui.pend = null; if (pq.edit) render(); else revealAddedExercise(addedEx);
       setMsg(pq.edit ? 'Мышцы сохранены: ' + pq.name + '.' : 'Добавлено: ' + pq.name + '.');
     }
     else if (a === 'addg') { ui.addG = b.dataset.g; ui.newEx = ''; ui.addLimit = 40; render(); }
     else if (a === 'addmore') { ui.addLimit = (ui.addLimit || 40) + 40; var al = document.getElementById('add-list'); if (al) al.innerHTML = addRows(); }
     else if (a === 'catalogretry') { catLoad(true); var statusEl = document.getElementById('ex-catalog-status'); if (statusEl) statusEl.textContent = EX_CATALOG_STATUS; }
-    else if (a === 'addquick') { if (addExercise(b.dataset.n)) revealAddedExercise(); }
-    else if (a === 'addex') { if (addExercise(ui.newEx)) revealAddedExercise(); }
+    else if (a === 'addquick') { addExercise(b.dataset.n); }
+    else if (a === 'addex') { addExercise(ui.newEx); }
     else if (a === 'metric') { ui.metric = b.dataset.m; render(); }
     else if (a === 'pickex') { ui.exercise = b.dataset.n; render(); }
     else if (a === 'bwadd') {
