@@ -1178,7 +1178,10 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .pet-home-quote::before, .pet-home-quote::after { position:absolute; z-index:0; content:""; clip-path:polygon(0 0,100% 0,100% 100%); }
 .pet-home-quote::before { left:-34px; bottom:10px; width:40px; height:26px; background:#342a2d; clip-path:polygon(100% 0,100% 100%,0 100%); }
 .pet-home-quote::after { left:-28px; bottom:14px; width:34px; height:22px; background:#fff5e9; clip-path:polygon(100% 0,100% 100%,0 100%); }
-.pet-home-quote > span { display:block; margin-bottom:3px; color:#80513f; font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.pet-home-quote .quote-next { position:absolute; inset:0; z-index:2; width:100%; height:100%; background:transparent; color:#80513f; padding:0; border:0; border-radius:inherit; }
+.pet-home-quote .quote-next .ic { position:absolute; top:7px; right:11px; width:14px; height:14px; }
+.pet-home-quote p, .pet-dialog p { overflow-wrap:anywhere; }
+.pet-home-quote > span { display:block; padding-right:18px; margin-bottom:3px; color:#80513f; font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
 .hero .pet-home-quote p { position:relative; z-index:1; display:block; margin:0; color:#292124; font-size:13px; font-weight:600; line-height:1.32; }
 .statcard { position: relative; display: block; min-height: 232px; padding: 24px 18px; overflow: visible; border-radius: 26px; background: linear-gradient(180deg, #171719, #0f0f11); border: 1px solid var(--stroke7); box-shadow: none; }
 .statcard.pet-with-perch { min-height:256px; }
@@ -5346,6 +5349,29 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
   }
   /* ---------- мотивационные фразы: «твои мышцы — твоя броня» ---------- */
   var MOTIV = {
+    warmup: [
+      'Лишь утратив все суставы, мы начинаем разминку.',
+      'Качалка — долг рыцаря.',
+      'Сначала разминка. Замок подождёт.',
+      'Скрипеть сегодня разрешено только доспехам.',
+      'Разомнёмся? Я пока подтяну ремни на латах.',
+      'У ворот замка спросят, была ли разминка.',
+      'Мой шлем уже запотел. А мы ещё даже не начали.'
+    ],
+    training: [
+      'Я считаю повторы. Ты только дыши.',
+      'За техникой слежу я. Из-под забрала всё видно.',
+      'Пока отдыхаем, я глотну воды.',
+      'Записал в летопись. Почерк у меня, конечно…',
+      'Чур, блины после тренировки разбираем вместе.',
+      'Фляга под рукой? У меня в латах жарковато.'
+    ],
+    homeRecord: [
+      'Новый рекорд: {exercise}.',
+      'В летопись золотом! Рекорд в упражнении «{exercise}».',
+      'Рекорд в упражнении «{exercise}». Снимаю шлем!',
+      'Глашатай уже мчится в замок. Новый рекорд: {exercise}.'
+    ],
     ok: ['Доспех куют в полную силу. Тренируйся в полную амплитуду.', 'Броня сияет. Продолжай.', 'Боевой дух полон сил. Доспехи блестят.', 'Броня крепка, дух высок. Вперёд.', 'Доспехи сияют. Самое время закрепить успех.', 'Качалка — долг рыцаря.'],
     norm: ['Доспех куют в полную силу. Тренируйся в полную амплитуду.', 'Доспехи в порядке. Сегодня их можно укрепить.', 'Броня держится. Один хороший подход её усилит.', 'Боевой дух готов к бою. Доспехи ждут новой закалки.', 'Всё в строю. Сегодня можно добавить металла в броню.', 'Качалка — долг рыцаря.'],
     tired: ['Доспехи тяжелы, но ты их выстрадал. Одна тренировка вернёт силы.', 'Боевой дух устал, но держится. Тренировка вернёт бодрость.', 'Броня потускнела. Одна тренировка вернёт ей блеск.', 'Тяжёлые доспехи говорят о пройденном пути. Шаг вперёд вернёт силы.'],
@@ -5359,7 +5385,15 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     s14: ['Две недели без пропусков. Ты несокрушим.', 'Четырнадцать дней в строю. Такую броню не пробить.', 'Две недели подряд. Кузнецы тебе завидуют.', 'Две недели без перерыва. Это уже характер.'],
     s30: ['30 дней. Тебя выковали заново.', 'Месяц в строю. Броня стала частью тебя.', 'Тридцать дней без пропусков. Легенда в процессе.', 'Месяц подряд. Это уже не привычка, а закалка.'],
     skip: ['Боевой дух ждёт у ворот. Вернёшься сегодня?', 'Доспехи остывают. Один подход, и они снова горячи.', 'Пропуск не беда. Боевой дух ждёт, когда ты вернёшься в строй.', 'Ворота открыты. Один подход, и ты снова в бою.'],
-    rest: ['Броня куётся не в бою. Отдых тоже часть битвы.', 'Броня тоже чинится во сне.', 'Сегодня боевой дух точит меч. Отдыхай без вины.', 'Отдых тоже часть закалки. Силы копятся.', 'Качалка — долг рыцаря.'],
+    rest: [
+      'Броня тоже чинится во сне.',
+      'Я нашёл тихое место под дубом. Садись рядом.',
+      'Сегодня у нас привал. Чайник уже на огне.',
+      'Броня куётся не в бою. Отдых тоже часть битвы.',
+      'Сегодня боевой дух точит меч. Отдыхай без вины.',
+      'Отдых тоже часть закалки. Силы копятся.',
+      'Снял шлем. Оказывается, тут птицы поют.'
+    ],
     deload: ['Силы копятся перед боем.', 'Разгрузка: боевой дух готовит новые доспехи.', 'Лёгкая неделя. Броня набирает прочность.', 'Сейчас боевой дух копит силы. Скоро бой.'],
     grow: ['{muscle}: +{pc}% за месяц. Броня крепчает.', '{muscle}: +{pc}% за месяц. Кузнец потрудился на славу.', '{muscle}: +{pc}% за месяц. Эта часть брони стала толще.', 'Броня на участке «{muscle}» выросла на {pc}% за месяц.'],
     nutri: ['Боевой дух сыт и бодр. Так и держать.', 'Белок в норме. Броня получает материал.', 'Питание в цели. Кузнецу хватает металла.', 'Боевой дух сыт и доволен. Броня растёт.'],
@@ -5374,7 +5408,6 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
   }
   function motivStreakKey(n) { return n >= 30 ? 's30' : n >= 14 ? 's14' : n >= 7 ? 's7' : n >= 3 ? 's3' : ''; }
   function petVoiceText(text) { return 'Боевой дух говорит: «' + String(text || '').replace(/<[^>]*>/g, '').trim() + '»'; }
-  /* фраза для главной: берётся самое значимое событие дня, внутри дня вариант не меняется */
   function petSpeech(s, paused) {
     if (paused) return 'Я отдыхаю до ' + fmtDMY(state.pet.pause) + '. Не теряю здоровье во время паузы.';
     return ({
@@ -5393,12 +5426,12 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
   }
   function petCard() {
     if (!petOn()) return '';
-    var s = petState(), paused = state.pet.pause && state.pet.pause >= todayStr(), cur = AVATARS.filter(function (x) { return x.id === state.pet.id; })[0], quote = petHomeLine();
+    var s = petState(), paused = state.pet.pause && state.pet.pause >= todayStr(), cur = AVATARS.filter(function (x) { return x.id === state.pet.id; })[0], quote = petHomeQuote();
     var name = cur ? cur.name : 'Стальной', material = cur ? cur.material : 'Сталь', hintOpen = !!ui.petHint;
     return '<section class="card petcard" aria-label="Боевой дух"><div class="pethead"><div><h2>Боевой дух</h2><p class="pet-kicker">Твой спутник тренировок</p></div><div class="pet-head-tools"><span class="petlv ' + s.st + '">' + s.label + '</span><button type="button" class="pet-settings-shortcut sec" data-act="sub" data-t="profile" data-s="settings" aria-label="Настроить боевой дух" title="Настроить боевой дух">' + ic('gear') + '</button></div></div>' +
       '<div class="pet-scene"><div class="pet-figure"><div class="pet-health"><div class="pet-healthline"><span>Здоровье</span><b>' + s.hp + ' / 100</b></div><div class="hpbar ' + s.st + '" role="img" aria-label="Здоровье ' + s.hp + ' из 100"><i style="width:' + s.hp + '%"></i></div></div>' +
       '<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="' + hintOpen + '" aria-label="Нажми на образ ' + esc(name) + ', чтобы узнать, как поддержать бодрость"><span class="pet-avatar-frame" data-spirit="' + esc(state.pet.id) + '"><img src="' + s.file + '" alt="' + esc(name) + ', ' + esc(s.label) + '">' + armorMark(journeyArmor()) + '</span><span class="pet-tap-label">Нажми на меня</span></button>' +
-      '<small class="pet-material">Доспех: ' + esc(material) + '</small>' + armorCaption() + '</div>' + (quote ? '<div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(quote) + '»</p></div>' : '') + '</div>' +
+      '<small class="pet-material">Доспех: ' + esc(material) + '</small>' + armorCaption() + '</div>' + (quote ? '<div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(quote.text) + '»</p></div>' : '') + '</div>' +
       (hintOpen ? '<div class="pet-hint" role="status"><b>Как поддержать бодрость</b><span>' + esc(petSupportHint(s, paused)) + '</span></div>' : '') + '</section>';
   }
   function petSettings() {
@@ -5715,42 +5748,58 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
   }
 
   /* ----- Главная ----- */
-  function petHomeLine() {
-    var today = todayStr(), yesterday = addDays(today, -1), pet = petState();
-    if (state.pet.voice === 'off') return '';
-    if (state.pet.voice === 'short') {
-      if (state.pet.pause && state.pet.pause >= today) return petSpeech(pet, true);
-      var current = state.sessions[today], countNow = setCount(current);
-      if (countNow) {
-        var bestName = '';
-        current.exercises.some(function (ex) { var p = exProgress(ex, today); if (p && p.lvl === 'beast') { bestName = ex.name; return true; } return false; });
-        return bestName ? 'Новый рекорд: ' + bestName + '.' : 'Качалка — долг рыцаря.';
-      }
-      return dayType(today) === 'train' ? 'Качалка — долг рыцаря.' : 'Броня тоже чинится во сне.';
+  // Advance once per day in each situation, or when the user taps the bubble.
+  var quotePositions = {};
+  function homeQuote(key, next, exercise) {
+    var lines = MOTIV[key], today = todayStr(), storageKey = 'trainlog-quote-' + key;
+    var pos = quotePositions[key];
+    if (!pos) {
+      try { pos = JSON.parse(localStorage.getItem(storageKey)); } catch (e) { /* session only */ }
     }
-    if (state.pet.pause && state.pet.pause >= today) return petSpeech(pet, true);
-    var s = state.sessions[today], count = setCount(s), streak = streakInfo();
+    var valid = pos && Number.isInteger(pos.index) && pos.index >= 0 && pos.index < lines.length;
+    if (!valid || pos.date !== today || next) {
+      pos = {date:today, index:valid ? (pos.index + 1) % lines.length : 0};
+      try { localStorage.setItem(storageKey, JSON.stringify(pos)); } catch (e) { /* session only */ }
+    }
+    quotePositions[key] = pos;
+    var text = lines[pos.index];
+    return {text:exercise ? text.replace('{exercise}', function () { return exercise; }) : text, canCycle:true};
+  }
+  function petHomeQuote(next) {
+    if (state.pet.voice === 'off') return null;
+    var today = todayStr(), pet = petState(), auto = state.pet.voice === 'auto';
+    if (state.pet.pause && state.pet.pause >= today) return {text:petSpeech(pet, true)};
+    var s = state.sessions[today], count = setCount(s);
     if (count) {
-      var recs = 0;
-      s.exercises.forEach(function (ex) { var p = exProgress(ex, today); if (p && p.lvl === 'beast') recs++; });
-      if (recs) return finMotiv(streak, recs, s, today);
-      if (s.dur || s.finished) return finMotiv(streak, 0, s, today);
-      if (pet.st === 'tired' || pet.st === 'hurt' || pet.st === 'dead') return petSpeech(pet);
-      return motivPick(pet.st || 'norm', today + state.pet.id);
+      var record = s.exercises.find(function (ex) {
+        var result = exProgress(ex, today);
+        return result && result.lvl === 'beast';
+      });
+      if (record) return homeQuote('homeRecord', next, exerciseLabel(record.name));
+      if (s.dur || s.finished) {
+        var streak = streakInfo().n;
+        var milestone = auto && [3, 7, 14, 30].indexOf(streak) >= 0;
+        return homeQuote(milestone ? motivStreakKey(streak) : 'done', next);
+      }
+    } else {
+      var act = state.prog, at = auto && act && progAt(act, today);
+      if (at && at.wi >= 0 && progDeload(act, at.p, at.w)) return homeQuote('deload', next);
+      if (dayType(today) !== 'train') return homeQuote('rest', next);
+      var yesterday = addDays(today, -1);
+      if (auto && dayType(yesterday) === 'train' && !setCount(state.sessions[yesterday])) return {text:'С возвращением. Твой прогресс сохранён.'};
     }
-    var act = state.prog, at = act && progAt(act, today);
-    if (at && at.wi >= 0 && progDeload(act, at.p, at.w)) return motivPick('deload', today + state.pet.id);
-    if (dayType(today) !== 'train') return motivPick('rest', today + state.pet.id);
-    if (dayType(yesterday) === 'train' && !setCount(state.sessions[yesterday])) return 'С возвращением. Твой прогресс сохранён.';
-    if (pet.st === 'tired' || pet.st === 'hurt' || pet.st === 'dead') return petSpeech(pet);
-    return motivPick(pet.st || 'norm', today + state.pet.id);
+    if (auto && ['tired', 'hurt', 'dead'].indexOf(pet.st) >= 0) return {text:petSpeech(pet)};
+    var started = count || (s && s.exercises.some(function (ex) { return ex.warm && ex.warm.length; }));
+    if (!started) return homeQuote('warmup', next);
+    return homeQuote(auto ? pet.st : 'training', next);
   }
   function heroCard() {
     if (ui.date !== todayStr()) return '<section class="hero"><h2>' + fmtShort(ui.date) + '</h2></section>';
     var si = strengthPts(), up = si && si.pct > 0;
     if (petOn()) {
-      var line = petHomeLine();
-      return '<section class="hero"><h2>Сегодня</h2>' + (line ? '<div class="pet-home-quote"><span>Боевой дух говорит</span><p>«' + esc(line) + '»</p></div>' : '') + '</section>';
+      var quote = petHomeQuote();
+      var cycle = quote && quote.canCycle ? '<button class="quote-next" data-act="quote-next" aria-label="Следующая фраза боевого духа">' + ic('repeat') + '</button>' : '';
+      return '<section class="hero"><h2>Сегодня</h2>' + (quote ? '<div class="pet-home-quote"><span>Боевой дух говорит</span><p aria-live="polite">«' + esc(quote.text) + '»</p>' + cycle + '</div>' : '') + '</section>';
     }
     return '<section class="hero"><h2>Сегодня</h2><p>' + (up ? 'Расчётная сила за месяц растёт' + ic('arrowup') : dayHint()) + '</p></section>';
   }
@@ -8651,6 +8700,10 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     else if (a === 'info') { ui.info = ui.info === b.dataset.k ? '' : b.dataset.k; render(); }
     else if (a === 'pet-tap') { ui.petHint = !ui.petHint; render(); }
     else if (a === 'petpick') { if (AVATARS.some(function (x) { return x.id === b.dataset.id; })) { state.pet.id = b.dataset.id; saveLocal(); render(); } }
+    else if (a === 'quote-next') {
+      var nextQuote = petHomeQuote(true);
+      if (nextQuote) b.closest('.pet-home-quote').querySelector('p').textContent = '«' + nextQuote.text + '»';
+    }
     else if (a === 'petvoice') { if (['short', 'auto', 'off'].indexOf(b.dataset.v) >= 0) { state.pet.voice = b.dataset.v; saveLocal(); render(); } }
     else if (a === 'petset') { state.pet.off = b.dataset.v !== '1'; saveLocal(); render(); }
     else if (a === 'petpause') { var pdv = document.getElementById('pet-pause'), pauseDate = pdv && pdv.value; if (pauseDate && DATE_RE.test(pauseDate) && pauseDate >= todayStr()) { state.pet.pause = pauseDate; saveLocal(); render(); setMsg('Пауза до ' + fmtDMY(pauseDate) + '. Боевой дух не теряет здоровье.'); } else setMsg('Выбери дату окончания паузы: сегодня или позже.'); }
