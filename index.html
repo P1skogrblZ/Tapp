@@ -1943,7 +1943,9 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .mmpick em.l2, .mmrow.l2 b small { background:var(--muscle-mid-level) !important; color:#fff !important; }
 .mmpick em.l3, .mmrow.l3 b small { background:var(--muscle-high-level) !important; color:#fff !important; }
 .journey.card {position:relative;padding:0;overflow:visible}.journey-scene {border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}.journey .pet-perch ~ .journey-scene {padding-top:35px}.hero:has(+ .journey .pet-perch):not(:has(.pet-home-quote)){padding-bottom:58px}
-.journey-scene { padding:20px; min-height:122px; display:grid; align-content:center; gap:5px; background:#211c19 linear-gradient(90deg,#161312eb,transparent 90%); background-image:linear-gradient(90deg,#151313ef 5%,#17151199 58%,transparent),url('./assets/journey-fortress.jpg'); background-size:cover; background-position:center; color:#fff4df; }
+.journey-scene { padding:20px; min-height:122px; display:grid; align-content:center; gap:5px; background:#211c19 linear-gradient(90deg,#161312eb,transparent 90%); background-image:linear-gradient(90deg,#151313ef 5%,#17151199 58%,transparent),var(--day-art, url('./assets/journey-horizon.jpg')); background-size:cover; background-position:center; color:#fff4df; }
+.journey-scene.rest { --day-art:url('./assets/journey-sanctuary.jpg'); }
+.journey-scene.rest small {color:#dae6c9}
 .journey-scene h2 { font:700 clamp(24px,7vw,36px)/1.1 Georgia,serif; margin:0; max-width:80%; overflow-wrap:anywhere; }
 .journey-scene small {color:#ffcf93;font-weight:700}.journey-scene>span {font-size:13px}
 .journey-body {display:grid;gap:10px;padding:14px 16px 6px}.journey-level {display:flex;align-items:center;gap:10px}.journey-level small {display:block;color:var(--muted)}
@@ -2488,9 +2490,11 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       var id = String(x.id || 'mf' + out.length).slice(0, 40);
       if (!/^[a-z0-9_-]+$/i.test(id) || seen[id]) return;
       var k = v(x.k, 20000), p = v(x.p, 600), f = v(x.f, 1000), c = v(x.c, 2000);
-      if (!k && !p && !f && !c) return;
-      if (!k) k = Math.round(4 * p + 9 * f + 4 * c);
+      var pid = typeof x.productId === 'string' && x.productId.slice(0,160);
+      if (!pid && !k && !p && !f && !c) return;
+      if (!pid && !k) k = Math.round(4 * p + 9 * f + 4 * c);
       var item = { id: id, n: x.n.trim().replace(/\s+/g, ' ').slice(0, 48), k: k, p: p, f: f, c: c };
+      if (pid) { item.productId = pid; item.bs = x.bs === 'ml' ? 'ml' : 'g'; }
       if (isFinite(x.g) && +x.g > 0 && +x.g <= 5000) item.g = Math.round(+x.g);
       seen[id] = 1; out.push(item);
     });
@@ -2732,9 +2736,9 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     return h + mealQuickHtml() + '</div>';
   }
   function mealQuickHtml() {
-    var favs = state.mealFavorites || [], h = '';
+    var favs = state.mealFavorites.filter(function (m) { return !m.productId; }), h = '';
     if (!favs.length && !ui.mealFavDraft) return '';
-    h = '<details class="meal-quicks"' + (ui.mealFavDraft ? ' open' : '') + '><summary>Избранное</summary>';
+    h = '<details class="meal-quicks"' + (ui.mealFavDraft ? ' open' : '') + '><summary>Сохранённые порции</summary>';
     if (favs.length) h += '<div class="meal-quick-list">' + favs.map(function (m) {
       return '<div class="meal-quick-row"><button class="chip" data-act="meal-fav-add" data-id="' + esc(m.id) + '">' + ic('plus') + esc(m.n) + ' · ' + fmtInt(m.k) + ' ккал</button><button class="ib ghost" data-act="meal-fav-remove" data-id="' + esc(m.id) + '" aria-label="Убрать ' + esc(m.n) + ' из быстрых добавлений">' + ic('x') + '</button></div>';
     }).join('') + '</div>';
@@ -3474,7 +3478,19 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     return state.foods.map(function (f) { var o = Object.assign({}, f); o.own = true; o.u = ''; o.ug = 0; return o; })
       .concat(state.recipes.map(recFood)).concat(FOODS).concat(localDb.products || []);
   }
-  function findFood(id) { return allFoods().filter(function (f) { return f.id === id; })[0]; }
+  function findFood(id) {
+    var food = allFoods().find(function (f) { return f.id === id; });
+    if (food) return food;
+    var saved = state.mealFavorites.find(function (f) { return f.productId === id; });
+    return saved && Object.assign({}, saved, {id:id});
+  }
+  function favoriteProductsHtml() {
+    var saved = state.mealFavorites.filter(function (f) { return f.productId; });
+    return '<details class="meal-quicks"><summary>' + ic('bookmark') + ' Избранные продукты' + (saved.length ? ' · ' + saved.length : '') + '</summary>' +
+      (saved.length ? '<div class="meal-portions">' + saved.map(function (f) {
+        return '<button class="chip" data-act="foodpick" data-id="' + esc(f.productId) + '">' + esc(f.n) + '</button>';
+      }).join('') + '</div>' : '<p class="fnote">Открой продукт и нажми «В избранное».</p>') + '</details>';
+  }
   function nrm(t) { return String(t).toLowerCase().replace(/ё/g, 'е'); }
   function foodMatches(q) { return searchFoods(q, 15); }
   function mv(x, m) { return x === undefined || x === null ? '–' : fmtNum(r1(x * m)); }
@@ -3610,11 +3626,12 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     } else if (dest && mode === 'label') {
       h += '<div class="meal-label-start"><p class="fnote">Сфотографируй таблицу пищевой ценности, затем проверь распознанные КБЖУ.</p><button class="pri" data-act="meal-label-open">' + ic('scan') + 'Открыть камеру</button><button class="linkbtn" data-act="lblpick">Выбрать фото</button></div>';
     } else if (f) {
+      var favorite = state.mealFavorites.some(function (m) { return m.productId === f.id; });
       var ch = '';
       if (f.u) for (var n = 1; n <= 3; n++) ch += '<button class="chip" data-act="foodunit" data-g="' + (f.ug * n) + '">' + n + ' ' + esc(f.u) + ' · ' + (f.ug * n) + ' г</button>';
       [100, 150, 200].forEach(function (g) { ch += '<button class="chip" data-act="foodunit" data-g="' + g + '">' + g + ' ' + (f.bs === 'ml' ? 'мл' : 'г') + '</button>'; });
       h += '<div><button class="chip" data-act="foodback">' + ic('left') + 'К списку</button></div>' +
-        '<h3>' + esc(f.n) + '</h3><p class="fnote">На ' + per(f) + ': ' + macTxt(f) + (f.bc ? ' · код ' + esc(f.bc) : '') + '</p>' +
+        '<h3>' + esc(f.n) + '</h3><button class="chip" data-act="food-favorite" aria-pressed="' + favorite + '">' + ic('bookmark') + (favorite ? 'В избранном' : 'В избранное') + '</button><p class="fnote">На ' + per(f) + ': ' + macTxt(f) + (f.bc ? ' · код ' + esc(f.bc) : '') + '</p>' +
         (f.own ? '<p class="fnote">' + nutLine(f) + '</p>' + (provLine(f) ? '<p class="fnote">' + provLine(f) + '</p>' : '') + (validateFood(f).warn.length ? '<p class="fnote">' + ic('alert') + validateFood(f).warn.map(esc).join(' ') + '</p>' : '') + '<div><button class="linkbtn" data-act="foodedit" data-id="' + esc(f.id) + '">Изменить продукт</button></div>' : '') +
         '<div class="chips">' + ch + '</div>' +
         '<div class="f"><span>' + (f.bs === 'ml' ? 'Объём порции, мл' : 'Вес порции, г') + '</span><input id="food-g" inputmode="decimal" autocomplete="off" value="' + esc(ui.foodG) + '"></div>' +
@@ -3622,7 +3639,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
         '<button class="pri wide" data-act="foodadd">' + ic('plus') + 'Добавить в приём пищи</button>';
     } else {
       h += '<label class="food-search">' + ic('search') + '<input id="food-q" type="search" aria-label="Поиск продукта" autocomplete="off" placeholder="Найти продукт" value="' + esc(ui.foodQ) + '"></label>' +
-        ((localDb.products && dest) ? '' : status) + (dest && !ui.mealFavDraft ? mealHistoryHtml(dest) : '') +
+        ((localDb.products && dest) ? '' : status) + favoriteProductsHtml() + (dest && !ui.mealFavDraft ? mealHistoryHtml(dest) : '') +
         '<div class="fl" id="food-list">' + foodRows() + '</div>' +
         '<div class="acts"><button class="sec" data-act="foodnew">' + ic('plus') + 'Свой продукт</button><button class="sec" data-act="reclist">' + ic('list') + 'Мои рецепты' + (state.recipes.length ? ' (' + state.recipes.length + ')' : '') + '</button></div>';
     }
@@ -4231,7 +4248,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     var detail = finished ? fmtInt(sessionVolume(s)) + ' кг · ' + n + ' ' + plural(n) : rest ? 'Следующее занятие — в календаре' : target ? 'Упражнений с записью: ' + recorded + ' из ' + target : 'Выбери первое упражнение';
     var action = finished ? 'Посмотреть итог' : rest ? 'Открыть календарь' : n || exs.length ? 'Продолжить тренировку' : 'Начать тренировку';
     var week = weekDates(ui.date), total = week.filter(function (d) { return setCount(state.sessions[d]); }).length;
-    return '<section class="journey card">' + perch + '<div class="journey-scene"><small>' + fmtShort(ui.date) + ' · ' + (rest ? 'Привал' : 'Задание дня') + '</small><h2>' + esc(title) + '</h2><span>' + esc(detail) + '</span>' + (rest ? '' : '<small class="journey-reward">' + esc(reward) + '</small>') + '</div>' +
+    return '<section class="journey card">' + perch + '<div class="journey-scene' + (rest ? ' rest' : '') + '"><small>' + fmtShort(ui.date) + ' · ' + (rest ? 'Привал' : 'Задание дня') + '</small><h2>' + esc(title) + '</h2><span>' + esc(detail) + '</span>' + (rest ? '' : '<small class="journey-reward">' + esc(reward) + '</small>') + '</div>' +
       '<div class="journey-body"><div class="journey-level">' + armorMark(armor) + '<div><b>Уровень ' + lv.l + ' · ' + lv.rank + '</b><small>До следующего уровня ' + next + ' XP</small></div><span class="journey-ring" role="img" aria-label="Прогресс уровня ' + lv.pct + '%" style="--pct:' + lv.pct + '%"><b>' + lv.pct + '%</b></span></div>' +
       '<button class="pri wide" data-act="' + (finished ? 'finish' : 'journey-go') + '">' + ic(finished ? 'trophy' : rest ? 'calendar' : 'dumbbell') + esc(action) + '</button>' +
       (journeyCanMove(s) ? '<button class="linkbtn" data-act="journey-move">Перенести тренировку</button>' : '') +
@@ -8698,6 +8715,17 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       ui.mealEntryMode = 'label'; ui.foodOpen = true; ui.foodSel = null; ui.foodNew = false; ui.lbl = null; lblCanvas = null; ui.recMode = ''; ui.rec = null; render(); foodCameraOpen('label');
     }
     else if (a === 'foodload') { loadLocalProducts(true); render(); }
+    else if (a === 'food-favorite') {
+      var product = findFood(ui.foodSel);
+      if (!product) return;
+      var savedProduct = state.mealFavorites.find(function (m) { return m.productId === product.id; });
+      if (savedProduct) state.mealFavorites = state.mealFavorites.filter(function (m) { return m !== savedProduct; });
+      else {
+        if (state.mealFavorites.length >= 24) { setMsg('Избранное заполнено. Удали ненужный продукт или порцию.'); return; }
+        state.mealFavorites = cleanMealFavorites(state.mealFavorites.concat([Object.assign({}, product, {id:'mf' + Date.now().toString(36), productId:product.id})]));
+      }
+      saveLocal(); render();
+    }
     else if (a === 'foodpick') { var pf = findFood(b.dataset.id); if (pf) { ui.foodSel = pf.id; ui.foodG = String(pf.ug || 100); render(); } }
     else if (a === 'foodback') { ui.foodSel = null; ui.foodNew = false; ui.nfNote = ''; ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; render(); }
     else if (a === 'foodunit') { ui.foodG = b.dataset.g; var uf = findFood(ui.foodSel); var gi = document.getElementById('food-g'); if (gi) gi.value = ui.foodG; var fr = document.getElementById('food-res'); if (fr && uf) fr.innerHTML = foodRes(uf); }
