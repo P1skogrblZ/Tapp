@@ -1943,7 +1943,10 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .mmpick em.l2, .mmrow.l2 b small { background:var(--muscle-mid-level) !important; color:#fff !important; }
 .mmpick em.l3, .mmrow.l3 b small { background:var(--muscle-high-level) !important; color:#fff !important; }
 .journey.card {position:relative;padding:0;overflow:visible}.journey-scene {border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}.journey .pet-perch ~ .journey-scene {padding-top:35px}.hero:has(+ .journey .pet-perch):not(:has(.pet-home-quote)){padding-bottom:58px}
-.journey-scene { padding:20px; min-height:122px; display:grid; align-content:center; gap:5px; background:#211c19 linear-gradient(90deg,#161312eb,transparent 90%); background-image:linear-gradient(90deg,#151313ef 5%,#17151199 58%,transparent),var(--day-art, url('./assets/journey-horizon.jpg')); background-size:cover; background-position:center; color:#fff4df; }
+.journey-scene { position:relative; isolation:isolate; padding:20px; min-height:122px; display:grid; align-content:center; gap:5px; background:#1b201e; color:#fff4df; }
+.journey-scene::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; background:linear-gradient(90deg,#141718cc 4%,#17191888 52%,transparent 80%),var(--day-art, url('./assets/journey-horizon.jpg')) right top / contain no-repeat; mask-image:linear-gradient(to bottom,#000 0,max(0px,min(100% - 12px, var(--art-height) - 12px)),transparent min(100%,var(--art-height))); }
+.journey.card { container-type:inline-size; }
+.journey-scene { --art-height:33.3333cqw; }
 .journey-scene.rest { --day-art:url('./assets/journey-sanctuary.jpg'); }
 .journey-scene.rest small {color:#dae6c9}
 .journey-scene h2 { font:700 clamp(24px,7vw,36px)/1.1 Georgia,serif; margin:0; max-width:80%; overflow-wrap:anywhere; }
