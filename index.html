@@ -1633,6 +1633,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 :root[data-theme] .mmfig .mu2 { fill: var(--red); filter: none; }
 button.stile { font: inherit; color: inherit; cursor: pointer; }
 button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--red); }
+.sc-t .sc-records { margin-top:10px; font-size:13px; font-weight:600; }
 .statcard[role="button"] { cursor: pointer; }
 .qi { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: 6px; padding: 0; border-radius: 50%; background: transparent; border: 0; color: var(--muted); vertical-align: middle; }
 .qi .ic { width: 18px; height: 18px; margin: 0; }
@@ -2519,6 +2520,10 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     b.forEach(function (e) { if (e.date <= date) r = e; });
     return (r || b[0]).kg;
   }
+  function estimateBase(name, date) {
+    // A missing body weight cannot give a total-load strength estimate.
+    return bwOn(name) ? bodyAt(date) || NaN : 0;
+  }
   function exTon(name, sets, date) {
     var add = bwOn(name) ? bodyAt(date) : 0, v = 0;
     sets.forEach(function (st) { v += (st.kg + add) * st.reps; if (st.d && isFinite(st.dk) && isFinite(st.dr) && st.dr > 0) v += (st.dk + add) * st.dr; });
@@ -2658,8 +2663,8 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     sortedDates().forEach(function (d) {
       var ex = state.sessions[d].exercises.find(function (e) { return e.name === name && ctxOf(e) === cx; });
       if (!ex || !ex.sets.length) return;
-      var top = 0, est = 0;
-      ex.sets.forEach(function (st) { top = Math.max(top, st.kg); est = Math.max(est, e1rm(st.kg, st.reps)); });
+      var top = 0, est = 0, base = estimateBase(name, d);
+      ex.sets.forEach(function (st) { top = Math.max(top, st.kg); est = Math.max(est, e1rm(base + st.kg, st.reps)); });
       out.push({ date: d, t: pd(d).getTime(), top: top, e1rm: Math.round(est * 10) / 10, vol: exTon(name, ex.sets, d), sets: fmtSets(ex.sets) });
     });
     return out;
@@ -3068,7 +3073,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
         '<div class="chiprow"><span class="lbl">Шаг</span>' + EX_STEPS.map(function (v) { return chipBtn('exstep', 'data-n="' + n + '" data-v="' + v + '"', fmtNum(v) + ' кг', step === v); }).join('') + '</div>' +
         '<div class="chiprow"><span class="lbl">Отдых</span>' + chipBtn('exrest', 'data-n="' + n + '" data-v=""', 'Общий', rcv === null) + [45, 60, 90, 120, 180].map(function (v) { return chipBtn('exrest', 'data-n="' + n + '" data-v="' + v + '"', v + ' с', rcv === v); }).join('') + '</div>' +
         '<div class="chiprow"><span class="lbl">Топ-сет</span>' + chipBtn('exbo', 'data-n="' + n + '" data-v="0"', 'Выкл', !(rc && rc.bo)) + [0.9, 0.85, 0.8, 0.75].map(function (v) { return chipBtn('exbo', 'data-n="' + n + '" data-v="' + v + '"', 'бэк-офф −' + Math.round((1 - v) * 100) + '%', rc && rc.bo === v); }).join('') + '</div>' +
-        '<div class="chiprow"><span class="lbl">Тоннаж</span>' + chipBtn('exbw', 'data-n="' + n + '" data-v="1"', 'с весом тела', bwOn(ex.name)) + chipBtn('exbw', 'data-n="' + n + '" data-v="0"', 'только отягощение', !bwOn(ex.name)) + '</div>' +
+        '<div class="chiprow"><span class="lbl">Вес для расчётов</span>' + chipBtn('exbw', 'data-n="' + n + '" data-v="1"', 'с весом тела', bwOn(ex.name)) + chipBtn('exbw', 'data-n="' + n + '" data-v="0"', 'только отягощение', !bwOn(ex.name)) + '</div>' +
         '<p class="fnote">Топ-сет: первый тяжёлый подход, по нему считаем прогресс. Следующие подходы идут с облегчённым весом (бэк-оффы), и мы сами подставим вес.</p>' +
         '<p class="fnote">Пока не закрыт верх диапазона, вес держим и добавляем повторы. Когда все подходы дошли до верха, предложим следующий шаг.</p>';
     }
@@ -3384,12 +3389,12 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       '<p class="fnote" style="margin:6px 0" id="ex-catalog-status">' + esc(EX_CATALOG_STATUS) + '</p><button class="linkbtn" data-act="catalogretry" style="margin:0 0 8px">Обновить каталог</button><p class="fnote" style="margin:0 0 8px"><a href="https://github.com/smyrdev/exercises-dataset" target="_blank" rel="noopener">База упражнений (лицензия MIT)</a> · <a href="https://repdb.co" target="_blank" rel="noopener">Данные упражнений: RepDB</a></p>';
     return '<section class="card catalog-panel" aria-label="Каталог упражнений">' + body + '</section>';
   }
-  function bestOf(sets) { var b = 0; wsOr(sets).forEach(function (st) { b = Math.max(b, e1rm(st.kg, st.reps)); }); return b; }
+  function bestOf(sets, name, date) { var b = 0, base = estimateBase(name, date); wsOr(sets).forEach(function (st) { b = Math.max(b, e1rm(base + st.kg, st.reps)); }); return b; }
   function recentBest(name, date, n) {
     var ds = sortedDates().filter(function (d) { return d < date; }).reverse(), b = 0, c = 0, cx = lineCtx(name, date);
     for (var i = 0; i < ds.length && c < n; i++) {
       var ex = state.sessions[ds[i]].exercises.find(function (e) { return e.name === name && e.sets.length && ctxOf(e) === cx; });
-      if (ex) { b = Math.max(b, bestOf(ex.sets)); c++; }
+      if (ex) { b = Math.max(b, bestOf(ex.sets, name, ds[i])); c++; }
     }
     return b;
   }
@@ -3397,7 +3402,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     var ds = sortedDates().filter(function (d) { return d < date; }).reverse(), out = [], cx = lineCtx(name, date);
     for (var i = 0; i < ds.length && out.length < n; i++) {
       var ex = state.sessions[ds[i]].exercises.find(function (e) { return e.name === name && e.sets.length && ctxOf(e) === cx; });
-      if (ex) out.push(ex.sets);
+      if (ex) out.push({sets:ex.sets, date:ds[i]});
     }
     return out;
   }
@@ -3405,15 +3410,16 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     if (!ex.sets.length) return null;
     var prevAll = recentSessions(ex.name, date, 1000);
     if (!prevAll.length) return { lvl: 'good', title: 'Первая запись', sub: 'Это точка отсчёта. Дальше будет с чем сравнивать.' };
-    var rec = prevAll.slice(0, 3).map(wsOr), sets = wsOr(ex.sets), flat = [], i;
+    var rec = prevAll.slice(0, 3).map(function (h) { return wsOr(h.sets); }), sets = wsOr(ex.sets), flat = [], i;
     rec.forEach(function (r) { r.forEach(function (st) { flat.push(st); }); });
-    var allSets = []; prevAll.forEach(function (r) { wsOr(r).forEach(function (st) { allSets.push(st); }); });
+    var allSets = []; prevAll.forEach(function (r) { wsOr(r.sets).forEach(function (st) { allSets.push(st); }); });
     var plain = sets.every(function (st) { return !(st.kg > 0); });
     var maxKg = 0; flat.forEach(function (st) { maxKg = Math.max(maxKg, st.kg); });
     var topKg = 0; sets.forEach(function (st) { topKg = Math.max(topKg, st.kg); });
     // reps at the same or heavier weight in recent sessions
     function repsAt(kg) { var m = -1, tol = Math.max(0.5, kg * 0.025); flat.forEach(function (st) { if (Math.abs(st.kg - kg) <= tol) m = Math.max(m, st.reps); }); return m; }
-    var best = bestOf(sets), all = bestOf(allSets), pb = Math.max.apply(null, rec.map(bestOf));
+    var previousEstimates = prevAll.map(function (h) { return bestOf(h.sets, ex.name, h.date); });
+    var best = bestOf(sets, ex.name, date), all = Math.max.apply(null, previousEstimates), pb = Math.max.apply(null, previousEstimates.slice(0, 3));
     var volNow = exVolume(sets), volRec = Math.max.apply(null, rec.map(exVolume));
     var repsNow = 0; sets.forEach(function (st) { repsNow += st.reps; });
     var repsRec = Math.max.apply(null, rec.map(function (r) { var t = 0; r.forEach(function (st) { t += st.reps; }); return t; }));
@@ -3425,7 +3431,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       if (repsNow === repsRec || mxNow === mxRec) return { lvl: 'ok', title: 'Держишь уровень', sub: 'Столько же повторений, как в лучшем из последних занятий.' };
       return null;
     }
-    if (best > all + 0.05) return { lvl: 'beast', title: 'Новый рекорд', sub: 'Расчётный максимум ' + fmtNum(r1(best)) + ' кг, это +' + fmtNum(r1(best - all)) + ' кг к лучшему результату.' };
+    if (all > 0 && best > all + 0.05) return { lvl: 'beast', title: 'Новый рекорд', sub: 'Расчётный максимум ' + fmtNum(r1(best)) + ' кг, это +' + fmtNum(r1(best - all)) + ' кг к лучшему результату.' };
     if (topKg > maxKg + 0.01) return { lvl: 'strong', title: 'Больше вес', sub: fmtNum(topKg) + ' кг, это +' + fmtNum(r1(topKg - maxKg)) + ' кг к лучшему рабочему весу последних занятий.' };
     var bestRep = null;
     sets.forEach(function (st) {
@@ -3438,7 +3444,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       var tr = Math.max.apply(null, sameTop.map(function (r) { var t = 0; r.forEach(function (st) { t += st.reps; }); return t; }));
       if (repsNow > tr) return { lvl: 'good', title: 'Больше повторений', sub: '+' + (repsNow - tr) + ' повт. в сумме при тех же весах, всего ' + repsNow + '.' };
     }
-    if (best > pb + 0.05) return { lvl: 'good', title: 'Есть прогресс', sub: '+' + fmtNum(r1(best - pb)) + ' кг к расчётному максимуму. Так держать.' };
+    if (pb > 0 && best > pb + 0.05) return { lvl: 'good', title: 'Есть прогресс', sub: '+' + fmtNum(r1(best - pb)) + ' кг к расчётному максимуму. Так держать.' };
     if (volRec > 0 && volNow > volRec * 1.025) return { lvl: 'good', title: 'Больше объёма', sub: '+' + fmtInt(volNow - volRec) + ' кг объёма в этом упражнении по сравнению с последними занятиями.' };
     if (Math.abs(best - pb) <= 0.05 || sets.length > 0 && sets.some(function (st) { return flat.some(function (q) { return Math.abs(q.kg - st.kg) < 0.01 && q.reps === st.reps; }); })) return { lvl: 'ok', title: 'Держишь уровень', sub: 'Тот же уровень, что в лучшем из последних занятий.' };
     return null;
@@ -3873,19 +3879,19 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       '<div class="bar" role="img" aria-label="' + n + ': ' + pc + '% от цели"><span class="' + cls + '" style="width:' + pc + '%"></span></div></div>';
   }
   /* Изменение расчётного максимума (e1RM) за 30 дней.
-     Берём рабочие подходы до 10 повторов (без разминок и дропов), только занятия одной «линии» (один вариант упражнения).
+     Берём рабочие подходы до 12 повторов (без разминок и дропов), только занятия одной «линии» (один вариант упражнения).
      Для каждого упражнения: последнее занятие против медианы первых 2–3 занятий окна. Итог: медиана по упражнениям.
      Если подходящих упражнений меньше трёх, общий процент не считаем. */
   function strengthInfo() {
     var today = todayStr(), t0 = addDays(today, -30), items = [], k;
-    function e10(ex) { var m = 0; ex.sets.forEach(function (st) { if (!st.d && st.kg > 0 && st.reps <= 10) m = Math.max(m, e1rm(st.kg, st.reps)); }); return m; }
+    function sessionEstimate(ex, date) { var m = 0, base = estimateBase(ex.name, date); ex.sets.forEach(function (st) { if (!st.d) m = Math.max(m, e1rm(base + st.kg, st.reps)); }); return m; }
     function med(a) { var q = a.slice().sort(function (x, y) { return x - y; }), h = q.length >> 1; return q.length % 2 ? q[h] : (q[h - 1] + q[h]) / 2; }
     usedNames().forEach(function (n) {
       var cx = lineCtx(n, END_DATE), pts = [];
       sortedDates().forEach(function (d) {
         if (d <= t0) return;
         var ex = state.sessions[d].exercises.find(function (e) { return e.name === n && e.sets.length && ctxOf(e) === cx; });
-        var v = ex ? e10(ex) : 0; if (v > 0) pts.push({ d: d, v: v });
+        var v = ex ? sessionEstimate(ex, d) : 0; if (v > 0) pts.push({ d: d, v: v });
       });
       if (pts.length < 3) return;
       var nb = pts.length >= 5 ? 3 : 2;
@@ -3910,9 +3916,11 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     var best = {};
     Object.keys(state.sessions).forEach(function (d) {
       state.sessions[d].exercises.forEach(function (ex) {
+        var base = estimateBase(ex.name, d);
         ex.sets.forEach(function (st) {
-          if (!(st.kg > 0) || st.reps > 12) return;
-          var e = e1rm(st.kg, st.reps), key = ex.name + '\u0001' + ctxOf(ex), b = best[key];
+          var e = e1rm(base + st.kg, st.reps);
+          if (!e) return;
+          var key = ex.name + '\u0001' + ctxOf(ex), b = best[key];
           if (!b || e > b.e) best[key] = { n: ex.name, c: ctxOf(ex), kg: st.kg, reps: st.reps, e: e, d: d };
         });
       });
@@ -4437,18 +4445,18 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
   /* ---------- analysis: advice built from the whole history ---------- */
   function dayDiff(a, b) { return Math.round((pd(b) - pd(a)) / 86400000); }
   function pl(n, a, b, c) { var m = n % 100, k = n % 10; return m > 10 && m < 15 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; }
-  function sessInfo(sets) {
+  function sessInfo(sets, base) {
     var top = 0, e = 0, reps = 0, maxr = 0, rt = 0;
-    sets.forEach(function (st) { top = Math.max(top, st.kg); e = Math.max(e, e1rm(st.kg, st.reps)); reps += st.reps; maxr = Math.max(maxr, st.reps); });
+    sets.forEach(function (st) { top = Math.max(top, st.kg); e = Math.max(e, e1rm(base + st.kg, st.reps)); reps += st.reps; maxr = Math.max(maxr, st.reps); });
     var tol = Math.max(0.5, top * 0.025);
     sets.forEach(function (st) { if (top - st.kg <= tol) rt = Math.max(rt, st.reps); });
-    return { top: top, e: e, reps: reps, maxr: maxr, rt: rt, n: sets.length, plain: top <= 0 };
+    return { top: top, e: e, reps: reps, maxr: maxr, rt: rt, n: sets.length, base: base, plain: top <= 0 };
   }
   function exHist(name) {
     var out = [], cx = lineCtx(name, END_DATE);
     sortedDates().forEach(function (d) {
       var ex = state.sessions[d].exercises.find(function (e) { return e.name === name && e.sets.length && ctxOf(e) === cx; });
-      if (ex) { var i = sessInfo(wsOr(ex.sets)); i.date = d; out.push(i); }
+      if (ex) { var i = sessInfo(wsOr(ex.sets), estimateBase(name, d)); i.date = d; out.push(i); }
     });
     return out;
   }
@@ -4477,12 +4485,12 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     // 1. regression: the last two sessions are clearly weaker than the best of the three before
     if (n >= 4) {
       var prev = H.slice(n - 4, n - 1), pe = Math.max.apply(null, prev.map(function (q) { return plain ? q.reps : q.e; })), le = plain ? last.reps : last.e, pv = plain ? H[n - 2].reps : H[n - 2].e;
-      if (pe > 0 && le < pe * (plain ? 0.8 : 0.94) && pv < pe * (plain ? 0.9 : 0.97)) {
+      if (pe > 0 && le > 0 && pv > 0 && le < pe * (plain ? 0.8 : 0.94) && pv < pe * (plain ? 0.9 : 0.97)) {
         var pct = Math.round((1 - le / pe) * 100), lw = plain ? 0 : roundTo(last.top * 0.9, step);
         return { kind: 'warn', type: 'regress', ex: name, pri: 90 + Math.min(pct, 9),
           tgt: plain ? null : { kg: lw, reps: last.rt, sets: last.n, why: 'Лёгкая неделя после спада' },
-          t: name + ': результат просел на ' + pct + '%',
-          x: plain ? 'Сумма повторений за тренировку упала с ' + pe + ' до ' + le + ' за последние два занятия.' : 'Расчётный максимум был ' + fmtNum(Math.round(pe)) + ' кг, в последние два занятия ' + fmtNum(Math.round(le)) + ' кг.',
+          t: name + (plain ? ': сумма повторений снизилась на ' : ': расчётный максимум снизился на ') + pct + '%',
+          x: plain ? 'Сумма повторений за тренировку упала с ' + pe + ' до ' + le + ' за последние два занятия.' : 'Расчётный максимум был ' + fmtNum(Math.round(pe)) + ' кг, в предпоследний раз ' + fmtNum(r1(pv)) + ' кг, в последний ' + fmtNum(r1(le)) + ' кг.' + (bwOn(name) ? ' Учтён вес тела.' : ''),
           a: plain ? 'Не гонись за повторами. На следующей тренировке сделай столько же подходов, но остановись за 2 повтора до отказа, и проверь сон и питание.' : 'Не гонись за весом. На следующей тренировке возьми ' + fmtNum(lw) + ' кг на привычное число повторов, и проверь сон и питание. Если станет заметно легче, возвращай вес за 2–3 недели.' };
       }
     }
@@ -4494,8 +4502,8 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       } else if (weeks >= 6) {
         ptgt = { kg: roundTo(last.top * 0.88, step), reps: Math.min(12, last.rt + 2), sets: Math.max(1, last.n - 1), why: 'Разгрузочная неделя' };
         act = 'Нужна разгрузка. Одну неделю работай с ' + fmtNum(roundTo(last.top * 0.88, step)) + ' кг и на 1 подход меньше, потом вернись к ' + fmtNum(last.top) + ' кг и попробуй ' + fmtNum(last.rt + 1) + ' повт.';
-      } else if (last.rt >= 8) {
-        var estR = Math.max(3, Math.min(10, Math.floor(30 * (last.e / nw - 1))));
+      } else if (last.rt >= 8 && last.e > 0) {
+        var estR = Math.max(3, Math.min(10, Math.floor(30 * (last.e / (last.base + nw) - 1))));
         ptgt = { kg: nw, reps: estR, sets: last.n, why: 'Пробуем прибавку после застоя' };
         act = 'На следующей тренировке попробуй ' + fmtNum(nw) + ' кг. Ориентир: ' + estR + ' повт. в первом подходе, остальные сколько получится.';
       } else if (last.rt >= 5) {
@@ -4532,7 +4540,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       var bE = Math.max.apply(null, base.map(function (q) { return q.e; })), bTop = Math.max.apply(null, base.map(function (q) { return q.top; })), lastBase = base[base.length - 1];
       var rE = Math.max.apply(null, H.filter(function (q) { return dayDiff(q.date, last.date) < 14; }).map(function (q) { return q.e; }));
       var gain = rE - bE, wk = Math.max(3, Math.round(dayDiff(lastBase.date, last.date) / 7));
-      if (gain >= Math.max(1, bE * 0.02)) {
+      if (bE > 0 && gain >= Math.max(1, bE * 0.02)) {
         return { kind: 'good', type: 'gain', ex: name, pri: 42,
           t: name + ': сила растёт',
           x: 'Расчётный максимум ' + fmtNum(Math.round(bE)) + ' → ' + fmtNum(Math.round(rE)) + ' кг за ' + wk + ' нед.' + (last.top > bTop + 0.01 ? ' Рабочий вес ' + fmtNum(bTop) + ' → ' + fmtNum(last.top) + ' кг.' : ''),
@@ -4827,8 +4835,9 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       Object.keys(state.sessions).forEach(function (d) {
         state.sessions[d].exercises.forEach(function (ex) {
           if (ex.name !== ui.exercise) return;
+          var base = estimateBase(ex.name, d);
           ex.sets.forEach(function (st) {
-            var e = e1rm(st.kg, st.reps);
+            var e = e1rm(base + st.kg, st.reps);
             if (e > 0 && (!bestSet || e > bestE || (e === bestE && st.kg > bestKg))) { bestSet = st; bestE = e; bestKg = st.kg; }
           });
         });
@@ -5690,7 +5699,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
       return '<div class="srow"><span>' + esc(i.n) + (i.cx ? ' <em>· ' + esc(i.cx) + '</em>' : '') + '<small>' + i.k + ' ' + pl(i.k, 'занятие', 'занятия', 'занятий') + ': ' + fmtNum(r1(i.base)) + ' → ' + fmtNum(r1(i.cur)) + ' кг</small></span><b class="' + (c < 0 ? 'dn' : 'up') + '">' + (c === 0 ? '0%' : pctTxt(c)) + '</b></div>';
     }).join('');
     var body = (si.ok ? '<p class="sline">Медиана по ' + si.have + ' упр.: <b>' + (pc === 0 ? '0%' : pctTxt(pc)) + '</b></p>' : '<p class="sline">' + strengthNeed() + '</p>') + (rows ? '<div class="srows">' + rows + '</div>' : '') +
-      '<p class="fnote">Для каждого упражнения последнее занятие сравнивается со стартом окна (медиана первых 2–3 занятий). Новое упражнение попадёт в расчёт после 3 занятий за 30 дней. Берутся рабочие подходы до 10 повторов, без разминок и дропсетов, и только занятия с одним вариантом упражнения. Итог — медиана по упражнениям, а не сумма рекордов, поэтому несколько рекордов могут почти не изменить процент. Это оценка по формуле Эпли, а не измерение силы: на неё влияют техника и усталость.</p>';
+      '<p class="fnote">Для каждого упражнения последнее занятие сравнивается со стартом окна (медиана первых 2–3 занятий). Новое упражнение попадёт в расчёт после 3 занятий за 30 дней. Берутся рабочие подходы до 12 повторов, без разминок и дропсетов, и только занятия с одним вариантом упражнения. Итог — медиана по упражнениям, а не сумма рекордов, поэтому несколько рекордов могут почти не изменить процент. Это оценка по формуле Эпли, а не измерение силы: на неё влияют техника и усталость.</p>';
     return fold('strc', false, 'trend', 'Изменение расчётного максимума', si.ok ? (pc === 0 ? '0%' : pctTxt(pc)) : 'мало данных', body);
   }
   function pctTxt(p) { return sgn(p) + Math.abs(p) + '%'; }
@@ -5749,7 +5758,12 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     var si = strengthPts(), s = state.sessions[ui.date], k = dayKcal(ui.date), pc = si ? Math.round(si.pct * 100) : null;
     var vol = s ? sessionVolume(s) : 0, dur = s && s.dur ? s.dur : 0;
     var big = pc === null ? '—' : pctTxt(pc);
-    var cap = si ? '<strong>расчётный максимум</strong><span>медиана по ' + si.have + ' упр.<br>за ' + si.days + ' ' + pl(si.days, 'день', 'дня', 'дней') + '</span>' : '<strong>Сила</strong><span>нужно 3 упражнения с 3+ занятиями за 30 дней (сейчас ' + strengthInfo().have + ')</span>';
+    var cap = si ? '<strong>Расчётный максимум</strong><span>медиана по ' + si.have + ' упр.<br>за ' + si.days + ' ' + pl(si.days, 'день', 'дня', 'дней') + '</span>' : '<strong>Сила</strong><span>нужно 3 упражнения с 3+ занятиями за 30 дней (сейчас ' + strengthInfo().have + ')</span>';
+    var dailyRecords = s ? s.exercises.filter(function (ex) {
+      var result = exProgress(ex, ui.date);
+      return result && result.lvl === 'beast';
+    }).length : 0;
+    if (s && setCount(s)) cap += '<span class="sc-records">' + ic('trophy') + ' Рекорды за тренировку · ' + dailyRecords + '</span>';
     function tile(k, icon, val, lab) { return '<button class="stile" data-act="info" data-k="' + k + '" aria-expanded="' + (ui.info === k) + '" aria-label="' + lab + ': что это значит">' + ic(icon) + val + '<span>' + lab + '</span></button>'; }
     return '<section class="statcard" role="button" tabindex="0" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит"><i class="corner" aria-hidden="true"></i><div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
       '<div class="sc-t"><b class="big">' + big + '</b>' + cap + '</div></section>' +
@@ -5761,7 +5775,7 @@ button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
     var k = ui.info, si = strengthInfo(), s = state.sessions[ui.date], g = state.goals.kcal, when = ui.date === todayStr() ? 'сегодня' : fmtShort(ui.date), t = '', b = '', act = '';
     if (k === 'str') {
       t = 'Расчётная сила';
-      b = '<p>Показывает, как за последние 30 дней изменился твой расчётный максимум на один повтор. Для каждого упражнения берётся лучший рабочий подход (до 10 повторов, без разминок и дропсетов) и переводится в максимум на 1 повтор по формуле Эпли: вес × (1 + повторы / 30). Последнее занятие сравнивается с началом окна, а на экране медиана по упражнениям. Новое упражнение учитывается после 3 занятий за 30 дней; несколько рекордов могут не изменить медиану заметно.</p>' +
+      b = '<p>Показывает, как за последние 30 дней изменился твой расчётный максимум на один повтор. Для каждого упражнения берётся лучший рабочий подход (до 12 повторов, без разминок и дропсетов) и переводится в максимум на 1 повтор по формуле Эпли: вес × (1 + повторы / 30). Последнее занятие сравнивается с началом окна, а на экране медиана по упражнениям. Новое упражнение учитывается после 3 занятий за 30 дней; несколько рекордов могут не изменить медиану заметно.</p>' +
         '<p>' + (si.ok ? 'Сейчас считается по ' + si.have + ' упр.' : strengthNeed()) + ' Плюс значит, что сила растёт, ноль значит, что она на уровне старта.</p>';
       act = '<button class="sec" data-act="sub" data-t="dyn" data-s="">' + ic('trend') + 'Разбор по упражнениям</button>';
     } else if (k === 'trend') {
