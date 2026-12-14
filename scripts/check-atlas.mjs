@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+function section(start, end) {
+  const pos = html.indexOf(start), until = html.indexOf(end, pos + start.length);
+  assert.ok(pos >= 0 && until > pos, start);
+  return html.slice(pos, until);
+}
+
+const ctx = {
+  state:{sessions:{}}, ui:{mmDays:7, range:'1m'},
+  todayStr:()=>100, addDays:(t,d)=>t+d,
+  musclesFor:()=>({p:['chest_mid'],s:['triceps']})
+};
+runInNewContext([
+  section('  var MM = [','  var MM_RULES'),
+  section('  function mmPeriod()', '  function mmAlpha('),
+  section('  function groupExercises(', '  function mmFocusFigure('),
+  section('  var RANGES = ', '  function hasData(')
+].join('\n'), ctx);
+
+assert.equal(ctx.MM_IDS.length, 21);
+for (const id of ctx.MM_IDS) {
+  assert.ok(existsSync(new URL('../assets/'+ctx.MM_DETAIL_ART[id],import.meta.url)),id);
+  const [x,y,aspect] = ctx.MM_PLATES[id];
+  assert.ok(x>0 && x<100 && y>0 && y<100 && aspect>0,id);
+}
+assert.deepEqual([0,.5,3.99,4,9.99,10,20].map(ctx.mmLevel),[0,1,1,2,2,3,3]);
+assert.equal(ctx.rangePts([{date:70},{date:71},{date:100}]).length,2);
+for (const days of [7,30,90]) {
+  ctx.ui.mmDays=days;
+  ctx.state.sessions={};
+  // Include the first day in each window and exclude the day before both windows.
+  for (const date of [101-days,101-days*2,100-days*2]) {
+    ctx.state.sessions[date]={date,exercises:[{name:'Жим',sets:[{},{}]}]};
+  }
+  const load=ctx.mmLoad();
+  assert.equal(load.raw.chest_mid,2);
+  assert.equal(load.raw.triceps,1);
+  assert.equal(load.prev.triceps,1);
+  assert.equal(load.prev.chest_mid,2);
+  assert.equal(load.week.triceps,7/days);
+  assert.equal(ctx.groupExercises(['triceps'])[0].load,1);
+  assert.equal(ctx.groupExercises(['chest_mid','triceps'])[0].load,2);
+  ctx.state.sessions[100]={date:100,exercises:Array.from({length:8},(_,i)=>({name:'Движение '+i,sets:[{}]}))};
+  const rows=ctx.groupExercises(['triceps']);
+  assert.equal(rows.length,9);
+  assert.equal(rows.reduce((sum,row)=>sum+row.load,0),ctx.mmLoad().raw.triceps);
+}
+console.log('Atlas: 21 plates, period boundaries, thresholds and exercise breakdown passed.');

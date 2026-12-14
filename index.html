@@ -2072,6 +2072,122 @@ body.picking-food { overflow:hidden; }
   .tv-dock { padding-top:10px; }
 }
 
+/* Scanner — frame, controls and review stay separate at every viewport height. */
+#scan { background:#101115; color:white; height:100dvh; overflow:auto; --beam:var(--red); }
+:is([data-theme=stone],[data-theme=beige]) #scan { --beam:#ffbe87; }
+#scan header { display:flex;align-items:center;justify-content:space-between;padding:10px 16px;font-size:19px; }
+#scan .ib {display:grid;place-items:center;position:relative;overflow:hidden;color:white;border:1px solid #fff2;background:#fff1;border-radius:50%;width:46px;height:46px}
+#scan-photo { position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer }
+#scan label:focus-within { outline:2px solid white; }
+.scan-screen { position:relative;overflow:hidden;flex:1;min-height:145px;background:radial-gradient(ellipse,#38383b,#16171c); }
+.scan-screen video { height:100%;position:absolute;inset:0; }
+#scan .frame {left:6%;right:6%;top:50%;transform:translateY(-50%);height:min(76%,36vw,245px);border:1px solid #fffa;border-radius:22px;box-shadow:0 0 0 140vmax #06080c78}
+#scan .frame:before,.label-photo:before { content:"";position:absolute;inset:-1px;border:3px solid white;border-radius:inherit;pointer-events:none;mask:linear-gradient(to right,#000 32px,transparent 32px calc(100% - 32px),#000 0),linear-gradient(#000 32px,transparent 32px calc(100% - 32px),#000 0);mask-composite:intersect; }
+#scan .frame i,.label-photo.busy:after {content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:var(--beam,#ffbb73);box-shadow:0 0 10px var(--beam,#ffbb73); }
+@media(prefers-reduced-motion:no-preference){#scan .frame i,.label-photo.busy:after{animation:readerLine 1.8s ease-in-out infinite alternate}}
+@keyframes readerLine { from{top:14%} to{top:86%} }
+#scan .cap {position:static;padding:15px 20px;line-height:1.35;font-size:14px;}
+#scan footer {background:var(--surface);border-radius:26px 26px 0 0;padding:16px; }
+#scan .food-cam-modes {margin:0;gap:4px;}
+#scan .food-cam-modes button {color:var(--muted);background:none;border:0;border-radius:19px;min-height:62px;}
+#scan .food-cam-modes button[aria-pressed=true] {color:var(--red);background:var(--red-soft)}
+#scan .scan-manual {padding:16px 0 0;}
+@media (max-height:520px) {#scan header {padding-block:3px} #scan .cap {padding-block:5px} #scan footer {padding:8px 12px} #scan .food-cam-modes button {min-height:44px;padding:4px} #scan .scan-manual {padding-top:6px} .scan-screen {min-height:95px}}
+#scan-code {color:var(--ink);background:var(--raise);border-radius:24px;padding-inline:14px;min-width:0;font-size:16px;border-color:var(--line)}
+#scan .pri {padding-inline:17px}
+.label-photo {position:relative;isolation:isolate;display:grid;place-items:center;background:#121316;border-radius:20px;overflow:hidden;width:100%;padding:0;border:none;}
+.label-photo canvas {display:block;width:100%;height:clamp(128px,23dvh,230px);object-fit:contain}
+.label-photo[aria-expanded=true] canvas {height:auto}
+.label-photo span {position:absolute;bottom:10px;right:10px;display:grid;place-items:center;background:#090a0dba;color:white;border-radius:50%;height:36px;width:36px}
+.label-photo.busy canvas {opacity:.68;height:38dvh}
+#lbl-prog {text-align:center; font-weight:600; color:var(--red);padding:10px}
+#food-picker .lbl-values {padding:0;background:none;margin:0;border:none}
+.lbl-values p,.lbl-values .lbl-unit-title {font-size:13px;margin:6px 0;color:var(--muted);line-height:1.35}
+.lbl-values .lbl-macros {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lbl-macros .f {min-width:0}
+.lbl-macros input {font-size:20px;border-radius:17px;min-width:0;}
+.lbl-macros label>span {font-size:13px;font-weight:650;}
+.lbl-macros label>small {font-size:11px;color:var(--red)}
+.lbl-serving {display:flex;flex-direction:row;align-items:center;justify-content:space-between}
+.lbl-serving input {width:106px}
+.lbl-basis button {min-width:0;flex:1;padding:8px 2px}
+.lbl-tools {display:flex;justify-content:space-around;flex-wrap:wrap}
+.lbl-tools button {border:0;background:none;color:var(--muted);font-size:13px;padding:6px;min-height:44px}
+.lbl-tools .ic {width:17px}
+/* Training atlas */
+.atlas,.atlas-dyn {--rim:color-mix(in srgb,var(--ink) 12%,transparent);--metal:#ffd398;--slate:#242329;--etch:#b59471}
+[data-theme=blue] .atlas {--slate:#1b2b3c;--metal:#cde7ff;--etch:#88adca}
+[data-theme=greyred] .atlas {--slate:#322125;--metal:#ffcdc4;--etch:#d09a93}
+[data-theme=graphite] .atlas {--slate:#2b3030;--metal:#eed4a9;--etch:#bdac91}
+:is([data-theme=beige],[data-theme=stone]) .atlas {--slate:#3a312d;--metal:#ffe1b9;--etch:#dab896}
+.atlas {border-radius:29px;background:var(--surface);border:1px solid var(--rim);overflow:hidden}
+#app .atlas .pseg {border:none;background:var(--raise);padding:4px;margin:9px 10px 0;gap:2px;box-shadow:none}
+#app .atlas .pseg button {min-height:40px;font-size:14px;box-shadow:none;color:var(--muted);padding:5px}
+#app .atlas .pseg [aria-pressed=true] {background:var(--red);color:var(--on-red);border-color:transparent}
+.atlas-totals {display:grid;grid-template-columns:repeat(3,1fr);margin:16px 3px;text-align:center;color:var(--muted);font-size:clamp(11px,3vw,13px)}
+.atlas-totals div+div {border-left:1px solid var(--rim)}
+.atlas-totals b {display:block;font:700 clamp(23px,6.6vw,32px)/1.15 var(--text);color:var(--ink);font-variant-numeric:tabular-nums}
+.atlas-totals small {color:var(--muted);font-size:.64em}
+.atlas-stage,.atlas-plate {background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--slate),var(--etch) 18%),var(--slate) 58%,#131319);color:#fff7e9;position:relative;isolation:isolate;overflow:hidden}
+.atlas-stage {border-radius:22px;margin:0 7px;padding:14px 0 0}
+.atlas-stage:before,.atlas-plate:before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff10 1px,transparent 1px),linear-gradient(#ffffff10 1px,transparent 1px);background-size:27px 27px;background-position:50% 50%;mask-image:linear-gradient(transparent,#000 24%,#000 77%,transparent);z-index:-1}
+.atlas-head {display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.atlas-stage .atlas-head {padding:0 14px}
+.atlas h2,.atlas-dyn h2 {text-transform:none;letter-spacing:-.025em;font:700 19px/1.18 var(--text);color:inherit}
+.atlas-head span,.atlas-note {font-size:13px;color:var(--muted)}
+.atlas-stage .atlas-head span,.atlas .fcol small {color:#ede6dcbd;font-size:12px}
+#app .atlas .mmfig7 {gap:8px;max-width:382px;background:none;margin:auto;padding:14px 6px 10px}
+.atlas .fcol {gap:6px;position:relative}
+.atlas .fcol:before {content:"";inset:0 0 25px;position:absolute;border:1px solid color-mix(in srgb,var(--etch) 43%,transparent);border-radius:100px 100px 18px 18px;background:radial-gradient(ellipse,var(--etch) 0%,transparent 73%);opacity:.43}
+.atlas .fcol small {letter-spacing:.1em;text-transform:uppercase;font-size:10px;font-weight:650}
+.atlas .knightcut {width:96%;border:0;background:none;border-radius:0;filter:drop-shadow(0 6px 5px #0006)}
+.atlas .knight-img {filter:url(#atlas-silhouette) brightness(1.45)}
+.atlas .knight-overlay .mu {shape-rendering:geometricPrecision}
+.atlas-key {display:flex;justify-content:space-evenly;gap:6px;padding:12px 4px;background:#0c0d113f;border-top:1px solid #fff2;font-size:13px}
+.atlas-key span,.atlas-tip {display:flex;gap:6px;align-items:center}
+.atlas-key span:before,.atlas-row i {content:"";display:block;width:11px;height:11px;border-radius:4px;background:#85858b;box-shadow:inset 0 0 0 1px #fff3}
+.atlas-key span:nth-child(2):before,.atlas-row .level-1 {background:var(--muscle-low-level)}
+.atlas-key span:nth-child(3):before,.atlas-row .level-2 {background:var(--muscle-mid-level)}
+.atlas-key span:nth-child(4):before,.atlas-row .level-3 {background:var(--muscle-high-level)}
+.atlas-tip {justify-content:center;margin:12px;color:var(--muted);font-size:13px}
+.atlas-tip .ic {color:var(--red)}
+.atlas-plate {margin-top:10px}
+.plate-title {text-align:center;padding:16px 14px 0}
+.plate-title small {color:var(--metal);text-transform:uppercase;letter-spacing:1.75px;font:700 11px/1 var(--text)}
+.plate-title h2 {font:700 clamp(23px,6.3vw,30px)/1.05 Georgia,serif;text-wrap:balance;margin:6px auto 0}
+.atlas .plate {display:block;width:100%;margin:auto;max-height:300px;color:var(--etch);mask-image:linear-gradient(#000 87%,transparent)}
+.atlas-body {padding:18px}
+.atlas-head strong {font-variant-numeric:tabular-nums;color:var(--red);font-size:14px}
+.atlas-compare {display:grid;grid-template-columns:108px minmax(0,1fr) 40px;align-items:center;gap:8px;margin-top:12px;font-size:13px}
+.atlas-compare b {text-align:right;font-size:16px}
+.atlas-track {display:block;background:var(--rim);height:7px;overflow:hidden;border-radius:12px}
+.atlas-track i {display:block;height:100%;border-radius:inherit;background:var(--red)}
+.atlas-compare+.atlas-compare {color:var(--muted)}
+.atlas-compare+.atlas-compare i {background:currentColor}
+.atlas-note {margin:12px 0 0}
+.atlas-ex,.atlas-row {display:grid;grid-template-columns:46px minmax(0,1fr) auto 16px;width:100%;text-align:left;gap:10px;align-items:center;padding:13px 0;font:600 15px/1.3 var(--text);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow-wrap:anywhere}
+.atlas-row {grid-template-columns:12px minmax(0,1fr) auto 16px}
+.atlas-row small,.atlas-ex small {display:block;font:400 12px/1.4 var(--text);color:var(--muted);margin:3px 0}
+.atlas-ex .exth {width:46px;height:46px}
+.atlas-ex .atlas-track {height:4px;margin-top:6px}
+.atlas-ex>.ic,.atlas-row>.ic{width:16px;color:var(--muted)}
+.atlas-dyn {display:flex;flex-direction:column;gap:12px;min-width:0}
+.atlas-dyn .card {border:1px solid var(--rim);border-radius:24px;background:var(--surface)}
+.atlas-latest {display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:14px 0 2px;font-size:13px;color:var(--muted)}
+.atlas-latest b {font:700 26px/1.2 var(--text);color:var(--ink);letter-spacing:-.03em}
+.atlas-select {font-weight:600;display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.atlas-select select {border-radius:16px;min-width:0;width:100%;padding:12px;font:600 17px var(--text);color:var(--ink);background:var(--surface);border:1px solid var(--rim)}
+.atlas-dyn .seg button {flex:1;min-width:0;padding:8px 4px;font-size:13px}
+.atlas-dyn .fold .tonc {padding:0;box-shadow:none;border:0}
+.atlas-dyn .fold .tonrow {flex-wrap:wrap}
+@media(max-width:365px){.atlas h2{font-size:17px}.atlas-stage .atlas-head span{font-size:10px}.atlas-compare{grid-template-columns:98px 1fr 30px;font-size:12px}.atlas-body{padding:14px}}
+.scan-pick {display:none}
+#scan.offline .scan-screen {display:grid;place-items:center}
+#scan.offline .scan-pick {display:flex;gap:8px;align-items:center;color:#fff;cursor:pointer;background:#ffffff15;border-radius:28px;padding:14px 20px;position:relative}
+#scan.offline .frame i {display:none}
+#scan.offline .frame {min-height:84px}
+.lbl-macros label>small {order:1}
+.lbl-macros .f {justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -2080,6 +2196,11 @@ body.picking-food { overflow:hidden; }
   <defs>
     <linearGradient id="g-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA24D"/><stop offset="1" stop-color="#FF5A0A"/></linearGradient>
     <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A1A" stop-opacity=".38"/><stop offset="1" stop-color="#FF6A1A" stop-opacity="0"/></linearGradient>
+    <filter id="atlas-silhouette" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="luminanceToAlpha"/>
+      <feComponentTransfer result="ink"><feFuncA type="table" tableValues="1 1 1 1 .85 .2 0 0 .1 .4 .7 .9 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="ink" operator="in"/>
+    </filter>
     <filter id="knight-cutout" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
       <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lum"/>
       <feComponentTransfer in="lum" result="mask"><feFuncA type="linear" slope="12" intercept="-.52"/></feComponentTransfer>
@@ -2341,7 +2462,7 @@ body.picking-food { overflow:hidden; }
   }
 
   var state = { sessions: {}, body: [], measurements: [], cal: {}, mealSlots: {}, mealFavorites: [], plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange', voice: 'short' } };
-  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, mealFavDraft: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', mmView: 'front', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, mealPhoto: null, petHint: false };
+  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, mealFavDraft: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, mealPhoto: null, petHint: false };
   var msgTimer = null;
   var DRIVE_ENABLED_KEY = 'trainlog-drive-enabled';
   var DRIVE_SYNC_TIME_KEY = 'trainlog-drive-sync-time';
@@ -2548,13 +2669,14 @@ body.picking-food { overflow:hidden; }
     });
     return out;
   }
+  function foodPrecision(n) { return Math.round(n*100)/100; }
   function cleanFoods(a) {
     var out = [];
-    function opt(x, mx) { return x !== null && x !== undefined && x !== '' && isFinite(x) ? Math.round(Math.min(mx, Math.max(0, +x)) * 10) / 10 : undefined; }
+    function opt(x, mx) { return x !== null && x !== undefined && x !== '' && isFinite(x) ? foodPrecision(Math.min(mx, Math.max(0, +x))) : undefined; }
     (Array.isArray(a) ? a : []).forEach(function (f) {
       if (!f || typeof f.n !== 'string' || !f.n.trim() || !isFinite(f.k) || +f.k < 0 || +f.k > 900) return;
       var p = isFinite(f.p) ? Math.min(100, Math.max(0, +f.p)) : 0;
-      var o = { id: String(f.id || 'c' + out.length).slice(0, 30), n: f.n.trim().slice(0, 60), k: Math.round(+f.k * 10) / 10, p: Math.round(p * 10) / 10 };
+      var o = { id: String(f.id || 'c' + out.length).slice(0, 30), n: f.n.trim().slice(0, 60), k: foodPrecision(+f.k), p: foodPrecision(p) };
       var fa = opt(f.f, 100), cb = opt(f.c, 100);
       if (fa !== undefined) o.f = fa;
       if (cb !== undefined) o.c = cb;
@@ -3619,7 +3741,7 @@ body.picking-food { overflow:hidden; }
   function foodGrams() { var g = num(ui.foodG); return isFinite(g) && g > 0 ? g : 0; }
   function foodRes(f) {
     var g = foodGrams(), m = g / 100;
-    return '<b class="num">' + fmtInt(f.k * m) + '</b><i>ккал</i><small class="mm">' + macroValues(f, m) + ' г</small>' + (NF_EXTRA.some(function (x) { return f[x[0]] !== undefined; }) ? '<small class="mm">' + nutLine(f, m) + '</small>' : '');
+    return '<b class="num">' + fmtInt(portionKcal(f,g)) + '</b><i>ккал</i><small class="mm">' + macroValues(f, m) + ' г</small>' + (NF_EXTRA.some(function (x) { return f[x[0]] !== undefined; }) ? '<small class="mm">' + nutLine(f, m) + '</small>' : '');
   }
   /* ---------- recipes ---------- */
   function recSummary() {
@@ -3716,8 +3838,10 @@ body.picking-food { overflow:hidden; }
     var item = tray.picks.get(f.id);
     return item ? item.g : f.ug || 100;
   }
+  // Preserve the label's hundredths before rounding the portion to whole kcal.
+  function portionKcal(f,g) { return Math.round(f.k*g)/100; }
   function trayValue(f, g) {
-    return { n:f.n, bs:f.bs, g:f.fixed ? 0 : g, k:f.k*g/100, p:(f.p || 0)*g/100, f:(f.f || 0)*g/100, c:(f.c || 0)*g/100 };
+    return { n:f.n, bs:f.bs, g:f.fixed ? 0 : g, k:portionKcal(f,g), p:(f.p || 0)*g/100, f:(f.f || 0)*g/100, c:(f.c || 0)*g/100 };
   }
   function traySelect(f, g) {
     if (!f || !(g > 0 && g <= 5000)) { setMsg('Проверь размер порции.'); return false; }
@@ -3728,7 +3852,7 @@ body.picking-food { overflow:hidden; }
   }
   function trayList() {
     ui.foodSel = null; ui.foodNew = false; ui.mealEntryMode = 'database'; ui.recMode = ''; ui.rec = null;
-    ui.lbl = null; lblCanvas = null; ui.foodOpen = true; ui.nfEditId = null; ui.nfDup = null;
+    ui.lbl = null; lblCanvas = lblTable = null; ui.foodOpen = true; ui.nfEditId = null; ui.nfDup = null;
     ui.nfForce = false; ui.nfNote = ''; tray.portion = null;
     if (ui.mealPhoto) URL.revokeObjectURL(ui.mealPhoto.url);
     ui.mealPhoto = null;
@@ -3797,7 +3921,7 @@ body.picking-food { overflow:hidden; }
       var g = trayGrams(f), on = tray.picks.has(f.id), id = esc(f.id), n = esc(f.n);
       var detail = f.fixed ? 'tv-toggle' : 'tv-portion';
       return '<div class="tv-row"><button class="tv-product" data-act="' + detail + '" data-id="' + id + '"><b>' + n + '</b>' +
-        '<small>' + (f.fixed ? 'Порция' : fmtNum(g) + (f.bs === 'ml' ? ' мл' : ' г')) + ' · ' + fmtInt(f.k*g/100) + ' ккал</small>' +
+        '<small>' + (f.fixed ? 'Порция' : fmtNum(g) + (f.bs === 'ml' ? ' мл' : ' г')) + ' · ' + fmtInt(portionKcal(f,g)) + ' ккал</small>' +
         (f.br || f.rec || f.own ? '<span class="tv-origin">' + esc(f.br || (f.rec ? 'Мой рецепт' : 'Мой продукт')) + '</span>' : '') +
         macroValues(f, g/100) + '</button>' +
         (f.id.indexOf('portion-') === 0 && !tray.review ? '<button data-act="meal-fav-remove" data-id="' + esc(f.id.slice(8)) + '" aria-label="Убрать из избранного">' + ic('bookmark') + '</button>' : '') +
@@ -3930,7 +4054,7 @@ body.picking-food { overflow:hidden; }
         '<div class="f"><span>Жиры на ' + nfU() + '</span><input id="nf-f" inputmode="decimal" autocomplete="off" value="' + esc(ui.nf.f) + '"></div>' +
         '<div class="f"><span>Углеводы на ' + nfU() + '</span><input id="nf-c" inputmode="decimal" autocomplete="off" value="' + esc(ui.nf.c) + '"></div></div>' +
         '<p class="fnote">Если калории оставить пустыми, они посчитаются по БЖУ.</p>' + nfMoreHtml() +
-        '<div class="inline"><div class="f"><span>Штрихкод или код QR (необязательно)</span><input id="nf-b" autocomplete="off" value="' + esc(ui.nf.bc) + '"></div>' +
+        '<div class="inline"><div class="f"><span>Штрихкод (необязательно)</span><input id="nf-b" autocomplete="off" value="' + esc(ui.nf.bc) + '"></div>' +
         '<button class="sec" data-act="scan">' + ic('scan') + 'Скан</button></div>' +
         '<button class="linkbtn" data-act="lblopen">' + 'Заполнить по фото этикетки</button>' + '<p class="fnote" id="nf-note">' + esc(ui.nfNote) + '</p>' + nfDupHtml() +
         '<div class="acts"><button class="pri" data-act="foodsave">Сохранить продукт</button><button class="sec" data-act="foodback">Отмена</button></div>';
@@ -4247,7 +4371,7 @@ body.picking-food { overflow:hidden; }
   function rangePts(pts) {
     var r = RANGES.filter(function (x) { return x[0] === ui.range; })[0];
     if (!r || !r[2]) return pts;
-    var from = addDays(todayStr(), -r[2]);
+    var from = addDays(todayStr(), 1-r[2]);
     return pts.filter(function (p) { return p.date >= from; });
   }
   function hasData() { return typeof dataCard === 'function'; }
@@ -5126,42 +5250,32 @@ body.picking-food { overflow:hidden; }
   }
   function viewProgress() {
     var names = usedNames();
-    var h = insightsCard() + strengthCard();
+    var h = '<div class="atlas-dyn">';
     if (!names.length) {
-      h += '<section class="card empty">' + ic('trend', 'lg') + '<div><h2>График появится после записи</h2><p>Запиши подходы на вкладке «Сегодня». Для линии роста нужны хотя бы два занятия с одним упражнением.</p></div></section>';
+      h += '<section class="card empty">' + ic('trend', 'lg') + '<div><h2>График появится после записи</h2><p>Запиши подходы на главной. Для линии роста нужны хотя бы два занятия с одним упражнением.</p></div></section>';
     } else {
       if (!ui.exercise || names.indexOf(ui.exercise) < 0) ui.exercise = names[0];
       var ser = series(ui.exercise);
       var key = ui.metric;
       var titles = { top: 'Рабочий вес', e1rm: 'Расч. максимум', vol: 'Тоннаж' };
-      var pts = ser.map(function (p) { return { t: p.t, date: p.date, v: p[key], x: p.sets }; });
-      var bestSet = null, bestE = 0, bestKg = 0;
-      Object.keys(state.sessions).forEach(function (d) {
-        state.sessions[d].exercises.forEach(function (ex) {
-          if (ex.name !== ui.exercise) return;
-          var base = estimateBase(ex.name, d);
-          ex.sets.forEach(function (st) {
-            var e = e1rm(base + st.kg, st.reps);
-            if (e > 0 && (!bestSet || e > bestE || (e === bestE && st.kg > bestKg))) { bestSet = st; bestE = e; bestKg = st.kg; }
-          });
-        });
-      });
-      var delta = null;
-      if (pts.length > 2) { var rc = pts.slice(-2), er = pts.slice(0, -2); delta = Math.max.apply(null, rc.map(function (q) { return q.v; })) - Math.max.apply(null, er.map(function (q) { return q.v; })); }
-      else if (pts.length === 2) delta = pts[1].v - pts[0].v;
-      var dtxt = delta === null ? '—' : (delta > 0 ? '+' : delta < 0 ? '−' : '') + fmtNum(Math.abs(Math.round(delta * 10) / 10)) + ' кг';
-      h += '<div class="chiprow" role="group" aria-label="Упражнение">' + names.map(function (n) {
-          return '<button class="chip' + (n === ui.exercise ? ' on' : '') + '" data-act="pickex" data-n="' + esc(n) + '" aria-pressed="' + (n === ui.exercise) + '">' + esc(n) + '</button>';
-        }).join('') + '</div>' +
+      var pts = rangePts(ser).filter(function(p) {
+        return key !== 'e1rm' || p.e1rm > 0;
+      }).map(function(p) { return {t:p.t,date:p.date,v:p[key],x:p.sets}; });
+      var last = pts[pts.length-1], delta = pts.length>1 ? r1(last.v-pts[0].v) : null;
+      var comparison = delta===null ? '' : '<span>'+(delta>0?'+':'')+fmtNum(delta)+' кг к началу периода</span>';
+      h += '<label class="atlas-select"><span>Упражнение</span><select id="atlas-exercise">' + names.map(function(n){
+        return '<option value="'+esc(n)+'"'+(n===ui.exercise?' selected':'')+'>'+esc(exerciseLabel(n))+'</option>';
+      }).join('')+'</select></label>' +
         '<div class="seg" role="group" aria-label="Показатель">' +
         ['top', 'e1rm', 'vol'].map(function (m) { return '<button data-act="metric" data-m="' + m + '" aria-pressed="' + (m === key) + '">' + titles[m] + '</button>'; }).join('') + '</div>' +
-        '<p class="fnote" style="margin:2px 2px 0">Лучший подход: <b>' + (bestSet ? fmtSet(bestSet) : '—') + '</b> · расч. максимум: <b>' + fmtNum(Math.round(bestE * 10) / 10) + ' кг</b> · динамика: <b>' + dtxt + '</b></p>' +
-        tonCard(ui.exercise) +
-        '<section class="card chartbox">' + rangeBar() + (rangePts(pts).length ? lineChart(rangePts(pts), titles[key] + ', ' + ui.exercise + ', кг', 'кг') : '<p class="note">В этом периоде занятий нет.</p>') +
-        '<p class="note">' + (pts.length < 2 ? 'Нужно минимум два занятия, чтобы увидеть линию. ' : '') +
-        (key === 'e1rm' ? 'Расчёт по формуле Эпли: вес × (1 + повторы ÷ 30), по введённому весу. ' : '') +
-        (key === 'vol' ? 'Тоннаж: сумма вес × повторы за занятие. ' : '') + 'Занятий: ' + pts.length + '.</p></section>';
+        '<section class="card chartbox">' + rangeBar() +
+        (last ? '<div class="atlas-latest"><b>'+fmtNum(last.v)+' кг</b>'+comparison+'</div>'+
+          lineChart(pts, titles[key] + ', ' + ui.exercise + ', кг', 'кг') : '<p class="note">За этот период нет данных для графика.</p>') +
+        '<p class="note">' + (pts.length===1 ? 'Для сравнения нужно ещё одно занятие. ' : '') +
+        (key==='e1rm' ? 'Расчёт по Эпли для подходов до 12 повторений.'+(bwOn(ui.exercise)?' Учитывается вес тела на дату занятия.':'') :
+         key==='vol' ? 'Сумма веса × повторы за занятие.' : 'Наибольший вес за занятие.')+'</p></section>';
     }
+    if(names.length) h+=fold('tonnage',false,'bars','Тоннаж по занятиям','',tonCard(ui.exercise))+strengthCard();
     var rcs = records();
     h += fold('rec', false, 'trophy', 'Личные рекорды', rcs.length ? esc(rcs[0].n) + ' ' + fmtNum(rcs[0].kg) + ' кг' : '', recList(8));
     var wkNow = weeklyVolume(8)[7], kToday = dayKcal(todayStr());
@@ -5182,7 +5296,7 @@ body.picking-food { overflow:hidden; }
     var mfields = [['waist','Талия'],['chest','Грудь'],['hips','Бёдра'],['arm','Рука'],['thigh','Бедро']];
     var mhtml = '<p class="fnote">Записывай замеры в сантиметрах раз в несколько недель; они сохранятся в резервной копии.</p><div class="entry">' + mfields.map(function (q) { var v = md[q[0]] !== undefined ? md[q[0]] : todayM[q[0]]; return '<label class="f">' + q[1] + ', см<input id="measure-' + q[0] + '" inputmode="decimal" autocomplete="off" value="' + esc(v === undefined ? '' : fmtNum(v)) + '" placeholder="—"></label>'; }).join('') + '</div><button class="pri" data-act="mesave">Сохранить замеры</button>' + (state.measurements.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,5).map(function(x){return '<p class="note0">' + fmtShort(x.date) + ': ' + mfields.filter(function(q){return x[q[0]]!==undefined;}).map(function(q){return q[1].toLowerCase()+' '+fmtNum(x[q[0]])+' см';}).join(' · ') + ' <button class="linkbtn" data-act="medel" data-d="'+x.date+'">Удалить</button></p>';}).join(''));
     h += fold('measurements', false, 'scale', 'Замеры тела', state.measurements.length ? state.measurements.length + ' записей' : '', mhtml);
-    return h;
+    return h+(names.length?insightsCard():'')+'</div>';
   }
 
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -5780,6 +5894,7 @@ body.picking-food { overflow:hidden; }
     try { petRevive(); } catch (e) { /* не страшно */ }
     insCache = null;
     if (ui.tab !== 'profile') ui.sub = '';
+    if (ui.tab !== 'dyn') ui.fromMuscle = false;
     if (ui.tab === 'food' && ui.meal !== null && !mealById(ui.date, ui.meal)) ui.meal = null;
     if (ui.sub !== 'settings') { ui.pgT = undefined; ui.pgDraft = null; }
     if (ui.tab === 'food' && ui.goalEdit) ui.fold.nutadd = true;
@@ -5813,6 +5928,14 @@ body.picking-food { overflow:hidden; }
     if (!document.getElementById('new-ex')) nativeSearchKeys = false;
     if (entryPadInputId) { var padTarget = document.getElementById(entryPadInputId); if (padTarget && padTarget.dataset.entryPad) showEntryPad(padTarget, false); else hideEntryPad(false); }
     if (ui.lbl && ui.lbl.stage === 'crop') lblCropDraw();
+    var preview=document.getElementById('label-preview'), source=ui.lbl && (ui.lbl.preview || lblTable || lblCanvas);
+    if(preview && source){
+      var topY=ui.lbl.res && ui.lbl.res.header ? ui.lbl.res.header*source.height : 0;
+      var bottomY=source.rules && topY ? Math.min(source.height,source.rules[source.rules.length-1]+source.width*.31) : source.height;
+      if(bottomY-topY<source.width*.2) bottomY=source.height;
+      preview.width=Math.min(900,source.width);preview.height=Math.max(1,Math.round((bottomY-topY)*preview.width/source.width));
+      preview.getContext('2d').drawImage(source,0,topY,source.width,bottomY-topY,0,0,preview.width,preview.height);
+    }
   }
 
 
@@ -5985,11 +6108,12 @@ body.picking-food { overflow:hidden; }
       cls += ' home';
       h = '<div class="hlogo">' + logoMark() + '</div>' + '<button class="hb bell" data-act="bell" aria-label="Советы">' + ic('bell') + (insights().warn ? '<i class="bdot"></i>' : '') + '</button>';
     } else if (t === 'progress') {
-      h = back('today') + title('Прогресс') + ib('data-act="sub" data-t="profile" data-s="history"', 'calendar', 'История тренировок');
+      cls += ' left profile';
+      h = title('Прогресс') + ib('data-act="sub" data-t="profile" data-s="history"', 'calendar', 'История тренировок');
     } else if (t === 'muscle') {
       h = back('progress') + title('Мышцы') + '<span class="hb ghost"></span>';
     } else if (t === 'dyn') {
-      h = back('progress') + title('Динамика') + '<span class="hb ghost"></span>';
+      h = back(ui.fromMuscle ? 'muscle' : 'progress') + title('Динамика') + '<span class="hb ghost"></span>';
     } else if (t === 'food') {
       cls += ' left profile';
       h = title('Питание') + '<div class="hr">' + ib('data-act="pickdate"', 'calendar', 'Выбрать дату') + ib('data-act="goaledit"', 'sliders', 'Цели на день') + '</div>';
@@ -6050,8 +6174,8 @@ body.picking-food { overflow:hidden; }
   }
   function dynCard() {
     var si = strengthPts(), pc = si ? Math.round(si.pct * 100) : 0;
-    return '<section class="card pcard dyn"><div class="phead"><span class="pt">Динамика</span><button class="more" data-act="sub" data-t="dyn" data-s="">Подробнее' + ic('right') + '</button></div>' +
-      (si ? trendChart(si.pts, pctTxt(pc), true, si.dates) : '<p class="fnote pempty">Пока нет данных для графика.</p>') + '</section>';
+    return '<section class="card pcard dyn"><div class="phead"><span class="pt">Сила за 30 дней</span><button class="more" data-act="sub" data-t="dyn" data-s="">Подробнее' + ic('right') + '</button></div>' +
+      (si ? trendChart(si.pts, pctTxt(pc), true, si.dates) : '<p class="fnote pempty">График появится, когда будет достаточно повторных тренировок.</p>') + '</section>';
   }
 
   /* ----- Главная ----- */
@@ -6157,40 +6281,46 @@ body.picking-food { overflow:hidden; }
   /* ----- Прогресс: карта мышц ----- */
   function mmLevels(L) { var lv = {}; MM_IDS.forEach(function (id) { lv[id] = mmLevel(L.week[id]); }); return lv; }
   function mmStats(L) {
-    var act = 0, mx = 0, sets = 0, days = mmPeriod(), t0 = todayStr(), q;
-    MM_IDS.forEach(function (id) { if (L.raw[id] > 0) act++; if (L.week[id] > mx) mx = L.week[id]; });
-    for (q = 0; q < days; q++) { var s0 = state.sessions[addDays(t0, -q)]; if (s0) s0.exercises.forEach(function (ex) { sets += ex.sets.length; }); }
-    return '<div class="mstats"><div><b>' + sets + '</b><span>подходов</span></div><div><b>' + act + '/' + MM_IDS.length + '</b><span>мышц в работе</span></div><div><b>' + String(Math.round(mx * 10) / 10) + '</b><span>макс. в неделю</span></div></div>';
+    var sets=0, workouts=0;
+    for(var i=0;i<mmPeriod();i++) {
+      var n=setCount(state.sessions[addDays(todayStr(),-i)]);
+      if(n){sets+=n;workouts++;}
+    }
+    var active=MM_IDS.filter(function(id){return L.raw[id]>0;}).length;
+    return '<div class="atlas-totals">'+
+      '<div><b>'+workouts+'</b>'+pluralWork(workouts)+'</div>'+
+      '<div><b>'+sets+'</b>'+plural(sets)+'</div>'+
+      '<div><b>'+active+'<small> / '+MM_IDS.length+'</small></b>групп мышц</div></div>';
   }
   function mmPeriodSeg() {
-    return '<div class="pseg" role="group" aria-label="Период">' + [7, 30, 90].map(function (d) {
+    return '<div class="pseg" role="group" aria-label="Период нагрузки">' + [7, 30, 90].map(function (d) {
       return '<button data-act="mmdays" data-d="' + d + '" aria-pressed="' + (mmPeriod() === d) + '">' + d + ' дней</button>';
     }).join('') + '</div>';
   }
   function viewOverview() {
-    var L = mmLoad(), lv = mmLevels(L), v = ui.mmView === 'back' ? 'back' : 'front';
-    function col(view, label) {
-      return '<div class="fcol' + (v === view ? ' on' : '') + '"><div class="knightcut"><img class="knight-img ' + view + '" src="assets/' + view + '.webp" alt="Анатомическая модель, ' + label.toLowerCase() + '" loading="eager"><div class="knight-overlay" aria-hidden="true">' + mmFigure(view, lv, null, L.week) + '</div><img class="knight-lines" src="assets/' + view + '-lines.png" alt="" aria-hidden="true"></div><button class="vpill" data-act="mmview" data-v="' + view + '" aria-pressed="' + (v === view) + '">' + label + '</button></div>';
+    var L=mmLoad(), lv=mmLevels(L);
+    function col(view,label) {
+      return '<div class="fcol"><div class="knightcut"><img class="knight-img" src="assets/'+view+'.webp" alt="Вид '+label+'">'+
+        '<div class="knight-overlay" aria-hidden="true">'+mmFigure(view,lv,null,L.week)+'</div>'+
+        '<img class="knight-lines" src="assets/'+view+'-lines.png" alt=""></div><small>'+label+'</small></div>';
     }
-    return pendCard() + mmPeriodSeg() + mmStats(L) +
-      '<div class="mmfig7">' + col('front', 'Спереди') + col('back', 'Сзади') + '</div>' +
-      '<div class="mhint"><span class="mhi">' + ic('body') + '</span><p>Нажми на мышцу, чтобы увидеть нагрузку</p></div>' +
-      dynCard() + fold('mmall', false, 'list', 'Все мышцы и подсказки', '', mmDetailBody(L, lv));
+    return pendCard()+'<section class="atlas">'+mmPeriodSeg()+mmStats(L)+
+      '<div class="atlas-stage"><div class="atlas-head"><h2>Карта нагрузки</h2><span>подходы в неделю</span></div>'+
+      '<div class="mmfig7">'+col('front','спереди')+col('back','сзади')+'</div>'+
+      '<div class="atlas-key"><span>Нет</span><span>До 4</span><span>От 4</span><span>От 10</span></div></div>'+
+      '<p class="atlas-tip">'+ic('body')+'Нажми на мышцу для разбора</p></section>'+
+      fold('mmall',false,'list','Все группы мышц',String(MM_IDS.length),mmDetailBody(L,lv))+dynCard();
   }
-  function mmDetailBody(L, lv) {
-    var order = MM_IDS.filter(function (id) { return L.raw[id] > 0; }).sort(function (a, b) { return L.week[b] - L.week[a]; });
-    var mx = order.length ? Math.max(10, L.week[order[0]]) : 10, days = mmPeriod(), any = order.length > 0, rows = [];
-    order.forEach(function (id) {
-      rows.push('<div class="mmrow l' + lv[id] + '" data-act="mmsel" data-m="' + id + '"><span>' + mmName(id) + '</span><b>' + fmtNum(Math.round(L.raw[id] * 10) / 10) + '<small>' + MM_LV[lv[id]] + '</small></b><p class="mmsub">' + mmDetail(L, id) + '</p><div class="meter"><span style="width:' + Math.round(L.week[id] / mx * 100) + '%"></span></div></div>');
+  function mmDetailBody(L,lv) {
+    var order=MM_IDS.slice().sort(function(a,b){return L.week[b]-L.week[a];});
+    var rows=order.map(function(id){
+      return '<button class="atlas-row" data-act="mmsel" data-m="'+id+'"><i class="level-'+lv[id]+'"></i><span>'+esc(mmName(id))+
+        (L.raw[id] ? '<small>'+esc(mmDetail(L,id))+'</small>' : '')+'</span><b>'+fmtNum(L.raw[id])+'</b>'+ic('right')+'</button>';
     });
-    var low = lowList(L).map(mmName), lowTxt = low.length > 6 ? low.slice(0, 6).join(', ') + ' и ещё ' + (low.length - 6) : low.join(', ');
-    var used = L.used.length ? fold('mmx', false, 'list', 'Какое упражнение на какую мышцу', '', '<p class="fnote">Если приложение определило неверно, нажми «Изменить».</p>' + L.used.sort().map(function (n) {
-      return '<div class="mmex"><span>' + esc(exerciseLabel(n)) + '<small class="mn">' + mmText(musclesFor(n)) + '</small></span><button class="sec" data-act="mmedit" data-n="' + esc(n) + '">Изменить</button></div>';
-    }).join('')) : '';
-    return '<div class="mmleg"><span><i class="mu0"></i>нет</span><span><i class="mu1"></i>низкая (&lt;4)</span><span><i class="mu2"></i>средняя (4–&lt;10)</span><span><i class="mu3"></i>высокая (≥10)</span></div>' +
-      (any ? '<div class="mmwarn' + (low.length ? '' : ' ok') + '">' + (low.length ? 'Мало внимания: <b>' + lowTxt + '</b>.' : 'Нагрузка по всем частям ровная.') + '</div>' : '<div class="mmwarn">Запиши тренировку, и мышцы закрасятся.</div>') +
-      '<div>' + rows.join('') + '</div>' + used +
-      (any ? '<p class="fnote">Подходы за ' + days + ' ' + pl(days, 'день', 'дня', 'дней') + ' без разминок, сравнение идёт с предыдущим таким же периодом. Это модельная оценка по выбранным упражнениям и введённым подходам, а не измерение роста мышц. Вспомогательные мышцы считаются за половину подхода. Уровень по подходам в неделю: низкий — меньше 4, средний — от 4 до менее 10, высокий — 10 и больше. Трапеции, поясница, косые и приводящие в «мало внимания» не попадают: они работают во многих упражнениях.</p>' : '');
+    var used=L.used.length?fold('mmx',false,'list','Связи упражнений и мышц','',L.used.sort().map(function(n){
+      return '<div class="mmex"><span>'+esc(exerciseLabel(n))+'<small class="mn">'+mmText(musclesFor(n))+'</small></span><button class="sec" data-act="mmedit" data-n="'+esc(n)+'">Изменить</button></div>';
+    }).join('')):'';
+    return '<p class="fnote">Подходы за '+mmPeriod()+' дней. Основная мышца получает целый подход, вспомогательная — половину. Разминка не учитывается. Цвет показывает среднее за неделю.</p>'+rows.join('')+used;
   }
 
   /* ----- Мышцы: карточка группы ----- */
@@ -6198,7 +6328,7 @@ body.picking-food { overflow:hidden; }
     return exIconMarkup(name, 'exth');
   }
   function groupExercises(ids) {
-    var days = mmPeriod(), t = todayStr(), per = {}, cnt = {}, tot = {}, i;
+    var days = mmPeriod(), t = todayStr(), per = Object.create(null), i;
     for (i = 0; i < days; i++) {
       var ss = state.sessions[addDays(t, -i)]; if (!ss) continue;
       ss.exercises.forEach(function (ex) {
@@ -6206,18 +6336,13 @@ body.picking-food { overflow:hidden; }
         var m = musclesFor(ex.name), w = 0;
         ids.forEach(function (id) { if (m.p.indexOf(id) >= 0) w = Math.max(w, 1); else if (m.s.indexOf(id) >= 0) w = Math.max(w, 0.5); });
         if (!w) return;
-        per[ex.name] = (per[ex.name] || 0) + ex.sets.length * w; cnt[ex.name] = (cnt[ex.name] || 0) + 1; tot[ex.name] = (tot[ex.name] || 0) + ex.sets.length;
+        per[ex.name] = (per[ex.name] || 0) + ex.sets.length * w;
       });
     }
     var sum = 0; Object.keys(per).forEach(function (n) { sum += per[n]; });
-    return Object.keys(per).sort(function (a, b) { return per[b] - per[a]; }).slice(0, 6).map(function (n) {
-      return { n: n, share: sum ? Math.round(per[n] / sum * 100) : 0, avg: Math.max(1, Math.round(tot[n] / cnt[n])), rg: rangeFor(n) };
+    return Object.keys(per).sort(function (a, b) { return per[b] - per[a]; }).map(function (n) {
+      return { n: n, share: sum ? Math.round(per[n] / sum * 100) : 0, load: per[n] };
     });
-  }
-  function armorLine(raw, days, pc, name) {
-    var wk = raw / days * 7, lvl = wk >= 20 ? 'Броня тяжёлая' : wk >= 10 ? 'Броня крепкая' : wk >= 4 ? 'Броня лёгкая' : 'Броня тонкая';
-    var tx = pc !== null && pc >= 5 && days >= 30 ? motivPick('grow', name + todayStr(), { muscle: name, pc: pc }) : wk >= 10 ? 'Кузнец доволен.' : 'Добавь подходов, и броня станет прочнее.';
-    return lvl + ' · ' + fmtNum(Math.round(wk * 10) / 10) + ' жёстких подх. в неделю. ' + petVoiceText(tx);
   }
   var MM_DETAIL_ART = {
     chest_up: 'muscle-chest-up-v2.png', chest_mid: 'muscle-chest-mid-v2.png', chest_low: 'muscle-chest-low-v2.png',
@@ -6228,25 +6353,60 @@ body.picking-food { overflow:hidden; }
     quads: 'muscle-quads-v3.png', adductors: 'muscle-adductors-v3.png', hamstrings: 'muscle-hamstrings-v3.png',
     glutes: 'muscle-glutes-v3.png', calves: 'muscle-calves-v2.png'
   };
+  // Target points in the source plates (%). Each leader follows its plate on resize.
+  var MM_PLATES = {
+    chest_up:[32,26,1.5], chest_mid:[31,45,1.5], chest_low:[30,65,1.5],
+    delt_front:[38,32,1.094], delt_side:[49,34,.833], delt_rear:[64,35,1.094],
+    traps:[43,35,1.094], lats:[30,55,1.094], midback:[42,44,1.5], lowback:[42,46,1.094],
+    biceps:[15,48,1.094], triceps:[16,48,1.094], forearms:[35,44,1.094],
+    abs_up:[41,29,.962], abs_low:[40,62,.943], obliques:[65,54,.914],
+    quads:[25,42,.713], adductors:[37,31,.75], hamstrings:[28,43,.667],
+    glutes:[29,43,1.094], calves:[28,34,1]
+  };
   function mmFocusFigure(id) {
-    var file = MM_DETAIL_ART[id] || 'g-back.jpg';
-    return '<div class="mhero mmfocus mmfocus-image" role="img" aria-label="Иллюстрация: ' + esc(mmName(id)) + '"><img class="mmfocus-art" src="assets/' + file + '" alt="" aria-hidden="true" loading="eager" decoding="async"></div>';
+    var p=MM_PLATES[id], w=Math.min(300,238*p[2]), h=w/p[2], x=(360-w)/2, y=252-h;
+    var tx=x+p[0]*w/100, ty=y+p[1]*h/100, right=tx>180, edge=right?345:15;
+    var ring='<circle cx="180" cy="145" r="115"/><circle cx="180" cy="145" r="126" stroke-dasharray="1 5"/>';
+    var leader='M'+edge+' '+(ty-23)+' H'+(tx+(right?25:-25))+' L'+tx+' '+ty;
+    var marks='';
+    for(var i=0;i<19;i++) marks+='<path d="M12 '+(55+i*9)+' h'+(i%3?3:7)+' M348 '+(55+i*9)+' h-'+(i%3?3:7)+'"/>';
+    // Render fine engraved outlines and a hatched shadow layer at display resolution.
+    return '<svg class="plate" role="img" aria-label="'+esc(mmName(id))+'" viewBox="0 0 360 252">'+
+      '<defs><pattern id="engraving-'+id+'" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V3" stroke="#13161d" stroke-width=".85"/></pattern>'+
+      '<filter id="plate-ink-'+id+'" color-interpolation-filters="sRGB">'+
+      '<feConvolveMatrix order="3" kernelMatrix="0 -0.55 0 -0.55 3.2 -0.55 0 -0.55 0" preserveAlpha="true"/>'+
+      '<feColorMatrix values="1.55 -.28 0 0 -.034  -.15 1.52 -.12 0 -.015  -.18 -.07 1.53 0 .022  0 0 0 1 0"/></filter>'+
+      '<image id="plate-source-'+id+'" href="assets/'+MM_DETAIL_ART[id]+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>'+
+      '<mask id="plate-shade-'+id+'" style="mask-type:alpha"><use href="#plate-source-'+id+'"/></mask></defs>'+
+      '<g fill="none" stroke="currentColor" opacity=".42" stroke-width=".7">'+ring+marks+'</g>'+
+      '<use href="#plate-source-'+id+'" filter="url(#plate-ink-'+id+')"/><rect width="360" height="252" fill="url(#engraving-'+id+')" mask="url(#plate-shade-'+id+')" opacity=".32"/>'+
+      '<g fill="none" stroke-linecap="round"><path d="'+leader+'" stroke="#110e0c" stroke-width="3"/><path d="'+leader+'" stroke="#fff1d2" stroke-width="1.2"/>'+
+      '<circle cx="'+tx+'" cy="'+ty+'" r="7" stroke="#fff1d2"/><circle cx="'+tx+'" cy="'+ty+'" r="3" fill="#fff1d2"/></g></svg>';
   }
   function viewMuscle() {
-    var id = ui.mmSel;
-    if (!id || MM_IDS.indexOf(id) < 0) { ui.tab = 'progress'; return viewOverview(); }
-    var L = mmLoad(), raw = L.raw[id], prev = L.prev[id], days = mmPeriod(), name = mmName(id);
-    var pc = prev > 0 ? Math.round((raw - prev) / prev * 100) : null, up = pc === null || pc >= 0;
-    var exs = groupExercises([id]);
-    var list = exs.length ? exs.map(function (e) {
-      return '<div class="mex">' + exThumb(e.n) + '<div class="mxb"><b>' + esc(e.n) + '</b><span>' + e.avg + ' × ' + e.rg.lo + '–' + e.rg.hi + '</span><div class="mbar"><i style="width:' + Math.max(4, e.share) + '%"></i></div></div><em>' + e.share + '%</em></div>';
-    }).join('') : '<p class="fnote">За этот период упражнений на эту мышцу нет.</p>';
-    return pendCard() + mmFocusFigure(id) +
-      '<section class="mcard"><h2>' + esc(name) + '</h2><div class="mpct' + (up ? '' : ' dn') + '"><b>' + (pc === null ? '—' : pctTxt(pc)) + '</b>' + ic('arrowup') + '</div>' +
-      '<p class="mvq2">' + esc(armorLine(raw, days, pc, name)) + '</p>' +
-      '<p>Нагрузка за последние ' + days + ' ' + pl(days, 'день', 'дня', 'дней') + '</p><small>' + fmtNum(Math.round(raw * 10) / 10) + ' подх.' + (prev > 0 ? ', в прошлом периоде ' + fmtNum(Math.round(prev * 10) / 10) : '') + '</small></section>' +
-      '<button class="mstatbtn" data-act="mmstats">' + ic('play') + 'Статистика</button>' +
-      '<div class="sect7"><h2>Упражнения</h2><span>доля в нагрузке</span></div><section class="card mlist">' + list + '</section>';
+    var id=ui.mmSel;
+    if(MM_IDS.indexOf(id)<0){ui.tab='progress';return viewOverview();}
+    var L=mmLoad(),raw=L.raw[id],prev=L.prev[id],days=mmPeriod(),name=mmName(id);
+    var pc=prev>0 ? Math.round((raw-prev)/prev*100) : null;
+    var diff=pc===null ? (raw?'Нет базы сравнения':'Нет подходов') : pc===0?'Без изменений':pctTxt(pc);
+    var exs=groupExercises([id]);
+    var list=exs.map(function(e){
+      return '<button class="atlas-ex" data-act="mmstats" data-n="'+esc(e.n)+'">'+exThumb(e.n)+
+        '<span>'+esc(exerciseLabel(e.n))+'<small>'+fmtNum(e.load)+' '+(Number.isInteger(e.load)?plural(e.load):'подхода')+'</small>'+
+        '<span class="atlas-track"><i style="width:'+e.share+'%"></i></span></span><b>'+e.share+'%</b>'+ic('right')+'</button>';
+    }).join('');
+    function compare(label,n) {
+      return '<div class="atlas-compare"><span>'+label+'</span><span class="atlas-track"><i style="width:'+n/Math.max(.5,raw,prev)*100+'%"></i></span><b>'+fmtNum(n)+'</b></div>';
+    }
+    var group=MM_GROUPS.find(function(g){return g[0]===mmGroupOf(id);})[1];
+    return pendCard()+'<section class="atlas atlas-detail">'+mmPeriodSeg()+
+      '<div class="atlas-plate"><div class="plate-title"><small>Атлас · '+group+'</small><h2>'+esc(name)+'</h2></div>'+mmFocusFigure(id)+'</div>'+
+      '<div class="atlas-body"><div class="atlas-head"><h2>Подходы</h2><strong>'+diff+'</strong></div>'+
+      compare('За '+days+' дней',raw)+compare('Предыдущие '+days,prev)+
+      '<p class="atlas-note">В среднем за неделю · <b>'+fmtNum(r1(L.week[id]))+'</b></p></div></section>'+
+      '<section class="atlas atlas-body"><div class="atlas-head"><h2>Упражнения</h2>'+(list?'<span>доля нагрузки</span>':'')+'</div>'+
+      (list || '<p class="atlas-note">За эти '+days+' дней нет записей на эту группу мышц.</p>')+
+      (list?'<p class="atlas-note">Для вспомогательных мышц засчитывается половина подхода.</p>':'')+'</section>';
   }
 
   /* ----- Питание ----- */
@@ -7336,8 +7496,8 @@ body.picking-food { overflow:hidden; }
   }
   function mmPeriod() { return ui.mmDays === 30 || ui.mmDays === 90 ? ui.mmDays : 7; }
   function mmLoad() {
-    var days = mmPeriod(), pn = {}, load = {}, prev = {}, freq = {}, nf = {}, lw = {}, rn = {}, since = {}, used = {}, today = todayStr(), i;
-    MM_IDS.forEach(function (id) { pn[id] = 0; load[id] = 0; prev[id] = 0; freq[id] = 0; nf[id] = 0; lw[id] = 0; rn[id] = 0; since[id] = null; });
+    var days = mmPeriod(), load = {}, prev = {}, freq = {}, nf = {}, lw = {}, rn = {}, since = {}, used = {}, today = todayStr(), i;
+    MM_IDS.forEach(function (id) { load[id] = 0; prev[id] = 0; freq[id] = 0; nf[id] = 0; lw[id] = 0; rn[id] = 0; since[id] = null; });
     for (i = 0; i < days * 2; i++) {
       var ss = state.sessions[addDays(today, -i)], cur_ = i < days;
       if (!ss) continue;
@@ -7350,7 +7510,7 @@ body.picking-food { overflow:hidden; }
         ex.sets.forEach(function (st) { if (st.rir !== undefined && st.rir !== null) { known++; if (st.rir <= 4) near++; else easy++; } });
         m.p.forEach(function (g) {
           if (!cur_) { prev[g] += n; return; }
-          load[g] += n; pn[g] += n; nf[g] += near; lw[g] += easy; rn[g] += known;
+          load[g] += n; nf[g] += near; lw[g] += easy; rn[g] += known;
           if (since[g] === null || i < since[g]) since[g] = i;
           if (!freq[g + '_d']) freq[g + '_d'] = {};
           freq[g + '_d'][ss.date] = 1;
@@ -7358,7 +7518,6 @@ body.picking-food { overflow:hidden; }
         m.s.forEach(function (g) { if (cur_) load[g] += n * 0.5; else prev[g] += n * 0.5; });
       });
     }
-    MM_IDS.forEach(function (id) { if (!pn[id] && load[id] < 4) load[id] = 0; });
     MM_IDS.forEach(function (id) { freq[id] = freq[id + '_d'] ? Object.keys(freq[id + '_d']).length : 0; });
     var wk = {};
     MM_IDS.forEach(function (id) { wk[id] = load[id] * 7 / days; });
@@ -7475,10 +7634,11 @@ body.picking-food { overflow:hidden; }
     }
     return null;
   }
-  function decodeEAN(img) {
+  function decodeEAN(img, full) {
     var w = img.width, h = img.height, d = img.data;
-    for (var k = 0; k < 17; k++) {
-      var y = Math.round(h * (0.3 + 0.4 * (k % 2 ? 16 - (k >> 1) : k >> 1) / 16)), g = new Array(w);
+    var count=full?81:17;
+    for (var k=0;k<count;k++) {
+      var y=Math.round((h-1)*(.5+(k%2?1:-1)*Math.ceil(k/2)*(full ? .96 : .84)/(count-1))), g=new Array(w);
       for (var x = 0; x < w; x++) { var o = (y * w + x) * 4; g[x] = (d[o] * 3 + d[o + 1] * 6 + d[o + 2]) / 10; }
       var c = decodeRow(g);
       if (c) return c;
@@ -7489,7 +7649,7 @@ body.picking-food { overflow:hidden; }
   var foodCamStream = null, foodCamMode = 'label', foodCamFlash = false;
   function foodCamModesMarkup(active) {
     return '<div class="food-cam-modes" role="group" aria-label="Режим сканера">' +
-      [['label', 'camera', 'Этикетка'], ['dish', 'fork', 'Блюдо'], ['barcode', 'scan', 'Штрихкод']].map(function (x) {
+      [['label', 'camera', 'Этикетка'], ['dish', 'fork', 'Блюдо'], ['barcode', 'barcode', 'Штрихкод']].map(function (x) {
         return '<button type="button" data-act="food-cam-mode" data-mode="' + x[0] + '" aria-pressed="' + (active === x[0]) + '">' + ic(x[1]) + '<span>' + x[2] + '</span></button>';
       }).join('') + '</div>';
   }
@@ -7533,7 +7693,7 @@ body.picking-food { overflow:hidden; }
   }
   function foodCameraMode(mode) {
     if (mode === 'barcode') { stopFoodCamera(); ui.foodOpen = true; render(); startScan(handleCode); return; }
-    if (document.getElementById('scan')) stopScan();
+    if (document.getElementById('scan')) {stopScan(); if(mode==='label' && !ui.foodNew){ui.mealEntryMode='label';render();}}
     foodCameraOpen(mode === 'dish' ? 'dish' : 'label');
   }
   function foodCameraCapture() {
@@ -7582,60 +7742,133 @@ body.picking-food { overflow:hidden; }
     if (window.ZXing && window.ZXing.BrowserMultiFormatReader) return Promise.resolve(window.ZXing);
     if (zxingP) return zxingP;
     zxingP = new Promise(function (resolve, reject) {
-      var sc = document.createElement('script'); sc.src = 'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
+      var sc = document.createElement('script'); sc.src = './assets/zxing-0.21.3.min.js';
       sc.onload = function () { window.ZXing && window.ZXing.BrowserMultiFormatReader ? resolve(window.ZXing) : reject(new Error('ZXing не загрузился')); };
       sc.onerror = function () { zxingP = null; reject(new Error('Нет доступа к библиотеке сканирования')); };
       document.head.appendChild(sc);
     });
     return zxingP;
   }
+  function barcodeReader(ZX, thorough) {
+    var types=ZX.BarcodeFormat, hints=new Map();
+    hints.set(ZX.DecodeHintType.POSSIBLE_FORMATS,[types.EAN_13,types.EAN_8,types.UPC_A,types.UPC_E]);
+    if(thorough) hints.set(ZX.DecodeHintType.TRY_HARDER,true);
+    var reader=new ZX.MultiFormatReader();
+    reader.setHints(hints);
+    return function(canvas){
+      try {
+        var src=new ZX.HTMLCanvasElementLuminanceSource(canvas);
+        return reader.decodeWithState(new ZX.BinaryBitmap(new ZX.HybridBinarizer(src))).getText();
+      } catch(e) { return ''; }
+    };
+  }
+  function barcodeFrame(video,frame,canvas) {
+    // Match object-fit:cover exactly, even when a landscape camera feeds a portrait view.
+    var v=video.getBoundingClientRect(), f=frame.getBoundingClientRect();
+    var scale=Math.max(v.width/video.videoWidth,v.height/video.videoHeight);
+    if(!scale || !f.width || !f.height) return false;
+    var x=(video.videoWidth-v.width/scale)/2+(f.left-v.left)/scale;
+    var y=(video.videoHeight-v.height/scale)/2+(f.top-v.top)/scale;
+    var w=f.width/scale,h=f.height/scale;
+    var zoom=Math.min(2,1200/w);
+    canvas.width=Math.round(w*zoom); canvas.height=Math.round(h*zoom);
+    canvas.getContext('2d',{willReadFrequently:true}).drawImage(video,x,y,w,h,0,0,canvas.width,canvas.height);
+    return true;
+  }
+  async function barcodePhoto(file) {
+    var url=URL.createObjectURL(file), image=new Image(), canvas=document.createElement('canvas');
+    try {
+      image.src=url; await image.decode();
+      var zx=await loadZXing().catch(function(){return null;});
+      var reader=zx && barcodeReader(zx,true);
+      var scale=Math.min(1,2100/Math.max(image.width,image.height));
+      for(var turn=0;turn<2;turn++){
+        var w=Math.round(image.width*scale),h=Math.round(image.height*scale);
+        canvas.width=turn?h:w; canvas.height=turn?w:h;
+        var ctx=canvas.getContext('2d',{willReadFrequently:true});
+        if(turn) {ctx.translate(h,0);ctx.rotate(Math.PI/2);}
+        ctx.drawImage(image,0,0,w,h);
+        var code=decodeEAN(ctx.getImageData(0,0,canvas.width,canvas.height),true) || (reader && reader(canvas));
+        if(code) return code;
+      }
+      return '';
+    } finally { URL.revokeObjectURL(url); }
+  }
   function startScan(done) {
     stopScan(); scan.done = done;
     var o = document.createElement('div');
-    o.id = 'scan'; o.className = 'scan'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Сканер штрихкода');
-    o.innerHTML = '<video playsinline muted autoplay></video><div class="frame"></div><p class="cap" id="scan-cap">Разреши доступ к камере и наведи её на штрихкод</p>' + foodCamModesMarkup('barcode') + '<div class="scan-manual"><input id="scan-code" inputmode="numeric" autocomplete="off" placeholder="Или введи цифры под штрихкодом"><button class="pri" data-act="scanmanual">Найти</button></div><button class="sec x" id="scan-x">Закрыть</button>';
+    o.id='scan'; o.className='scan'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Сканер штрихкода');
+    o.innerHTML='<header><button class="ib" id="scan-x" aria-label="Закрыть">'+ic('x')+'</button><b>Штрихкод</b>'+
+      '<label class="ib" aria-label="Фото из галереи">'+ic('upload')+'<input type="file" id="scan-photo" accept="image/*" aria-label="Фото штрихкода"></label></header>'+
+      '<div class="scan-screen"><video playsinline muted autoplay></video><div class="frame"><i></i></div><label class="scan-pick" for="scan-photo">'+ic('upload')+'Выбрать фото</label></div>'+
+      '<p class="cap" id="scan-cap" role="status">Подключаю камеру…</p>'+
+      '<footer>'+foodCamModesMarkup('barcode')+'<form class="scan-manual"><input id="scan-code" inputmode="numeric" autocomplete="off" enterkeyhint="search" placeholder="Введи цифры" aria-label="Код вручную"><button class="pri" type="submit">Найти</button></form></footer>';
     document.body.appendChild(o);
-    document.getElementById('scan-x').onclick = stopScan;
-    var video = o.querySelector('video');
-    var caption = o.querySelector('.cap'), md = navigator.mediaDevices;
-    if (!md || !md.getUserMedia) { caption.textContent = 'Камера недоступна. Введи цифры под штрихкодом.'; return; }
-    var detector = null, reader = null;
-    try { if (window.BarcodeDetector) detector = new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']}); } catch (e) { /* use frame decoding */ }
-    function loadReader() { loadZXing().then(function (ZX) { if (o.isConnected) reader = new ZX.BrowserMultiFormatReader(); }).catch(function () { /* local EAN decoder remains available offline */ }); }
-    if (!detector) loadReader();
-    var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', {willReadFrequently:true});
-    function readFrame() {
-      if (reader) {
-        try { return reader.decode(video).getText(); } catch (e) { /* try the EAN scanlines */ }
-      }
-      var w = Math.min(1280, video.videoWidth), h = Math.round(video.videoHeight * w / video.videoWidth);
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      ctx.drawImage(video, 0, 0, w, h);
-      return decodeEAN(ctx.getImageData(0, 0, w, h));
+    o.querySelector('#scan-x').onclick=stopScan;
+    var video=o.querySelector('video'), frame=o.querySelector('.frame'), caption=o.querySelector('.cap'), md=navigator.mediaDevices;
+    var detector=null, reader=null, canvas=document.createElement('canvas'), attempt=0, loading=false;
+    function finish(code) {
+      if(!o.isConnected) return;
+      stopScan(); done(code);
     }
-    async function tick() {
-      if (!o.isConnected) return;
-      var code = '';
-      if (video.readyState >= 2 && video.videoWidth) {
-        if (detector) {
-          try { var hits = await detector.detect(video); if (hits.length) code = hits[0].rawValue; }
-          catch (e) { detector = null; if (o.isConnected) loadReader(); }
-        } else { code = readFrame(); }
+    o.querySelector('form').onsubmit=function(e){
+      e.preventDefault();
+      var code=o.querySelector('#scan-code').value.replace(/[\s-]/g,'');
+      if(!/^(?:\d{8}|\d{12,14})$/.test(code)){caption.textContent='Проверь код. Нужно 8, 12, 13 или 14 цифр.';return;}
+      finish(code);
+    };
+    o.querySelector('#scan-photo').onchange=async function(){
+      if(!this.files.length || loading) return;
+      var file=this.files[0]; this.value=''; loading=true; caption.textContent='Ищу штрихкод на фото…';
+      try {
+        var code=await barcodePhoto(file);
+        if(code){finish(code);return;}
+        caption.textContent='Код не виден целиком. Сними ближе или введи цифры.';
+      } catch(e){caption.textContent='Фото не открылось. Попробуй другое.';}
+      finally {loading=false;}
+    };
+    try { if(window.BarcodeDetector) detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']}); } catch(e) { /* use local readers */ }
+    loadZXing().then(function(ZX){if(o.isConnected) reader=barcodeReader(ZX,false);}).catch(function(){ /* EAN scanlines still work */ });
+    async function tick(){
+      if(!o.isConnected) return;
+      var code='';
+      if(!loading && video.readyState>=2 && video.videoWidth && !o.querySelector('#scan-code').value){
+        try {
+          if(barcodeFrame(video,frame,canvas)){
+            attempt++;
+            if(detector){
+              try {
+                // Some mobile implementations stall on an out-of-focus frame.
+                var hits=await Promise.race([detector.detect(canvas),new Promise(function(resolve){
+                  setTimeout(function(){resolve(null);},450);
+                })]);
+                if (!hits) { detector=null; hits=[]; }
+                if(hits.length) code=hits[0].rawValue;
+              } catch(e){ detector=null; }
+            }
+            if(!code) code=decodeEAN(canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height));
+            if(!code && reader && attempt%2===0) code=reader(canvas);
+          }
+        } catch(e){ /* a frame can disappear on rotation */ }
       }
-      if (!o.isConnected) return;
-      if (code) { stopScan(); done(code); }
-      else scan.timer = setTimeout(tick, 180);
+      if(!o.isConnected) return;
+      if(code && !loading && !o.querySelector('#scan-code').value){finish(code);return;}
+      if(attempt===18 && !loading && !o.querySelector('#scan-code').value){
+        caption.textContent='Попробуй чуть отдалить камеру и убрать блик.';
+      }
+      scan.timer=setTimeout(tick,160);
     }
-    md.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720}}, audio:false}).then(async function (stream) {
-      if (!o.isConnected) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
-      scan.stream = stream; video.srcObject = stream;
+    if(!md || !md.getUserMedia){o.classList.add('offline');caption.textContent='Выбери фото или введи код вручную.';return;}
+    md.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1920},height:{ideal:1080}},audio:false}).then(async function(stream){
+      if(!o.isConnected){stream.getTracks().forEach(function(t){t.stop();});return;}
+      scan.stream=stream;video.srcObject=stream;
       await video.play();
-      caption.textContent = 'Наведи камеру на штрихкод упаковки.';
+      if(!loading) caption.textContent='Помести все полосы в рамку';
       tick();
-    }).catch(function (err) {
-      if (!o.isConnected) return;
-      if (scan.stream) { scan.stream.getTracks().forEach(function (t) { t.stop(); }); scan.stream = null; }
-      caption.textContent = err && err.name === 'NotAllowedError' ? 'Нет доступа к камере. Разреши доступ или введи код вручную.' : 'Не удалось включить камеру. Введи цифры под штрихкодом.';
+    }).catch(function(){
+      if(!o.isConnected) return;
+      if(scan.stream){scan.stream.getTracks().forEach(function(t){t.stop();});scan.stream=null;}
+      o.classList.add('offline'); caption.textContent='Камера недоступна. Выбери фото или введи цифры.';
     });
   }
   function setNote(t) { ui.nfNote = t; var el = document.getElementById('nf-note'); if (el) el.textContent = t; }
@@ -7690,6 +7923,7 @@ body.picking-food { overflow:hidden; }
     return localDb.files[pre];
   }
   function lookupLocal(code, miss) {
+    var draft = ui.nf;
     setNote('Ищу в базе на устройстве…');
     localIndex().then(function (ix) {
       if (ix.none) return null;
@@ -7697,26 +7931,27 @@ body.picking-food { overflow:hidden; }
       return Promise.all(cands.map(function (c) { return localFile(c.slice(0, ix.pl || 3)).then(function (f) { return Object.prototype.hasOwnProperty.call(f, c) ? f[c] : null; }); }))
         .then(function (a) { return a.filter(Boolean)[0] || null; });
     }).then(function (rec) {
-      if (ui.nf.bc !== code) return;
+      if (!ui.foodNew || ui.nf !== draft || ui.nf.bc !== code) return;
       if (!rec) { miss(); return; }
       function nv(v, d) { return isFinite(v) && v !== null && v !== '' ? String(Math.round(+v * d) / d).replace('.', ',') : ''; }
       if (!ui.nf.n && rec.n) ui.nf.n = String(rec.n).slice(0, 60);
-      if (ui.nf.k === '' && rec.k != null) ui.nf.k = String(Math.round(+rec.k));
-      [['p', 10], ['f', 10], ['c', 10], ['fi', 100], ['su', 100], ['sa', 100], ['sf', 100]].forEach(function (x) { if (ui.nf[x[0]] === '' && rec[x[0]] != null) ui.nf[x[0]] = nv(rec[x[0]], x[1]); });
+      if (ui.nf.k === '' && rec.k != null) ui.nf.k = nv(rec.k,100);
+      [['p', 100], ['f', 100], ['c', 100], ['fi', 100], ['su', 100], ['sa', 100], ['sf', 100]].forEach(function (x) { if (ui.nf[x[0]] === '' && rec[x[0]] != null) ui.nf[x[0]] = nv(rec[x[0]], x[1]); });
       if (!ui.nf.br && rec.br) ui.nf.br = String(rec.br).slice(0, 40);
       ui.nf.src = 'off'; if (nfHasExtra(ui.nf)) ui.nfMore = true;
       setNote('Нашёл в базе на устройстве (данные Open Food Facts). Сверь цифры с упаковкой и сохрани.');
       if (ui.foodNew) render();
-    }).catch(function () { if (ui.nf.bc === code) miss(); });
+    }).catch(function () { if (ui.foodNew && ui.nf === draft && ui.nf.bc === code) miss(); });
   }
   function lookupOFF(code) {
+    var draft = ui.nf;
     setNote('Ищу в открытой базе Open Food Facts…');
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
     fetch('https://world.openfoodfacts.org/api/v2/product/' + code + '.json?fields=product_name,product_name_ru,nutriments,brands', ctl ? { signal: ctl.signal } : {})
       .then(function (r) { return r.json(); })
       .then(function (j) {
         clearTimeout(to);
-        if (ui.nf.bc !== code) return;
+        if (!ui.foodNew || ui.nf !== draft || ui.nf.bc !== code) return;
         var pr = j && j.status === 1 && j.product, nu = pr && pr.nutriments;
         if (!pr) { setNote('В открытой базе такого кода нет. Впиши название и цифры с упаковки, код сохранится.'); return; }
         var name = pr.product_name_ru || pr.product_name || '';
@@ -7724,10 +7959,10 @@ body.picking-food { overflow:hidden; }
         var pt = nu && isFinite(nu['proteins_100g']) ? +nu['proteins_100g'] : NaN;
         var ft = nu && isFinite(nu['fat_100g']) ? +nu['fat_100g'] : NaN, cr = nu && isFinite(nu['carbohydrates_100g']) ? +nu['carbohydrates_100g'] : NaN;
         if (!ui.nf.n && name) ui.nf.n = String(name).slice(0, 60);
-        if (ui.nf.k === '' && !isNaN(kc)) ui.nf.k = String(Math.round(kc));
-        if (ui.nf.p === '' && !isNaN(pt)) ui.nf.p = fmtNum(Math.round(pt * 10) / 10);
-        if (ui.nf.f === '' && !isNaN(ft)) ui.nf.f = fmtNum(Math.round(ft * 10) / 10);
-        if (ui.nf.c === '' && !isNaN(cr)) ui.nf.c = fmtNum(Math.round(cr * 10) / 10);
+        if (ui.nf.k === '' && !isNaN(kc)) ui.nf.k = String(foodPrecision(kc)).replace('.',',');
+        if (ui.nf.p === '' && !isNaN(pt)) ui.nf.p = String(foodPrecision(pt)).replace('.',',');
+        if (ui.nf.f === '' && !isNaN(ft)) ui.nf.f = String(foodPrecision(ft)).replace('.',',');
+        if (ui.nf.c === '' && !isNaN(cr)) ui.nf.c = String(foodPrecision(cr)).replace('.',',');
         function ofv(key) { return nu && isFinite(nu[key + '_100g']) ? Math.round(+nu[key + '_100g'] * 100) / 100 : NaN; }
         [['fi', 'fiber'], ['su', 'sugars'], ['sa', 'salt'], ['sf', 'saturated-fat']].forEach(function (x) { var v = ofv(x[1]); if (ui.nf[x[0]] === '' && !isNaN(v)) ui.nf[x[0]] = String(v).replace('.', ','); });
         if (!ui.nf.br && pr.brands) ui.nf.br = String(pr.brands).split(',')[0].trim().slice(0, 40);
@@ -7735,15 +7970,20 @@ body.picking-food { overflow:hidden; }
         setNote('Нашёл в Open Food Facts. Сверь цифры с упаковкой и сохрани.');
         if (ui.foodNew) render();
       })
-      .catch(function () { clearTimeout(to); if (ui.nf.bc === code) setNote('Не получилось связаться с открытой базой. Впиши название и цифры с упаковки, код сохранится.'); });
+      .catch(function () { clearTimeout(to); if (ui.foodNew && ui.nf === draft && ui.nf.bc === code) setNote('Не получилось связаться с открытой базой. Впиши название и цифры с упаковки, код сохранится.'); });
   }
   function handleCode(raw) {
     var code = String(raw || '').trim().slice(0, 64);
     if (!code) { setMsg('Впиши цифры кода.'); return; }
-    var own = state.foods.filter(function (f) { return f.bc === code; })[0];
-    ui.foodOpen = true; ui.codeIn = '';
+    function canonical(s){return s.length===12?'0'+s:s;}
+    var own=state.foods.find(function(f){return f.bc && canonical(f.bc)===canonical(code);});
+    ui.foodOpen = true; ui.codeIn = ''; ui.mealEntryMode = 'database';
     if (own) { ui.foodNew = false; ui.foodSel = own.id; ui.foodG = '100'; render(); setMsg('Нашёл в твоих продуктах: ' + own.n + '.'); return; }
-    if (!ui.foodNew) { ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; ui.nfMore = false; ui.foodNew = true; ui.foodSel = null; ui.nf = newNf(code); } else ui.nf.bc = code;
+    var replaceLookup = ui.foodNew && !ui.nfEditId && ui.nf.src==='off' && ui.nf.bc && ui.nf.bc!==code;
+    if (!ui.foodNew || replaceLookup) {
+      ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; ui.nfMore = false;
+      ui.foodNew = true; ui.foodSel = null; ui.nf = newNf(code);
+    } else ui.nf.bc = code;
     ui.nfNote = '';
     render();
     if (/^\d{8,14}$/.test(code)) lookupLocal(code, function () { lookupOFF(code); });
@@ -7783,9 +8023,9 @@ body.picking-food { overflow:hidden; }
       k = 4 * (p || 0) + 9 * (fa || 0) + 4 * (cb || 0);
       if (k > 900) { setMsg('По БЖУ получается больше 900 ккал на ' + U + '. Проверь цифры.'); return; }
     }
-    var cand = { n: n, k: r1(k), p: r1(p || 0) };
-    if (fa !== undefined) cand.f = r1(fa);
-    if (cb !== undefined) cand.c = r1(cb);
+    var cand = { n:n, k:foodPrecision(k), p:foodPrecision(p || 0) };
+    if (fa !== undefined) cand.f = foodPrecision(fa);
+    if (cb !== undefined) cand.c = foodPrecision(cb);
     Object.keys(ext).forEach(function (x) { cand[x] = ext[x]; });
     if (bc) cand.bc = bc;
     if (nf.br.trim()) cand.br = nf.br.trim().slice(0, 40);
@@ -7805,7 +8045,7 @@ body.picking-food { overflow:hidden; }
     f.src = keepSrc; f.dt = todayStr();
     if (!ex) state.foods.push(f);
     persistFoods();
-    ui.mealEntryMode = 'database'; ui.foodNew = false; ui.foodSel = f.id; ui.foodG = '100'; ui.nf = newNf(''); ui.nfNote = ''; ui.nfDup = null; ui.nfForce = false; ui.nfEditId = null; ui.nfMore = false;
+    ui.mealEntryMode = 'database'; ui.foodNew = false; ui.foodSel = f.id; ui.foodG = String(nf.portion || 100).replace('.',','); ui.nf = newNf(''); ui.nfNote = ''; ui.nfDup = null; ui.nfForce = false; ui.nfEditId = null; ui.nfMore = false;
     render();
     setMsg('Продукт сохранён: ' + n + '.' + (val.warn.length ? ' Проверь: ' + val.warn[0] : ''));
   }
@@ -7814,8 +8054,8 @@ body.picking-food { overflow:hidden; }
   var SRC_NAME = { user: 'введено вручную', label: 'этикетка (фото)', off: 'Open Food Facts', imp: 'импорт файла' };
   function newNf(bc) { return { n: '', k: '', p: '', f: '', c: '', bc: bc || '', fi: '', su: '', sa: '', sf: '', br: '', cat: '', bs: 'g', src: '' }; }
   function nfFrom(f) {
-    var o = newNf(f.bc || ''); o.n = f.n; o.k = fmtNum(f.k); o.p = fmtNum(f.p || 0);
-    if (f.f !== undefined) o.f = fmtNum(f.f); if (f.c !== undefined) o.c = fmtNum(f.c);
+    var o = newNf(f.bc || ''); o.n = f.n;
+    ['k','p','f','c'].forEach(function(key){if(f[key]!==undefined) o[key]=String(f[key]).replace('.',',');});
     NF_EXTRA.forEach(function (x) { if (f[x[0]] !== undefined) o[x[0]] = String(f[x[0]]).replace('.', ','); });
     o.br = f.br || ''; o.cat = f.cat || ''; o.bs = f.bs === 'ml' ? 'ml' : 'g'; o.src = f.src || '';
     return o;
@@ -8070,11 +8310,19 @@ body.picking-food { overflow:hidden; }
   }
   var foodT = 0;
   /* ---------- Nutrition 2.0: label scanner ---------- */
-  var LBL_KEYS = [['sf', /насыщенн|saturat/], ['su', /сахар|sugar/], ['fi', /волокн|клетчатк|fib(?:er|re)/], ['p', /белк|белок|protein/], ['f', /жир|\bfat\b|\baad\b/], ['c', /углев|глев|умев|утев|тевод|левод|carbohydr/], ['sa', /(?:^|[^а-я])(?:соль|соли)(?![а-я])|\bsalt\b/], ['na', /натри|sodium/], ['k', /энерге|энерги|калорийн|calor(?:ie|ies)|energy|ккал|kcal/]];
+  var LBL_KEYS = [['sf', /насыщенн|saturat/], ['su', /сахар|sugar/], ['fi', /волокн|клетчатк|fib(?:er|re)/], ['p', /белк|белок|protein/], ['f', /жир|\bfat\b|\baad\b/], ['c', /углев|глев|умев|утев|тевод|левод|улевод|carbohydr/], ['sa', /(?:^|[^а-я])(?:соль|соли)(?![а-я])|\bsalt\b/], ['na', /натри|sodium/], ['k', /энерге|энерги|калорийн|calor(?:ie|ies)|energy|ккал|kcal/]];
   var LBL_NAMES = { k: 'Калории', p: 'Белки', f: 'Жиры', c: 'Углеводы', fi: 'Клетчатка', su: 'Сахар', sa: 'Соль', sf: 'Насыщенные жиры' };
+  function lblDigits(text) {
+    // Limit character substitutions to numeric tokens, never nutrient names.
+    return text.replace(/(^|[\s(:])з(?=\d|[.,]\d)/g,'$13')
+      .replace(/(^|[\s(:])[oо](?=[.,]\d)/g,'$10')
+      .replace(/(\d)[oо](?=[\sгg]|$|\d)/g,'$10');
+  }
   function lblNums(line) {
     var out = [], re = /(<|≤)?\s*(\d+(?:[.,]\d+)?)\s*(кдж|kj|ккал|kcal|мкг|мг|mg|г|g|r|t|т|%|％)?(?![\dа-яa-z]|[.,]\d)/g, m;
     while ((m = re.exec(line))) {
+      // Never extract a trailing digit from an illegible decimal or read "09" as 9.
+      if (/^0\d/.test(m[2]) || (m.index && /[\d.,]/.test(line[m.index-1]) && /^\d/.test(m[0]))) continue;
       var v = parseFloat(m[2].replace(',', '.')), u = m[3] || '';
       if (v === 100 && /на\s*100|per\s*100/.test(line.slice(Math.max(0, m.index - 6), m.index + 12))) continue;
       out.push({ v: v, u: u, lt: !!m[1] });
@@ -8082,7 +8330,15 @@ body.picking-food { overflow:hidden; }
     return out;
   }
   function parseLabel(text0) {
-    var text = String(text0 || '').toLowerCase().replace(/ё/g, 'е').replace(/(\d)\s*[oо](?=\s|$|\d)/g, '$10').replace(/(^|\s)[oо]\s*,\s*(\d)/g, function (_, prefix, digit) { return prefix + '0.' + digit; }).replace(/(\d)[ \t]*[.,][ \t]*(?=\d)/g, '$1.');
+    var text = lblDigits(String(text0 || '').toLowerCase().replace(/ё/g, 'е')).replace(/(\d)[ \t]*[.,][ \t]*(?=\d)/g, '$1.');
+    // A table may omit "на" entirely, or put the headings on adjacent lines.
+    text = text.replace(/(^|\n)([^\n]*?)(\d+(?:\.\d+)?)\s*(мл|ml|г|g|r)\s*(?:\n|[ \t|/]+)(?:на\s*|per\s*)?(\d+(?:\.\d+)?)\s*(мл|ml|г|g|r)(?![a-zа-я])/g,
+        function (all, br, title, a, ua, b, ub) {
+          if (!/^(?:\s*(?:на|per)?\s*|.*(?:ценност|значени|показател|наименован|nutrition|amount).*)$/.test(title) ||
+              (+a !== 100 && +b !== 100) || /мл|ml/.test(ua) !== /мл|ml/.test(ub)) return all;
+          return br + 'на '+a+' '+ua+' на '+b+' '+ub;
+        });
+    text=text.replace(/(^|\n)(?:[^\n]*(?:пищев[а-я]* ценност[ьи]|nutrition facts)[^\n\d]*)?\s*100\s*(г|мл|g|ml|r)\s*(?=\n|$)/g,'$1на 100 $2');
     var i100 = text.search(/на\s*100\s*(г|мл|g|ml|т|r)|per\s*100/), iSrv = text.search(/на\s*порци|в\s*порци|порци[яи]\s*\(|per\s*serving|serving/);
     var col = 0, both = i100 >= 0 && iSrv >= 0, colKnown = !both;
     if (both) text.split(/\n+/).some(function (line) {
@@ -8106,7 +8362,7 @@ body.picking-food { overflow:hidden; }
     lines.forEach(function (ln, li) {
       var best = null;
       LBL_KEYS.forEach(function (kk) { var mm = kk[1].exec(ln); if (mm && (!best || mm.index < best.i)) best = { k: kk[0], i: mm.index }; });
-      if (!best) return;
+      if (!best || /источник|снижено|состав[: ]|рекомендован|в том числе сахар/.test(ln)) return;
       var k = best.k, start = k === 'k' ? Math.max(0, best.i - 12) : best.i, row = ln.slice(start), nums = lblNums(row).filter(function (x) { return x.u !== '%' && x.u !== '％'; });
       if (!nums.length && li + 1 < lines.length && !LBL_KEYS.some(function (kk) { return kk[1].test(lines[li + 1]); })) {
         var continuation = lblNums(lines[li + 1]).filter(function (x) { return x.u !== '%' && x.u !== '％'; });
@@ -8127,7 +8383,7 @@ body.picking-food { overflow:hidden; }
         else return;
         if (v > 900 && res.basis !== 'serv') return;
       } else {
-        if (nums.length !== expected) return;
+        if (nums.length !== expected || nums.some(function(x){return /ккал|kcal|кдж|kj/.test(x.u);})) return;
         if (gramColumns && nums.every(function (x) {return !x.u || /^(г|g|r|т|t)$/.test(x.u);})) {
           var projected = nums[1-col].v * 100 / gramColumns[1-col];
           if (Math.abs(nums[col].v - projected) > Math.max(1, projected*.2)) return;
@@ -8142,6 +8398,7 @@ body.picking-food { overflow:hidden; }
       if (res.f[k] && res.f[k].conf >= conf) return;
       res.f[k] = { v: Math.round(v * 100) / 100, conf: conf, raw: raw };
     });
+    if (gramColumns) res.servG = gramColumns[1-col];
     if (!res.basisKnown) res.notes.push('Не нашёл, на сколько указаны значения (на 100 г или на порцию). Считаю, что на 100 г: проверь.');
     return res;
   }
@@ -8149,7 +8406,7 @@ body.picking-food { overflow:hidden; }
   function lblQuality(cv) {
     var issues = [], w = cv.width, h = cv.height;
     if (Math.min(w, h) < 320) issues.push('Мелкий фрагмент: постарайся выделить область крупнее.');
-    var sw = 160, sh = Math.max(1, Math.round(160 * h / w)), t = document.createElement('canvas'); t.width = sw; t.height = sh;
+    var sw = 160, sh = Math.min(640, Math.max(1, Math.round(160 * h / w))), t = document.createElement('canvas'); t.width = sw; t.height = sh;
     var cx = t.getContext('2d'); cx.drawImage(cv, 0, 0, sw, sh);
     var d = cx.getImageData(0, 0, sw, sh).data, g = [], sum = 0, i;
     for (i = 0; i < d.length; i += 4) { var y = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; g.push(y); sum += y; }
@@ -8166,7 +8423,7 @@ body.picking-food { overflow:hidden; }
     var c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height;
     var cx = c.getContext('2d'); cx.drawImage(cv, 0, 0);
     var im = cx.getImageData(0, 0, c.width, c.height), d = im.data, hist = new Uint32Array(256), lum = new Uint8Array(c.width * c.height), i, j, total = lum.length;
-    for (i = 0, j = 0; i < d.length; i += 4, j++) { var y = Math.max(0, Math.min(255, Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]))); lum[j] = y; hist[y]++; }
+    for (i = 0, j = 0; i < d.length; i += 4, j++) { var y = Math.max(0, Math.min(255, Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]))); if (cv.lightInk) y = 255 - Math.min(d[i],d[i+1],d[i+2]); lum[j] = y; hist[y]++; }
     var lo = 0, hi = 255, seen = 0, lowTarget = total * 0.02, highTarget = total * 0.98;
     for (i = 0; i < 256; i++) { seen += hist[i]; if (seen >= lowTarget) { lo = i; break; } }
     seen = 0;
@@ -8230,17 +8487,25 @@ body.picking-food { overflow:hidden; }
     ctx.drawImage(source, 0, 0, w, h);
     var rgb = ctx.getImageData(0, 0, w, h).data, gray = new Uint8Array(w * h), edges = new Uint8Array(w * h);
     for (var i = 0; i < gray.length; i++) gray[i] = (rgb[i*4] + 2 * rgb[i*4+1] + rgb[i*4+2]) / 4;
-    for (var n = 3*w; n < gray.length-3*w; n++) edges[n] = Math.min(gray[n-3*w], gray[n+3*w]) - gray[n] > 28;
+    // Detect both dark rules on paper and light rules on coloured packaging.
+    var chroma = new Uint8Array(gray.length);
+    for (i=0;i<gray.length;i++) chroma[i]=Math.min(rgb[4*i],rgb[4*i+1],rgb[4*i+2]);
+    for (var n = 4*w; n < gray.length-4*w; n++) {
+      var dark = Math.min(gray[n-4*w],gray[n+4*w]) - gray[n];
+      var light = chroma[n] - Math.max(chroma[n-4*w],chroma[n+4*w]);
+      if (dark > 30 || light > 36) edges[n] = light > dark ? 2 : 1;
+    }
     var best = null, score = 0;
+    for (var polarity = 1; polarity <= 2; polarity++) {
     for (var step = -10; step <= 10; step++) {
       var slope = step / 64, runs = [], offsets = new Int32Array(w);
       for (var x = 0; x < w; x++) offsets[x] = Math.round(x*slope)*w + x;
       for (var y = 0; y < h; y++) {
         var start = -1, last = -1, ink = 0;
         for (x = 0; x <= w; x++) {
-          if (x < w && (edges[(y-1)*w + offsets[x]] || edges[y*w + offsets[x]] || edges[(y+1)*w + offsets[x]])) { if (start < 0) { start = x; ink = 0; } last = x; ink++; }
-          else if (start >= 0 && (x-last > 3 || x === w)) {
-            if (ink > (last-start)*.92 && last-start > Math.max(34,w*.19)) runs.push({y:y, l:start, r:last});
+          if (x < w && (edges[(y-1)*w + offsets[x]]===polarity || edges[y*w + offsets[x]]===polarity || edges[(y+1)*w + offsets[x]]===polarity)) { if (start < 0) { start = x; ink = 0; } last = x; ink++; }
+          else if (start >= 0 && (x-last > (polarity===2?Math.ceil(w*.047):4) || x === w)) {
+            if (ink > (last-start)*(polarity===2 ? .72 : .90) && last-start > Math.max(34,w*.19)) runs.push({y:y, l:start, r:last});
             start = -1;
           }
         }
@@ -8249,23 +8514,84 @@ body.picking-food { overflow:hidden; }
         var width = base.r-base.l, rows = [base];
         runs.forEach(function (line) {
           var dy = line.y-rows[rows.length-1].y;
-          if (dy < 4 || dy > width*.25 || Math.abs(line.l-base.l) > width*.12 || Math.abs(line.r-base.r) > width*.14) return;
+          if (dy < Math.max(5,width*.045) || dy > width*.40 || Math.abs(line.l-base.l) > width*.12 || Math.abs(line.r-base.r) > width*.14) return;
           rows.push(line);
         });
-        if (rows.length < 5) return;
-        var rank = rows.reduce(function (a,r) {return a+r.r-r.l;},0);
-        if (rank > score) { score = rank; best = {rows:rows, slope:slope}; }
+        if (rows.length < 4) return;
+        var span = rows[rows.length-1].y-base.y;
+        if (span < width*.24 || span > width*1.6) return;
+        var rank = rows.reduce(function (a,r) {return a+r.r-r.l;},0) * Math.min(1,span/width*2);
+        if (rank > score) { score = rank; best = {rows:rows, slope:slope, light:polarity===2}; }
       });
+    }
     }
     if (!best) return null;
     var rows = best.rows, left = Math.min.apply(null,rows.map(function (r) {return r.l;})), right = Math.max.apply(null,rows.map(function (r) {return r.r;}));
-    var width = right-left, x0 = Math.max(0,(left-2)/scale), y0 = (rows[0].y-width*.13)/scale;
-    var table = document.createElement('canvas'), factor = Math.min(2, 1500/((width+4)/scale));
-    table.width = Math.ceil((width+4)/scale*factor); table.height = Math.ceil(((rows[rows.length-1].y+width*.10)/scale-y0)*factor);
+    var width = right-left, margin = Math.ceil(width*.062), x0 = Math.max(0,(left-margin)/scale), y0 = (rows[0].y-width*.14)/scale;
+    var table = document.createElement('canvas'), factor = Math.min(2, 1500/((width+2*margin)/scale));
+    table.width = Math.ceil((width+2*margin)/scale*factor); table.height = Math.ceil(((rows[rows.length-1].y+width*.39)/scale-y0)*factor);
+    table.lightInk = best.light;
+    table.rules = rows.map(function(r){return (r.y/scale-y0)*factor;});
     var out = table.getContext('2d'); out.fillStyle = '#fff'; out.fillRect(0,0,table.width,table.height);
     out.setTransform(factor,-best.slope*factor,0,factor,-x0*factor,-y0*factor);
     out.drawImage(source,0,0);
     return table;
+  }
+  // Compare ink against its local background so glare, foil and alternating bands
+  // don't force all cells to share one global threshold.
+  function lblLocalInk(cv, binary) {
+    var c=document.createElement('canvas'), scale=Math.min(1.6,1000/cv.width,1700/cv.height);
+    var w=c.width=Math.round(cv.width*scale), h=c.height=Math.round(cv.height*scale);
+    var ctx=c.getContext('2d',{willReadFrequently:true});
+    ctx.drawImage(cv,0,0,w,h);
+    var im=ctx.getImageData(0,0,w,h), d=im.data, lum=new Uint8Array(w*h), sum=new Uint32Array((w+1)*(h+1));
+    var x,y,i,j;
+    for(y=0;y<h;y++) {
+      var acc=0;
+      for(x=0;x<w;x++){
+        i=y*w+x; j=i*4;
+        lum[i]=cv.lightInk ? 255-Math.min(d[j],d[j+1],d[j+2]) : (d[j]+2*d[j+1]+d[j+2])/4;
+        acc+=lum[i]; sum[(y+1)*(w+1)+x+1]=acc+sum[y*(w+1)+x+1];
+      }
+    }
+    function mean(x,y,r){
+      var l=Math.max(0,x-r),t=Math.max(0,y-r),b=Math.min(h,y+r+1),a=Math.min(w,x+r+1);
+      return (sum[b*(w+1)+a]-sum[t*(w+1)+a]-sum[b*(w+1)+l]+sum[t*(w+1)+l])/((a-l)*(b-t));
+    }
+    var ink=new Uint8Array(w*h), radius=Math.max(10,Math.round(w*.023));
+    for(y=0;y<h;y++) for(x=0;x<w;x++){
+      i=y*w+x;
+      var diff=mean(x,y,radius)-mean(x,y,1);
+      ink[i]=binary ? (diff>24?255:0) : Math.min(255,Math.max(0,(diff-12)*5));
+    }
+    // Clear long printed rules, including tilted/curved lines, before segmentation.
+    var clean=ink.slice();
+    function strip(vertical) {
+      var stride=vertical?w:1, step=vertical?1:w, len=vertical?h:w, cross=vertical?w:h;
+      var chunk=Math.max(40,Math.floor(w*(vertical ? .095 : .15)));
+      for(var start=0;start+chunk<len;start+=Math.floor(chunk/3)){
+        for(var pos=0;pos<cross;pos++){
+          var at=start*stride+pos*step;
+          if(ink[at]<95) continue;
+          for(var slope=-3;slope<=3;slope++){
+            var hit=0,k;
+            for(k=0;k<chunk;k+=3) {
+              var offset=at+k*stride+Math.round(k*slope/26)*step;
+              if(ink[offset]>85 || ink[offset+step]>85 || ink[offset-step]>85) hit++;
+              else if(k/3-hit>chunk*.025) break;
+            }
+            if(hit<chunk*.30) continue;
+            for(k=0;k<chunk;k++) {
+              var center=at+k*stride+Math.round(k*slope/26)*step;
+              for(var n=-4;n<=4;n++) clean[center+n*step]=0;
+            }
+          }
+        }
+      }
+    }
+    strip(false); strip(true);
+    for(i=0;i<clean.length;i++) d[i*4]=d[i*4+1]=d[i*4+2]=255-clean[i];
+    ctx.putImageData(im,0,0);return c;
   }
   function lblOcrRows(result) {
     var words = result.data.words;
@@ -8280,6 +8606,104 @@ body.picking-food { overflow:hidden; }
       row.words.push(word);
     });
     return rows.map(function (row) { return row.words.sort(function (a,b) {return a.bbox.x0-b.bbox.x0;}).map(function (w) {return w.text;}).join(' '); }).join('\n');
+  }
+  // Pair headings and values spatially. Never combine different serving sizes.
+  function lblColumns(results) {
+    var passes = results.map(function(result) {
+      // The dense fallback may use a larger canvas than the sparse pass.
+      var scale=(results[0].width || 1)/(result.width || 1);
+      return (result.data.words || []).map(function(w) {
+        var b=w.bbox;
+        return {s:lblDigits(w.text.trim().toLowerCase()), x:(b.x0+b.x1)*scale/2,y:(b.y0+b.y1)*scale/2,
+          l:b.x0*scale, r:b.x1*scale, h:(b.y1-b.y0)*scale, conf:w.confidence/100};
+      }).sort(function(a,b){return a.y-b.y;});
+    });
+    function near(a,b) { return Math.abs(a.y-b.y)<Math.max(6,Math.max(a.h,b.h)*.74); }
+    var head;
+    passes.some(function(words){
+      var headers=[];
+      words.forEach(function(w){
+        var m=w.s.replace(/^[hн][aа]/,'').replace(/^[liі]00/,'100').match(/^(\d{1,4}(?:[.,]\d+)?)\s*(мл|ml|г|g|r|т)?$/);
+        if (!m) return;
+        var unit=m[2] || (words.find(function(u){return near(u,w) && u.x>w.x && u.l-w.r<w.h && /^(мл|ml|г|g|r|т)$/.test(u.s);})||{}).s;
+        if (unit) headers.push({x:w.x,y:w.y,h:w.h,ml:/мл|ml/.test(unit),mass:Number(m[1].replace(',','.'))});
+      });
+      return headers.some(function(a){
+        if(a.mass!==100) return false;
+        var b=headers.find(function(v){return v.mass>0 && v.mass!==100 && v.ml===a.ml && near(a,v) && Math.abs(a.x-v.x)>a.h*2;});
+        if(!b) return false;
+        var left=Math.min(a.x,b.x);
+        if(words.some(function(w){return near(w,a) && w.x<left && /белк|жир|углев|protein|carb|fat|нетто/.test(w.s);})) return false;
+        head=[a,b]; return true;
+      });
+    });
+    if(!head) return null;
+    var spacing=Math.abs(head[0].x-head[1].x), left=Math.min(head[0].x,head[1].x)-spacing*.52;
+    var keys=['p','f','c','k'];
+    var columns=head.map(function(col){
+      var res={f:{},basis:col.mass===100?'100':'serv',basisKnown:true,ml:col.ml,servG:head[1].mass,notes:[]};
+      var candidates={p:[],f:[],c:[],k:[],kj:[]};
+      passes.forEach(function(words){
+        var below=words.filter(function(w){return w.y>col.y+col.h*.7;});
+        var cells=below.filter(function(w){return Math.abs(w.x-col.x)<spacing*.44;});
+        var labels=below.filter(function(w){return w.x<left;});
+        cells.forEach(function(w){
+          var m=w.s.match(/^[([]?(\d+(?:[.,]\d+)?)\s*(ккал|kcal|кдж|kj|г|g|r|т|¢)?[)\]]?$/);
+          if(!m || /^0\d/.test(m[1])) return;
+          var v=Number(m[1].replace(',','.'));
+          var unit=m[2] || (cells.find(function(u){
+            return /^(ккал|kcal|кдж|kj|г|g|r|т|%)[)]?$/.test(u.s) &&
+              ((near(w,u) && u.l>=w.r) || (u.y>w.y && u.y-w.y<w.h*1.95 && Math.abs(u.x-w.x)<spacing*.25));
+          })||{}).s;
+          var key;
+          if (/^(ккал|kcal)/.test(unit)) key='k';
+          else if (/^(кдж|kj)/.test(unit)) key='kj';
+          else {
+            if(unit==='%' || v>col.mass) return;
+            var nearby=labels.filter(function(u){return near(w,u) && LBL_KEYS.some(function(pair){return pair[1].test(u.s);});});
+            nearby.sort(function(a,b){return Math.abs(a.y-w.y)-Math.abs(b.y-w.y);});
+            if(!nearby.length) return;
+            var line=labels.filter(function(u){return Math.abs(nearby[0].y-u.y)<w.h*.55;}).map(function(u){return u.s;}).join(' ');
+            if(/насыщенн|saturat|сахар|волокн|источник|sugar/.test(line)) return;
+            var match=LBL_KEYS.find(function(pair){return pair[1].test(line);});
+            if(!match || !/^[pfc]$/.test(match[0])) return;
+            key=match[0];
+          }
+          if(v>col.mass*(key==='kj'?38:9)) return;
+          candidates[key].push({v:v,conf:Math.min(unit ? .94 : .6,w.conf||.4)});
+        });
+      });
+      keys.forEach(function(k){
+        var choices=candidates[k];
+        if ((k==='p'||k==='f') && candidates.k.length) {
+          choices=choices.filter(function(x){
+            return candidates.k.some(function(e){return x.v*(k==='f'?9:4)<=e.v*1.15+5;});
+          });
+        }
+        if(!choices.length || choices.some(function(x){return x.v!==choices[0].v;})) return;
+        if(k==='k' && candidates.kj.length && !candidates.kj.some(function(x){
+          return Math.abs(x.v/4.184-choices[0].v)<Math.max(3,choices[0].v*.12);
+        })) return;
+        res.f[k]=choices.reduce(function(a,b){return a.conf>b.conf?a:b;});
+      });
+      return res;
+    });
+    var standard=columns[0], serving=columns[1], ratio=serving.servG/100;
+    keys.forEach(function(k){
+      var a=standard.f[k], b=serving.f[k];
+      if(!a || !b || Math.abs(a.v-b.v/ratio)<=Math.max(.15,.55/ratio,b.v/ratio*.1)) return;
+      // A missed decimal is common. Accept a correction only with independent
+      // confirmation from the other column, and mark it for review.
+      var fix=[10,100].find(function(d){return a.v>0 && b.v>0 && Math.abs(a.v/d*ratio-b.v)<=b.v*.04;});
+      if(fix) standard.f[k]={v:a.v/fix,conf:.5};
+      else { delete standard.f[k]; delete serving.f[k]; }
+    });
+    function count(r){return Object.keys(r.f).length;}
+    var selected=count(serving)>count(standard)?serving:standard;
+    if(results[0].height) selected.header=Math.max(0,head[0].y-head[0].h*2.7)/results[0].height;
+    selected.columnBasis=selected.basis;
+    if(selected===serving) selected.notes.push('Лучше читается столбец на '+fmtNum(serving.servG)+(serving.ml?' мл':' г')+'. При сохранении пересчитаем на 100 '+(serving.ml?'мл':'г')+'.');
+    return selected;
   }
   function lblOcrScore(result) {
     var data = result && result.data || {}, parsed = parseLabel(data.text || ''), primary = ['k', 'p', 'f', 'c'], found = 0, score = (Number(data.confidence) || 0) / 100;
@@ -8334,6 +8758,7 @@ body.picking-food { overflow:hidden; }
     if (!typeOk) { ui.lbl = { stage: 'pick', text: '', msg: '', res: null, issues: ['Выбери фото в формате JPG, PNG или WebP.'] }; render(); return; }
     if (f.size > 12 * 1024 * 1024) { ui.lbl = { stage: 'pick', text: '', msg: '', res: null, issues: ['Фото слишком большое. Выбери файл до 12 МБ.'] }; render(); return; }
     var url = URL.createObjectURL(f), im = new Image();
+    lblCanvas = lblTable = null;
     ui.lbl = { stage: 'busy', text: '', msg: 'Открываю фото…', res: null, issues: [] }; var loading = ui.lbl; render();
     im.onload = function () {
       URL.revokeObjectURL(url);
@@ -8353,7 +8778,10 @@ body.picking-food { overflow:hidden; }
     function active() { return ui.lbl === job && ui.foodOpen; }
     function progress(text) { if (active()) lblProg(text); }
     try {
-      var crop = job.crop || previous.fullImage ? lblCropImage() : lblTable || lblCropImage();
+      var crop = (job.crop || previous.fullImage) ? lblCropImage() : (lblTable || lblCropImage());
+      if(job.crop) crop=lblTablePhoto(crop)||crop;
+      if (!crop.rules) crop.lightInk = lblQuality(crop).mean < 108;
+      job.preview = crop;
       progress('Загружаю модуль распознавания…');
       var T = await loadTess(), root = new URL('./assets/ocr-v1/', document.baseURI).href;
       if (!active()) return;
@@ -8369,12 +8797,28 @@ body.picking-food { overflow:hidden; }
           logger: function (m) { if (m.status === 'recognizing text') progress('Читаю таблицу · ' + Math.round(m.progress * 100) + '%'); }
         });
         if (!active() || expired) { await worker.terminate(); worker = null; return; }
-        await worker.setParameters({ tessedit_pageseg_mode: '6', user_defined_dpi: '300' });
-        var first = await worker.recognize(lblPrep(crop, false));
+        await worker.setParameters({ tessedit_pageseg_mode: '11', user_defined_dpi: '300' });
+        var sparse=lblLocalInk(crop,true);
+        var second=await worker.recognize(sparse);
+        second.width=sparse.width; second.height=sparse.height;
         if (!active() || expired) return;
-        await worker.setParameters({ tessedit_pageseg_mode: '11' });
-        var second = await worker.recognize(lblPrep(crop, true));
+        var quick = lblColumns([second]);
+        if (quick && ['p','f','c','k'].every(function(key){return quick.f[key] && quick.f[key].conf>=.65;})) {
+          var estimate = 4*(quick.f.p.v+quick.f.c.v)+9*quick.f.f.v;
+          if (Math.abs(estimate-quick.f.k.v)<=Math.max(3,quick.f.k.v*.09)) {
+            lblReview('',1,'ocr',null,quick); return;
+          }
+        }
+        progress('Сверяю столбцы…');
+        await worker.setParameters({ tessedit_pageseg_mode: '6' });
+        var dense=crop.rules ? lblLocalInk(crop,false) : lblPrep(crop,false);
+        var first=await worker.recognize(dense);
+        first.width=dense.width;
         if (!active() || expired) return;
+        var tableResult=lblColumns([second,first]);
+        if (tableResult) {
+          lblReview('',1,'ocr',null,tableResult); return;
+        }
         [first, second].forEach(function (result) {
           var rows = {data:{text:lblOcrRows(result), confidence:result.data.confidence}};
           if (lblOcrScore(rows) >= lblOcrScore(result)) result.data.text = rows.data.text;
@@ -8393,8 +8837,8 @@ body.picking-food { overflow:hidden; }
       if (worker) await worker.terminate().catch(function () {});
     }
   }
-  function lblReview(text, oc, method, alternate) {
-    var res = parseLabel(text);
+  function lblReview(text, oc, method, alternate, columns) {
+    var res = columns || parseLabel(text);
     var quality = isFinite(Number(oc)) ? Math.max(0, Math.min(1, Number(oc))) : 1;
     Object.keys(res.f).forEach(function (k) { res.f[k].conf = Math.round(res.f[k].conf * quality * 100) / 100; });
     var conflicts = [];
@@ -8405,7 +8849,13 @@ body.picking-food { overflow:hidden; }
       });
     }
     var missing = ['k', 'p', 'f', 'c'].filter(function (k) { return !res.f[k]; }).length;
-    ui.lbl = { stage: 'review', text: '', msg: '', res: res, edited: {}, oc: quality, method: method, issues: res.notes.concat(conflicts.length ? ['Разные результаты чтения: ' + conflicts.join(', ') + '. Введи эти значения с упаковки.'] : missing ? ['Заполни пропуски по упаковке.'] : []) }; render();
+    if (!missing) {
+      var calories=res.f.k.v, implied=4*(res.f.p.v+res.f.c.v)+9*res.f.f.v;
+      if (Math.abs(implied-calories)>Math.max(10,calories*.2)) {
+        res.notes.push('Калорийность и БЖУ расходятся. Сверь цифры на фото, особенно запятые.');
+      }
+    }
+    ui.lbl = { stage: 'review', preview:ui.lbl && ui.lbl.preview, text: '', msg: '', res: res, oc: quality, method: method, issues: res.notes.concat(conflicts.length ? ['Разные результаты чтения: ' + conflicts.join(', ') + '. Введи эти значения с упаковки.'] : missing ? ['Заполни пропуски по упаковке.'] : []) }; render();
   }
   function lblFieldValue(k, R) {
     if (R.edited && R.edited[k] !== undefined) return R.edited[k];
@@ -8425,8 +8875,9 @@ body.picking-food { overflow:hidden; }
     return '<button class="chip' + (active ? ' on' : '') + '" data-act="lblbasis" data-v="' + value + '" aria-pressed="' + !!active + '">' + label + '</button>';
   }
   function lblHtml() {
-    var L = ui.lbl, h = '<div><button class="chip" data-act="lblclose">' + ic('left') + 'Назад</button></div><h3>Этикетка по фото</h3>';
-    if (L.stage === 'busy') return h + '<p class="fnote" id="lbl-prog">' + esc(L.msg) + '</p>';
+    var L = ui.lbl, h = (tray ? '' : '<button class="chip" data-act="lblclose">' + ic('left') + 'Назад</button>') +
+      '<h3>'+(L.stage==='review'?'Сверь КБЖУ':L.stage==='crop'?'Выдели таблицу':'Этикетка')+'</h3>';
+    if (L.stage === 'busy') return h + '<div class="label-photo busy"><canvas id="label-preview"></canvas></div><p role="status" id="lbl-prog">' + esc(L.msg) + '</p>';
     if (L.stage === 'crop') {
       h += '<p class="fnote">Обведи пальцем или мышью только таблицу пищевой ценности. Так распознаванию не будут мешать фон и текст упаковки. Фото остаётся на устройстве.</p>';
       if (L.issues && L.issues.length) h += '<div class="warn"><p>' + L.issues.map(esc).join('<br>') + '</p></div>';
@@ -8442,30 +8893,31 @@ body.picking-food { overflow:hidden; }
       return h + '<button class="pri wide" data-act="lblopen">' + ic('camera') + 'Снять этикетку</button>';
     }
     var R = L.res || { f: {}, basis: '100', ml: false, servG: 0 }, basis = R.basis === 'serv' ? 'serv' : R.ml ? 'ml' : 'g';
-    h += '<section class="lbl-values"><div class="kc"><b>Пищевая ценность</b><span>проверь цифры по упаковке</span></div>' +
-      '<p class="fnote">Распознавание может ошибаться. Исправь значения прямо здесь.</p>' +
-      (L.issues && L.issues.length ? '<div class="warn"><p>' + L.issues.map(esc).join('<br>') + '</p></div>' : '') +
-      '<span class="lbl-unit-title">Значения указаны</span><div class="seg pillseg lbl-basis">' +
+    if(lblCanvas) h+='<button type="button" class="label-photo" data-act="lblzoom" aria-expanded="false" aria-label="Увеличить фото этикетки"><canvas id="label-preview"></canvas><span>'+ic('search')+'</span></button>';
+    h += '<section class="lbl-values">' +
+      (L.issues && L.issues.length ? '<p>' + L.issues.map(esc).join(' ') + '</p>' : '') +
+      '<span class="lbl-unit-title">Значения на упаковке</span><div class="seg pillseg lbl-basis">' +
       lblBasisButton('g', 'на 100 г', basis === 'g') + lblBasisButton('ml', 'на 100 мл', basis === 'ml') + lblBasisButton('serv', 'на порцию', basis === 'serv') + '</div>';
-    if (basis === 'serv') h += '<div class="f lbl-serving"><span>Масса или объём порции, ' + (R.ml ? 'мл' : 'г') + '</span><input id="lbl-g" inputmode="decimal" autocomplete="off" value="' + esc(R.servG || '') + '" placeholder="Например, 250"></div>';
+    if (basis === 'serv') h += '<div class="f lbl-serving"><span>Порция, ' + (R.ml ? 'мл' : 'г') + '</span><input id="lbl-g" inputmode="decimal" autocomplete="off" value="' + esc(R.servG || '') + '" placeholder="Например, 250"></div>';
     h += '<div class="entry lbl-macros">' + [['k', 'Калории', 'ккал', '0'], ['p', 'Белки', 'г', '0'], ['f', 'Жиры', 'г', '0'], ['c', 'Углеводы', 'г', '0']].map(function (x) {
       return '<label class="f"><span>' + x[1] + ', ' + x[2] + '</span>' + (!R.f[x[0]] ? '<small>Заполни по этикетке</small>' : R.f[x[0]].conf < 0.7 ? '<small>Сверь с этикеткой</small>' : '') + '<input id="lbl-' + x[0] + '" inputmode="decimal" autocomplete="off" value="' + esc(lblFieldValue(x[0], R)) + '" placeholder="—" aria-label="' + x[1] + '"></label>';
     }).join('') + '</div></section>' +
-      '<div class="acts"><button class="sec" data-act="lblpick">Выбрать фото</button><button class="sec" data-act="lblopen">Переснять</button><button class="pri" data-act="lblapply">Перейти к продукту</button></div>' +
-      (L.method === 'ocr' && lblCanvas ? '<button class="linkbtn" data-act="lbl-recrop">Выделить таблицу заново</button>' : '');
+      '<button class="pri wide" data-act="lblapply">К продукту'+ic('right')+'</button>'+
+      '<div class="lbl-tools"><button data-act="lblpick">'+ic('upload')+'Фото</button><button data-act="lblopen">'+ic('camera')+'Переснять</button>'+
+      (lblCanvas ? '<button data-act="lbl-recrop">'+ic('scan')+'Выделить</button>' : '')+'</div>';
     return h;
   }
   function lblApply() {
     lblReadFields();
     var L = ui.lbl, R = L && L.res; if (!R) return;
     var fac = 1;
-    if (R.basis === 'serv') { var g = num(R.servG); if (!(g > 0)) { setMsg('Впиши массу или объём порции, чтобы пересчитать на 100.'); return; } fac = 100 / g; }
-    var old = ui.nf, nf = newNf(old.bc); nf.n = old.n; nf.br = old.br; nf.cat = old.cat;
+    if (R.basis === 'serv') { var g = num(R.servG); if (!(g > 0) || !/^\d+(?:[.,]\d+)?$/.test(String(R.servG))) { setMsg('Впиши массу или объём порции, чтобы пересчитать на 100.'); return; } fac = 100 / g; }
+    var old = ui.foodNew ? ui.nf : newNf(''), nf = newNf(old.bc); nf.n = old.n; nf.br = old.br; nf.cat = old.cat;
     var values = {}, present = 0;
     ['k', 'p', 'f', 'c'].forEach(function (k) {
       var raw = String(R.edited[k] === undefined ? '' : R.edited[k]).trim();
       if (!raw) { nf[k] = ''; return; }
-      var v = num(raw), max = k === 'k' ? 900 : 100;
+      var v = /^\d+(?:[.,]\d+)?$/.test(raw) ? num(raw) : NaN, max = k === 'k' ? 900 : 100;
       if (!isFinite(v) || v < 0 || v * fac > max) { values[k] = false; return; }
       nf[k] = String(Math.round(v * fac * 100) / 100).replace('.', ','); present++;
     });
@@ -8473,8 +8925,11 @@ body.picking-food { overflow:hidden; }
     if (!present) { setMsg('Впиши хотя бы одно значение КБЖУ.'); return; }
     ['fi', 'su', 'sa', 'sf'].forEach(function (k) { if (old[k]) nf[k] = old[k]; });
     if (R.ml) nf.bs = 'ml';
+    lblCanvas = lblTable = null;
     nf.src = 'label';
-    ui.nf = nf; ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; ui.nfMore = nfHasExtra(nf); ui.foodNew = true; ui.foodSel = null; ui.lbl = null;
+    if (R.basis==='serv' && g<=5000) nf.portion=g;
+    if(!ui.foodNew) ui.nfEditId=null;
+    ui.nf = nf; ui.nfDup = null; ui.nfForce = false; ui.nfMore = nfHasExtra(nf); ui.foodNew = true; ui.foodSel = null; ui.lbl = null;
     ui.nfNote = 'Проверь КБЖУ по упаковке, впиши название и сохрани.';
     render();
   }
@@ -8691,11 +9146,8 @@ body.picking-food { overflow:hidden; }
     else if (a === 'qaclose') { ui.qa = false; render(); }
     else if (a === 'goback') { ui.tab = b.dataset.to; ui.sub = ''; render(); window.scrollTo(0, 0); }
     else if (a === 'bell') { ui.tab = 'dyn'; render(); window.scrollTo(0, 0); }
-    else if (a === 'mmview') { ui.mmView = b.dataset.v === 'back' ? 'back' : 'front'; render(); }
     else if (a === 'mmstats') {
-      var gx = ui.mmSel && MM_IDS.indexOf(ui.mmSel) >= 0 ? groupExercises([ui.mmSel]) : [];
-      if (gx.length && usedNames().indexOf(gx[0].n) >= 0) ui.exercise = gx[0].n;
-      ui.tab = 'dyn'; render(); window.scrollTo(0, 0);
+      ui.exercise=b.dataset.n;ui.fromMuscle=true;ui.tab='dyn';render();window.scrollTo(0,0);
     }
     else if (a === 'kmenu') { ui.kmenu = ui.kmenu === +b.dataset.k ? null : +b.dataset.k; render(); }
     else if (a === 'nutmore') { ui.fold.nuth = true; render(); var an = document.getElementById('nuth-anchor'); if (an) an.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -8730,7 +9182,6 @@ body.picking-food { overflow:hidden; }
     else if (a === 'mpcommit') { if (ui.mealPhoto && ui.mealPhoto.items.length) { var mt = { k: 0, p: 0, f: 0, c: 0, g: 0, names: [] }; ui.mealPhoto.items.forEach(function (x) { var f = findFood(x.id), m = x.g / 100; if (!f) return; mt.k += f.k*m; mt.p += f.p*m; mt.f += f.f*m; mt.c += f.c*m; mt.g += x.g; mt.names.push(f.n); }); mt.n = ('Фото: ' + mt.names.join(', ')).slice(0, 60);
       if (tray) { if (traySelect(trayPortion(mt,'dish-' + ++tray.seq), mt.g)) { trayList(); render(); } return; }
       if (addMeal(mt)) { URL.revokeObjectURL(ui.mealPhoto.url); ui.mealPhoto = null; render(); setMsg('Блюдо добавлено. Проверь оценку порций.'); } } }
-    else if (a === 'scanmanual') { var sci = document.getElementById('scan-code'); if (sci && sci.value.trim()) { var scb = scan.done; stopScan(); if (scb) scb(sci.value.trim()); } else setMsg('Введи цифры под штрихкодом.'); }
     else if (a === 'fab') {
       var ac = document.querySelector('.addcard');
       if (ac) ac.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -8868,7 +9319,6 @@ body.picking-food { overflow:hidden; }
     else if (a === 'addquick') { addExercise(b.dataset.n); }
     else if (a === 'addex') { addExercise(ui.newEx); }
     else if (a === 'metric') { ui.metric = b.dataset.m; render(); }
-    else if (a === 'pickex') { ui.exercise = b.dataset.n; render(); }
     else if (a === 'bwadd') {
       var kg = num(ui.bwKg);
       if (isNaN(kg) || kg < 20 || kg > 400) { setMsg('Проверь вес тела: нужно число от 20 до 400.'); return; }
@@ -9152,7 +9602,7 @@ body.picking-food { overflow:hidden; }
         if (traySelect(af, ag)) { trayList(); ui.foodQ = ''; render(); }
         return;
       }
-      if (addMeal({ k: af.k * ag / 100, p: af.p * ag / 100, f: (af.f || 0) * ag / 100, c: (af.c || 0) * ag / 100, n: af.n, g: ag, bs:af.bs })) { ui.foodSel = null; ui.foodQ = ''; ui.foodG = ''; render(); }
+      if (addMeal({ k: portionKcal(af,ag), p: af.p * ag / 100, f: (af.f || 0) * ag / 100, c: (af.c || 0) * ag / 100, n: af.n, g: ag, bs:af.bs })) { ui.foodSel = null; ui.foodQ = ''; ui.foodG = ''; render(); }
     }
     else if (a === 'foodnew') { ui.foodNew = true; ui.foodSel = null; ui.nf = newNf(''); ui.nf.n = ui.foodQ.trim(); ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; ui.nfMore = false; ui.nfNote = ''; render(); }
     else if (a === 'nfmore') { ui.nfMore = !(ui.nfMore || nfHasExtra(ui.nf)); render(); }
@@ -9165,7 +9615,32 @@ body.picking-food { overflow:hidden; }
     else if (a === 'lblopen') { ui.foodOpen = true; foodLabelCameraOpen(); }
     else if (a === 'lblclose') { ui.lbl = null; lblCanvas = null; render(); }
     else if (a === 'lblpick') { var lblPicker = document.getElementById('lbl-file'); if (lblPicker) { lblPicker.value = ''; lblPicker.click(); } }
-    else if (a === 'lblbasis') { lblReadFields(); var lr = ui.lbl && ui.lbl.res; if (lr) { if (b.dataset.v === 'serv') lr.basis = 'serv'; else { lr.basis = '100'; lr.ml = b.dataset.v === 'ml'; } render(); } }
+    else if (a === 'lblzoom') b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'));
+    else if (a === 'lblbasis') {
+      lblReadFields();
+      var lr=ui.lbl && ui.lbl.res, newBasis=b.dataset.v==='serv'?'serv':'100';
+      if(lr){
+        var portion=num(lr.servG);
+        if(lr.columnBasis && lr.basis!==newBasis && portion>0){
+          var multiplier=newBasis==='100'?100/portion:portion/100;
+          ['p','f','c','k'].forEach(function(key){
+            var value=lr.edited[key];
+            if(!value) return;
+            var original=lr.f[key] && lr.f[key].v;
+            if(newBasis===lr.columnBasis && original!==undefined && foodPrecision(original/multiplier)===num(value)){
+              lr.edited[key]=String(original).replace('.',',');
+            }else if(/^\d+(?:[.,]\d+)?$/.test(value)){
+              lr.edited[key]=String(foodPrecision(num(value)*multiplier)).replace('.',',');
+            }
+          });
+          ui.lbl.issues=lr.notes.filter(function(note){return note.indexOf('Лучше читается')!==0;});
+          ui.lbl.issues.push('Пересчитано на '+(newBasis==='100'?'100':fmtNum(portion))+' '+(lr.ml?'мл':'г')+'. Сверь значения.');
+        }
+        lr.basis=newBasis;
+        if(lr.basis==='100') lr.ml=b.dataset.v==='ml';
+        render();
+      }
+    }
     else if (a === 'lblforce') { if (lblCanvas) lblRun(); }
     else if (a === 'lbl-all') { if (lblCanvas) { ui.lbl.crop = null; ui.lbl.fullImage = true; lblRun(); } }
     else if (a === 'lblcrop-run') { if (lblCanvas && lblCropValid()) lblRun(); }
@@ -9249,6 +9724,7 @@ body.picking-food { overflow:hidden; }
 
   document.addEventListener('change', function (e) {
     var t = e.target;
+    if (t && t.id === 'atlas-exercise') { ui.exercise=t.value; render(); return; }
     if (t && t.id === 'prof-gdate') {
       ui.pgDraft = profDraft();
       if (!t.value && state.prof.g && state.prof.g.date) { state.prof.g.date = ''; saveLocal(); }
@@ -9287,7 +9763,7 @@ body.picking-food { overflow:hidden; }
       var noteSession = cur(), noteExercise = noteSession && noteSession.exercises[+e.target.dataset.note];
       if (noteExercise) { noteExercise.note = String(e.target.value || '').slice(0, 200); persistSession(ui.date); }
     }
-    else if (id === 'lbl-k' || id === 'lbl-p' || id === 'lbl-f' || id === 'lbl-c') { if (ui.lbl && ui.lbl.res) { ui.lbl.edited = ui.lbl.edited || {}; ui.lbl.edited[id.slice(4)] = e.target.value; } }
+    else if (id === 'lbl-k' || id === 'lbl-p' || id === 'lbl-f' || id === 'lbl-c') { if (ui.lbl && ui.lbl.res) { ui.lbl.res.edited = ui.lbl.res.edited || {}; ui.lbl.res.edited[id.slice(4)] = e.target.value; } }
     else if (id === 'lbl-g' && ui.lbl && ui.lbl.res) ui.lbl.res.servG = e.target.value;
     else if (id === 'nf-b') ui.nf.bc = e.target.value;
     else if (id === 'code-in') ui.codeIn = e.target.value;
@@ -9304,6 +9780,7 @@ body.picking-food { overflow:hidden; }
   });
 
   document.addEventListener('keydown', function (e) {
+    if (e.key==='Escape' && document.getElementById('scan')) {stopScan(); return;}
     if (e.key === 'Escape' && tray && !document.querySelector('.scan:not([hidden])')) {
       e.preventDefault();
       trayAction(document.querySelector('.tv-searching') ? 'tv-clear' : 'tv-back');

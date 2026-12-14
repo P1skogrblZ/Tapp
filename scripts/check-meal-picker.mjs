@@ -31,6 +31,9 @@ runInNewContext([
   section('  function mealEntry(o)', '  var chartDrag = null;')
 ].join('\n'), ctx);
 
+// A 330 g label rounded to hundredths per 100 g must not lose a kcal.
+assert.equal(ctx.portionKcal({k:57.12},330),188.5);
+assert.equal(ctx.mealEntry(ctx.trayValue({n:'Напиток',k:57.12},330)).k,189);
 ctx.startTray({id:'0'});
 assert.equal(ctx.tray.recent.length, 1);
 assert.deepEqual(ctx.previousMeal('0').rows.map(e => e.n), ['Напиток']);
