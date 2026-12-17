@@ -16,12 +16,28 @@ const ctx = {
 };
 runInNewContext([
   section('  var MM = [','  var MM_RULES'),
-  section('  function mmPeriod()', '  function mmAlpha('),
+  section('  function mmPeriod()', '  function mmWarn('),
   section('  function groupExercises(', '  function mmFocusFigure('),
   section('  var RANGES = ', '  function hasData(')
 ].join('\n'), ctx);
 
 assert.equal(ctx.MM_IDS.length, 21);
+// Every selectable region must appear on both sides, in its assigned colour.
+const covered = new Set();
+const levels = Object.fromEntries(ctx.MM_IDS.map((id,i)=>[id,i%4]));
+for (const view of ['front','back']) {
+  const svg = ctx.mmFigure(view,levels);
+  const halves = svg.split('<g transform="translate(440 0) scale(-1 1)">');
+  assert.equal(halves.length,2);
+  const regions = halves.map(half=>Array.from(half.matchAll(/class="zone load-(\d)" data-act="mmsel" data-m="(\w+)" d="([^"]+)"/g), m=>m.slice(1)));
+  assert.deepEqual(regions[0],regions[1]);
+  for(const [level,id,path] of regions[0]){
+    assert.equal(+level,levels[id]);
+    assert.match(path,/^M.*Z$/);
+    covered.add(id);
+  }
+}
+assert.deepEqual([...covered].sort(),Array.from(ctx.MM_IDS).sort());
 for (const id of ctx.MM_IDS) {
   assert.ok(existsSync(new URL('../assets/'+ctx.MM_DETAIL_ART[id],import.meta.url)),id);
   const [x,y,aspect] = ctx.MM_PLATES[id];

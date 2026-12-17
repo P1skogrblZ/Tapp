@@ -1933,7 +1933,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .meal-card .food-tools { margin-top: 10px; }
 
 /* Muscle load levels use clearly separated colors and outlines in every theme. */
-:root { --muscle-low-level:#F29A35; --muscle-mid-level:#E53935; --muscle-high-level:#B31B42; }
+:root { --muscle-low-level:#FFA32F; --muscle-mid-level:#F23B2D; --muscle-high-level:#921C31; }
 .knight-overlay .mu1, .knight-overlay .mu2, .knight-overlay .mu3 { stroke:#08090B !important; stroke-width:1.6px !important; stroke-linejoin:round !important; stroke-linecap:round !important; vector-effect:non-scaling-stroke; paint-order:stroke fill; filter:none !important; }
 .knight-overlay .mu1 { fill:var(--muscle-low-level) !important; }
 .knight-overlay .mu2 { fill:var(--muscle-mid-level) !important; }
@@ -2140,12 +2140,17 @@ body.picking-food { overflow:hidden; }
 .atlas .fcol {gap:6px;position:relative}
 .atlas .fcol:before {content:"";inset:0 0 25px;position:absolute;border:1px solid color-mix(in srgb,var(--etch) 43%,transparent);border-radius:100px 100px 18px 18px;background:radial-gradient(ellipse,var(--etch) 0%,transparent 73%);opacity:.43}
 .atlas .fcol small {letter-spacing:.1em;text-transform:uppercase;font-size:10px;font-weight:650}
-.atlas .knightcut {width:96%;border:0;background:none;border-radius:0;filter:drop-shadow(0 6px 5px #0006)}
-.atlas .knight-img {filter:url(#atlas-silhouette) brightness(1.45)}
-.atlas .knight-overlay .mu {shape-rendering:geometricPrecision}
+.atlas-model {width:96%;position:relative;filter:drop-shadow(0 5px 5px #0005)}
+.atlas-model svg {width:100%;max-width:none;aspect-ratio:440/960}
+.atlas-model .zone {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.atlas-model .zone:active {stroke:#fff2cf}
+.atlas-model .load-0 {fill:#656670}
+.atlas-model .load-1 {fill:var(--muscle-low-level)}
+.atlas-model .load-2 {fill:var(--muscle-mid-level)}
+.atlas-model .load-3 {fill:var(--muscle-high-level)}
 .atlas-key {display:flex;justify-content:space-evenly;gap:6px;padding:12px 4px;background:#0c0d113f;border-top:1px solid #fff2;font-size:13px}
 .atlas-key span,.atlas-tip {display:flex;gap:6px;align-items:center}
-.atlas-key span:before,.atlas-row i {content:"";display:block;width:11px;height:11px;border-radius:4px;background:#85858b;box-shadow:inset 0 0 0 1px #fff3}
+.atlas-key span:before,.atlas-row i {content:"";display:block;width:11px;height:11px;border-radius:4px;background:#656670;box-shadow:inset 0 0 0 1px #fff3}
 .atlas-key span:nth-child(2):before,.atlas-row .level-1 {background:var(--muscle-low-level)}
 .atlas-key span:nth-child(3):before,.atlas-row .level-2 {background:var(--muscle-mid-level)}
 .atlas-key span:nth-child(4):before,.atlas-row .level-3 {background:var(--muscle-high-level)}
@@ -2177,7 +2182,13 @@ body.picking-food { overflow:hidden; }
 .atlas-latest b {font:700 26px/1.2 var(--text);color:var(--ink);letter-spacing:-.03em}
 .atlas-select {font-weight:600;display:grid;gap:6px;font-size:13px;color:var(--muted)}
 .atlas-select select {border-radius:16px;min-width:0;width:100%;padding:12px;font:600 17px var(--text);color:var(--ink);background:var(--surface);border:1px solid var(--rim)}
-.atlas-dyn .seg button {flex:1;min-width:0;padding:8px 4px;font-size:13px}
+#app .atlas-dyn :is(.seg,.rng) {border:1px solid var(--rim);border-radius:24px;padding:4px;gap:2px;background:var(--raise)}
+#app .atlas-dyn :is(.seg,.rng) button {min-width:0;min-height:40px;padding:4px 2px;font-size:13px;color:var(--ink);border-radius:20px;outline:none}
+#app .atlas-dyn :is(.seg,.rng) button[aria-pressed=true] {background:var(--red);color:var(--on-red);box-shadow:none}
+#app .atlas-dyn :is(.seg,.rng) button:focus-visible {outline:2px solid var(--ink);outline-offset:1px}
+.atlas-dyn .axv {display:none}
+:is([data-theme=stone],[data-theme=beige]) .atlas-dyn :is(.cu,.up) {color:#20613e}
+:is([data-theme=stone],[data-theme=beige]) .atlas-dyn :is(.cn,.dn) {color:#982333}
 .atlas-dyn .fold .tonc {padding:0;box-shadow:none;border:0}
 .atlas-dyn .fold .tonrow {flex-wrap:wrap}
 @media(max-width:365px){.atlas h2{font-size:17px}.atlas-stage .atlas-head span{font-size:10px}.atlas-compare{grid-template-columns:98px 1fr 30px;font-size:12px}.atlas-body{padding:14px}}
@@ -2196,11 +2207,6 @@ body.picking-food { overflow:hidden; }
   <defs>
     <linearGradient id="g-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA24D"/><stop offset="1" stop-color="#FF5A0A"/></linearGradient>
     <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A1A" stop-opacity=".38"/><stop offset="1" stop-color="#FF6A1A" stop-opacity="0"/></linearGradient>
-    <filter id="atlas-silhouette" color-interpolation-filters="sRGB">
-      <feColorMatrix in="SourceGraphic" type="luminanceToAlpha"/>
-      <feComponentTransfer result="ink"><feFuncA type="table" tableValues="1 1 1 1 .85 .2 0 0 .1 .4 .7 .9 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
-      <feComposite in="SourceGraphic" in2="ink" operator="in"/>
-    </filter>
     <filter id="knight-cutout" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
       <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lum"/>
       <feComponentTransfer in="lum" result="mask"><feFuncA type="linear" slope="12" intercept="-.52"/></feComponentTransfer>
@@ -6300,9 +6306,7 @@ body.picking-food { overflow:hidden; }
   function viewOverview() {
     var L=mmLoad(), lv=mmLevels(L);
     function col(view,label) {
-      return '<div class="fcol"><div class="knightcut"><img class="knight-img" src="assets/'+view+'.webp" alt="Вид '+label+'">'+
-        '<div class="knight-overlay" aria-hidden="true">'+mmFigure(view,lv,null,L.week)+'</div>'+
-        '<img class="knight-lines" src="assets/'+view+'-lines.png" alt=""></div><small>'+label+'</small></div>';
+      return '<div class="fcol"><div class="atlas-model">'+mmFigure(view,lv)+'</div><small>'+label+'</small></div>';
     }
     return pendCard()+'<section class="atlas">'+mmPeriodSeg()+mmStats(L)+
       '<div class="atlas-stage"><div class="atlas-head"><h2>Карта нагрузки</h2><span>подходы в неделю</span></div>'+
@@ -7533,31 +7537,67 @@ body.picking-food { overflow:hidden; }
     return out.join(' · ');
   }
   function mmLevel(w) { return w <= 0 ? 0 : w < 4 ? 1 : w < 10 ? 2 : 3; }
-  /* Прозрачность дополнительно показывает изменение нагрузки внутри каждого цветового уровня. */
-  function mmAlpha(w) { return w <= 0 ? 0 : w < 4 ? 0.58 + 0.17 * (w / 4) : w < 10 ? 0.77 + 0.12 * ((w - 4) / 6) : 0.91 + 0.09 * Math.min(1, (w - 10) / 10); }
   var MM_LV = ['нет нагрузки', 'низкая', 'средняя', 'высокая'];
-  /* Сегменты модели получены из картинок assets/front.webp и assets/back.webp (по 440×960 px). Координаты в системе viewBox 0 0 440 960;
-     один id может состоять из нескольких фрагментов, а одна и та же мышца закрашивается одинаково спереди и сзади. */
-  var MM_HIT = {"front":[["abs_low","M186 324 186 334 188 340 187 352 190 356 191 371 195 390 195 399 198 402 216 409 224 409 243 402 246 399 246 389 251 365 250 358 254 352 253 345 255 325 253 323 232 321 207 321Z"],["abs_up","M172 264 180 291 177 298 178 308 187 325 209 322 230 322 254 325 257 321 264 304 264 299 260 291 266 276 268 263 233 255 229 253 224 247 219 246 211 254 178 261Z"],["adductors","M176 457 175 462 180 474 177 495 182 495 184 485 194 505 198 505 197 495 184 463 180 457ZM203 452 200 458 200 462 212 480 207 538 203 539 203 569 197 593 192 604 183 618 181 614 176 585 172 585 175 621 179 625 181 625 182 628 190 628 206 579 214 520 215 502 217 499 223 499 226 507 227 525 233 559 236 588 249 624 261 625 265 622 267 606 272 586 271 574 273 571 278 571 278 565 274 558 271 533 269 529 265 529 267 548 269 554 269 563 260 611 257 617 248 603 241 586 237 563 237 542 240 525 253 489 256 484 257 487 261 487 261 472 266 461 266 458 263 454 260 455 236 513 235 505 232 505 230 502 230 492 232 492 232 495 237 495 238 481 236 481 231 476 239 467 244 457 244 453 234 452 231 455 229 455 229 459 231 460 230 462 225 461 224 463 215 464 212 463 209 460 207 454Z"],["biceps","M321 224 315 234 313 247 312 266 314 278 318 281 328 305 340 324 343 335 343 342 348 343 370 364 373 364 375 360 376 338 379 321 377 313 383 309 384 283 381 270 369 247 366 247 361 251 353 241 326 224ZM118 223 114 224 90 239 83 245 78 252 73 247 71 247 58 272 56 279 57 308 59 308 63 312 62 324 65 341 65 350 68 356 68 360 75 359 92 343 97 342 97 335 100 323 115 300 122 280 126 279 128 250 124 244 124 229Z"],["calves","M284 577 282 577 281 579 271 579 264 620 259 624 250 624 254 651 259 667 259 672 250 713 248 737 251 751 263 782 273 822 274 863 268 878 268 886 271 896 274 897 279 896 284 888 293 879 305 891 313 891 314 880 307 862 309 833 312 819 311 810 315 804 319 786 331 755 333 743 333 723 331 707 323 685 311 663 308 654 306 638 304 636 302 628 299 625 298 617 292 611ZM164 561 160 562 159 570 147 613 145 614 139 606 131 606 134 621 134 644 129 663 117 685 109 707 107 723 107 743 109 755 123 793 131 833 133 862 126 880 127 891 135 891 147 879 161 895 167 896 169 895 172 886 172 878 166 863 167 822 177 782 189 751 192 737 192 725 181 672 181 667 186 651 189 629 187 627 184 627 176 619 173 584 170 567 168 562Z"],["chest_low","M125 233 125 236 137 249 143 251 147 255 155 259 172 265 180 262 213 255 220 248 222 248 227 254 231 256 269 265 293 255 298 255 316 236 316 233 312 229 130 229Z"],["chest_mid","M117 220 117 225 121 228 124 234 128 234 132 230 310 230 314 234 317 234 324 224 322 216 305 194 301 196 141 196 139 194 136 194Z"],["chest_up","M133 161 133 165 135 167 146 171 150 175 146 183 137 193 139 197 303 197 304 193 290 175 293 172 308 165 308 161 303 158 300 158 296 162 278 166 268 164 267 166 249 170 247 168 235 170 232 174 229 175 228 173 226 173 220 179 215 174 208 174 203 169 193 168 189 170 176 167 174 163 162 166 155 163 144 162 140 158Z"],["delt_front","M307 162 304 166 291 171 289 173 289 177 294 185 319 215 323 225 327 225 330 222 330 169 332 164 322 162ZM134 161 108 164 109 222 113 226 118 224 119 219 147 185 152 177 152 174 148 170 137 166 134 163Z"],["delt_side","M331 164 329 167 329 220 325 224 325 226 351 242 360 253 363 253 369 248 367 241 370 227 370 206 367 195 360 182 350 172 342 167ZM109 164 100 166 87 174 81 180 73 194 69 209 69 225 72 237 71 248 76 253 80 253 88 243 114 227 114 224 110 220Z"],["forearms","M380 308 376 311 378 319 376 327 373 361 371 362 350 342 343 341 344 376 350 387 374 416 380 428 385 443 385 448 391 452 400 448 404 450 411 450 414 447 414 442 411 432 409 412 409 355 397 330 383 308ZM61 307 57 307 36 341 31 354 29 367 30 417 28 434 25 443 25 448 28 451 33 451 40 448 48 452 54 448 55 440 64 418 88 389 96 376 98 351 97 341 90 342 78 354 70 359 66 348 66 339 63 322 64 310Z"],["obliques","M298 254 291 254 276 261 268 263 261 286 258 291 258 294 261 299 267 303 261 308 256 319 253 322 253 350 249 356 250 363 245 387 245 399 251 399 254 397 255 398 243 432 244 440 250 444 255 443 276 423 281 416 286 415 294 408 294 401 282 370 281 346 284 329 288 318 295 306 296 298 298 296 302 279 299 274 300 270 297 269ZM135 248 129 253 128 259 126 261 126 278 130 280 138 296 142 298 144 305 153 318 160 338 160 366 147 399 147 408 152 413 159 415 165 422 170 423 190 442 196 443 198 441 199 435 186 399 187 397 191 399 196 399 196 388 192 369 192 356 188 350 188 323 183 312 176 303 182 294 173 263 157 258 143 249Z"],["quads","M287 414 279 415 272 424 261 453 264 461 260 470 260 485 258 485 258 479 256 479 249 494 239 523 236 540 236 565 240 588 247 605 257 620 257 625 259 625 259 618 270 565 270 552 267 534 268 533 270 535 273 560 277 567 277 571 279 571 282 575 291 613 296 618 299 618 302 615 312 598 321 568 324 551 324 525 317 491 307 458 302 455 295 431ZM154 413 152 415 154 422 151 429 145 432 139 453 135 455 133 458 124 488 116 529 117 558 128 598 132 605 137 607 144 616 147 616 149 613 161 564 167 564 169 569 171 585 175 587 181 617 181 627 183 627 183 621 195 602 202 582 205 562 204 541 208 540 212 505 213 478 201 460 204 456 204 452 196 442 192 441 172 422 167 421 161 414ZM178 458 183 465 196 497 194 500 185 480 183 480 181 493 178 493 181 479 181 472 176 460Z"],["traps","M250 133 251 152 267 165 280 167 298 163 301 161 301 157 256 133 255 131 252 131ZM190 133 188 131 185 131 184 133 140 157 139 160 142 163 153 164 160 167 166 167 175 164 185 154 190 151Z"]],"back":[["adductors","M271 599 268 611 273 617 276 617 278 615 278 608 276 601 274 599ZM166 598 163 607 163 617 169 618 174 612 174 607 171 599ZM166 493 164 495 164 498 166 500 174 499 177 503 197 557 200 574 200 588 195 608 197 614 199 614 205 589 205 580 211 547 216 497 218 494 225 495 231 547 237 578 239 597 243 614 245 614 247 612 247 607 243 591 242 575 247 551 266 501 274 499 276 495 274 493 257 492 245 489 237 485 222 474 215 477 207 484 198 489 185 492Z"],["calves","M296 661 290 662 285 676 279 686 268 668 266 668 256 676 257 684 251 704 247 725 247 746 249 756 260 783 263 787 262 790 265 796 272 821 274 842 274 872 276 877 282 881 288 881 293 878 302 843 308 837 312 812 317 794 316 789 320 782 328 756 331 739 331 728 328 711 314 677 310 671 306 671ZM148 661 137 671 130 673 127 683 114 712 111 729 111 740 114 757 122 782 126 789 125 793 130 810 133 831 139 837 149 873 149 879 154 882 164 881 168 875 170 823 180 790 180 786 183 782 194 754 196 743 196 726 186 685 186 675 182 674 177 668 175 668 163 686 160 682 153 663 151 661Z"],["delt_rear","M301 163 300 167 297 170 289 173 286 176 286 179 294 190 294 193 297 194 303 202 320 219 322 224 326 225 329 222 329 166 310 165 306 163ZM140 163 113 166 114 225 119 225 121 223 121 221 145 196 156 180 156 176 153 173 146 170Z"],["delt_side","M328 166 328 220 325 223 325 226 338 232 350 240 362 253 368 251 367 242 370 227 370 212 367 199 361 187 350 175 337 168ZM114 166 104 168 91 175 81 185 75 196 71 211 71 231 73 237 72 251 75 253 81 252 85 246 96 237 116 226 114 221Z"],["forearms","M63 314 58 314 57 318 36 352 31 365 30 418 26 440 21 451 23 458 28 458 36 455 44 457 53 456 53 448 63 424 69 415 91 392 99 379 101 366 101 347 94 348 70 370 68 369 68 338 65 317ZM378 313 375 317 372 369 371 370 346 348 340 347 340 371 342 381 352 395 374 419 383 436 386 445 387 456 392 457 403 455 411 458 417 458 418 450 413 436 410 413 409 363 395 335 385 321 382 313Z"],["glutes","M147 411 144 433 125 496 126 500 153 501 155 503 158 503 161 497 165 497 168 494 179 494 200 490 221 476 243 490 255 493 272 494 275 497 283 497 289 487 294 472 294 459 291 444 288 437 290 422 295 418 295 412 290 410 276 397 263 391 260 388 257 388 250 392 238 402 222 419 218 416 215 408 210 408 202 400 189 391 186 386 184 386 180 391 163 400 152 410Z"],["hamstrings","M274 496 270 499 265 499 253 529 243 561 241 573 241 586 246 609 244 612 244 617 255 653 256 676 262 675 267 670 276 686 280 688 293 662 304 672 311 672 307 651 307 632 312 602 308 598 306 572 302 552 288 506 283 496ZM273 601 275 603 277 615 283 625 275 626 272 629 271 627 274 620 274 615 271 612 270 607ZM159 496 155 504 144 538 137 572 135 595 130 601 135 627 136 650 134 654 134 663 131 673 139 672 148 663 150 663 153 667 160 686 164 688 176 670 180 675 186 676 188 651 199 616 197 606 201 590 201 572 196 548 177 499 168 499 165 496ZM168 599 173 609 168 616 172 629 171 633 165 627 159 625 164 618 164 609Z"],["lats","M308 242 299 243 289 252 276 260 274 260 266 252 258 251 250 263 243 279 241 298 248 320 256 330 264 348 268 352 272 351 274 347 279 344 279 339 285 326 295 311 307 285 311 284 314 250ZM127 234 125 237 125 250 128 254 129 282 131 285 134 286 142 304 171 353 174 353 191 328 201 298 200 281 191 260 184 250 179 251 168 260 165 260 153 252 136 237Z"],["lowback","M185 383 175 382 163 376 162 374 159 374 159 377 149 399 147 412 154 411 165 401 182 392 186 387ZM206 314 208 343 214 360 217 384 218 405 216 408 214 408 217 418 220 421 223 421 240 403 257 390 274 398 288 411 295 413 295 406 287 384 283 377 279 343 274 344 269 350 265 346 257 328 250 319 245 320 242 323 235 335 234 331 236 315Z"],["midback","M119 225 127 235 134 238 151 253 163 261 170 261 183 251 190 262 199 283 200 296 206 315 236 316 242 297 244 281 258 253 262 252 272 261 276 262 291 253 301 244 306 243 323 224 321 217 297 192 293 192 276 205 259 243 258 251 255 249 188 249 184 251 181 238 165 204 148 192 145 192 138 199 135 204 120 219Z"],["quads","M155 500 130 500 127 498 125 498 118 533 118 557 120 570 129 603 133 602 136 597 136 589 142 552 147 533 157 505 157 502ZM293 417 289 420 287 430 287 439 292 455 293 470 288 485 282 494 282 498 287 508 301 554 305 574 307 600 310 603 313 603 323 564 324 531 316 491 299 437 295 417Z"],["traps","M201 103 187 112 186 118 188 124 184 136 140 161 141 168 155 178 148 187 146 193 163 205 166 209 180 240 183 252 187 252 190 250 253 250 259 253 260 245 277 207 295 193 295 188 288 177 291 174 299 171 302 167 303 162 256 135 253 124 255 115 249 107 238 102 229 101 227 98 223 98 222 100 207 101Z"],["triceps","M321 223 317 227 313 235 311 283 315 285 326 311 337 328 340 348 348 352 369 371 373 371 376 319 380 314 382 314 383 307 382 278 368 250 363 251 352 239 329 225ZM120 223 115 224 94 236 86 242 79 251 77 252 72 250 60 273 57 283 57 307 58 315 61 315 64 319 67 340 67 372 72 371 96 349 101 348 101 339 104 327 117 307 125 287 129 285 130 263 129 252 126 248 127 233Z"]]};
-  function mmFigure(view, lv, sel, alpha) {
-    var segments = view === 'front' ? MM_HIT.front : MM_HIT.back;
-    var neutral = segments.filter(function (z) { return z[0].indexOf('delt_') === 0; }).map(function (z) {
-      return '<path d="' + z[1] + '" fill="#2b2b30" stroke="#101012" stroke-width=".5" pointer-events="none"/>';
-    }).join('');
-    var paths = segments.map(function (z) {
-      return '<path class="mu mu' + lv[z[0]] + (sel === z[0] ? ' on' : '') + '" data-act="mmsel" data-m="' + z[0] + '"' + ' style="fill-opacity:' + (alpha ? Math.round(mmAlpha(alpha[z[0]]) * 100) / 100 : 0) + '"' + ' d="' + z[1] + '"/>';
-    }).join('');
-    return '<svg' + (sel ? ' class="dim"' : '') + ' data-act="mmfallback" data-view="' + view + '" viewBox="0 0 440 960" preserveAspectRatio="none" role="group" aria-label="' + (view === 'front' ? 'Вид спереди' : 'Вид сзади') + '">' + neutral + paths + '</svg>';
-  }
-  function mmFallback(e, svg) {
-    var pt = svg.createSVGPoint(), ctm = svg.getScreenCTM();
-    if (!ctm) return; pt.x = e.clientX; pt.y = e.clientY; pt = pt.matrixTransform(ctm.inverse());
-    var paths = svg.querySelectorAll('.mu'), best = null, dist = Infinity;
-    for (var q = 0; q < paths.length; q++) {
-      var box = paths[q].getBBox(), dx = pt.x - (box.x + box.width / 2), dy = pt.y - (box.y + box.height / 2), d = dx * dx + dy * dy;
-      if (d < dist) { dist = d; best = paths[q]; }
+  // Coordinates describe the left half. Mirror it about the spine so each
+  // muscle has one boundary for painting, outlining and hit testing.
+  var atlasArms = [
+    ['delt_side','M127 166 Q58 166 75 254 L103 230 Q96 191 127 166Z'],
+    ['forearms','M63 312 Q26 348 33 396 L24 451 50 456 Q57 424 87 393 Q102 376 96 333 L70 356Z'],
+    ['','M24 451 L39 445 51 452 58 466 70 486 62 494 55 485 49 508 20 497 19 474Z']
+  ];
+  var atlasFront = [
+    ['traps','M190 127 L128 166 209 180 220 189Z'],
+    ['delt_front','M127 166 Q96 191 103 230 L154 173Z'],
+    ['chest_up','M154 173 L209 180 220 189 V207 Q172 194 128 202Z'],
+    ['chest_mid','M128 202 Q172 194 220 207 V235 Q160 247 113 219Z'],
+    ['chest_low','M113 219 Q160 247 220 235 V250 Q158 284 113 219Z'],
+    ['lats','M118 228 Q139 250 155 255 L150 303 Q123 283 118 228Z'],
+    ['obliques','M155 255 L173 260 Q198 335 190 395 L157 365 150 303Z'],
+    ['abs_up','M173 260 L220 250 V288 L181 291Z M181 291 L220 288 V324 L186 324Z'],
+    ['abs_low','M186 324 H220 V358 L191 358Z M191 358 H220 V407 L190 395Z'],
+    ['biceps','M75 254 L113 219 C137 266 107 314 81 335 Q68 293 75 254Z'],
+    ['triceps','M75 254 Q48 284 70 356 L81 335 Q68 293 75 254Z M118 252 Q114 323 81 335 L70 356 96 333 Q129 304 118 252Z'],
+    ['adductors','M163 404 L210 471 201 561 Q180 512 163 404Z'],
+    ['quads','M163 404 Q96 513 144 614 L170 558 Q128 485 163 404Z M163 404 Q128 485 170 558 Q197 500 163 404Z M184 502 Q180 542 170 558 L179 634 Q217 590 184 502Z M144 614 L170 558 179 634Z'],
+    ['calves','M137 665 Q82 728 135 817 L150 749Z M178 669 Q211 725 164 805 L155 754Z']
+  ];
+  var atlasBack = [
+    ['traps','M201 107 L128 166 163 182 Q199 247 220 326 V180Z M201 107 L220 180 V107Z'],
+    ['delt_rear','M127 166 Q96 191 103 230 L155 181Z'],
+    ['midback','M155 181 L163 182 Q181 214 190 241 L166 260 121 213Z'],
+    ['lats','M121 213 L166 260 190 241 204 276 Q197 323 171 356 Q127 298 121 213Z'],
+    ['lowback','M204 276 L220 326 V421 L181 391 171 356 Q197 323 204 276Z'],
+    ['obliques','M150 318 L171 356 181 391 148 405Z'],
+    ['triceps','M75 254 L121 213 Q138 267 86 336 Q64 295 75 254Z M121 246 Q108 312 86 336 L96 333 Q134 294 121 246Z'],
+    ['biceps','M75 254 Q44 297 70 356 L86 336 Q64 295 75 254Z'],
+    ['glutes','M148 405 L181 391 Q214 398 220 421 V465 Q215 502 158 496 Q123 461 148 405Z'],
+    ['adductors','M183 497 L214 481 203 568Z'],
+    ['hamstrings','M139 455 Q143 479 158 496 Q133 561 141 650 Q99 550 139 455Z M158 496 L183 495 Q211 562 182 660 L165 605 141 650 Q133 561 158 496Z'],
+    ['calves','M143 654 Q87 719 139 800 Q161 767 155 692Z M155 692 L178 659 Q212 731 168 800 Q152 766 155 692Z']
+  ];
+  function mmFigure(view,lv) {
+    var front=view==='front', steel='metal-'+view;
+    function path(d,fill) {return '<path d="'+d+'" fill="'+fill+'"/>'; }
+    function part(pair) {
+      var id=pair[0];
+      if(!id) return path(pair[1],'url(#'+steel+')');
+      return '<path class="zone load-'+lv[id]+'" data-act="mmsel" data-m="'+id+'" d="'+pair[1]+'"/>';
     }
-    if (best) { ui.mmSel = best.dataset.m; if (ui.tab === 'progress') ui.tab = 'muscle'; render(); window.scrollTo(0, 0); }
+    var half=path('M220 67 L186 84 190 127 125 168 79 246 63 312 70 356 96 333 119 239 150 310 158 362 137 505 144 623 139 690 135 808 130 881 102 930 102 940 178 940 168 874 164 800 181 685 176 628 192 568 217 474 220 476Z','#23242c')+
+      path('M159 365 L190 395 220 407 V476 L148 405Z','#393a43')+
+      path('M145 614 L179 634 176 666 151 693 138 661Z','#484952')+
+      path('M138 661 L151 693 176 666 164 800 168 874 151 863 130 881 135 808Z','#383942')+
+      path('M130 881 L151 863 168 874 167 891 178 926 177 940 102 940 104 924 119 908Z','url(#'+steel+')')+
+      atlasArms.concat(front?atlasFront:atlasBack).map(part).join('')+
+      '<path pointer-events="none" stroke="none" fill="#060610" opacity=".19" d="M37 424 L70 356 94 339 80 385Z M144 594 L166 555 183 519 175 616Z M128 708 L145 761 131 775Z M76 254 L107 229 94 283 82 310Z"/>'+
+      '<path pointer-events="none" stroke="none" fill="#ffffff" opacity=".14" d="M81 226 Q85 178 123 172 L99 194Z M37 375 Q42 345 59 330 L56 353Z M132 549 Q132 501 151 470 L140 523Z M117 726 Q119 692 136 681 L124 714Z"/>'+
+      path('M220 11 L179 46 184 106 220 '+(front?141:106)+'Z','url(#'+steel+')')+
+      path('M220 11 L179 46 181 68 220 48Z','#757680')+
+      (front?path('M188 68 L218 78 220 133 210 119 208 87 190 80Z','#09090e'):'')+
+      '<path fill="none" stroke="#eeeeff" stroke-width="2" d="M182 46 L220 12 V48 L182 68"/>';
+    return '<svg viewBox="0 0 440 960" aria-label="Вид '+(front?'спереди':'сзади')+'"><defs>'+
+      '<linearGradient id="'+steel+'" x2="1" y2=".35"><stop stop-color="#23232c"/><stop offset=".44" stop-color="#62636d"/><stop offset="1" stop-color="#25262f"/></linearGradient></defs>'+
+      '<g stroke="#09090e" stroke-width="4" stroke-linejoin="round">'+half+'<g transform="translate(440 0) scale(-1 1)">'+half+'</g></g></svg>';
   }
   function mmWarn(id) { return !MM.filter(function (m) { return m.id === id; })[0].nw; }
   function lowList(L) { return MM_IDS.filter(function (id) { return mmWarn(id) && mmLevel(L.week[id]) <= 1; }); }
@@ -9491,7 +9531,7 @@ body.picking-food { overflow:hidden; }
       if (sn2) { try { ui.importPending = sanitize(JSON.parse(sn2.json)); ui.importNote = 'Это автокопия приложения.'; ui.tab = 'profile'; ui.sub = 'data'; render(); window.scrollTo(0, document.body.scrollHeight); } catch (e) { setMsg('Автокопия повреждена.'); } }
     }
     else if (a === 'backuplater') { try { localStorage.setItem('trainlog-backup-snooze', todayStr()); } catch (e) { /* reminder can reappear */ } render(); }
-    else if (a === 'mmfallback') { if (e.target === b) mmFallback(e, b); }
+
     else if (a === 'mmsel') { ui.mmSel = b.dataset.m; if (ui.tab === 'progress') ui.tab = 'muscle'; render(); window.scrollTo(0, 0); }
     else if (a === 'mmdays') { ui.mmDays = [30, 90].indexOf(+b.dataset.d) >= 0 ? +b.dataset.d : 7; render(); }
     else if (a === 'waketoggle') toggleWakeLock(!ui.wakeOn);
