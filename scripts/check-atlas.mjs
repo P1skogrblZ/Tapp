@@ -16,6 +16,7 @@ const ctx = {
 };
 runInNewContext([
   section('  var MM = [','  var MM_RULES'),
+  section('  function periodLog()', '  function rhythmCard('),
   section('  function mmPeriod()', '  function mmWarn('),
   section('  function groupExercises(', '  function mmFocusFigure('),
   section('  var RANGES = ', '  function hasData(')
@@ -66,3 +67,16 @@ for (const days of [7,30,90]) {
   assert.equal(rows.reduce((sum,row)=>sum+row.load,0),ctx.mmLoad().raw.triceps);
 }
 console.log('Atlas: 21 plates, period boundaries, thresholds and exercise breakdown passed.');
+ctx.setCount = session => session ? session.exercises.reduce((n, ex) => n + ex.sets.length,0) : 0;
+for (const days of [7,30,90]) {
+  ctx.ui.mmDays = days;
+  ctx.state.sessions = {};
+  for (const [offset,n] of [[1,10],[0,2],[1-days,1],[-days,3],[1-2*days,4],[-2*days,20]]) {
+    ctx.state.sessions[100+offset] = {exercises:[{sets:Array(n),warm:[{}]}]};
+  }
+  const log = ctx.periodLog();
+  assert.equal(log.sets,3);
+  assert.equal(log.before,7);
+  assert.deepEqual(Array.from(log.rows, r => r.date),[100,101-days]);
+}
+console.log('Period log passed: current and preceding windows, future dates and warmups.');

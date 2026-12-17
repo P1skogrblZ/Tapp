@@ -28,6 +28,7 @@ runInNewContext([
   section('  function recentMeals(', '  function mealQuickHtml()'),
   section('  function mealId(v)', '  function cleanMealSlots('),
   section('  var tray = null;', '  function trayQuick('),
+  section('  function changePortion(', '  function mealEntryRow('),
   section('  function mealEntry(o)', '  var chartDrag = null;')
 ].join('\n'), ctx);
 
@@ -69,3 +70,26 @@ assert.equal(state.cal[today][2].m, '0');
 assert.equal(state.cal[yesterday][0].g, 200);
 assert.equal(ui.meal, null);
 console.log('Meal picker passed: portion updates, units, slot isolation, batch save and retry.');
+// Resizing an existing entry must keep its own slot even with a different meal open.
+let grams = '100';
+ctx.document.getElementById = () => ({value: grams});
+ctx.hideEntryPad = () => {};
+ui.meal = '1';
+const original = {...milk};
+state.cal[today] = [original];
+ui.portionEdit = original;
+for (grams of ['0','5001','2.1','-1','']) {
+  ctx.changePortion(0);
+  assert.equal(state.cal[today][0], original);
+}
+grams = '100';
+ctx.saveInfo.ok = false;
+ctx.changePortion(0);
+assert.equal(state.cal[today][0], original);
+assert.equal(ui.portionEdit,original);
+ctx.saveInfo.ok = true;
+ctx.changePortion(0);
+assert.deepEqual({...state.cal[today][0]}, {...milk,g:100,k:52,p:2.8,f:2.5,c:4.7});
+assert.equal(ui.portionEdit,null);
+assert.equal(milk.g,200);
+console.log('Portion editing passed: validation, scaling, units, slot and failed save.');
