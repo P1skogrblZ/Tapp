@@ -1181,16 +1181,15 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .pet-home-quote > span { display:block; padding-right:18px; margin-bottom:3px; color:#80513f; font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
 .hero .pet-home-quote p { position:relative; z-index:1; display:block; margin:0; color:#292124; font-size:13px; font-weight:600; line-height:1.32; }
 .statcard { position: relative; display: block; min-height: 232px; padding: 24px 18px; overflow: visible; border-radius: 26px; background: linear-gradient(180deg, #171719, #0f0f11); border: 1px solid var(--stroke7); box-shadow: none; }
-.statcard.pet-with-perch { min-height:256px; }
-.statcard.pet-with-perch .sc-t { padding-top:42px; }
-.statcard .corner { position: absolute; right: 0; top: -24px; width: 52px; height: 24px; background: linear-gradient(135deg, #FF7A2E, #D8480A); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-.sc-img { position: absolute; inset: 0; border-radius: inherit; clip-path: inset(-14px 0 0 0 round 0 0 26px 26px); }
-.sc-img img { position: absolute; right: -6px; bottom: 0; height: 112%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
+.statcard.pet-with-perch {min-height:222px}
+.statcard.pet-with-perch .sc-t {padding-top:12px}
+.sc-img {position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.sc-img img {position:absolute;right:0;top:0;width:54%;height:100%;object-fit:cover;object-position:50% 12%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48%);mask-image:linear-gradient(90deg,transparent,#000 48%)}
 .pet-perch { position:absolute; z-index:3; top:auto; right:auto; bottom:calc(100% - 26px); left:10px; width:78px; height:92px; pointer-events:none; }
 .pet-perch::after { position:absolute; z-index:1; left:24%; bottom:45px; width:52%; height:8px; content:""; border-radius:50%; background:rgba(0,0,0,.82); filter:blur(3px); }
 .pet-perch img { position:relative; z-index:2; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
 .pet-perch[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
-@media (max-width:380px) { .pet-perch { left:8px; width:70px; height:84px; bottom:calc(100% - 22px); } .statcard.pet-with-perch .sc-t { padding-top:36px; } }
+@media (max-width:380px) { .pet-perch { left:8px; width:70px; height:84px; bottom:calc(100% - 22px); } .statcard .sc-t strong {font-size:16px}.statcard .sc-t span {font-size:15px} }
 .top.profile .ht::before, .top.profile .ht::after, .petcard .pethead h2::before, .petcard .pethead h2::after { display:none !important; content:none !important; }
 .top.profile .ht > .ic, .petcard .pethead h2 > .ic { display:none !important; }
 .sc-t { position: relative; z-index: 1; max-width: 56%; display: block; }
@@ -1617,7 +1616,6 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 :root[data-theme] .pri .ic, :root[data-theme] .ib.kadd .ic { color: var(--on-red); }
 :root[data-theme] .bar span, :root[data-theme] .bar span.sp, :root[data-theme] .goalc .bar span, :root[data-theme] .mmx .meter span, :root[data-theme] .cyc .meter span, :root[data-theme] .mmrow .meter span, :root[data-theme] .mmrow.l3 .meter span { background: var(--red); }
 :root[data-theme] .dot.sp { background: var(--red); }
-:root[data-theme] .statcard .corner { background: var(--red); }
 :root[data-theme] .more .ic, :root[data-theme] .hero p .ic, :root[data-theme] .stile .ic, :root[data-theme] .pt .ic { color: var(--red); }
 :root[data-theme] .tchart .tl { stroke: var(--red); }
 :root[data-theme] .tchart .td circle { fill: var(--red); stroke: var(--surface); }
@@ -1627,7 +1625,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 :root[data-theme] .mmfig .mu2 { fill: var(--red); filter: none; }
 button.stile { font: inherit; color: inherit; cursor: pointer; }
 button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--red); }
-.sc-t .sc-records { margin-top:10px; font-size:13px; font-weight:600; }
+.statcard .sc-t .sc-records {display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:650} .sc-records .ic {width:17px;height:17px;color:var(--red)}
 .statcard[role="button"] { cursor: pointer; }
 .qi { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: 6px; padding: 0; border-radius: 50%; background: transparent; border: 0; color: var(--muted); vertical-align: middle; }
 .qi .ic { width: 18px; height: 18px; margin: 0; }
@@ -1935,7 +1933,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .mmpick em.l1, .mmrow.l1 b small { background:var(--muscle-low-level) !important; color:#3B1A00 !important; }
 .mmpick em.l2, .mmrow.l2 b small { background:var(--muscle-mid-level) !important; color:#fff !important; }
 .mmpick em.l3, .mmrow.l3 b small { background:var(--muscle-high-level) !important; color:#fff !important; }
-.journey.card {position:relative;padding:0;overflow:visible}.journey-scene {border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}.journey .pet-perch ~ .journey-scene {padding-top:35px}.hero:has(+ .journey .pet-perch):not(:has(.pet-home-quote)){padding-bottom:58px}
+.journey.card {position:relative;padding:0;overflow:visible}.journey-scene {border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}.hero:has(+ .statcard.pet-with-perch):not(:has(.pet-home-quote)){padding-bottom:58px}
 .journey-scene { position:relative; isolation:isolate; padding:20px; min-height:122px; display:grid; align-content:center; gap:5px; background:#1b201e; color:#fff4df; }
 .journey-scene::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; background:linear-gradient(90deg,#141718cc 4%,#17191888 52%,transparent 80%),var(--day-art, url('./assets/journey-horizon.jpg')) right top / contain no-repeat; mask-image:linear-gradient(to bottom,#000 0,max(0px,min(100% - 12px, var(--art-height) - 12px)),transparent min(100%,var(--art-height))); }
 .journey.card { container-type:inline-size; }
@@ -2236,7 +2234,17 @@ body.picking-food { overflow:hidden; }
 #app .day .cell.sel {background:var(--red);color:var(--on-red);box-shadow:none}
 #app .day .cell.sel .n {color:inherit}
 #app .day .cell:focus-visible,#app .day .cell.today:not(.sel) {border-color:var(--red)}
-.day .dayl {padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+.day-workout {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.day-workout .dayl {font-size:13px;margin:0}
+.day-workout .dayl b {font-size:17px}
+.day-workout .tline {font-size:12px;gap:4px}
+.day-workout button {display:inline-flex;flex:none;align-items:center;justify-content:center;gap:5px;border:1px solid var(--rim);border-radius:24px;color:var(--red-hi);background:var(--red-soft);min-height:44px;font:650 13px var(--text);padding:0 12px}
+.day-workout .finish-flag {width:46px;height:46px;padding:0}
+.finish-flag .ic {width:25px;height:25px;stroke-width:1.55}
+.day-workout .finish-flag[aria-expanded=true] {color:var(--on-red);background:var(--red)}
+#finish-choice {display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-top:10px;padding:12px;background:var(--raise);border-radius:19px;scroll-margin-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+#finish-choice b {grid-column:1/-1;font-size:15px}
+#finish-choice button {min-width:0;min-height:44px;padding:8px 4px;font-size:14px;border-radius:22px}
 .day .links {gap:4px 14px;justify-content:center;flex-wrap:wrap}
 .day .links .linkbtn {font-size:12px;min-height:36px;margin:-4px 0 0}
 .day .weeknote {font-size:12px}
@@ -2504,6 +2512,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.2 1-3.7 2.3-4.8.2 1.8 1 2.8 2.2 3C10.3 8.5 10.5 5.5 12 3z"/></symbol>
   <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10a4 4 0 0 1 8 0M12 10l2.2-2"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-finish-flag" viewBox="0 0 24 24"><path d="M5 22V4m0 0c5-4 9 3 16-1v12c-7 4-11-3-16 1z"/><path fill="currentColor" stroke="none" d="M5 4q2-1.6 4-1.1v4Q7 6.4 5 8zm4 2.9 4 1v4l-4-1zm4-3q2 .6 4 .45v4Q15 8.5 13 8zm4 4.45Q19 8.2 21 7v4q-2 1.2-4 1.35zm-12 3.65q2-1.6 4-1.1v4Q7 14.4 5 16zm8-.1q2 .6 4 .45v4q-2 .15-4-.45z"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></symbol>
   <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
@@ -3279,7 +3288,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       '<div class="pfbox"><p class="sub">Длительность, мин</p><input id="fin-min" inputmode="numeric" maxlength="3" aria-label="Длительность тренировки в минутах" value="' + (s.dur || (s.t0 && Date.now() - s.t0 < 18000000 ? Math.max(1, Math.round((Date.now() - s.t0) / 60000)) : '')) + '"><p class="fnote">Считается от первого подхода. Поправь, если нужно.</p></div>' +
       '<div class="pfbox"><p class="sub">Насколько тяжёлой была тренировка?</p><div class="rpe" role="group" aria-label="Оценка 1–10">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (v) { return '<button data-v="' + v + '" aria-pressed="' + (s.rpe === v) + '">' + v + '</button>'; }).join('') + '</div>' +
       '<textarea id="fin-note" rows="2" maxlength="300" placeholder="Короткая заметка (необязательно)">' + esc(s.note || '') + '</textarea></div>' +
-      '<button class="pri" id="fin-x">Продолжить</button>';
+      '<button class="pri" id="fin-x">Готово</button>';
     setMsg('');
     document.body.appendChild(o);
     Array.prototype.forEach.call(o.querySelectorAll('.rpe button'), function (bt) {
@@ -4424,11 +4433,44 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }).join('');
     return '<div class="week-head" role="group" aria-label="Переключение недели"><button class="ib ghost week-nav" data-act="weekshift" data-n="-1" aria-label="Предыдущая неделя">' + ic('left') + '</button>' + (ui.date === today ? '<b>' + fmtShort(ds[0]) + ' — ' + fmtShort(ds[6]) + '</b>' : '<button class="linkbtn" data-act="today">' + fmtShort(ui.date) + ' · К сегодня</button>') + '<button class="ib ghost week-nav" data-act="weekshift" data-n="1" aria-label="Следующая неделя">' + ic('right') + '</button></div><div class="week" role="group" aria-label="Неделя">' + cells + '</div>';
   }
+  function workoutActions(s) {
+    var count = setCount(s);
+    if (!count) return '';
+    var done = s.finished || s.dur;
+    var action = done
+      ? '<button class="day-result" data-act="finish" aria-label="Итоги тренировки">' + ic('trophy') + 'Итоги</button>'
+      : '<button class="finish-flag" data-act="finish-ask" aria-label="Завершить тренировку" aria-expanded="false" aria-controls="finish-choice">' + ic('finish-flag') + '</button>';
+    return '<div class="day-workout"><div><p class="dayl"><b>' + count + '</b> ' + plural(count) + ' · <b>' + repCount(s) + '</b> повт. · <b>' + fmtInt(sessionVolume(s)) + '</b> кг</p>' +
+      timeLine(s, ui.date) + '</div>' + action + '</div>' +
+      (done ? '' : '<div id="finish-choice" role="group" aria-label="Завершить тренировку" hidden><b>Завершить тренировку?</b>' +
+        '<button class="pri" data-act="finish-confirm" data-d="' + ui.date + '">Подтвердить</button>' +
+        '<button class="sec" data-act="finish-cancel">Отмена</button></div>');
+  }
+  function toggleFinishChoice(open) {
+    var choice = document.getElementById('finish-choice'), flag = document.querySelector('.finish-flag');
+    if (!choice || !flag) return;
+    choice.hidden = !open;
+    flag.setAttribute('aria-expanded', String(open));
+    if (open) {
+      choice.scrollIntoView({block:'nearest'});
+      choice.querySelector('[data-act=finish-cancel]').focus({preventScroll:true});
+    }
+    else flag.focus({preventScroll:true});
+  }
+  function confirmWorkout(date) {
+    var s = cur(), choice = document.getElementById('finish-choice');
+    if (date !== ui.date || !choice || choice.hidden || !s || s.finished || s.dur || !setCount(s)) return;
+    if (sessRun(s, date)) s.dur = Math.max(1, Math.round((Date.now() - s.t0) / 60000));
+    s.finished = true;
+    persistSession(date);
+    if (date === todayStr()) restStop();
+    render();
+    finishView();
+  }
   function dayLine(s) {
-    var ds = weekDates(ui.date), done = 0, planned = 0, ws = 0, n = setCount(s);
+    var ds = weekDates(ui.date), done = 0, planned = 0, ws = 0;
     ds.forEach(function (d) { var t = dayType(d), c = setCount(state.sessions[d]); if (t === 'train') planned++; if (c > 0) done++; ws += c; });
-    return (n ? '<p class="dayl"><b>' + n + '</b> ' + plural(n) + ' · <b>' + repCount(s) + '</b> повт. · <b>' + fmtInt(sessionVolume(s)) + '</b> кг</p>' : '') +
-      timeLine(s, ui.date) + '<p class="weeknote">Неделя: ' + done + ' из ' + planned + ' тренировок · ' + ws + ' ' + plural(ws) + '</p>';
+    return workoutActions(s) + '<p class="weeknote">Неделя: ' + done + ' из ' + planned + ' тренировок · ' + ws + ' ' + plural(ws) + '</p>';
   }
   function typeLink() {
     if (dayType(ui.date) === 'rest') return '<button class="linkbtn" data-act="settype" data-t="train">Сделать днём тренировки</button>';
@@ -4888,18 +4930,13 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return at && at.wi >= 0 && !progDoneMap(state.prog)[at.w + '|' + at.wi] ? at : null;
   }
   function journeyCard() {
-    var s = cur(), exs = s ? s.exercises : [], n = setCount(s), rest = dayType(ui.date) === 'rest';
-    var finished = n > 0 && (s.finished || s.dur), at = journeySlot(), wk = at && at.p.workouts[at.wi];
-    var perch = petOn() && ui.date === todayStr() ? '<span class="pet-perch" data-spirit="' + esc(state.pet.id) + '"><img src="./assets/avatars/' + esc(state.pet.id) + '-perch-v1.png" alt=""></span>' : '';
+    var s = cur(), rest = dayType(ui.date) === 'rest';
+    if (s && s.exercises.length) return '';
+    var at = journeySlot(), wk = at && at.p.workouts[at.wi];
     var lv = lvInfo(totalXP()), armor = journeyArmor(), next = lv.span - lv.into;
-    var recorded = exs.filter(function (ex) { return ex.sets.length; }).length;
-    var program = s && s.prog && PD[s.prog.id];
-    var workout = program && program.workouts[s.prog.d] || (!exs.length && wk);
-    var title = finished ? 'Итоги дня' : rest ? 'День отдыха' : workout ? workout.name : 'Тренировка';
-    var plannedSets = exs.reduce(function (sum, ex) { return sum + (ex.plan ? ex.plan.n : 0); }, 0);
-    if (!exs.length && wk) plannedSets = pgSets(wk);
-    var reward = n ? '+' + dayXP(ui.date) + ' XP за записи' : plannedSets ? workoutXP(plannedSets) + ' XP за ' + plannedSets + ' ' + plural(plannedSets) : 'Первый подход · +' + workoutXP(1) + ' XP';
-    var target = exs.length || (wk ? wk.exercises.length : 0);
+    var title = rest ? 'День отдыха' : wk ? wk.name : 'Тренировка';
+    var plannedSets = wk ? pgSets(wk) : 0;
+    var reward = plannedSets ? workoutXP(plannedSets) + ' XP за ' + plannedSets + ' ' + plural(plannedSets) : 'Первый подход · +' + workoutXP(1) + ' XP';
     var upcoming = '';
     if (rest) {
       for (var offset = 1; offset <= 14; offset++) {
@@ -4907,29 +4944,22 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         if (dayType(date) === 'train') { upcoming = fmtShort(date); break; }
       }
     }
-    var detail = finished ? fmtInt(sessionVolume(s)) + ' кг · ' + n + ' ' + plural(n) : rest ? (upcoming ? 'Следующее занятие · ' + upcoming : 'Впереди две недели без занятий') : target ? recorded + ' из ' + target + ' упр. · ' + n + ' ' + plural(n) : 'Выбери первое упражнение';
-    var action = finished ? 'Посмотреть итог' : rest ? 'Расписание недели' : n || exs.length ? 'Продолжить тренировку' : 'Начать тренировку';
-    var destination = finished ? 'data-act="finish"' : rest ? 'data-act="sub" data-t="profile" data-s="plan"' : 'data-act="journey-go"';
-    return '<section class="journey card">' + perch + '<div class="journey-scene' + (rest ? ' rest' : '') + '"><small>' + fmtShort(ui.date) + ' · ' + (rest ? 'Привал' : 'Задание дня') + '</small><h2>' + esc(title) + '</h2><span>' + esc(detail) + '</span>' + (rest ? '' : '<small class="journey-reward">' + esc(reward) + '</small>') + '</div>' +
+    var detail = rest ? (upcoming ? 'Следующее занятие · ' + upcoming : 'Впереди две недели без занятий') : wk ? wk.exercises.length + ' упр.' : 'Выбери первое упражнение';
+    var action = rest ? 'Расписание недели' : 'Начать тренировку';
+    var destination = rest ? 'data-act="sub" data-t="profile" data-s="plan"' : 'data-act="journey-go"';
+    return '<section class="journey card"><div class="journey-scene' + (rest ? ' rest' : '') + '"><small>' + fmtShort(ui.date) + ' · ' + (rest ? 'Привал' : 'Задание дня') + '</small><h2>' + esc(title) + '</h2><span>' + esc(detail) + '</span>' + (rest ? '' : '<small class="journey-reward">' + esc(reward) + '</small>') + '</div>' +
       '<div class="journey-body"><div class="journey-level">' + armorMark(armor) + '<div><b>Уровень ' + lv.l + ' · ' + lv.rank + '</b><small>До следующего уровня ' + next + ' XP</small></div><span class="journey-ring" role="img" aria-label="Прогресс уровня ' + lv.pct + '%" style="--pct:' + lv.pct + '%"><b>' + lv.pct + '%</b></span></div>' +
-      '<button class="pri wide" ' + destination + '>' + ic(finished ? 'trophy' : rest ? 'calendar' : 'dumbbell') + esc(action) + '</button>' +
-      (journeyCanMove(s) ? '<button class="linkbtn" data-act="journey-move">Перенести тренировку</button>' : '') +
-      (ui.moveQuest === ui.date && journeyCanMove(s) ? '<label class="f">Свободный день<input type="date" id="journey-date" min="' + addDays(ui.date,1) + '"></label><button class="sec" data-act="journey-save">Сохранить перенос</button>' : '') +
-      '</div></section>';
+      '<button class="pri wide" ' + destination + '>' + ic(rest ? 'calendar' : 'dumbbell') + esc(action) + '</button>' +
+      moveControls(s) + '</div></section>';
+  }
+  function moveControls(s) {
+    return (journeyCanMove(s) ? '<button class="linkbtn" data-act="journey-move">Перенести тренировку</button>' : '') +
+      (ui.moveQuest === ui.date && journeyCanMove(s) ? '<label class="f">Свободный день<input type="date" id="journey-date" min="' + addDays(ui.date,1) + '"></label><button class="sec" data-act="journey-save">Сохранить перенос</button>' : '');
   }
   function journeyGo() {
-    var s = cur(), exs = s ? s.exercises : [], at = journeySlot();
-    if (!exs.length) {
-      if (at && ui.date === todayStr()) progRun(at.w, at.wi);
-      else { ui.exercisePanel = true; render(); document.getElementById('new-ex').focus(); return; }
-    }
-    if (exs.length) {
-      var last = exs.reduce(function (a,b) { return (b.lastTs || 0) > (a.lastTs || 0) ? b : a; });
-      revealWorkoutEntry(exs.indexOf(ui.lastExercise) >= 0 ? ui.lastExercise : last);
-      return;
-    }
-    var target = document.querySelector('.card.ex') || document.querySelector('.training-add');
-    if (target) target.scrollIntoView({block:'start'});
+    var at = journeySlot();
+    if (at && ui.date === todayStr()) progRun(at.w, at.wi);
+    else { ui.exercisePanel = true; render(); document.getElementById('new-ex').focus(); }
   }
   function journeyCanMove(s) {
     return ui.date === todayStr() && dayType(ui.date) === 'train' && !setCount(s) && !(s && s.exercises.some(function (ex) { return ex.warm && ex.warm.length; }));
@@ -4961,8 +4991,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function viewToday() {
     var s = cur(), exs = s ? s.exercises : [];
     var rest = dayType(ui.date) === 'rest';
-    var h = pendCard() + heroCard() + journeyCard() + '<section class="card day">' +
-      weekStrip() + dayLine(s) + exerciseRail(exs) + ('<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>' + (ui.exercisePanel ? addCard() : '')) + '<div class="links">' + typeLink() + (rest ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
+    var h = pendCard() + heroCard() + homeStrengthCard() + journeyCard() + '<section class="card day">' +
+      weekStrip() + dayLine(s) + (exs.length ? moveControls(s) : '') + exerciseRail(exs) + ('<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>' + (ui.exercisePanel ? addCard() : '')) + '<div class="links">' + typeLink() + (rest ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
     var context = cyCard() + progTodayCard() + progBanner(s);
     if (!rest) context += ciCard() + (ui.dlHide ? '' : deloadHint());
     h += undoBar() + (exs.length ? '' : context);
@@ -4986,7 +5016,6 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     });
     if (!rest) h += progFold(exs);
     if (s && (s.rpe || s.dur)) h += '<p class="fnote">' + [s.rpe ? 'Оценка тренировки: ' + s.rpe + '/10' : '', s.dur ? 'Длительность: ' + s.dur + ' мин' : '', s.note ? esc(s.note) : ''].filter(Boolean).join(' · ') + '</p>';
-    if (setCount(s) > 0) h += '<button class="pri wide" data-act="finish">' + ic('trophy') + (s.finished || s.dur ? 'Итоги тренировки' : 'Завершить тренировку') + '</button>';
     return h + (exs.length ? context : '') + '<div class="sect7"><h2>Сводка</h2></div>' + homeStats() + progressCard() + backupReminder();
   }
 
@@ -6475,22 +6504,25 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var si = strengthPts(), up = si && si.pct > 0;
     return '<section class="hero"><h2>Сегодня</h2><p>' + (up ? 'Расчётная сила за месяц растёт' + ic('arrowup') : dayHint()) + '</p></section>';
   }
-  function homeStats() {
-    var base = strengthInfo(), si = base.ok ? base : null, s = state.sessions[ui.date], k = dayKcal(ui.date), pc = si ? Math.round(si.pct * 100) : null;
-    var vol = s ? sessionVolume(s) : 0, dur = s && s.dur ? s.dur : 0;
+  function homeStrengthCard() {
+    var perch = petOn() && ui.date === todayStr() ? '<span class="pet-perch" data-spirit="' + esc(state.pet.id) + '"><img src="./assets/avatars/' + esc(state.pet.id) + '-perch-v1.png" alt=""></span>' : '';
+    var base = strengthInfo(), si = base.ok ? base : null, s = state.sessions[ui.date], pc = si ? Math.round(si.pct * 100) : null;
     var big = pc === null ? base.have + ' / ' + base.need : pctTxt(pc);
     var cap = si ? '<strong>Расчётный максимум</strong><span>медиана по ' + si.have + ' упр.<br>за ' + si.days + ' ' + pl(si.days, 'день', 'дня', 'дней') + '</span>' : '<strong>База для сравнения</strong><span>По 3 занятия на каждое упражнение за 30 дней</span>';
     var dailyRecords = s ? s.exercises.filter(function (ex) {
       var result = exProgress(ex, ui.date);
       return result && result.lvl === 'beast';
     }).length : 0;
-    if (s && setCount(s)) cap += '<span class="sc-records">' + ic('trophy') + ' Рекорды за тренировку · ' + dailyRecords + '</span>';
+    if (dailyRecords) cap += '<span class="sc-records">' + ic('trophy') + dailyRecords + ' ' + pl(dailyRecords, 'рекорд', 'рекорда', 'рекордов') + '</span>';
+    return '<section class="statcard' + (perch ? ' pet-with-perch' : '') + '" role="button" tabindex="0" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит">' + perch + '<div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
+      '<div class="sc-t"><b class="big">' + big + '</b>' + cap + '</div></section>' + (ui.info === 'str' ? infoCard() : '');
+  }
+  function homeStats() {
+    var s = state.sessions[ui.date], k = dayKcal(ui.date), vol = s ? sessionVolume(s) : 0, dur = s && s.dur ? s.dur : 0;
     function tile(k, icon, val, lab) { return '<button class="stile" data-act="info" data-k="' + k + '" aria-expanded="' + (ui.info === k) + '" aria-label="' + lab + ': что это значит">' + ic(icon) + val + '<span>' + lab + '</span></button>'; }
-    return '<section class="statcard" role="button" tabindex="0" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит"><i class="corner" aria-hidden="true"></i><div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
-      '<div class="sc-t"><b class="big">' + big + '</b>' + cap + '</div></section>' +
-      '<div class="stiles">' + tile('kcal', 'flame', '<b class="num">' + fmtInt(k) + '</b>', 'ккал') +
+    return '<div class="stiles">' + tile('kcal', 'flame', '<b class="num">' + fmtInt(k) + '</b>', 'ккал') +
       tile('time', 'timer', dur ? '<b class="num">' + hms(dur) + '</b>' : sessRun(s, ui.date) ? '<b class="num" data-live="' + s.t0 + '">' + hms((Date.now() - s.t0) / 60000) + '</b>' : '<b class="num">—</b>', 'тренировка') +
-      tile('vol', 'dumbbell', '<b class="num">' + (vol ? dotK(vol) : '—') + '</b>', 'объём') + '</div>' + (ui.info && ui.info !== 'trend' ? infoCard() : '');
+      tile('vol', 'dumbbell', '<b class="num">' + (vol ? dotK(vol) : '—') + '</b>', 'объём') + '</div>' + (ui.info && ui.info !== 'str' && ui.info !== 'trend' ? infoCard() : '');
   }
   function infoCard() {
     var k = ui.info, si = strengthInfo(), s = state.sessions[ui.date], g = state.goals.kcal, when = ui.date === todayStr() ? 'сегодня' : fmtShort(ui.date), t = '', b = '', act = '';
@@ -6509,7 +6541,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       act = '<button class="sec" data-act="tab" data-t="food">' + ic('fork') + 'Открыть питание</button>';
     } else if (k === 'time') {
       t = 'Тренировка: время';
-      b = '<p>Длительность тренировки за выбранный день. Таймер запускается с первым записанным подходом и идёт, пока тренировка открыта. Итоговое время ты подтверждаешь по кнопке «Завершить тренировку».</p><p>' + (s && s.dur ? 'Записано: ' + s.dur + ' мин.' : 'Прочерк значит, что тренировки в этот день не было или время ещё не сохранено.') + '</p>';
+      b = '<p>Длительность тренировки за выбранный день. Таймер запускается с первым записанным подходом и идёт, пока тренировка открыта. Чтобы записать время, нажми на флажок рядом с подходами и выбери «Подтвердить».</p><p>' + (s && s.dur ? 'Записано: ' + s.dur + ' мин.' : 'Прочерк значит, что тренировки в этот день не было или время ещё не сохранено.') + '</p>';
       act = '<button class="sec" data-act="sub" data-t="profile" data-s="history">' + ic('calendar') + 'История тренировок</button>';
     } else if (k === 'vol') {
       t = 'Объём: нагрузка за день';
@@ -7427,7 +7459,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       var wk = p.workouts[at.wi], tag = state.sessions[today] && state.sessions[today].prog, started = tag && tag.id === act.id && tag.s === act.start && tag.w === at.w && tag.d === at.wi;
       h += '<div class="pgh-top">' + pgBadge(p, 'big') + '<div><p class="pgk">Сегодня · неделя ' + at.w + '</p><h3>' + esc(wk.name) + '</h3><p class="pgm">' + wk.exercises.length + ' ' + pgPlural(wk.exercises.length, 'упражнение', 'упражнения', 'упражнений') + ' · ' + pgSets(wk) + ' ' + pgPlural(pgSets(wk), 'подход', 'подхода', 'подходов') + '</p></div></div>';
       var ms = pgMuscles(wk); if (ms.length) h += '<div class="pgmu">' + ms.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
-      return h + '<button class="pri wide" data-act="progrun" data-w="' + at.w + '" data-d="' + at.wi + '">' + ic(started ? 'play' : 'dumbbell') + (started ? 'Продолжить тренировку' : 'Начать тренировку') + '</button></section>';
+      return h + (started ? '' : '<button class="pri wide" data-act="progrun" data-w="' + at.w + '" data-d="' + at.wi + '">' + ic('dumbbell') + 'Начать тренировку</button>') + '</section>';
     }
     var nx = progInst(act, addDays(today, at && at.wi >= 0 ? 1 : 0), addDays(today, 14)).filter(function (x) { return !done[x.w + '|' + x.wi] && x.date >= today; })[0];
     var isDone = at && at.wi >= 0 && done[at.w + '|' + at.wi];
@@ -9531,14 +9563,16 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     if (!s || !setCount(s)) return '';
     if (sessRun(s, date)) return '<p class="tline">' + ic('timer') + '<span>Старт ' + clk(s.t0) + '</span><i class="liv" aria-hidden="true"></i><b data-live="' + s.t0 + '">' + hms((Date.now() - s.t0) / 60000) + '</b><span>идёт</span></p>';
     if (s.dur) return '<p class="tline">' + ic('timer') + '<span>Тренировка: <b>' + timeTxt(s) + '</b></span></p>';
-    if (s.t0) return '<p class="tline">' + ic('timer') + '<span>Старт ' + clk(s.t0) + '. Нажми «Завершить тренировку», чтобы записать время.</span></p>';
+    if (s.t0) return '<p class="tline">' + ic('timer') + '<span>Старт ' + clk(s.t0) + '. Нажми на флажок, чтобы записать время.</span></p>';
     return '';
   }
   setInterval(function () {
     var els = document.querySelectorAll('[data-live]');
     for (var i = 0; i < els.length; i++) { var t0 = +els[i].getAttribute('data-live'); if (t0) els[i].textContent = hms((Date.now() - t0) / 60000); }
   }, 1000);
-  document.addEventListener('keydown', function (e) { var t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && t.dataset.act) { e.preventDefault(); t.click(); } });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.querySelector('#finish-choice:not([hidden])')) toggleFinishChoice(false);
+    var t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && t.dataset.act) { e.preventDefault(); t.click(); } });
   document.addEventListener('focusin', function (e) {
     var input = e.target && e.target.closest ? e.target.closest('[data-entry-pad]') : null;
     if (input) showEntryPad(input, entryPadInputId !== input.id);
@@ -9902,7 +9936,10 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       persistRecipes(); ui.rec = null; ui.recMode = 'list'; render();
       setMsg('Рецепт сохранён: ' + rn + '.');
     }
-    else if (a === 'finish') finishView();
+    else if (a === 'finish-ask') toggleFinishChoice(b.getAttribute('aria-expanded') !== 'true');
+    else if (a === 'finish-cancel') toggleFinishChoice(false);
+    else if (a === 'finish-confirm') confirmWorkout(b.dataset.d);
+    else if (a === 'finish' && s && (s.finished || s.dur)) finishView();
     else if (a === 'undo') {
       var u = ui.undo;
       if (u && u.date === ui.date) {
