@@ -2145,7 +2145,9 @@ body.picking-food { overflow:hidden; }
 .atlas-model .zone {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .atlas-model .zone:active,.atlas-model .zone.pressed {stroke:#fff2cf;stroke-width:6;filter:brightness(1.35)}
 .atlas-model .atlas-bevel {pointer-events:none}
-.atlas-model .load-0 {fill:#656670}
+.atlas-model .load-0 {fill:var(--armour)}
+.atlas-model .insignia {opacity:.85}
+.atlas-model svg:has(.zone:not(.load-0)) .insignia {opacity:.56}
 .atlas-model .load-1 {fill:var(--muscle-low-level)}
 .atlas-model .load-2 {fill:var(--muscle-mid-level)}
 .atlas-model .load-3 {fill:var(--muscle-high-level)}
@@ -7827,20 +7829,20 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     ['forearms','M63 315 Q29 344 30 395 L21 446 48 453 Q59 417 88 393 Q105 375 96 334 L71 352Z']
   ];
   var atlasFront = [
-    ['traps','M190 125 Q175 149 127 165 L184 176 220 189Z'],
+    ['traps','M190 125 Q175 149 127 165 Q189 180 220 189Z'],
     ['delt_front','M127 165 Q94 191 87 235 L116 218 Q125 199 154 173Z'],
-    ['chest_up','M154 173 Q195 174 220 189 V209 Q175 192 127 201Z'],
-    ['chest_mid','M127 201 Q175 192 220 209 V234 Q159 247 116 218Z'],
-    ['chest_low','M116 218 Q159 247 220 234 V250 Q154 283 116 218Z'],
+    ['chest_up','M154 173 Q193 172 219 188 L220 215 Q172 190 127 201Z'],
+    ['chest_mid','M127 201 Q172 190 220 215 Q222 230 219 240 Q162 247 116 218Z'],
+    ['chest_low','M116 218 Q162 247 219 240 Q220 253 209 257 Q143 280 116 218Z'],
     ['lats','M123 233 Q136 248 155 258 L149 308 Q127 283 123 233Z'],
     ['obliques','M155 258 L173 262 Q185 315 189 395 L157 365 149 308Z'],
-    ['abs_up','M173 262 Q201 254 220 254 V288 L179 292Z M179 292 L220 288 V324 H184Z'],
-    ['abs_low','M184 324 H220 V358 L187 357Z M187 357 L220 358 V407 L189 395Z'],
-    ['biceps','M87 235 L116 218 C132 263 112 310 81 334 Q59 282 87 235Z'],
-    ['triceps','M73 255 L87 235 Q59 282 81 334 L71 352 Q48 284 73 255Z M118 262 Q116 303 81 334 L71 352 96 334 Q129 304 118 262Z'],
+    ['abs_up','M173 262 Q201 254 219 254 Q221 269 219 287 Q197 282 179 292Z M179 292 Q197 282 219 287 Q221 307 219 322 Q195 317 184 327Z'],
+    ['abs_low','M184 327 Q195 317 219 322 L219 356 Q201 351 187 361Z M187 361 Q201 351 219 356 V405 Q201 404 189 395Z'],
+    ['biceps','M87 235 L116 218 C132 263 112 310 81 334 Q53 285 87 235Z'],
+    ['triceps','M73 255 L87 235 Q53 285 81 334 L71 352 Q42 288 73 255Z M118 262 Q116 303 81 334 L71 352 96 334 Q129 304 118 262Z'],
     ['adductors','M163 405 L218 473 Q204 514 201 561 Q179 505 163 405Z'],
-    ['quads','M163 405 C104 489 103 567 141 614 L160 564 Q128 485 163 405Z M163 405 Q128 485 160 564 Q205 499 163 405Z M184 502 Q183 538 160 564 L178 631 Q218 590 184 502Z M141 614 L160 564 178 631Z'],
-    ['calves','M137 666 Q85 736 135 807 L150 750Z M178 669 Q211 725 164 805 L155 754Z']
+    ['quads','M163 405 C112 472 95 560 136 615 Q156 587 158 550 Q130 505 163 405Z M163 405 Q130 505 158 550 Q202 490 163 405Z M186 508 C167 538 146 590 178 628 Q218 588 186 508Z M136 615 Q150 587 158 550 Q151 590 178 628Z'],
+    ['calves','M137 666 C99 712 112 763 135 810 Q153 716 137 666Z M178 669 Q214 733 164 805 Q150 747 178 669Z']
   ];
   // On the posterior view the deltoid wraps around the shoulder. The
   // rhomboid window is medial, between the scapula and the spinal groove.
@@ -7851,63 +7853,135 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     ['lats','M119 213 Q153 222 168 243 L186 258 Q201 290 205 293 Q192 333 170 357 Q130 316 119 213Z'],
     ['lowback','M205 293 L220 316 V423 L181 391 170 357 Q192 333 205 293Z'],
     ['obliques','M147 321 L170 357 181 391 148 405Z'],
-    ['triceps','M73 255 L87 235 119 213 C130 257 104 310 83 331 L71 352 Q49 287 73 255Z M119 246 Q113 300 83 331 L71 352 96 334 Q132 295 119 246Z'],
-    ['glutes','M148 405 L181 391 Q214 398 220 423 V465 Q215 502 158 496 Q120 463 148 405Z'],
+    ['triceps','M73 255 L87 235 119 213 C130 257 104 310 83 331 L71 352 Q43 288 73 255Z M119 246 Q113 300 83 331 L71 352 96 334 Q132 295 119 246Z'],
+    ['glutes','M148 405 Q195 373 218 423 V465 Q207 506 158 496 Q120 463 148 405Z'],
     ['adductors','M183 497 L214 481 203 568Z'],
     ['hamstrings','M137 453 Q139 481 158 496 Q133 561 141 650 Q98 553 137 453Z M158 496 L183 495 Q211 562 182 660 L165 605 141 650 Q133 561 158 496Z'],
     ['calves','M143 654 Q87 719 139 800 Q161 767 155 692Z M155 692 L178 659 Q212 731 168 800 Q152 766 155 692Z']
   ];
+  // Helmet masks are in the native portrait coordinates. Keep the profile
+  // artwork as the single source, including its crest, horns or plume.
+  var atlasLooks = {
+    'k-orange': {tint:'#d07137', base:'#625851', crest:'peak', w:417,x:222,y:261,
+      mask:'M228 16 L246 66 Q274 78 288 113 L294 110 L282 186 L284 215 L274 222 L232 262 L182 218 L161 207 L169 178 L154 108 L166 112 Q180 78 210 66 L208 57Z'},
+    'k-steel': {tint:'#e2d6c6', base:'#8e8782', crest:'peak',w:382,x:188,y:266,
+      mask:'M185 15 L203 77 Q231 87 248 122 L256 119 L250 178 L244 187 L245 220 L201 267 L137 220 L140 190 L126 174 L119 120 L129 122 Q141 90 173 77Z'},
+    'k-crimson': {tint:'#b12f37',base:'#554747',crest:'horns',w:383,x:197,y:270,
+      mask:'M144 18 L130 99 L148 115 L188 82 L199 67 L212 85 Q239 93 251 114 L263 102 L244 16 L292 117 L265 153 L257 197 L260 232 L246 246 L214 272 L163 228 L136 215 L145 186 L134 151 L98 116Z'},
+    'k-ember': {tint:'#ff8435',base:'#67534a',crest:'wings',w:383,x:199,y:280,
+      mask:'M176 16 L171 98 L191 86 L200 76 L244 99 L230 61 L271 137 L258 243 L220 282 L141 223 L149 193 L131 153Z'},
+    'k-iron': {tint:'#a89a8d',base:'#504c4d',crest:'guard',w:389,x:208,y:281,
+      mask:'M141 117 L151 116 L208 75 Q247 93 280 136 L277 193 L270 224 L273 263 L255 257 L240 282 L128 212 L139 183Z'},
+    'q-steel': {tint:'#c9b9ae',base:'#7a706b',crest:'plume',w:395,x:211,y:260,
+      mask:'M14 203 Q53 205 70 147 L61 175 Q79 110 107 97 L81 110 Q118 51 149 40 Q208 -6 235 44 L234 69 Q260 86 274 116 L284 143 L263 231 L226 261 L158 214 L147 158 L109 200 L120 172 L75 240 L86 198 L49 256 L68 192Z'},
+    'q-crimson': {tint:'#b93237',base:'#544548',crest:'curl',w:368,x:183,y:260,
+      mask:'M108 16 Q120 55 108 84 L109 100 L133 115 L182 68 L218 94 L244 116 L242 98 L217 50 L217 22 Q223 47 247 65 L270 122 L252 164 L238 233 L212 262 L144 223 L123 158 L85 117 Q80 78 102 56Z'},
+    'q-silver': {tint:'#ddd1c6',base:'#8f837c',crest:'crown',w:363,x:184,y:266,
+      mask:'M135 21 L154 77 L178 60 L206 78 L210 17 L231 97 L247 114 L257 97 L256 162 L234 249 L208 266 L143 223 L104 163 L113 107 L130 91Z'},
+    'q-blood': {tint:'#a2252d',base:'#484449',crest:'crown',w:383,x:213,y:255,
+      mask:'M155 23 L161 90 L202 70 L234 100 L217 29 L253 89 L273 108 L285 102 L271 37 L301 121 L253 230 L232 256 L164 170 L131 110Z'},
+    'q-flame': {tint:'#db6631',base:'#5b4b46',crest:'plume',w:393,x:222,y:264,
+      mask:'M208 22 Q250 8 260 65 L249 80 L289 120 L299 113 L296 161 L282 201 L246 265 L170 214 L164 168 L135 214 L99 253 L121 209 L49 241 L95 202 L151 117 L91 147 L144 80 L107 92Z'}
+  };
+  function atlasHelm(avatar,look,front) {
+    var c=look.tint, kind=look.crest;
+    if (front) {
+      return '<g transform="translate(220 146) scale(.53) translate(-'+look.x+' -'+look.y+')">'+
+        '<clipPath id="atlas-visor-'+avatar.id+'"><path d="'+look.mask+'"/></clipPath>'+
+        '<path d="'+look.mask+'" fill="#161416" stroke="#080709" stroke-width="10"/>'+
+        '<image href="'+avatar.file+'" width="'+look.w+'" height="560" clip-path="url(#atlas-visor-'+avatar.id+')" style="filter:brightness(1.72)"/>'+
+        '<path d="'+look.mask+'" stroke="'+c+'" stroke-width="2.8" opacity=".8" fill="none"/></g>';
+    }
+    var silhouette={
+      peak:'M210 51 L220 9 224 61Z',
+      horns:'M188 83 L164 61 192 9 181 54 199 67Z',
+      wings:'M193 83 L177 58 193 9 193 53 205 68Z',
+      guard:'M180 68 L196 60 191 113 176 118Z',
+      curl:'M193 83 Q152 62 187 26 L183 10 Q197 27 185 50 L204 65Z',
+      crown:'M193 90 L171 65 187 8 187 56 198 65 201 36 208 75Z',
+      plume:'M196 82 L179 50 196 70Z'
+    };
+    var side='<path fill="url(#metal-back)" d="M220 39 Q191 44 182 72 L186 112 176 122 220 111Z"/>'+
+      '<path fill="#141315" d="M181 81 L220 67 V78 L191 89 190 104Z"/>'+
+      '<path fill="'+c+'" d="'+silhouette[kind]+'"/>'+
+      '<path fill="none" stroke="'+c+'" stroke-width="3" d="M182 118 L218 108 M188 72 Q194 53 213 47"/>';
+    var plume=kind==='plume'?'<path fill="'+c+'" d="M221 58 Q240 8 206 13 Q170 12 156 78 L146 120 161 104 156 127 Q198 100 200 59 L203 71Z"/>'+
+      '<path fill="#151114a6" stroke="none" d="M154 115 Q190 74 188 38 L190 57 Q207 26 225 33 Q189 49 181 96 L181 78Z"/>':'';
+    return '<g stroke="#0c090a" stroke-width="4" stroke-linejoin="round">'+side+'<g transform="translate(440 0) scale(-1 1)">'+side+'</g>'+plume+'</g>';
+  }
   function mmFigure(view,lv) {
-    var front=view==='front', steel='metal-'+view, metal='url(#'+steel+')';
+    var avatar=selectedAvatar(), look=atlasLooks[avatar.id], slim=avatar.id.indexOf('q-')===0;
+    var front=view==='front', steel='metal-'+view, metal='url(#'+steel+')', tint=look.tint;
     function path(d,fill) {return '<path d="'+d+'" fill="'+fill+'"/>'; }
     function line(d,stroke,w) {
       return '<path pointer-events="none" fill="none" d="'+d+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round"/>';
     }
+    var fitted={
+      chest_up:'M154 173 Q195 173 219 194 V218 Q175 184 127 207Z',
+      chest_mid:'M127 207 Q175 184 219 218 V240 Q159 262 116 221Z',
+      chest_low:'M116 221 Q159 262 219 240 Q214 266 169 264 Q124 258 116 221Z',
+      obliques:'M155 258 L173 262 Q185 315 189 395 L157 365 Q172 319 155 258Z',
+      lats:'M123 233 Q136 248 155 258 L162 317 Q133 294 123 233Z'
+    };
     function part(pair) {
       var id=pair[0], shape=pair[1];
+      if (slim && front && fitted[id]) shape=fitted[id];
       return '<path class="zone load-'+lv[id]+'" data-act="mmsel" data-m="'+id+'" d="'+shape+'"/>'+
         '<path class="atlas-bevel" pointer-events="none" stroke="none" d="'+shape+'" fill="url(#relief-'+view+')"/>';
     }
-    // Plate armour stays neutral regardless of the muscle load.
-    var frame=path('M220 67 L186 84 190 127 125 168 79 246 63 312 71 352 96 334 119 231 149 308 157 365 136 497 141 621 139 690 135 808 130 881 102 930 102 940 178 940 168 874 164 800 181 685 176 628 194 568 217 474 220 476Z','#23242c')+
-      path('M159 365 L189 395 220 407 V476 L148 405Z',metal)+
+    // Armour and brushwork never intercept a press. Only the coloured plate
+    // itself can open a muscle, including when its current load is zero.
+    var frame=path('M220 65 L186 82 190 127 125 168 79 246 63 312 71 352 96 334 119 231 Q129 304 149 308 L157 365 149 415 185 472 220 481Z','#181619')+
+      (front?path('M159 365 L189 395 220 407 V475 L148 405Z',metal):'')+
+      path('M183 129 L177 117 Q195 133 220 140 V187Z','#100f11');
+    var cuff=path('M19 428 L55 437 51 459 65 483 57 492 51 485 45 505 22 501 12 485Z',metal)+
+      path('M13 463 L41 466 53 478 46 505 22 501 12 485Z','#302d2e')+
+      path('M19 433 L51 442 50 449 17 438Z',tint)+
+      line('M17 475 L41 481 50 489 M25 479 L23 495 M36 483 L33 501','#100f11',3)+
+      line('M18 453 L32 454 M19 470 L34 473 M17 484 L20 490','#d9c7ab80',2);
+    var waist=front?path('M157 375 Q177 394 220 407 V421 Q177 410 151 390Z','#231f20')+
+        path('M154 380 L190 403 172 398 153 388Z',tint)+
+        path('M220 396 L204 410 220 432Z',metal):'';
+    var greave=path('M163 405 L132 493 141 621 139 690 135 808 130 881 102 930 102 940 178 940 168 874 164 800 181 685 176 628 194 568 217 474 220 476 220 452Z','#1d1b1d')+
       path('M138 661 L151 693 176 666 164 800 168 874 151 863 130 881 135 808Z',metal)+
-      path('M130 881 L151 863 168 874 167 891 178 926 177 940 99 940 102 923 118 907Z',metal);
-    var armour=path('M21 436 L51 443 48 459 17 453Z',metal)+
-      path('M17 453 L48 459 68 482 62 494 51 482 48 506 18 498 13 479Z',metal)+
-      path('M16 468 L39 473 51 482 48 506 18 498 13 479Z','#25272f')+
-      line('M19 479 L47 487 M25 485 L25 498 M36 488 L35 502 M103 929 L146 926 175 930 M119 908 L153 904 171 910 M127 891 L151 886 168 890','#0c0d13',3)+
-      line('M23 441 L45 446 M21 473 L37 477 M106 924 L134 922 M136 878 L152 869','#abaeb9',2)+
-      (front ? path('M139 610 L154 621 179 627 182 653 157 683 135 657Z',metal)+
-        path('M139 624 L158 635 178 633 175 654 157 671 142 651Z','#30313c')+
-        path('M144 666 L155 681 169 670 163 803 153 849 139 805Z',metal)+
-        line('M145 631 L157 639 172 637 M155 690 L150 780','#bcbcca',2) :
-        path('M133 792 L148 801 167 794 166 810 149 818 134 811Z',metal));
-    var helmet=path('M220 9 L203 22 179 44 175 75 182 96 184 112 220 '+(front?146:115)+'Z',metal)+
-      path('M220 9 L179 44 178 66 220 45Z','#656873')+
-      path('M220 9 L206 32 207 53 220 45Z','#9da1af')+
-      path('M178 65 L220 45 V66 L182 80Z',metal)+
-      path('M175 69 L169 66 171 95 181 104Z','#373841')+
-      (front ? path('M183 78 L220 65 V141 L186 109Z',metal)+
-        path('M180 64 L220 77 220 136 211 125 207 88 187 80Z','#07080e')+
-        line('M190 70 L207 76','#ffc677',3)+line('M191 92 L194 105 M198 96 L201 112','#101016',3) :
-        path('M182 82 L220 69 V113 L186 106Z',metal)+line('M188 96 L218 89 M190 105 L218 99','#12131b',3))+
-      line('M181 44 L220 10 V45 L182 63 M179 67 L181 86','#e5e6f5',2);
-    var engraving=front ?
-      'M144 188 Q171 180 201 189 M135 212 Q171 204 208 216 M135 236 Q163 251 202 243 M181 270 L205 264 M186 302 L205 298 M192 334 L205 331 M100 245 Q82 279 87 304 M155 448 Q129 491 136 543 M168 443 Q180 478 169 512' :
-      'M190 140 Q182 157 158 166 M196 154 Q209 174 209 189 M109 203 Q132 184 157 197 M133 237 Q146 271 165 282 M144 277 Q156 306 173 317 M209 322 L198 367 M155 415 Q178 398 197 414 M147 507 Q126 555 134 586 M173 509 Q189 548 178 590 M94 241 Q82 270 87 299';
-    var details='<g pointer-events="none" stroke="none">'+
-      path('M36 422 L71 352 94 339 80 385Z M78 247 L110 222 95 279 82 310Z M133 689 L135 759 121 731Z M182 693 L169 768 183 742Z'+
-        (front?' M134 217 Q167 231 216 225 L216 234 Q164 243 134 217Z M170 552 L187 520 175 611Z M151 289 L168 306 156 309Z M157 339 L178 353 170 376Z':' M127 225 L161 260 172 332 152 300Z M180 175 L204 161 215 204Z M153 471 Q181 486 215 455 Q207 491 164 491Z M161 509 L168 599 152 616Z'),'#07081440')+
-      path('M80 221 Q87 179 117 172 L98 193Z M36 377 Q42 345 59 330 L55 359Z M117 726 Q119 692 136 681 L124 714Z','#fff3')+
-      line(engraving+' M61 360 L42 410 M127 704 L125 737','#ffffff38',3)+
-      line('M66 353 Q53 396 39 424 M87 369 L72 389 M132 750 L137 785 M175 754 L164 781'+
-        (front?' M173 286 L153 275 M182 323 L157 309 M183 351 L159 334 M188 381 L164 357 M174 531 L158 569':' M112 252 Q97 268 83 316 M164 257 L177 302 M169 295 L176 329 M200 334 L189 373 M175 545 L164 602'),'#08091280',3)+'</g>';
-    var half=frame+atlasArms.concat(front?atlasFront:atlasBack).map(part).join('')+details+armour+helmet;
-    return '<svg viewBox="0 0 440 960" aria-label="Вид '+(front?'спереди':'сзади')+'"><defs>'+
-      '<linearGradient id="'+steel+'" x2="1" y2=".28"><stop stop-color="#161720"/><stop offset=".31" stop-color="#535664"/><stop offset=".48" stop-color="#828592"/><stop offset=".52" stop-color="#474958"/><stop offset="1" stop-color="#1b1b25"/></linearGradient>'+
-      '<radialGradient id="relief-'+view+'" cx=".34" cy=".29" r=".78"><stop stop-color="#fff" stop-opacity=".24"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#100919" stop-opacity="0"/><stop offset=".8" stop-color="#090816" stop-opacity=".32"/><stop offset="1" stop-color="#080611" stop-opacity=".62"/></radialGradient></defs>'+
-      '<g stroke="#09090e" stroke-width="4" stroke-linejoin="round">'+half+'<g transform="translate(440 0) scale(-1 1)">'+half+'</g></g></svg>';
+      path('M130 881 L151 863 168 874 167 891 178 926 177 940 99 940 Q106 916 118 907Z',metal);
+    var knee=(front ? path('M134 617 Q155 603 180 628 L181 650 157 679 131 655Z',metal)+
+        path('M141 647 L157 654 176 640 158 671Z','#211e21')+
+        path('M138 627 Q147 616 170 625 L151 625Z',tint)+
+        path('M138 672 L156 684 176 672 Q150 739 164 799 L153 848 135 808 Q149 722 138 672Z',metal)+
+        line('M154 691 Q148 730 149 772','#d8c8b96b',2) :
+        path('M133 792 L148 801 167 794 166 810 149 818 134 811Z',metal))+
+      line('M103 929 Q143 922 175 930 M119 908 Q149 900 171 910 M127 891 Q151 880 168 890','#0c0b0c',3)+
+      line('M106 924 L134 922 M136 878 L152 869','#ae9e90',2);
+    var etch=front?
+      'M147 185 Q188 173 208 191 L182 182 192 189Z M130 211 Q157 195 194 207 L165 206 170 209Z M133 228 Q173 246 208 234 L176 243Z M178 272 L211 259 200 267 206 264 201 272Z M184 300 L212 292 192 302Z M189 335 L211 328 195 337Z M100 239 Q80 264 84 295 L92 266 91 275Z':
+      'M139 171 L184 149 175 159 181 156 165 174Z M108 202 Q122 178 166 198 L136 193 142 197Z M129 237 Q146 269 164 280 L142 253 150 259Z M157 277 L172 293 180 317Z M201 327 L210 319 194 368Z M93 241 Q82 268 85 283Z';
+    var details=path(etch+' M80 219 Q84 175 119 171 L97 186 102 185Z M43 357 L63 333 52 366 54 351 37 384Z','#fff2dd55')+
+      path('M39 418 L73 348 92 339 80 385 79 375Z M78 247 L110 222 95 279 83 307 91 259Z'+
+        (front?' M134 218 Q172 236 215 221 L216 234 Q166 245 134 218Z M149 279 L172 303 156 302Z M157 336 L178 344 170 370Z':' M127 225 L161 260 172 332 152 300Z M180 175 L204 161 215 204Z'),'#130f1259')+
+      line('M70 357 L39 424 M87 369 L72 389 M92 196 L109 180'+
+        (front?' M173 286 L153 275 M182 323 L157 309 M183 351 L159 334 M188 381 L164 357':' M112 252 Q97 268 83 316 M164 257 L177 302 M169 295 L176 329 M200 334 L189 373'),'#100d10a6',2);
+    var paint=avatar.id==='k-ember'?
+      'M82 187 Q112 158 171 184 L146 182 187 198 180 190 208 207 216 232 184 207 160 204 132 185 144 198 116 180Z M201 250 L212 254 218 293Z':
+      avatar.id==='k-orange'?
+      'M74 203 Q88 169 118 169 L94 180 122 179 100 185 103 184 82 195Z M125 173 Q165 168 207 201 L197 196 218 227 192 201 167 193 176 199 142 181Z M137 177 L187 191 172 191 203 206 185 203 213 222 194 213 211 231 167 199Z':
+      'M77 213 Q80 181 116 171 L91 188 101 183Z M120 170 L163 177 190 190 165 184 176 191 152 180Z';
+    var accents=path((front?paint:'M77 213 Q80 181 116 171 L91 188 101 183Z M120 170 L163 177 190 190 165 184 176 191 152 180Z')+' M60 319 L74 353 67 368 68 350Z M31 409 L38 427 27 425Z',tint);
+    var legInk=path((front?'M151 438 Q121 499 134 554 L136 506 139 517Z M166 434 Q179 474 163 517 L170 473Z':'M151 425 Q168 395 203 410 L178 408 192 411Z M149 515 L137 590 135 547Z M171 505 L178 555 181 543Z')+' M120 731 L136 680 128 727 128 716Z','#ffeed842')+
+      path((front?'M171 551 L186 520 175 608Z':'M152 469 Q177 487 215 455 Q208 491 164 491Z M161 509 L168 599 152 616Z')+' M132 774 L126 715 138 745Z M179 699 L166 788 181 744Z','#130f1252');
+    var plates=atlasArms.concat(front?atlasFront:atlasBack);
+    var legs=['adductors','quads','calves','hamstrings','glutes'];
+    function isLeg(pair) {return legs.indexOf(pair[0])>=0;}
+    var brush='<g pointer-events="none" stroke="none">';
+    var upper=frame+plates.filter(function(p){return !isLeg(p);}).map(part).join('')+
+      brush+details+'<g class="insignia">'+accents+'</g></g><g pointer-events="none">'+cuff+waist+'</g>';
+    var lower=plates.filter(isLeg).map(part).join('')+brush+legInk+'</g><g pointer-events="none">'+knee+'</g>';
+    var half=greave+(slim?'<g transform="translate(24.2 0) scale(.89 1)">'+upper+'</g>':upper)+lower;
+    return '<svg viewBox="0 0 440 960" data-avatar="'+avatar.id+'" style="--armour:'+look.base+'" aria-label="'+avatar.name+' · вид '+(front?'спереди':'сзади')+'"><defs>'+
+      '<linearGradient id="'+steel+'" x2="1" y2=".28"><stop stop-color="#121114"/><stop offset=".31" stop-color="#393537"/><stop offset=".48" stop-color="'+look.base+'"/><stop offset=".52" stop-color="#373334"/><stop offset="1" stop-color="#181619"/></linearGradient>'+
+      '<radialGradient id="relief-'+view+'" cx=".29" cy=".21" r=".83"><stop stop-color="#fff5df" stop-opacity=".2"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".44" stop-color="#100919" stop-opacity="0"/><stop offset=".8" stop-color="#090816" stop-opacity=".35"/><stop offset="1" stop-color="#080611" stop-opacity=".7"/></radialGradient></defs>'+
+      '<g stroke="#0a080a" stroke-width="3.6" stroke-linejoin="round">'+half+'<g class="atlas-mirror" transform="translate(440 0) scale(-1 1)">'+half+'</g></g>'+
+      '<g pointer-events="none">'+atlasHelm(avatar,look,front)+'</g></svg>';
   }
   function mmWarn(id) { return !MM.filter(function (m) { return m.id === id; })[0].nw; }
   function lowList(L) { return MM_IDS.filter(function (id) { return mmWarn(id) && mmLevel(L.week[id]) <= 1; }); }

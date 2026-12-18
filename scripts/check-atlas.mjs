@@ -15,6 +15,7 @@ const ctx = {
   musclesFor:()=>({p:['chest_mid'],s:['triceps']})
 };
 runInNewContext([
+  section('  var AVATARS = [','  var IMG ='),
   section('  var MM = [','  var MM_RULES'),
   section('  function periodLog()', '  function rhythmCard('),
   section('  function mmPeriod()', '  function mmWarn('),
@@ -24,29 +25,40 @@ runInNewContext([
 
 assert.equal(ctx.MM_IDS.length, 21);
 // Every selectable region must appear on both sides, in its assigned colour.
-const covered = new Set();
-const levels = Object.fromEntries(ctx.MM_IDS.map((id,i)=>[id,i%4]));
-for (const view of ['front','back']) {
-  const svg = ctx.mmFigure(view,levels);
-  const halves = svg.split('<g transform="translate(440 0) scale(-1 1)">');
-  assert.equal(halves.length,2);
-  const regions = halves.map(half=>Array.from(half.matchAll(/class="zone load-(\d)" data-act="mmsel" data-m="(\w+)" d="([^"]+)"/g), m=>m.slice(1)));
-  assert.deepEqual(regions[0],regions[1]);
-  // The relief must match the interactive shapes exactly and never intercept a tap.
-  const relief = Array.from(svg.matchAll(/class="atlas-bevel" pointer-events="none" stroke="none" d="([^"]+)"/g),m=>m[1]);
-  assert.deepEqual(relief,regions.flat().map(([, , d])=>d));
-  if (view === 'back') {
-    const ids = regions[0].map(([,id])=>id);
-    assert.ok(ids.includes('delt_rear') && ids.includes('midback'));
-    assert.ok(!ids.includes('delt_front') && !ids.includes('biceps'));
+assert.deepEqual(Object.keys(ctx.atlasLooks).sort(),Array.from(ctx.AVATARS,a=>a.id).sort());
+const figures = new Set();
+for (const avatar of ctx.AVATARS) {
+  ctx.state.prof = {avatar:avatar.id};
+  assert.ok(existsSync(new URL('../'+avatar.file,import.meta.url)));
+  const covered = new Set();
+  const levels = Object.fromEntries(ctx.MM_IDS.map((id,i)=>[id,i%4]));
+  for (const view of ['front','back']) {
+    const svg = ctx.mmFigure(view,levels);
+    assert.ok(svg.includes('data-avatar="'+avatar.id+'"'));
+    if (view === 'front') assert.ok(svg.includes('href="'+avatar.file+'"'));
+    assert.ok(!svg.includes('undefined'));
+    assert.ok(!figures.has(svg));
+    figures.add(svg);
+    const halves = svg.split('<g class="atlas-mirror" transform="translate(440 0) scale(-1 1)">');
+    assert.equal(halves.length,2);
+    const regions = halves.map(half=>Array.from(half.matchAll(/class="zone load-(\d)" data-act="mmsel" data-m="(\w+)" d="([^"]+)"/g), m=>m.slice(1)));
+    assert.deepEqual(regions[0],regions[1]);
+    // The relief must match the interactive shapes exactly and never intercept a tap.
+    const relief = Array.from(svg.matchAll(/class="atlas-bevel" pointer-events="none" stroke="none" d="([^"]+)"/g),m=>m[1]);
+    assert.deepEqual(relief,regions.flat().map(([, , d])=>d));
+    if (view === 'back') {
+      const ids = regions[0].map(([,id])=>id);
+      assert.ok(ids.includes('delt_rear') && ids.includes('midback'));
+      assert.ok(!ids.includes('delt_front') && !ids.includes('biceps'));
+    }
+    for(const [level,id,path] of regions[0]){
+      assert.equal(+level,levels[id]);
+      assert.match(path,/^M.*Z$/);
+      covered.add(id);
+    }
   }
-  for(const [level,id,path] of regions[0]){
-    assert.equal(+level,levels[id]);
-    assert.match(path,/^M.*Z$/);
-    covered.add(id);
-  }
+  assert.deepEqual([...covered].sort(),Array.from(ctx.MM_IDS).sort());
 }
-assert.deepEqual([...covered].sort(),Array.from(ctx.MM_IDS).sort());
 for (const id of ctx.MM_IDS) {
   assert.ok(existsSync(new URL('../assets/'+ctx.MM_DETAIL_ART[id],import.meta.url)),id);
   const [x,y,aspect] = ctx.MM_PLATES[id];
@@ -74,7 +86,7 @@ for (const days of [7,30,90]) {
   assert.equal(rows.length,9);
   assert.equal(rows.reduce((sum,row)=>sum+row.load,0),ctx.mmLoad().raw.triceps);
 }
-console.log('Atlas: 21 plates, period boundaries, thresholds and exercise breakdown passed.');
+console.log('Atlas: all avatar variants, 21 plates, period boundaries, thresholds and exercise breakdown passed.');
 ctx.setCount = session => session ? session.exercises.reduce((n, ex) => n + ex.sets.length,0) : 0;
 for (const days of [7,30,90]) {
   ctx.ui.mmDays = days;
