@@ -984,7 +984,6 @@ textarea.note, #fin-note { width: 100%; box-sizing: border-box; background: var(
 .pgsw:disabled { opacity: .6; }
 .pgsubs { list-style: none; margin: -2px 0 0; padding: 0 12px; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
 .pgsubs span { color: var(--red-hi); }
-.pgyn { display: flex; gap: 6px; }
 .pgdet { margin-top: 10px; width: 100%; justify-content: center; gap: 8px; background: var(--raise); border-color: var(--line); }
 .pgnote { display: flex; gap: 10px; margin: 10px 0 0; font-size: 13px; color: var(--muted); }
 .pgnote .ic { flex: none; margin-top: 2px; color: var(--red-hi); }
@@ -2241,10 +2240,25 @@ body.picking-food { overflow:hidden; }
 .day-workout button {display:inline-flex;flex:none;align-items:center;justify-content:center;gap:5px;border:1px solid var(--rim);border-radius:24px;color:var(--red-hi);background:var(--red-soft);min-height:44px;font:650 13px var(--text);padding:0 12px}
 .day-workout .finish-flag {width:46px;height:46px;padding:0}
 .finish-flag .ic {width:25px;height:25px;stroke-width:1.55}
-.day-workout .finish-flag[aria-expanded=true] {color:var(--on-red);background:var(--red)}
-#finish-choice {display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-top:10px;padding:12px;background:var(--raise);border-radius:19px;scroll-margin-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
-#finish-choice b {grid-column:1/-1;font-size:15px}
-#finish-choice button {min-width:0;min-height:44px;padding:8px 4px;font-size:14px;border-radius:22px}
+/* Confirmations stay above the keyboard, navigation and active rest timer. */
+html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-behavior:none}
+#decision {position:fixed;inset:0;margin:auto;padding:0;width:min(352px,calc(100% - 36px));max-width:none;max-height:calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;border:1px solid var(--rim);border-radius:30px;background:var(--surface);color:var(--ink);box-shadow:0 20px 70px #0005,0 2px 6px #0002}
+#decision::backdrop {background:rgba(9,8,11,.50);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#decision .decision-panel {padding:24px 18px 18px;text-align:center;background:radial-gradient(ellipse at 50% -24%,var(--red-soft),transparent 65%)}
+#decision .decision-icon {display:grid;place-items:center;width:60px;height:60px;border-radius:50%;margin:0 auto 15px;background:var(--red-soft);color:var(--red-hi);box-shadow:inset 0 0 0 1px var(--rim)}
+#decision button .ic {display:none}
+#decision .decision-icon .ic {width:29px;height:29px;stroke-width:1.75}
+#decision h2 {font:700 22px/1.18 var(--text);color:inherit;text-transform:none;letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+#decision p {margin:9px auto 22px;max-width:29ch;font-size:15px;line-height:1.4;color:var(--muted);text-wrap:balance;overflow-wrap:anywhere}
+#decision .decision-buttons {display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+#decision button {min-width:0;min-height:48px;line-height:1.2;font-size:15px;padding:10px 6px;border-radius:28px;box-shadow:none}
+#decision .danger {background:#af2936;color:white;border:0}
+#decision button:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:350px){#decision .decision-buttons {grid-template-columns:1fr}#decision .decision-ok {grid-row:1}}
+@media (prefers-reduced-motion:no-preference) {
+  #decision[open] {animation:decision-in .19s cubic-bezier(.2,.8,.25,1)}
+  @keyframes decision-in {from {opacity:0;transform:translateY(10px) scale(.96)}}
+}
 .day .links {gap:4px 14px;justify-content:center;flex-wrap:wrap}
 .day .links .linkbtn {font-size:12px;min-height:36px;margin:-4px 0 0}
 .day .weeknote {font-size:12px}
@@ -2558,6 +2572,17 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 <button class="fab" id="fab" data-act="fab" aria-label="Добавить упражнение" hidden><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
 <div class="toast" id="msg" role="status" aria-live="polite" hidden></div>
 <div class="qasheet" id="qa" hidden></div>
+<dialog id="decision" aria-labelledby="decision-title" aria-describedby="decision-body">
+  <div class="decision-panel">
+    <div class="decision-icon" aria-hidden="true"></div>
+    <h2 id="decision-title"></h2>
+    <p id="decision-body"></p>
+    <div class="decision-buttons">
+      <button type="button" class="sec" autofocus>Отмена</button>
+      <button type="button" class="pri decision-ok">Подтвердить</button>
+    </div>
+  </div>
+</dialog>
 <nav class="nav" id="nav" aria-label="Разделы"></nav>
 <section class="entry-pad" id="entry-pad" aria-label="Цифровая клавиатура" hidden>
   <div class="entry-pad-head"><span id="entry-pad-title">Ввод значения</span><button type="button" class="native-search-keys" data-act="native-search-keys" aria-label="Открыть системную клавиатуру">Системная</button><button type="button" data-act="entrypad-done">Готово</button></div>
@@ -2681,7 +2706,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   }
 
   var state = { sessions: {}, body: [], measurements: [], cal: {}, mealSlots: {}, mealFavorites: [], plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange', voice: 'short' } };
-  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, mealFavDraft: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, confirmDel: null, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, cyAsk: null, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, mealPhoto: null, petHint: false };
+  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, mealFavDraft: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, mealPhoto: null, petHint: false };
   var msgTimer = null;
   var DRIVE_ENABLED_KEY = 'trainlog-drive-enabled';
   var DRIVE_SYNC_TIME_KEY = 'trainlog-drive-sync-time';
@@ -3955,7 +3980,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         '<strong class="product-name">' + esc(f.n) + '</strong><span class="product-unit">' + unit + '</span>' +
         (origin ? '<span class="product-origin">' + esc(origin) + '</span>' : '') +
         macroValues(f, scale) + '<span class="product-energy">' + fmtInt(f.k * scale) + ' ккал</span></button>' +
-        (f.own ? '<button class="ib ghost" data-act="fooddel" data-id="' + esc(f.id) + '" aria-label="Удалить продукт ' + esc(f.n) + '">' + ic('trash') + '</button>' : '') + '</div>';
+        (f.own ? '<button class="ib ghost" aria-haspopup="dialog" data-act="fooddel" data-id="' + esc(f.id) + '" aria-label="Удалить продукт ' + esc(f.n) + '">' + ic('trash') + '</button>' : '') + '</div>';
     }).join('');
   }
   function chosenFood() { return tray && tray.portion || (ui.foodSel ? findFood(ui.foodSel) : null); }
@@ -3994,7 +4019,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       return '<div class="frow"><button class="fpick" data-act="recuse" data-id="' + esc(r.id) + '">' + esc(r.n) +
         '<span>порция: ' + fmtInt(t.k / por) + ' ккал · ' + macroValues(t, 1 / por) + ' г</span></button>' +
         '<div class="fbtns"><button class="ib ghost" data-act="recedit" data-id="' + esc(r.id) + '" aria-label="Изменить рецепт ' + esc(r.n) + '">' + ic('edit') + '</button>' +
-        '<button class="ib ghost" data-act="recdel" data-id="' + esc(r.id) + '" aria-label="Удалить рецепт ' + esc(r.n) + '">' + ic('trash') + '</button></div></div>';
+        '<button class="ib ghost" aria-haspopup="dialog" data-act="recdel" data-id="' + esc(r.id) + '" aria-label="Удалить рецепт ' + esc(r.n) + '">' + ic('trash') + '</button></div></div>';
     }).join('') + '</div>';
     return h + '<button class="pri wide" data-act="recnew">' + ic('plus') + 'Новый рецепт</button>';
   }
@@ -4094,7 +4119,16 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         setMsg('Не удалось записать еду. Выбор сохранён на экране. Проверь свободное место.');
         return;
       }
-    } else if (tray.picks.size && !window.confirm('Выйти без сохранения выбранных продуктов?')) return;
+    } else if (tray.picks.size) {
+      var pendingTray = tray;
+      askAction({icon:'basket', title:'Выйти без сохранения?', body:'Выбранные продукты не попадут в дневник.', label:'Выйти', cancel:'Остаться'}, function () {
+        if (tray === pendingTray) closeMealTray(slot);
+      });
+      return;
+    }
+    closeMealTray(slot);
+  }
+  function closeMealTray(slot) {
     trayList(); tray = null; ui.foodOpen = false; ui.meal = null; ui.foodQ = '';
     render();
     var trigger = document.querySelector('.meal-add[data-m="' + slot + '"]');
@@ -4295,7 +4329,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         '<div class="f"><span>' + (f.bs === 'ml' ? 'Объём порции, мл' : 'Вес порции, г') + '</span><input id="food-g" inputmode="decimal" autocomplete="off" value="' + esc(ui.foodG) + '"></div>' +
         '<p class="foodres" id="food-res">' + foodRes(f) + '</p>' +
         '<button class="pri wide" data-act="foodadd">' + ic(tray && tray.picks.has(f.id) ? 'check' : 'plus') + (tray ? (tray.picks.has(f.id) ? 'Сохранить порцию' : 'Выбрать порцию') : 'Добавить в приём пищи') + '</button>' +
-        (tray && f.own ? '<button class="linkbtn" data-act="fooddel" data-id="' + esc(f.id) + '">Удалить свой продукт</button>' : '');
+        (tray && f.own ? '<button class="linkbtn" aria-haspopup="dialog" data-act="fooddel" data-id="' + esc(f.id) + '">Удалить свой продукт</button>' : '');
     } else {
       h += '<label class="food-search">' + ic('search') + '<input id="food-q" type="search" aria-label="Поиск продукта" autocomplete="off" placeholder="Найти продукт" value="' + esc(ui.foodQ) + '"></label>' +
         status + favoriteProductsHtml() +
@@ -4331,7 +4365,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       (ageLimited ? '<p class="fnote"><b>Автоматический калькулятор доступен только с 19 лет.</b> Для подросткового питания обсуди подходящую норму со взрослым и специалистом. Значения можно внести вручную.</p>' :
         '<p class="sub">Рассчитать по весу тела</p><div class="chips"><button class="chip" data-act="goalcalc" data-m="-1">Снижение веса</button><button class="chip" data-act="goalcalc" data-m="0">Поддержание</button><button class="chip" data-act="goalcalc" data-m="1">Набор массы</button></div>' +
         '<p class="fnote">Калории рассчитываются по Миффлину — Сан-Жеору с уровнем активности и целью из профиля. Это приблизительная оценка, не медицинская рекомендация.</p>') +
-      '<div class="acts"><button class="pri" data-act="goalsave">Сохранить</button><button class="sec" data-act="goalno">Отмена</button><button class="linkbtn" data-act="goalreset">Сбросить</button></div></div>';
+      '<div class="acts"><button class="pri" data-act="goalsave">Сохранить</button><button class="sec" data-act="goalno">Отмена</button><button class="linkbtn" aria-haspopup="dialog" data-act="goalreset">Сбросить</button></div></div>';
   }
   /* ---------- v3.1: pill style ---------- */
   var MEALS = [{ id: '0', n: 'Завтрак', i: 'cup' }, { id: '1', n: 'Обед', i: 'bowl' }, { id: '2', n: 'Ужин', i: 'steak' }, { id: '3', n: 'Перекус', i: 'apple' }];
@@ -4439,33 +4473,49 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var done = s.finished || s.dur;
     var action = done
       ? '<button class="day-result" data-act="finish" aria-label="Итоги тренировки">' + ic('trophy') + 'Итоги</button>'
-      : '<button class="finish-flag" data-act="finish-ask" aria-label="Завершить тренировку" aria-expanded="false" aria-controls="finish-choice">' + ic('finish-flag') + '</button>';
+      : '<button class="finish-flag" data-act="finish-ask" aria-label="Завершить тренировку" aria-haspopup="dialog">' + ic('finish-flag') + '</button>';
     return '<div class="day-workout"><div><p class="dayl"><b>' + count + '</b> ' + plural(count) + ' · <b>' + repCount(s) + '</b> повт. · <b>' + fmtInt(sessionVolume(s)) + '</b> кг</p>' +
-      timeLine(s, ui.date) + '</div>' + action + '</div>' +
-      (done ? '' : '<div id="finish-choice" role="group" aria-label="Завершить тренировку" hidden><b>Завершить тренировку?</b>' +
-        '<button class="pri" data-act="finish-confirm" data-d="' + ui.date + '">Подтвердить</button>' +
-        '<button class="sec" data-act="finish-cancel">Отмена</button></div>');
+      timeLine(s, ui.date) + '</div>' + action + '</div>';
   }
-  function toggleFinishChoice(open) {
-    var choice = document.getElementById('finish-choice'), flag = document.querySelector('.finish-flag');
-    if (!choice || !flag) return;
-    choice.hidden = !open;
-    flag.setAttribute('aria-expanded', String(open));
-    if (open) {
-      choice.scrollIntoView({block:'nearest'});
-      choice.querySelector('[data-act=finish-cancel]').focus({preventScroll:true});
+  // A native modal makes the rest of the app inert, even when the food picker is open.
+  function askAction(options, accept) {
+    var dialog = document.getElementById('decision');
+    if (dialog.open) return;
+    var ok = dialog.querySelector('.decision-ok');
+    dialog.querySelector('.decision-icon').innerHTML = ic(options.icon);
+    dialog.querySelector('h2').textContent = options.title;
+    dialog.querySelector('p').textContent = options.body;
+    dialog.querySelector('.sec').textContent = options.cancel || 'Отмена';
+    ok.textContent = options.label || 'Подтвердить';
+    ok.className = 'decision-ok ' + (options.danger ? 'danger' : 'pri');
+    function settle(confirmed) {
+      if (!dialog.open) return;
+      dialog.onclick = dialog.oncancel = dialog.onkeydown = null;
+      dialog.close();
+      if (confirmed) accept();
     }
-    else flag.focus({preventScroll:true});
+    dialog.onclick = function (e) {
+      if (e.target === dialog || e.target.closest('.sec')) settle(false);
+      else if (e.target.closest('button') === ok) settle(true);
+    };
+    dialog.onkeydown = function (e) { e.stopPropagation(); };
+    dialog.oncancel = function (e) { e.preventDefault(); settle(false); };
+    dialog.showModal();
   }
-  function confirmWorkout(date) {
-    var s = cur(), choice = document.getElementById('finish-choice');
-    if (date !== ui.date || !choice || choice.hidden || !s || s.finished || s.dur || !setCount(s)) return;
-    if (sessRun(s, date)) s.dur = Math.max(1, Math.round((Date.now() - s.t0) / 60000));
-    s.finished = true;
-    persistSession(date);
-    if (date === todayStr()) restStop();
-    render();
-    finishView();
+  function askFinish(date) {
+    var session = cur(), count = setCount(session);
+    if (!count || session.finished || session.dur) return;
+    var detail = count + ' ' + plural(count) + ' · ' + fmtInt(sessionVolume(session)) + ' кг';
+    if (sessRun(session, date)) detail += ' · ' + Math.max(1, Math.round((Date.now() - session.t0) / 60000)) + ' мин';
+    askAction({ icon:'finish-flag', title:'Завершить тренировку?', body:detail }, function () {
+      if (ui.date !== date || cur() !== session || session.finished || session.dur || !setCount(session)) return;
+      if (sessRun(session, date)) session.dur = Math.max(1, Math.round((Date.now() - session.t0) / 60000));
+      session.finished = true;
+      persistSession(date);
+      if (date === todayStr()) restStop();
+      render();
+      finishView();
+    });
   }
   function dayLine(s) {
     var ds = weekDates(ui.date), done = 0, planned = 0, ws = 0;
@@ -4632,7 +4682,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return '<section class="card">' + progBody() + '</section><section class="card"><h3 class="sub">Простые шаблоны</h3><div class="fl">' + list.map(function (q) {
       return '<div class="progrow"><button class="progbtn" data-act="startprog" data-id="' + esc(q.id) + '">' + esc(q.n) + (q.own ? ' · моя' : '') +
         '<span>' + q.ex.length + ' упр.: ' + esc(q.ex.slice(0, 3).join(', ')) + (q.ex.length > 3 ? '…' : '') + '</span></button>' +
-        (q.own ? '<button class="ib ghost" data-act="progdel" data-id="' + esc(q.id) + '" aria-label="Удалить программу ' + esc(q.n) + '">' + ic('trash') + '</button>' : '') + '</div>';
+        (q.own ? '<button class="ib ghost" aria-haspopup="dialog" data-act="progdel" data-id="' + esc(q.id) + '" aria-label="Удалить программу ' + esc(q.n) + '">' + ic('trash') + '</button>' : '') + '</div>';
     }).join('') + '</div><p class="fnote" style="margin-top:12px">Нажми на программу, и упражнения добавятся в выбранный день. Свою программу можно сохранить на вкладке «Сегодня»: собери день и впиши название в блоке «Начать по программе».</p></section>';
   }
   function avatarPicker() {
@@ -4784,7 +4834,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       h += '<section class="card"><h3 class="sub">' + esc(c.n || 'Текущий цикл') + '</h3><div class="cytl" role="img" aria-label="Недели цикла">' + ws.map(function (k, i) { return '<span class="cw ' + k + (i === curW ? ' now' : '') + '" title="' + PH[k].t + '">' + (i + 1) + '</span>'; }).join('') + '</div>' +
         '<p class="fnote">' + Object.keys(PH).filter(function (k) { return ws.indexOf(k) >= 0; }).map(function (k) { return '<span class="cwl ' + k + '"></span>' + PH[k].t; }).join(' · ') + '. Старт ' + fmtShort(c.start) + '.</p>' +
         (inf && inf.k ? '<p class="fnote"><b>Сейчас:</b> ' + inf.p.t + ', неделя ' + inf.wk + ' из ' + inf.total + '. ' + inf.p.tip + '</p>' : '') +
-        '<div class="acts"><button class="pri" data-act="cycleend">Завершить и подвести итог</button>' + (ui.cyAsk === 'cancel' ? '<button class="sec" data-act="cyclecancel">Точно отменить</button>' : '<button class="linkbtn" data-act="cyask" data-v="cancel">Отменить цикл</button>') + '</div></section>';
+        '<div class="acts"><button class="pri" data-act="cycleend">Завершить и подвести итог</button><button class="linkbtn" data-act="cyclecancel" aria-haspopup="dialog">Отменить цикл</button></div></section>';
     } else {
       h += '<section class="card"><h3 class="sub">Новый цикл</h3><p class="fnote">Цикл задаёт фазы по неделям: накопление, интенсификация, разгрузка. Приложение подсказывает цель недели по объёму и в разгрузку само уменьшает цели в упражнениях. План не ломается: всё можно игнорировать.</p><div class="fl">' +
         CY_PRESETS.map(function (q) { return '<button class="progbtn' + (ui.cyPre === q.id ? ' sel' : '') + '" data-act="cypre" data-id="' + q.id + '" aria-pressed="' + (ui.cyPre === q.id) + '">' + q.t + '<span>' + q.d + '</span></button>'; }).join('') + '</div>' +
@@ -5729,7 +5779,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       var importPreview = mergeData(state, ui.importPending);
       h += '<div class="warn"><p><b>Перед объединением</b>. В файле: ' + summary(ui.importPending) + '. Записи с новыми датами и ID добавятся. Совпадающие пропустятся. При конфликте текущая запись останется без изменений.</p>' +
         mergePreviewHtml(importPreview) + (ui.importNote ? '<p class="note0">' + esc(ui.importNote) + '</p>' : '') +
-        '<div class="acts"><button class="pri" data-act="importmerge">' + ic('upload') + 'Объединить</button><button class="danger" data-act="importyes">Заменить всё</button><button class="sec" data-act="importno">Отмена</button></div></div>';
+        '<div class="acts"><button class="pri" data-act="importmerge">' + ic('upload') + 'Объединить</button><button class="danger" aria-haspopup="dialog" data-act="importyes">Заменить всё</button><button class="sec" data-act="importno">Отмена</button></div></div>';
     } else {
       h += '<div class="acts" style="margin-top:12px"><button class="pri" data-act="export">' + ic('download') + 'Сохранить копию</button>' +
         '<button class="sec" data-act="import">' + ic('upload') + 'Загрузить из копии</button></div>';
@@ -5926,11 +5976,9 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         exercises + ' ' + pl(exercises, 'упражнение', 'упражнения', 'упражнений') + ' · ' +
         count + ' ' + pl(count, 'подход', 'подхода', 'подходов') + '</small></span><time datetime="' + d + '">' +
         dt.getDate() + ' ' + MON[dt.getMonth()] + ' ' + dt.getFullYear() + '</time></button>' +
-        '<details class="history-actions"' + (ui.confirmDel === d ? ' open' : '') + '><summary aria-label="Действия с тренировкой">⋯</summary><div class="acts">' +
+        '<details class="history-actions"><summary aria-label="Действия с тренировкой">⋯</summary><div class="acts">' +
         '<button class="sec" data-act="repeat-history" data-d="' + d + '">Повторить тренировку</button>' +
-        (ui.confirmDel === d
-          ? '<button class="danger" data-act="delyes" data-d="' + d + '">' + ic('trash') + 'Удалить насовсем</button><button class="sec" data-act="delno">Отмена</button>'
-          : '<button class="ib ghost" data-act="delask" data-d="' + d + '" aria-label="Удалить тренировку">' + ic('trash') + '</button>') +
+        '<button class="ib ghost" data-act="delask" data-d="' + d + '" aria-haspopup="dialog" aria-label="Удалить тренировку">' + ic('trash') + '</button>' +
         '</div></details></article>';
     }).join('');
   }
@@ -7499,7 +7547,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var auto = tp === 'rp' && wkNow === 5, dlOn = !!(act.dl && act.dl[wkNow]) || auto, subKeys = Object.keys(act.subs || {});
     h += '<h3 class="pgh2">Управление</h3><div class="pgsets">';
     if (wkNow) h += pgSet('deload', 'moon', 'Разгрузочная неделя', auto ? 'По правилам программы включена автоматически' : 'Меньше подходов, больше запаса повторов', '<button class="pgsw" role="switch" aria-checked="' + dlOn + '" aria-label="Разгрузка на этой неделе" data-act="progdl" data-w="' + wkNow + '"' + (auto ? ' disabled' : '') + '><i></i></button>');
-    h += pgSet('swap', 'repeat', 'Замены упражнений', subKeys.length ? subKeys.length + ' ' + pgPlural(subKeys.length, 'замена', 'замены', 'замен') + ' в программе' : 'Меняй упражнение прямо на тренировке', subKeys.length ? '<button class="sec pgr-b" data-act="subsreset">Сбросить</button>' : '');
+    h += pgSet('swap', 'repeat', 'Замены упражнений', subKeys.length ? subKeys.length + ' ' + pgPlural(subKeys.length, 'замена', 'замены', 'замен') + ' в программе' : 'Меняй упражнение прямо на тренировке', subKeys.length ? '<button class="sec pgr-b" aria-haspopup="dialog" data-act="subsreset">Сбросить</button>' : '');
     if (subKeys.length) h += '<ul class="pgsubs">' + subKeys.map(function (k) { return '<li>' + esc(progSlotName(p, k) || k) + ' <span>→</span> ' + esc(act.subs[k]) + '</li>'; }).join('') + '</ul>';
     if (tp === '531') {
       if (ui.tmEdit) h += '<div class="pgset col">' + tmInputs('tm-', act.tm) + '<div class="acts"><button class="pri" data-act="tmsave">Сохранить</button><button class="sec" data-act="tmedit" data-v="0">Отмена</button></div></div>';
@@ -7507,8 +7555,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
     if (fin) h += pgSet('cycle', 'repeat', 'Новый цикл', tp === '531' ? 'тренировочный максимум вырастет на 2,5 и 5 кг' : 'Начнётся с сегодняшнего дня', '<button class="pri pgr-b" data-act="progrestart">Повторить</button>');
     h += pgSet('switch', 'list', 'Другая программа', 'Каталог из ' + PROG_DB.programs.length + ' программ', '<button class="sec pgr-b" data-act="progpick" data-v="1">Выбрать</button>');
-    h += ui.progStop ? pgSet('stop', 'x', 'Остановить программу?', 'Записанные тренировки останутся в истории', '<span class="pgyn"><button class="danger pgr-b" data-act="progstopyes">Да</button><button class="sec pgr-b" data-act="progstop" data-v="0">Нет</button></span>', 'danger') :
-      pgSet('stop', 'x', 'Остановить программу', '', '<button class="sec pgr-b" data-act="progstop" data-v="1">Остановить</button>');
+    h += pgSet('stop', 'x', 'Остановить программу', '', '<button class="sec pgr-b" data-act="progstop" aria-haspopup="dialog">Остановить</button>');
     h += '</div>';
     var on = ui.progOpen === act.id;
     h += '<button class="pgdet" data-act="progopen" data-id="' + esc(act.id) + '" aria-expanded="' + on + '">' + ic(on ? 'minus' : 'info') + 'О программе</button>';
@@ -7702,7 +7749,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var body = list.map(function (q) {
       return '<div class="progrow"><button class="progbtn" data-act="startprog" data-id="' + esc(q.id) + '">' + esc(q.n) + (q.own ? ' · моя' : '') +
         '<span>' + q.ex.length + ' упр.: ' + esc(q.ex.slice(0, 3).join(', ')) + (q.ex.length > 3 ? '…' : '') + '</span></button>' +
-        (q.own ? '<button class="ib ghost" data-act="progdel" data-id="' + esc(q.id) + '" aria-label="Удалить программу ' + esc(q.n) + '">' + ic('trash') + '</button>' : '') + '</div>';
+        (q.own ? '<button class="ib ghost" aria-haspopup="dialog" data-act="progdel" data-id="' + esc(q.id) + '" aria-label="Удалить программу ' + esc(q.n) + '">' + ic('trash') + '</button>' : '') + '</div>';
     }).join('');
     if (exs.length) body += '<div class="inline"><div class="f"><input id="prog-name" autocomplete="off" aria-label="Название программы" placeholder="Сохранить этот день как программу" value="' + esc(ui.progName) + '"></div>' +
       '<button class="sec" data-act="progsave" aria-label="Сохранить программу">' + ic('plus') + 'Сохранить</button></div>';
@@ -9571,7 +9618,6 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     for (var i = 0; i < els.length; i++) { var t0 = +els[i].getAttribute('data-live'); if (t0) els[i].textContent = hms((Date.now() - t0) / 60000); }
   }, 1000);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.querySelector('#finish-choice:not([hidden])')) toggleFinishChoice(false);
     var t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && t.dataset.act) { e.preventDefault(); t.click(); } });
   document.addEventListener('focusin', function (e) {
     var input = e.target && e.target.closest ? e.target.closest('[data-entry-pad]') : null;
@@ -9596,8 +9642,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         applyTheme(theme); render();
       }
     }
-    else if (a === 'tab') { if (b.dataset.t !== 'today' && screenWakeLock) { screenWakeLock.release().catch(function(){}); screenWakeLock=null; ui.wakeOn=false; } ui.tab = b.dataset.t; ui.sub = ''; ui.confirmDel = null; render(); window.scrollTo(0, 0); }
-    else if (a === 'sub') { if (b.dataset.t) ui.tab = b.dataset.t; ui.sub = b.dataset.s || ''; ui.confirmDel = null; render(); window.scrollTo(0, 0); if (b.dataset.focus) { var fe = document.getElementById(b.dataset.focus); if (fe) fe.scrollIntoView({ block: 'center' }); } }
+    else if (a === 'tab') { if (b.dataset.t !== 'today' && screenWakeLock) { screenWakeLock.release().catch(function(){}); screenWakeLock=null; ui.wakeOn=false; } ui.tab = b.dataset.t; ui.sub = ''; render(); window.scrollTo(0, 0); }
+    else if (a === 'sub') { if (b.dataset.t) ui.tab = b.dataset.t; ui.sub = b.dataset.s || ''; render(); window.scrollTo(0, 0); if (b.dataset.focus) { var fe = document.getElementById(b.dataset.focus); if (fe) fe.scrollIntoView({ block: 'center' }); } }
     else if (a === 'range') { ui.range = b.dataset.r; render(); }
     else if (a === 'namesave') {
       var ni = document.getElementById('name-in'), nv = ni ? ni.value.trim().replace(/\s+/g, ' ').slice(0, 24) : '';
@@ -9871,7 +9917,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       if (ui.tab === 'food') { var ne = document.getElementById('nutrition-goal-editor'); if (ne) ne.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
     else if (a === 'goalno') { ui.goalEdit = false; render(); }
-    else if (a === 'goalreset') { state.goals = cleanGoals(null); ui.gd = { k: '', p: '', f: '', c: '' }; ui.goalEdit = false; persistGoals(); render(); setMsg('Цели питания сброшены.'); }
+    else if (a === 'goalreset') {
+      askAction({icon:'target', title:'Сбросить цели питания?', body:'Заданные вручную значения КБЖУ будут сброшены. Записи о еде останутся.', label:'Сбросить'}, function () {
+        state.goals = cleanGoals(null);
+        ui.gd = { k: '', p: '', f: '', c: '' };
+        ui.goalEdit = false;
+        persistGoals(); render(); setMsg('Цели питания сброшены.');
+      });
+    }
     else if (a === 'goalcalc') {
       var lw = state.body.slice().sort(function (x, y) { return x.date < y.date ? -1 : 1; }).pop();
       if (!lw) { setMsg('Сначала запиши свой вес на вкладке «Прогресс».'); return; }
@@ -9910,7 +9963,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       var er = state.recipes.filter(function (x) { return x.id === b.dataset.id; })[0];
       if (er) { ui.recMode = 'edit'; ui.rec = { id: er.id, n: er.n, por: String(er.portions).replace('.', ','), w: er.w ? String(er.w) : '', ing: JSON.parse(JSON.stringify(er.ing)), q: '', sel: null, g: '' }; render(); }
     }
-    else if (a === 'recdel') { state.recipes = state.recipes.filter(function (x) { return x.id !== b.dataset.id; }); persistRecipes(); render(); }
+    else if (a === 'recdel') {
+      var recdelItem = state.recipes.find(function (x) { return x.id === b.dataset.id; });
+      if (!recdelItem) return;
+      askAction({icon:'trash', title:'Удалить рецепт?', body:'«' + recdelItem.n + '» исчезнет из твоего списка. Записи в дневнике останутся.', label:'Удалить', danger:true}, function () {
+        state.recipes = state.recipes.filter(function (x) { return x !== recdelItem; });
+        persistRecipes(); render();
+      });
+    }
     else if (a === 'recuse') { var ur = findFood(b.dataset.id); if (ur) { ui.recMode = ''; ui.rec = null; ui.foodSel = ur.id; ui.foodG = String(ur.ug); render(); } }
     else if (a === 'ringpick') { ui.rec.sel = b.dataset.id; ui.rec.g = ''; render(); }
     else if (a === 'ringno') { ui.rec.sel = null; render(); }
@@ -9936,9 +9996,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       persistRecipes(); ui.rec = null; ui.recMode = 'list'; render();
       setMsg('Рецепт сохранён: ' + rn + '.');
     }
-    else if (a === 'finish-ask') toggleFinishChoice(b.getAttribute('aria-expanded') !== 'true');
-    else if (a === 'finish-cancel') toggleFinishChoice(false);
-    else if (a === 'finish-confirm') confirmWorkout(b.dataset.d);
+    else if (a === 'finish-ask') askFinish(ui.date);
     else if (a === 'finish' && s && (s.finished || s.dur)) finishView();
     else if (a === 'undo') {
       var u = ui.undo;
@@ -9958,22 +10016,27 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
     else if (a === 'cypre') { ui.cyPre = b.dataset.id; render(); }
     else if (a === 'cynext') { ui.cyNext = b.dataset.v === '1'; render(); }
-    else if (a === 'cyask') { ui.cyAsk = b.dataset.v; render(); }
     else if (a === 'cyclestart') {
       var pr_ = CY_PRESETS.filter(function (q) { return q.id === ui.cyPre; })[0] || CY_PRESETS[1], st0 = weekStart(todayStr());
       if (ui.cyNext) st0 = weekStart(addDays(st0, 7));
       var nmEl = document.getElementById('cy-name');
-      state.cycle = cleanCycle({ n: nmEl ? nmEl.value.trim() : '', start: st0, ph: pr_.ph }); ui.cyAsk = null; saveLocal(); setMsg('Цикл начат.'); render();
+      state.cycle = cleanCycle({ n: nmEl ? nmEl.value.trim() : '', start: st0, ph: pr_.ph }); saveLocal(); setMsg('Цикл начат.'); render();
     }
     else if (a === 'cycleend') {
       var c_ = state.cycle; if (c_) {
         var endD = todayStr(), lastD = dstr(new Date(pd(c_.start).getFullYear(), pd(c_.start).getMonth(), pd(c_.start).getDate() + cyWeeks(c_).length * 7 - 1));
         if (endD > lastD) endD = lastD;
         var hist = { n: c_.n, start: c_.start, ph: c_.ph, end: endD, sum: cySum(c_, endD) };
-        state.cycles.push(hist); state.cycles = state.cycles.slice(-12); state.cycle = null; ui.cyAsk = null; saveLocal(); setMsg('Цикл завершён, итог в списке ниже.'); render();
+        state.cycles.push(hist); state.cycles = state.cycles.slice(-12); state.cycle = null; saveLocal(); setMsg('Цикл завершён, итог в списке ниже.'); render();
       }
     }
-    else if (a === 'cyclecancel') { state.cycle = null; ui.cyAsk = null; saveLocal(); render(); }
+    else if (a === 'cyclecancel' && state.cycle) {
+      var cycleToCancel = state.cycle;
+      askAction({icon:'calendar', title:'Отменить цикл?', body:'Итог цикла не сохранится. Тренировки останутся в дневнике.', label:'Отменить цикл', cancel:'Оставить'}, function () {
+        if (state.cycle !== cycleToCancel) return;
+        state.cycle = null; saveLocal(); render();
+      });
+    }
     else if (a === 'sslink') {
       var ex_ = s.exercises[i], nx = s.exercises[i + 1];
       if (ex_.ss) { var g = ex_.ss; delete ex_.ss; var left = s.exercises.filter(function (o) { return o.ss === g; }); if (left.length === 1) delete left[0].ss; }
@@ -10046,8 +10109,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (a === 'progbegin') progBegin(b.dataset.id);
     else if (a === 'progrun') progRun(+b.dataset.w, +b.dataset.d);
     else if (a === 'progpick') { ui.progPick = b.dataset.v === '1'; ui.progSel = null; render(); }
-    else if (a === 'progstop') { ui.progStop = b.dataset.v === '1'; render(); }
-    else if (a === 'progstopyes') { state.prog = null; ui.progStop = false; ui.progPick = false; saveLocal(); render(); setMsg('Программа остановлена. Записанные тренировки остались в истории.'); }
+    else if (a === 'progstop') {
+      var programToStop = state.prog;
+      if (!programToStop) return;
+      askAction({icon:'dumbbell', title:'Остановить программу?', body:'Записанные тренировки останутся в истории.', label:'Остановить'}, function () {
+        if (state.prog !== programToStop) return;
+        state.prog = null; ui.progPick = false; saveLocal(); render(); setMsg('Программа остановлена.');
+      });
+    }
     else if (a === 'progdl') {
       var pgA = state.prog, pgW = +b.dataset.w;
       if (pgA) {
@@ -10058,7 +10127,13 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         setMsg(pgA.dl[pgW] ? 'Разгрузка включена для этой недели.' : 'Разгрузка выключена.');
       }
     }
-    else if (a === 'subsreset') { if (state.prog) { state.prog.subs = {}; saveLocal(); render(); setMsg('Исходные упражнения программы возвращены. Уже начатые тренировки не менялись.'); } }
+    else if (a === 'subsreset' && state.prog) {
+      var programToReset = state.prog;
+      askAction({icon:'repeat', title:'Сбросить замены?', body:'Вернутся исходные упражнения программы. Начатые тренировки не изменятся.', label:'Сбросить'}, function () {
+        if (state.prog !== programToReset) return;
+        state.prog.subs = {}; saveLocal(); render(); setMsg('Исходные упражнения возвращены.');
+      });
+    }
     else if (a === 'tmedit') { ui.tmEdit = b.dataset.v === '1'; render(); }
     else if (a === 'tmsave') { var pgT = tmRead('tm-'); if (!pgT) { setMsg('Впиши тренировочный максимум для всех четырёх движений: число от 1 до 600 кг.'); return; } state.prog.tm = pgT; ui.tmEdit = false; saveLocal(); render(); setMsg('тренировочный максимум сохранён.'); }
     else if (a === 'progrestart') progRestart();
@@ -10066,7 +10141,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (a === 'pwsave') progWorkSave(i);
     else if (a === 'pwreset') { var pgE = s && s.exercises[i]; if (pgE && pgE.plan && state.prog) { delete state.prog.work[pgE.plan.k]; delete ui.drafts[pgE.name]; ui.pw = null; saveLocal(); persistUi(); render(); } }
     else if (a === 'swapall') { ui.swapAll = ui.swapAll === false; render(); }
-    else if (a === 'progdel') { state.programs = state.programs.filter(function (q) { return q.id !== b.dataset.id; }); persistPrograms(); render(); }
+    else if (a === 'progdel') {
+      var progdelItem = state.programs.find(function (x) { return x.id === b.dataset.id; });
+      if (!progdelItem) return;
+      askAction({icon:'trash', title:'Удалить программу?', body:'«' + progdelItem.n + '» исчезнет из твоего списка. Записи в дневнике останутся.', label:'Удалить', danger:true}, function () {
+        state.programs = state.programs.filter(function (x) { return x !== progdelItem; });
+        persistPrograms(); render();
+      });
+    }
     else if (a === 'fold') { var fk = b.dataset.k; ui.fold[fk] = !isOpen(fk, b.dataset.def === '1'); render(); }
     else if (a === 'kquick') { if (addMeal({ k: +b.dataset.k, p: +b.dataset.p, f: +b.dataset.f, c: +b.dataset.c, n: b.dataset.n, g: +b.dataset.g })) render(); }
     else if (a === 'meal-fav-add') {
@@ -10186,12 +10268,13 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (a === 'lblapply') lblApply();
     else if (a === 'foodsave') saveFood();
     else if (a === 'fooddel') {
-      if (tray) {
-        if (!window.confirm('Удалить продукт из своей базы?')) return;
-        tray.picks.delete(b.dataset.id); trayList();
-      }
-      state.foods = state.foods.filter(function (f) { return f.id !== b.dataset.id; });
-      persistFoods(); render();
+      var productToDelete = state.foods.find(function (item) {return item.id === b.dataset.id;});
+      if (!productToDelete) return;
+      askAction({icon:'trash', title:'Удалить продукт?', body:'«' + productToDelete.n + '» исчезнет из твоей базы. Записи в дневнике останутся.', label:'Удалить', danger:true}, function () {
+        if (tray) { tray.picks.delete(productToDelete.id); trayList(); }
+        state.foods = state.foods.filter(function (f) { return f !== productToDelete; });
+        persistFoods(); render();
+      });
     }
     else if (a === 'codefind') handleCode(ui.codeIn);
     else if (a === 'kdel') {
@@ -10208,10 +10291,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (a === 'drive-cancel') driveCancel();
     else if (a === 'export') exportData();
     else if (a === 'import') document.getElementById('import-file').click();
-    else if (a === 'importyes') {
-      if (stateHasData()) snapPut('pre-import', JSON.stringify(state));
-      state = ui.importPending; ui.importPending = null; ui.drafts = {}; noSave = false; loadProblem = null; ui.restore = null;
-      saveLocal(); setMsg('Данные загружены.'); render();
+    else if (a === 'importyes' && ui.importPending) {
+      var replacement = ui.importPending;
+      askAction({icon:'upload', title:'Заменить весь журнал?', body:'Данные из копии заменят текущие записи и настройки. Для добавления новых записей выбери «Объединить».', label:'Заменить всё', danger:true}, function () {
+        if (ui.importPending !== replacement) return;
+        if (stateHasData()) snapPut('pre-import', JSON.stringify(state));
+        state = replacement; ui.importPending = null; ui.drafts = {}; noSave = false; loadProblem = null; ui.restore = null;
+        saveLocal(); setMsg('Данные загружены.'); render();
+      });
     }
     else if (a === 'importmerge') {
       if (!ui.importPending) return;
@@ -10249,14 +10336,16 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       setMsg('Черновик тренировки готов.');
     }
     else if (a === 'opendate') { ui.date = b.dataset.d; ui.tab = 'today'; render(); window.scrollTo(0, 0); }
-    else if (a === 'delask') { ui.confirmDel = b.dataset.d; render(); }
-    else if (a === 'delno') { ui.confirmDel = null; render(); }
-    else if (a === 'delyes') {
-      var d = b.dataset.d;
-      if (state.sessions[d]) state.sessions[d].exercises = [];
-      ui.confirmDel = null;
-      persistSession(d);
-      render();
+    else if (a === 'delask') {
+      var d = b.dataset.d, targetSession = state.sessions[d];
+      if (!targetSession) return;
+      askAction({icon:'trash', title:'Удалить тренировку?', body:'Все упражнения и подходы за ' + fmtShort(d) + ' ' + pd(d).getFullYear() + ' будут удалены из журнала.', label:'Удалить', danger:true}, function () {
+        if (state.sessions[d] !== targetSession) return;
+        delete state.sessions[d];
+        persistSession(d);
+        if (d === todayStr()) restStop();
+        render();
+      });
     }
   });
 

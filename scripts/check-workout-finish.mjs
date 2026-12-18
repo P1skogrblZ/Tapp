@@ -6,11 +6,14 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const date = '2026-12-18', clock = Date.UTC(2026,11,18,14);
 const effects = [];
 const session = {t0:clock - 76*60000, exercises:[{sets:[]}]};
-const choice = {hidden:true,scrollIntoView(){},querySelector(){return flag;}};
-const flag = {setAttribute(){},focus(){}};
+const ok = {closest:s=>s==='button'?ok:null}, cancel={closest:s=>s==='.sec'?cancel:null};
+const dialog = {
+  open:false, showModal(){this.open=true;}, close(){this.open=false;},
+  querySelector(sel){return sel==='.decision-ok'?ok:{};}
+};
 const ctx = {
   ui:{date}, todayStr:()=>date, cur:()=>session, Date:{now:()=>clock},
-  document:{getElementById:()=>choice,querySelector:()=>flag},
+  document:{getElementById:()=>dialog}, ic:()=>'', fmtInt:String, sessionVolume:()=>50, plural:()=>'',
   persistSession:d=>effects.push([d,session.dur,session.finished]),
   restStop:()=>effects.push('stop'), render:()=>effects.push('render'), finishView:()=>effects.push('summary')
 };
@@ -22,20 +25,31 @@ function section(start,end) {
 runInNewContext([
   section('  function setCount(', '  function repCount('),
   section('  function sessRun(', '  function timeTxt('),
-  section('  function toggleFinishChoice(', '  function dayLine(')
+  section('  function askAction(', '  function dayLine(')
 ].join('\n'),ctx);
 
-ctx.toggleFinishChoice(true);
-ctx.confirmWorkout(date); // no sets yet
+ctx.askFinish(date);
+assert.equal(dialog.open,false); // no sets yet
 session.exercises[0].sets.push({kg:10,reps:5});
-ctx.confirmWorkout('2026-12-17'); // old control after day change
-ctx.toggleFinishChoice(false);
-ctx.confirmWorkout(date);
+ctx.askFinish(date);
+ctx.ui.date='2026-12-17';
+dialog.onclick({target:ok});
+ctx.ui.date=date;
+for (const target of [cancel,dialog]) {
+  ctx.askFinish(date);
+  assert.equal(dialog.open,true);
+  dialog.onclick({target});
+  assert.equal(dialog.open,false);
+}
+ctx.askFinish(date);
+dialog.oncancel({preventDefault(){}});
+assert.equal(dialog.open,false);
 assert.deepEqual(effects,[]);
 assert.equal(session.finished,undefined);
-ctx.toggleFinishChoice(true);
-ctx.confirmWorkout(date);
-ctx.confirmWorkout(date); // double tap
+ctx.askFinish(date);
+const click=dialog.onclick;
+click({target:ok});
+click({target:ok}); // duplicate tap
 assert.deepEqual(effects,[[date,76,true],'stop','render','summary']);
 
 for (const day of ['2026-12-17', date]) {
@@ -44,7 +58,8 @@ for (const day of ['2026-12-17', date]) {
   delete session.finished;
   ctx.ui.date=day;
   session.t0=clock-(day===date?6:1)*3600000;
-  ctx.confirmWorkout(day);
+  ctx.askFinish(day);
+  dialog.onclick({target:ok});
   assert.equal(session.dur,undefined);
   assert.equal(session.finished,true);
   assert.equal(effects.includes('stop'),day===date);
