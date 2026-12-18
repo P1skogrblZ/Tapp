@@ -1321,11 +1321,6 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .dback button { min-height: 32px; padding: 0 12px; border-radius: 999px; background: #3a3a3f; font-size: 13px; }
 
 /* Профиль */
-.pav { position: relative; width: 132px; height: 132px; margin: 6px auto 0; }
-.ava7 { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
-.ava7 svg { display: block; width: 100%; height: 100%; }
-.avedit { position: absolute; right: -2px; bottom: 6px; width: 42px; height: 42px; min-height: 0; padding: 0; border-radius: 50%; background: #2a2a2e; border: 3px solid #0b0b0d; color: #fff; }
-.avedit .ic { width: 18px; height: 18px; }
 .pname { margin: 12px 0 0; text-align: center; font: 700 28px/1.1 var(--text); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
 .pgoal { margin: 4px 0 6px; text-align: center; color: var(--muted7); font-size: 16px; }
 .ptls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -1397,7 +1392,6 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .avatar-option.selected { border-color: var(--red); box-shadow: 0 0 0 1px rgba(255,106,26,.28), 0 0 18px rgba(255,106,26,.12); }
 .avatar-option.selected span { color: var(--red-hi); }
 .avatar-option i { position: absolute; right: 9px; top: 9px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: var(--on-red); font-style: normal; font-size: 12px; font-weight: 800; }
-.avimg { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 20%; }
 
 /* Color themes from the final TrainLog design explorations. */
 :root[data-theme="beige"], .theme-swatch.beige {
@@ -1503,7 +1497,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 :root[data-theme] .ptl, :root[data-theme] .gcard, :root[data-theme] .mstatbtn { color: var(--ink); }
 :root[data-theme] .mhi { background: var(--red-soft); color: var(--red); }
 :root[data-theme] .exth, :root[data-theme] .eth, :root[data-theme] .dback button,
-:root[data-theme] .avedit, :root[data-theme] .mex em { background: var(--raise); color: var(--ink); border-color: var(--line); }
+:root[data-theme] .mex em { background: var(--raise); color: var(--ink); border-color: var(--line); }
 :root[data-theme] .mbar, :root[data-theme] .fbar, :root[data-theme] .gbar,
 :root[data-theme] .gprog { background: var(--raise); }
 :root[data-theme] .mbar i, :root[data-theme] .fbar i, :root[data-theme] .gbar i,
@@ -2128,18 +2122,29 @@ body.picking-food { overflow:hidden; }
 .atlas-stage {border-radius:22px;margin:0 7px;padding:14px 0 0}
 .atlas-stage:before,.atlas-plate:before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff10 1px,transparent 1px),linear-gradient(#ffffff10 1px,transparent 1px);background-size:27px 27px;background-position:50% 50%;mask-image:linear-gradient(transparent,#000 24%,#000 77%,transparent);z-index:-1}
 .atlas-head {display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap}
-.atlas-stage .atlas-head {padding:0 14px}
+.atlas-stage .atlas-head {padding:0 14px;flex-wrap:nowrap}
+.atlas-stage .atlas-head span {flex:1;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .atlas h2,.atlas-dyn h2 {text-transform:none;letter-spacing:-.025em;font:700 19px/1.18 var(--text);color:inherit}
 .atlas-head span,.atlas-note {font-size:13px;color:var(--muted)}
 .atlas-stage .atlas-head span,.atlas .fcol small {color:#ede6dcbd;font-size:12px}
-#app .atlas .mmfig7 {gap:8px;max-width:382px;background:none;margin:auto;padding:14px 6px 10px}
+#app .atlas .mmfig7 {gap:8px;max-width:382px;background:none;margin:auto;padding:14px 6px 3px}
 .atlas .fcol {gap:6px;position:relative}
-.atlas .fcol:before {content:"";inset:0 0 25px;position:absolute;border:1px solid color-mix(in srgb,var(--etch) 43%,transparent);border-radius:100px 100px 18px 18px;background:radial-gradient(ellipse,var(--etch) 0%,transparent 73%);opacity:.43}
-.atlas .fcol small {letter-spacing:.1em;text-transform:uppercase;font-size:10px;font-weight:650}
+.atlas .fcol:before {content:"";inset:0 0 44px;pointer-events:none;position:absolute;border:1px solid color-mix(in srgb,var(--etch) 43%,transparent);border-radius:100px 100px 18px 18px;background:radial-gradient(ellipse,var(--etch) 0%,transparent 73%);opacity:.43}
+.atlas-stage {-webkit-user-select:none;user-select:none;scroll-margin-top:calc(12px + env(safe-area-inset-top,0px))}
+.atlas-stage .atlas-zoom {display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:0;border-radius:22px;min-height:40px;color:var(--metal);font:600 12px var(--text);padding:4px 12px}
+.atlas-zoom .ic {width:15px;height:15px}
+#app .atlas .mmfig7.enlarged {grid-template-columns:1fr}
+.mmfig7.enlarged .atlas-model {width:min(97%,290px);width:min(97%,290px,max(240px,31svh))}
+.mmfig7.enlarged .fcol:before {inset:49px 2% 2px;border-radius:150px 150px 22px 22px}
+.mmfig7.enlarged .atlas-zoom {order:-1;background:#ffffff12;border:1px solid #fff2}
+.atlas-stage .atlas-head .zone-name {display:none;color:var(--metal);font-weight:650}
+.atlas-stage:has(.pressed) .zone-name {display:block}
+.atlas-stage:has(.pressed) .unit-name {display:none}
 .atlas-model {width:96%;position:relative;filter:drop-shadow(0 5px 5px #0005)}
 .atlas-model svg {width:100%;max-width:none;aspect-ratio:440/960}
 .atlas-model .zone {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.atlas-model .zone:active {stroke:#fff2cf}
+.atlas-model .zone:active,.atlas-model .zone.pressed {stroke:#fff2cf;stroke-width:6;filter:brightness(1.35)}
+.atlas-model .atlas-bevel {pointer-events:none}
 .atlas-model .load-0 {fill:#656670}
 .atlas-model .load-1 {fill:var(--muscle-low-level)}
 .atlas-model .load-2 {fill:var(--muscle-mid-level)}
@@ -2301,10 +2306,11 @@ body.picking-food { overflow:hidden; }
 .goal-fold .recb {margin-bottom:8px}
 .ex .ex-title {scroll-margin-top:calc(68px + env(safe-area-inset-top,0px))}
 .profile-banner {background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden}
-.profile-identity {display:flex;align-items:center;gap:16px;padding:28px 18px;background:linear-gradient(0deg,#100e12c9,transparent),linear-gradient(90deg,#18151785,#100d1070),url('./assets/journey-fortress.jpg') center/cover;color:#fff4e6}
-.profile-banner .pav {width:90px;height:90px;margin:0;flex:none}
-.profile-banner .ava7 {box-shadow:0 0 0 2px #efc4909c,0 6px 24px #0005}
-.profile-banner .avedit {width:36px;height:36px;bottom:-4px;right:-5px;color:var(--on-red);background:var(--red);border:2px solid var(--surface)}
+.profile-identity {position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(164px,46vw,215px);padding:22px 43% 22px 20px;overflow:hidden;background:radial-gradient(ellipse at 38% 100%,#292328,transparent 70%),#0b0a0c;color:#fff4e6}
+.profile-identity .knight-portrait {position:absolute;inset:0 0 0 auto;width:51%;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden}
+.knight-portrait img {width:100%;height:100%;object-fit:cover;object-position:center 6%;mask-image:linear-gradient(to right,transparent,#000 32%);filter:brightness(1.16)}
+.knight-portrait .ic {position:absolute;bottom:12px;right:12px;color:#fff1d7;border:1px solid #fff3;border-radius:50%;background:#121015bf;width:34px;height:34px;padding:8px}
+.profile-name {position:relative;pointer-events:none}
 .profile-name {min-width:0;text-shadow:0 1px 5px #000}
 .profile-name>span {font-size:13px;color:#ffd9a8;font-weight:650}
 #app .profile-name .pname {color:#fff7ed;text-align:left;margin:5px 0;font:700 clamp(23px,6.6vw,32px)/1.14 Georgia,serif;text-transform:none}
@@ -2334,8 +2340,8 @@ body.picking-food { overflow:hidden; }
 .portion-editor input {margin-top:5px;min-height:44px;text-align:center;padding:0 6px;font-size:18px;width:100%}
 .portion-editor button {min-height:44px;padding:0 10px;font-size:14px}
 @media(max-width:360px) {
-  .profile-identity {padding:24px 12px;gap:12px}
-  .profile-banner .pav {height:72px;width:72px}
+  .profile-identity {padding-left:14px;padding-right:42%}
+  .profile-name>span {font-size:12px}
   .profile-links button {font-size:12px}
   #app .dstrip button {font-size:12px}
 }
@@ -6125,6 +6131,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     insCache = null;
     if (ui.tab !== 'profile') ui.sub = '';
     if (ui.tab !== 'dyn') ui.fromMuscle = false;
+    if (['progress','muscle','dyn'].indexOf(ui.tab) < 0) ui.atlasZoom = '';
     if (ui.tab === 'food' && ui.meal !== null && !mealById(ui.date, ui.meal)) ui.meal = null;
     if (ui.sub !== 'settings') { ui.pgT = undefined; ui.pgDraft = null; }
     if (ui.tab === 'food' && ui.goalEdit) ui.fold.nutadd = true;
@@ -6550,11 +6557,15 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function viewOverview() {
     var L=mmLoad(), lv=mmLevels(L), log=periodLog();
     function col(view,label) {
-      return '<div class="fcol"><div class="atlas-model">'+mmFigure(view,lv)+'</div><small>'+label+'</small></div>';
+      var zoomed = ui.atlasZoom === view;
+      if (ui.atlasZoom && !zoomed) return '';
+      return '<div class="fcol"><div class="atlas-model" data-view="'+view+'">'+mmFigure(view,lv)+'</div>'+
+        '<button class="atlas-zoom" data-act="atlas-zoom" data-view="'+view+'" aria-label="'+(zoomed?'Свернуть':'Увеличить')+' вид '+label+'">'+
+        ic(zoomed?'minus':'search')+(zoomed?'Оба вида':label.charAt(0).toUpperCase()+label.slice(1))+'</button></div>';
     }
     return pendCard()+'<section class="atlas">'+mmPeriodSeg()+mmStats(L,log)+
-      '<div class="atlas-stage"><div class="atlas-head"><h2>Карта нагрузки</h2><span>подходы в неделю</span></div>'+
-      '<div class="mmfig7">'+col('front','спереди')+col('back','сзади')+'</div>'+
+      '<div class="atlas-stage"><div class="atlas-head"><h2>Карта нагрузки</h2><span class="unit-name">подходы в неделю</span><span class="zone-name"></span></div>'+
+      '<div class="mmfig7'+(ui.atlasZoom?' enlarged':'')+'">'+col('front','спереди')+col('back','сзади')+'</div>'+
       '<div class="atlas-key"><span>Нет</span><span>До 4</span><span>От 4</span><span>От 10</span></div></div>'+
       '<p class="atlas-tip">'+ic('body')+'Нажми на мышцу для разбора</p></section>'+
       fold('mmall',false,'list','Все группы мышц',String(MM_IDS.length),mmDetailBody(L,lv))+rhythmCard(log)+dynCard();
@@ -6777,7 +6788,6 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return bw.length ? bw[bw.length - 1].kg : null;
   }
   var GT = { mass: ['Набор массы', 'набор массы', 1], cut: ['Снижение веса', 'снижение веса', -1], keep: ['Поддержание веса', 'поддержание веса', 0] };
-  function avatarSvg() { return '<img src="' + selectedAvatar().file + '" alt="" class="avimg">'; }
   function goalPct() {
     var g = state.prof.g, w = lastWeight();
     if (!g || !g.t || !GT[g.t][2] || !g.kg || w === null || !isFinite(g.start)) return 0;
@@ -6803,7 +6813,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var done = 0; Object.keys(state.sessions).forEach(function (d) { if (setCount(state.sessions[d]) > 0) done++; });
     var aw = allStats(), earned = AWARDS.filter(function (x) { return x.v(aw) >= x.g; }).length, lb = hasData() ? lastBackup() : '';
     var level = lvInfo(totalXP());
-    return '<section class="profile-banner"><div class="profile-identity"><div class="pav"><div class="ava7">' + avatarSvg() + '</div><button class="avedit" data-act="sub" data-t="profile" data-s="settings" aria-label="Изменить профиль">' + ic('edit') + '</button></div>' +
+    return '<section class="profile-banner"><div class="profile-identity"><button class="knight-portrait" data-act="sub" data-t="profile" data-s="settings" aria-label="Изменить профиль"><img src="' + selectedAvatar().file + '" alt="">' + ic('edit') + '</button>' +
       '<div class="profile-name"><span>' + esc(level.rank) + ' · Уровень ' + level.l + '</span><h2 class="pname">' + esc(nm || 'Атлет') + '</h2><p class="pgoal">' + (g && g.t ? 'Цель: ' + GT[g.t][1] : '') + '</p></div></div>' +
       '<div class="profile-experience"><span>' + level.into + ' / ' + level.span + ' XP</span><i><i style="width:' + level.pct + '%"></i></i><b>' + level.pct + '%</b></div>' +
       '<div class="profile-links"><button data-act="sub" data-s="history">' + ic('calendar') + done + ' ' + pluralWork(done) + '</button><button data-act="sub" data-s="awards">' + ic('trophy') + 'Награды · ' + earned + '/' + AWARDS.length + '</button></div></section>' +
@@ -6814,7 +6824,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       row('plan', 'calendar', 'Расписание недели', '') + '</section>' +
       '<div class="sect7"><h2>Данные</h2></div><section class="card menu">' + row('foods', 'basket', 'База продуктов', '') +
       row('data', 'download', 'Резервная копия', lb ? 'копия ' + fmtShort(lb) : 'копий нет') + '</section>' +
-      '<div class="sect7"><h2>Приложение</h2></div><section class="card menu">' + row('settings', 'gear', 'Настройки', '') + row('support', 'chat', 'Поддержка', '') + '</section><p class="fnote" style="text-align:center;margin:14px 0 4px">Дневник тренировок · версия 7.4.0</p>';
+      '<div class="sect7"><h2>Приложение</h2></div><section class="card menu">' + row('settings', 'gear', 'Настройки', '') + row('support', 'chat', 'Поддержка', '') + '</section><p class="fnote" style="text-align:center;margin:14px 0 4px">Дневник тренировок · версия 7.4.1</p>';
   }
   function goalsPage() {
     var lv = lvInfo(totalXP()), st = streakInfo(), aw = allStats(), earned = AWARDS.filter(function (w) { return w.v(aw) >= w.g; }).length, done = 0;
@@ -7810,65 +7820,93 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   }
   function mmLevel(w) { return w <= 0 ? 0 : w < 4 ? 1 : w < 10 ? 2 : 3; }
   var MM_LV = ['нет нагрузки', 'низкая', 'средняя', 'высокая'];
-  // Coordinates describe the left half. Mirror it about the spine so each
-  // muscle has one boundary for painting, outlining and hit testing.
+  // Coordinates use the left half of a 440 × 960 plate. Adjacent muscles
+  // share edges. The very same paths receive taps and carry the load colours.
   var atlasArms = [
-    ['delt_side','M127 166 Q58 166 75 254 L103 230 Q96 191 127 166Z'],
-    ['forearms','M63 312 Q26 348 33 396 L24 451 50 456 Q57 424 87 393 Q102 376 96 333 L70 356Z'],
-    ['','M24 451 L39 445 51 452 58 466 70 486 62 494 55 485 49 508 20 497 19 474Z']
+    ['delt_side','M127 165 C83 156 56 194 73 255 L87 235 Q94 191 127 165Z'],
+    ['forearms','M63 315 Q29 344 30 395 L21 446 48 453 Q59 417 88 393 Q105 375 96 334 L71 352Z']
   ];
   var atlasFront = [
-    ['traps','M190 127 L128 166 209 180 220 189Z'],
-    ['delt_front','M127 166 Q96 191 103 230 L154 173Z'],
-    ['chest_up','M154 173 L209 180 220 189 V207 Q172 194 128 202Z'],
-    ['chest_mid','M128 202 Q172 194 220 207 V235 Q160 247 113 219Z'],
-    ['chest_low','M113 219 Q160 247 220 235 V250 Q158 284 113 219Z'],
-    ['lats','M118 228 Q139 250 155 255 L150 303 Q123 283 118 228Z'],
-    ['obliques','M155 255 L173 260 Q198 335 190 395 L157 365 150 303Z'],
-    ['abs_up','M173 260 L220 250 V288 L181 291Z M181 291 L220 288 V324 L186 324Z'],
-    ['abs_low','M186 324 H220 V358 L191 358Z M191 358 H220 V407 L190 395Z'],
-    ['biceps','M75 254 L113 219 C137 266 107 314 81 335 Q68 293 75 254Z'],
-    ['triceps','M75 254 Q48 284 70 356 L81 335 Q68 293 75 254Z M118 252 Q114 323 81 335 L70 356 96 333 Q129 304 118 252Z'],
-    ['adductors','M163 404 L210 471 201 561 Q180 512 163 404Z'],
-    ['quads','M163 404 Q96 513 144 614 L170 558 Q128 485 163 404Z M163 404 Q128 485 170 558 Q197 500 163 404Z M184 502 Q180 542 170 558 L179 634 Q217 590 184 502Z M144 614 L170 558 179 634Z'],
-    ['calves','M137 665 Q82 728 135 817 L150 749Z M178 669 Q211 725 164 805 L155 754Z']
+    ['traps','M190 125 Q175 149 127 165 L184 176 220 189Z'],
+    ['delt_front','M127 165 Q94 191 87 235 L116 218 Q125 199 154 173Z'],
+    ['chest_up','M154 173 Q195 174 220 189 V209 Q175 192 127 201Z'],
+    ['chest_mid','M127 201 Q175 192 220 209 V234 Q159 247 116 218Z'],
+    ['chest_low','M116 218 Q159 247 220 234 V250 Q154 283 116 218Z'],
+    ['lats','M123 233 Q136 248 155 258 L149 308 Q127 283 123 233Z'],
+    ['obliques','M155 258 L173 262 Q185 315 189 395 L157 365 149 308Z'],
+    ['abs_up','M173 262 Q201 254 220 254 V288 L179 292Z M179 292 L220 288 V324 H184Z'],
+    ['abs_low','M184 324 H220 V358 L187 357Z M187 357 L220 358 V407 L189 395Z'],
+    ['biceps','M87 235 L116 218 C132 263 112 310 81 334 Q59 282 87 235Z'],
+    ['triceps','M73 255 L87 235 Q59 282 81 334 L71 352 Q48 284 73 255Z M118 262 Q116 303 81 334 L71 352 96 334 Q129 304 118 262Z'],
+    ['adductors','M163 405 L218 473 Q204 514 201 561 Q179 505 163 405Z'],
+    ['quads','M163 405 C104 489 103 567 141 614 L160 564 Q128 485 163 405Z M163 405 Q128 485 160 564 Q205 499 163 405Z M184 502 Q183 538 160 564 L178 631 Q218 590 184 502Z M141 614 L160 564 178 631Z'],
+    ['calves','M137 666 Q85 736 135 807 L150 750Z M178 669 Q211 725 164 805 L155 754Z']
   ];
+  // On the posterior view the deltoid wraps around the shoulder. The
+  // rhomboid window is medial, between the scapula and the spinal groove.
   var atlasBack = [
-    ['traps','M201 107 L128 166 163 182 Q199 247 220 326 V180Z M201 107 L220 180 V107Z'],
-    ['delt_rear','M127 166 Q96 191 103 230 L155 181Z'],
-    ['midback','M155 181 L163 182 Q181 214 190 241 L166 260 121 213Z'],
-    ['lats','M121 213 L166 260 190 241 204 276 Q197 323 171 356 Q127 298 121 213Z'],
-    ['lowback','M204 276 L220 326 V421 L181 391 171 356 Q197 323 204 276Z'],
-    ['obliques','M150 318 L171 356 181 391 148 405Z'],
-    ['triceps','M75 254 L121 213 Q138 267 86 336 Q64 295 75 254Z M121 246 Q108 312 86 336 L96 333 Q134 294 121 246Z'],
-    ['biceps','M75 254 Q44 297 70 356 L86 336 Q64 295 75 254Z'],
-    ['glutes','M148 405 L181 391 Q214 398 220 421 V465 Q215 502 158 496 Q123 461 148 405Z'],
+    ['traps','M197 111 Q178 147 127 165 Q151 172 183 191 L216 210 220 316 V112Z M186 258 L216 210 220 316 Q201 290 186 258Z'],
+    ['delt_rear','M127 165 Q94 191 87 235 L119 213 Q153 222 168 243 Q180 219 183 191 Q151 172 127 165Z'],
+    ['midback','M183 191 L216 210 186 258 168 243 Q180 219 183 191Z'],
+    ['lats','M119 213 Q153 222 168 243 L186 258 Q201 290 205 293 Q192 333 170 357 Q130 316 119 213Z'],
+    ['lowback','M205 293 L220 316 V423 L181 391 170 357 Q192 333 205 293Z'],
+    ['obliques','M147 321 L170 357 181 391 148 405Z'],
+    ['triceps','M73 255 L87 235 119 213 C130 257 104 310 83 331 L71 352 Q49 287 73 255Z M119 246 Q113 300 83 331 L71 352 96 334 Q132 295 119 246Z'],
+    ['glutes','M148 405 L181 391 Q214 398 220 423 V465 Q215 502 158 496 Q120 463 148 405Z'],
     ['adductors','M183 497 L214 481 203 568Z'],
-    ['hamstrings','M139 455 Q143 479 158 496 Q133 561 141 650 Q99 550 139 455Z M158 496 L183 495 Q211 562 182 660 L165 605 141 650 Q133 561 158 496Z'],
+    ['hamstrings','M137 453 Q139 481 158 496 Q133 561 141 650 Q98 553 137 453Z M158 496 L183 495 Q211 562 182 660 L165 605 141 650 Q133 561 158 496Z'],
     ['calves','M143 654 Q87 719 139 800 Q161 767 155 692Z M155 692 L178 659 Q212 731 168 800 Q152 766 155 692Z']
   ];
   function mmFigure(view,lv) {
-    var front=view==='front', steel='metal-'+view;
+    var front=view==='front', steel='metal-'+view, metal='url(#'+steel+')';
     function path(d,fill) {return '<path d="'+d+'" fill="'+fill+'"/>'; }
-    function part(pair) {
-      var id=pair[0];
-      if(!id) return path(pair[1],'url(#'+steel+')');
-      return '<path class="zone load-'+lv[id]+'" data-act="mmsel" data-m="'+id+'" d="'+pair[1]+'"/>';
+    function line(d,stroke,w) {
+      return '<path pointer-events="none" fill="none" d="'+d+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round"/>';
     }
-    var half=path('M220 67 L186 84 190 127 125 168 79 246 63 312 70 356 96 333 119 239 150 310 158 362 137 505 144 623 139 690 135 808 130 881 102 930 102 940 178 940 168 874 164 800 181 685 176 628 192 568 217 474 220 476Z','#23242c')+
-      path('M159 365 L190 395 220 407 V476 L148 405Z','#393a43')+
-      path('M145 614 L179 634 176 666 151 693 138 661Z','#484952')+
-      path('M138 661 L151 693 176 666 164 800 168 874 151 863 130 881 135 808Z','#383942')+
-      path('M130 881 L151 863 168 874 167 891 178 926 177 940 102 940 104 924 119 908Z','url(#'+steel+')')+
-      atlasArms.concat(front?atlasFront:atlasBack).map(part).join('')+
-      '<path pointer-events="none" stroke="none" fill="#060610" opacity=".19" d="M37 424 L70 356 94 339 80 385Z M144 594 L166 555 183 519 175 616Z M128 708 L145 761 131 775Z M76 254 L107 229 94 283 82 310Z"/>'+
-      '<path pointer-events="none" stroke="none" fill="#ffffff" opacity=".14" d="M81 226 Q85 178 123 172 L99 194Z M37 375 Q42 345 59 330 L56 353Z M132 549 Q132 501 151 470 L140 523Z M117 726 Q119 692 136 681 L124 714Z"/>'+
-      path('M220 11 L179 46 184 106 220 '+(front?141:106)+'Z','url(#'+steel+')')+
-      path('M220 11 L179 46 181 68 220 48Z','#757680')+
-      (front?path('M188 68 L218 78 220 133 210 119 208 87 190 80Z','#09090e'):'')+
-      '<path fill="none" stroke="#eeeeff" stroke-width="2" d="M182 46 L220 12 V48 L182 68"/>';
+    function part(pair) {
+      var id=pair[0], shape=pair[1];
+      return '<path class="zone load-'+lv[id]+'" data-act="mmsel" data-m="'+id+'" d="'+shape+'"/>'+
+        '<path class="atlas-bevel" pointer-events="none" stroke="none" d="'+shape+'" fill="url(#relief-'+view+')"/>';
+    }
+    // Plate armour stays neutral regardless of the muscle load.
+    var frame=path('M220 67 L186 84 190 127 125 168 79 246 63 312 71 352 96 334 119 231 149 308 157 365 136 497 141 621 139 690 135 808 130 881 102 930 102 940 178 940 168 874 164 800 181 685 176 628 194 568 217 474 220 476Z','#23242c')+
+      path('M159 365 L189 395 220 407 V476 L148 405Z',metal)+
+      path('M138 661 L151 693 176 666 164 800 168 874 151 863 130 881 135 808Z',metal)+
+      path('M130 881 L151 863 168 874 167 891 178 926 177 940 99 940 102 923 118 907Z',metal);
+    var armour=path('M21 436 L51 443 48 459 17 453Z',metal)+
+      path('M17 453 L48 459 68 482 62 494 51 482 48 506 18 498 13 479Z',metal)+
+      path('M16 468 L39 473 51 482 48 506 18 498 13 479Z','#25272f')+
+      line('M19 479 L47 487 M25 485 L25 498 M36 488 L35 502 M103 929 L146 926 175 930 M119 908 L153 904 171 910 M127 891 L151 886 168 890','#0c0d13',3)+
+      line('M23 441 L45 446 M21 473 L37 477 M106 924 L134 922 M136 878 L152 869','#abaeb9',2)+
+      (front ? path('M139 610 L154 621 179 627 182 653 157 683 135 657Z',metal)+
+        path('M139 624 L158 635 178 633 175 654 157 671 142 651Z','#30313c')+
+        path('M144 666 L155 681 169 670 163 803 153 849 139 805Z',metal)+
+        line('M145 631 L157 639 172 637 M155 690 L150 780','#bcbcca',2) :
+        path('M133 792 L148 801 167 794 166 810 149 818 134 811Z',metal));
+    var helmet=path('M220 9 L203 22 179 44 175 75 182 96 184 112 220 '+(front?146:115)+'Z',metal)+
+      path('M220 9 L179 44 178 66 220 45Z','#656873')+
+      path('M220 9 L206 32 207 53 220 45Z','#9da1af')+
+      path('M178 65 L220 45 V66 L182 80Z',metal)+
+      path('M175 69 L169 66 171 95 181 104Z','#373841')+
+      (front ? path('M183 78 L220 65 V141 L186 109Z',metal)+
+        path('M180 64 L220 77 220 136 211 125 207 88 187 80Z','#07080e')+
+        line('M190 70 L207 76','#ffc677',3)+line('M191 92 L194 105 M198 96 L201 112','#101016',3) :
+        path('M182 82 L220 69 V113 L186 106Z',metal)+line('M188 96 L218 89 M190 105 L218 99','#12131b',3))+
+      line('M181 44 L220 10 V45 L182 63 M179 67 L181 86','#e5e6f5',2);
+    var engraving=front ?
+      'M144 188 Q171 180 201 189 M135 212 Q171 204 208 216 M135 236 Q163 251 202 243 M181 270 L205 264 M186 302 L205 298 M192 334 L205 331 M100 245 Q82 279 87 304 M155 448 Q129 491 136 543 M168 443 Q180 478 169 512' :
+      'M190 140 Q182 157 158 166 M196 154 Q209 174 209 189 M109 203 Q132 184 157 197 M133 237 Q146 271 165 282 M144 277 Q156 306 173 317 M209 322 L198 367 M155 415 Q178 398 197 414 M147 507 Q126 555 134 586 M173 509 Q189 548 178 590 M94 241 Q82 270 87 299';
+    var details='<g pointer-events="none" stroke="none">'+
+      path('M36 422 L71 352 94 339 80 385Z M78 247 L110 222 95 279 82 310Z M133 689 L135 759 121 731Z M182 693 L169 768 183 742Z'+
+        (front?' M134 217 Q167 231 216 225 L216 234 Q164 243 134 217Z M170 552 L187 520 175 611Z M151 289 L168 306 156 309Z M157 339 L178 353 170 376Z':' M127 225 L161 260 172 332 152 300Z M180 175 L204 161 215 204Z M153 471 Q181 486 215 455 Q207 491 164 491Z M161 509 L168 599 152 616Z'),'#07081440')+
+      path('M80 221 Q87 179 117 172 L98 193Z M36 377 Q42 345 59 330 L55 359Z M117 726 Q119 692 136 681 L124 714Z','#fff3')+
+      line(engraving+' M61 360 L42 410 M127 704 L125 737','#ffffff38',3)+
+      line('M66 353 Q53 396 39 424 M87 369 L72 389 M132 750 L137 785 M175 754 L164 781'+
+        (front?' M173 286 L153 275 M182 323 L157 309 M183 351 L159 334 M188 381 L164 357 M174 531 L158 569':' M112 252 Q97 268 83 316 M164 257 L177 302 M169 295 L176 329 M200 334 L189 373 M175 545 L164 602'),'#08091280',3)+'</g>';
+    var half=frame+atlasArms.concat(front?atlasFront:atlasBack).map(part).join('')+details+armour+helmet;
     return '<svg viewBox="0 0 440 960" aria-label="Вид '+(front?'спереди':'сзади')+'"><defs>'+
-      '<linearGradient id="'+steel+'" x2="1" y2=".35"><stop stop-color="#23232c"/><stop offset=".44" stop-color="#62636d"/><stop offset="1" stop-color="#25262f"/></linearGradient></defs>'+
+      '<linearGradient id="'+steel+'" x2="1" y2=".28"><stop stop-color="#161720"/><stop offset=".31" stop-color="#535664"/><stop offset=".48" stop-color="#828592"/><stop offset=".52" stop-color="#474958"/><stop offset="1" stop-color="#1b1b25"/></linearGradient>'+
+      '<radialGradient id="relief-'+view+'" cx=".34" cy=".29" r=".78"><stop stop-color="#fff" stop-opacity=".24"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#100919" stop-opacity="0"/><stop offset=".8" stop-color="#090816" stop-opacity=".32"/><stop offset="1" stop-color="#080611" stop-opacity=".62"/></radialGradient></defs>'+
       '<g stroke="#09090e" stroke-width="4" stroke-linejoin="round">'+half+'<g transform="translate(440 0) scale(-1 1)">'+half+'</g></g></svg>';
   }
   function mmWarn(id) { return !MM.filter(function (m) { return m.id === id; })[0].nw; }
@@ -9338,6 +9376,28 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return true;
   }
   var chartDrag = null;
+  // Highlight the exact linked zones while the finger is down. Let the
+  // native click open the detail so a vertical swipe never opens a card.
+  var pressedZones = null;
+  function releaseAtlas() {
+    if (!pressedZones) return;
+    pressedZones.forEach(function (zone) { zone.classList.remove('pressed'); });
+    pressedZones = null;
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var zone = e.target.closest && e.target.closest('.atlas-model .zone');
+    if (!zone || !e.isPrimary) return;
+    var id = zone.dataset.m, label = MM.find(function (item) {return item.id === id;});
+    if (!label) return;
+    var stage = zone.closest('.atlas-stage');
+    stage.querySelector('.zone-name').textContent = label.s || label.n;
+    releaseAtlas();
+    pressedZones = stage.querySelectorAll('.zone[data-m="'+id+'"]');
+    pressedZones.forEach(function (part) { part.classList.add('pressed'); });
+  });
+  document.addEventListener('pointerup',releaseAtlas);
+  document.addEventListener('pointercancel',releaseAtlas);
+  window.addEventListener('blur',releaseAtlas);
   var dateDrag = null;
   document.addEventListener('pointerdown', function (e) {
     var strip = e.target.closest && e.target.closest('.day .week, .dstrip');
@@ -9852,6 +9912,13 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
     else if (a === 'backuplater') { try { localStorage.setItem('trainlog-backup-snooze', todayStr()); } catch (e) { /* reminder can reappear */ } render(); }
 
+    else if (a === 'atlas-zoom') {
+      ui.atlasZoom = ui.atlasZoom === b.dataset.view ? '' : b.dataset.view;
+      render();
+      var zoomButton = app.querySelector('.atlas-zoom[data-view="' + b.dataset.view + '"]');
+      zoomButton.focus({preventScroll:true});
+      app.querySelector('.atlas-stage').scrollIntoView({block:'start'});
+    }
     else if (a === 'mmsel') { ui.mmSel = b.dataset.m; if (ui.tab === 'progress') ui.tab = 'muscle'; render(); window.scrollTo(0, 0); }
     else if (a === 'mmdays') { ui.mmDays = [30, 90].indexOf(+b.dataset.d) >= 0 ? +b.dataset.d : 7; render(); }
     else if (a === 'waketoggle') toggleWakeLock(!ui.wakeOn);

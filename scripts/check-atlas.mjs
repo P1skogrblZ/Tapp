@@ -32,6 +32,14 @@ for (const view of ['front','back']) {
   assert.equal(halves.length,2);
   const regions = halves.map(half=>Array.from(half.matchAll(/class="zone load-(\d)" data-act="mmsel" data-m="(\w+)" d="([^"]+)"/g), m=>m.slice(1)));
   assert.deepEqual(regions[0],regions[1]);
+  // The relief must match the interactive shapes exactly and never intercept a tap.
+  const relief = Array.from(svg.matchAll(/class="atlas-bevel" pointer-events="none" stroke="none" d="([^"]+)"/g),m=>m[1]);
+  assert.deepEqual(relief,regions.flat().map(([, , d])=>d));
+  if (view === 'back') {
+    const ids = regions[0].map(([,id])=>id);
+    assert.ok(ids.includes('delt_rear') && ids.includes('midback'));
+    assert.ok(!ids.includes('delt_front') && !ids.includes('biceps'));
+  }
   for(const [level,id,path] of regions[0]){
     assert.equal(+level,levels[id]);
     assert.match(path,/^M.*Z$/);
