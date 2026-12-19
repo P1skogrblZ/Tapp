@@ -1672,28 +1672,32 @@ button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow
 .pethead { align-items:flex-start; margin-bottom:14px; }
 .pethead h2 { font-size:19px; }
 .pet-kicker { margin:3px 0 0; color:var(--muted); font-size:12px; }
-.pet-scene { display:grid; grid-template-columns:minmax(124px,.82fr) minmax(0,1fr); align-items:center; gap:13px; padding:12px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(145deg,var(--raise),var(--surface)); }
-.pet-figure { display:flex; min-width:0; flex-direction:column; align-items:center; gap:7px; }
+.pet-scene { display:grid; grid-template-columns:clamp(103px,32vw,130px) minmax(0,1fr); align-items:start; gap:12px 20px; }
+.pet-scene .pet-health { grid-column:1/-1; }
+.pet-rank { grid-column:1/-1; display:flex; gap:10px; align-items:center; padding-top:10px; border-top:1px solid var(--line); }
+.pet-rank div { display:grid; gap:2px; color:var(--muted); font-size:14px; }
 .pet-health { display:grid; width:100%; gap:5px; }
 .pet-healthline { display:flex; justify-content:space-between; align-items:baseline; gap:4px; color:var(--muted); font-size:11px; }
 .pet-healthline b { color:var(--ink); font-size:12px; font-variant-numeric:tabular-nums; }
 .pet-health .hpbar { height:7px; background:rgba(127,127,127,.22); }
-.pet-avatar { display:grid; width:100%; justify-items:center; gap:5px; padding:0; border:0; background:transparent; color:inherit; cursor:pointer; }
-.pet-avatar-frame { position:relative; display:block; width:min(100%,148px); aspect-ratio:8 / 9; overflow:hidden; border:1px solid var(--spirit-edge, rgba(255,122,46,.42)); border-radius:20px 20px 30px 20px; background:radial-gradient(85% 70% at 50% 42%,var(--spirit-glow, rgba(255,122,46,.12)),transparent 72%),var(--spirit-surface, #101012); box-shadow:0 8px 20px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.035); }
-.pet-avatar-frame::after { display:none; }
-.pet-avatar-frame img { display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
+.pet-avatar { display:grid; grid-template-columns:100%; width:100%; justify-items:center; gap:5px; padding:0; border:0; background:transparent; color:inherit; cursor:pointer; }
+.pet-avatar-frame { position:relative; display:grid; place-items:center; width:100px; height:146px; }
+.pet-avatar-frame::before { content:""; position:absolute; inset:12px 10% 1px; border:1px solid var(--spirit-edge, var(--line)); border-radius:54px 54px 24px 24px; background:radial-gradient(ellipse at 50% 40%,var(--spirit-glow, var(--red-soft)),transparent 75%),var(--spirit-surface, var(--raise)); }
+.pet-avatar-frame img { position:absolute; width:146px; max-width:none; height:146px; object-fit:contain; filter:drop-shadow(0 5px 6px rgba(0,0,0,.24)); }
 .pet-avatar-frame[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
 .pet-tap-label { color:var(--muted); font-size:10px; }
 .pet-avatar:focus-visible { outline:2px solid var(--red); outline-offset:3px; border-radius:16px; }
-.pet-material { color:var(--ink); font-size:11px; font-weight:600; text-align:center; }
-.pet-dialog { position:relative; min-width:0; align-self:center; padding:13px 14px; border:2px solid #302c31; border-radius:20px 20px 20px 6px; background:#fff; color:#27232a; box-shadow:3px 5px 0 rgba(0,0,0,.2); transform:rotate(-1deg); }
-.pet-dialog::after { position:absolute; left:-8px; bottom:14px; width:12px; height:12px; content:''; border-left:2px solid #302c31; border-bottom:2px solid #302c31; background:#fff; transform:rotate(45deg); }
+.pet-material { color:var(--ink); font-size:13px; font-weight:600; }
+.pet-dialog { position:relative; min-width:0; margin-top:9px; padding:13px 14px; border:2px solid #302c31; border-radius:20px; background:#fff; color:#27232a; box-shadow:2px 4px 0 rgba(0,0,0,.17); }
+.pet-dialog::before,.pet-dialog::after { position:absolute; content:""; clip-path:polygon(100% 0,100% 100%,0 46%); }
+.pet-dialog::before { top:29px; left:clamp(-45px,calc(60px - 26vw),-29px); right:100%; height:25px; background:#302c31; }
+.pet-dialog::after { top:32px; left:clamp(-36px,calc(69px - 26vw),-20px); right:calc(100% - 2px); height:19px; background:#fff; }
 .pet-dialog > span { display:block; margin-bottom:6px; color:#765548; font-size:9px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
 .pet-dialog p { margin:0; font-size:14px; font-weight:600; line-height:1.42; }
 .pet-hint { display:grid; gap:4px; margin-top:12px; padding:12px 14px; border-left:3px solid var(--red); border-radius:8px 14px 14px 8px; background:var(--raise); color:var(--ink); font-size:13px; line-height:1.45; animation:qain .18s ease-out; }
 .pet-hint b { font-size:12px; }
 .avatar-material { display:block; margin-top:3px; color:var(--muted); font-size:10px; font-weight:500; }
-@media (max-width:380px) { .petcard { padding:13px; } .pet-scene { grid-template-columns:minmax(124px,.78fr) minmax(0,1fr); gap:9px; padding:10px; } .pet-dialog { padding:11px; } .pet-dialog p { font-size:13px; } }
+@media (max-width:380px) { .petcard { padding:13px; } .pet-scene { column-gap:15px; } .pet-dialog { padding:11px; } .pet-dialog p { font-size:13px; } }
 
 /* нижнее меню: без квадратной подложки за скруглённой плашкой */
 .nav > div, :root[data-theme] .nav > div, :root:not([data-theme]) .nav > div { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: inherit; }
@@ -1933,7 +1937,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .mmpick em.l2, .mmrow.l2 b small { background:var(--muscle-mid-level) !important; color:#fff !important; }
 .mmpick em.l3, .mmrow.l3 b small { background:var(--muscle-high-level) !important; color:#fff !important; }
 .hero:has(+ .statcard.pet-with-perch):not(:has(.pet-home-quote)){padding-bottom:58px}
-.armor-mark {width:34px;height:38px;display:inline-grid;place-items:center;flex:none;color:#ffedce;background:#544338;clip-path:polygon(0 0,100% 0,95% 68%,50% 100%,5% 68%)}.armor-mark {position:relative}.armor-mark i {position:absolute;right:3px;top:0;font:12px/1.2 sans-serif;color:#ffe39a}.armor-mark.tier-3 {background:#98592e}.armor-mark.tier-8 {background:#5a6475}.armor-mark.tier-20 {background:#8c640e}.pet-avatar-frame>.armor-mark {position:absolute;right:6px;bottom:8px}
+.armor-mark {width:34px;height:38px;display:inline-grid;place-items:center;flex:none;color:#ffedce;background:#544338;clip-path:polygon(0 0,100% 0,95% 68%,50% 100%,5% 68%)}.armor-mark {position:relative}.armor-mark i {position:absolute;right:3px;top:0;font:12px/1.2 sans-serif;color:#ffe39a}.armor-mark.tier-3 {background:#98592e}.armor-mark.tier-8 {background:#5a6475}.armor-mark.tier-20 {background:#8c640e}
 .fin {justify-content:flex-start}.fin>* {flex-shrink:0}.fin details summary {cursor:pointer}.finish-knight {width:72px;height:84px;object-fit:contain}.card.ex,.card.day,.training-add {scroll-margin-top:60px}.nutrition-balance {margin:0;padding:8px 16px;color:var(--ink);font-weight:600}.lbl-macros small {font-size:12px;color:var(--ink)}
 /* Press depth varies with the size of the control. */
 button { --press-scale: .97; --release-ms: 145; }
@@ -2215,10 +2219,25 @@ body.picking-food { overflow:hidden; }
 #app .day .cell.sel {background:var(--red);color:var(--on-red);box-shadow:none}
 #app .day .cell.sel .n {color:inherit}
 #app .day .cell:focus-visible,#app .day .cell.today:not(.sel) {border-color:var(--red)}
-.day-workout {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.card.day-summary {padding:10px 14px 12px;border-radius:24px;font-variant-numeric:tabular-nums}
+.day-summary .stiles {gap:0;margin-inline:-9px;align-items:center}
+#app .day-summary .stile {justify-content:center;gap:4px;padding:4px 1px;min-height:48px;border:0;border-radius:15px;background:transparent;box-shadow:none;position:relative}
+#app .day-summary .stile[aria-expanded=true] {background:var(--red-soft)}
+.day-summary .stile + .stile:before {content:"";position:absolute;left:0;top:14%;height:72%;width:1px;background:var(--line)}
+.day-summary .stile span {display:flex;align-items:center;gap:4px;font-size:12px}
+.day-summary .stile .ic {margin:0;width:16px;height:16px}
+.day-summary .stile b {font-size:clamp(14px,4.2vw,18px);overflow-wrap:anywhere;letter-spacing:-.02em}
+.day-summary .weeknote {margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:12px;text-align:center;line-height:1.35}
+.day-workout {display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .day-workout .dayl {font-size:13px;margin:0}
-.day-workout .dayl b {font-size:17px}
-.day-workout .tline {font-size:12px;gap:4px}
+.day-workout .dayl b {font:650 15px var(--text)}
+.day-workout .tline {font-size:12px;gap:4px;margin-top:2px}
+@media(max-width:360px) {
+  .card.day-summary {padding-inline:10px}
+  .day-summary .stile b {font-size:13px}
+  .day-summary .weeknote {font-size:11px}
+  .day-workout .day-result .ic {display:none}
+}
 .day-workout button {display:inline-flex;flex:none;align-items:center;justify-content:center;gap:5px;border:1px solid var(--rim);border-radius:24px;color:var(--red-hi);background:var(--red-soft);min-height:44px;font:650 13px var(--text);padding:0 12px}
 .day-workout .finish-flag {width:46px;height:46px;padding:0}
 .finish-flag .ic {width:25px;height:25px;stroke-width:1.55}
@@ -2243,7 +2262,7 @@ html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-
 }
 .day .links {gap:4px 14px;justify-content:center;flex-wrap:wrap}
 .day .links .linkbtn {font-size:12px;min-height:36px;margin:-4px 0 0}
-.day .weeknote {font-size:12px}
+
 .ex-rail {display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:9px 0 0}
 .ex-rail button {gap:6px;background:var(--raise);color:var(--ink);border:0;border-radius:24px;padding:5px 11px 5px 6px;min-height:40px;flex:none;font-size:13px}
 .ex-rail span {max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4451,11 +4470,11 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function workoutActions(s) {
     var count = setCount(s);
     if (!count) return '';
-    var done = s.finished || s.dur;
+    var reps = repCount(s), done = s.finished || s.dur;
     var action = done
       ? '<button class="day-result" data-act="finish" aria-label="Итоги тренировки">' + ic('trophy') + 'Итоги</button>'
       : '<button class="finish-flag" data-act="finish-ask" aria-label="Завершить тренировку" aria-haspopup="dialog">' + ic('finish-flag') + '</button>';
-    return '<div class="day-workout"><div><p class="dayl"><b>' + count + '</b> ' + plural(count) + ' · <b>' + repCount(s) + '</b> повт. · <b>' + fmtInt(sessionVolume(s)) + '</b> кг</p>' +
+    return '<div class="day-workout"><div><p class="dayl"><b>' + count + '</b> ' + plural(count) + ' · <b>' + reps + '</b> повт.</p>' +
       timeLine(s, ui.date) + '</div>' + action + '</div>';
   }
   // A native modal makes the rest of the app inert, even when the food picker is open.
@@ -4501,7 +4520,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function dayLine(s) {
     var ds = weekDates(ui.date), done = 0, planned = 0, ws = 0;
     ds.forEach(function (d) { var t = dayType(d), c = setCount(state.sessions[d]); if (t === 'train') planned++; if (c > 0) done++; ws += c; });
-    return workoutActions(s) + '<p class="weeknote">Неделя: ' + done + ' из ' + planned + ' тренировок · ' + ws + ' ' + plural(ws) + '</p>';
+    return workoutActions(s) + '<p class="weeknote">За неделю · ' + (planned ? 'тренировок ' + done + ' из ' + planned : 'нет тренировок') + ' · ' + ws + ' ' + plural(ws) + '</p>';
   }
   function typeLink() {
     if (dayType(ui.date) === 'rest') return '<button class="linkbtn" data-act="settype" data-t="train">Сделать днём тренировки</button>';
@@ -4996,8 +5015,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function viewToday() {
     var s = cur(), exs = s ? s.exercises : [];
     var rest = dayType(ui.date) === 'rest';
-    var h = pendCard() + heroCard() + homeStrengthCard() + '<section class="card day">' +
-      weekStrip() + dayLine(s) + exerciseRail(exs) + ('<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>' + (ui.exercisePanel ? addCard() : '')) + '<div class="links">' + typeLink() + (rest ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
+    var h = pendCard() + heroCard() + homeStrengthCard() + homeStats(s) + '<section class="card day">' +
+      weekStrip() + exerciseRail(exs) + ('<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>' + (ui.exercisePanel ? addCard() : '')) + '<div class="links">' + typeLink() + (rest ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
     var context = cyCard() + progTodayCard() + progBanner(s);
     if (!rest) context += ciCard() + (ui.dlHide ? '' : deloadHint());
     h += undoBar() + (exs.length ? '' : context);
@@ -5020,8 +5039,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         '<button class="pri wide" data-act="addset" data-i="' + i + '">' + ic('plus') + 'Записать подход №' + (ex.sets.length + 1) + '</button>' + exExtras(ex, i) + '</article>';
     });
     if (!rest) h += progFold(exs);
-    if (s && (s.rpe || s.dur)) h += '<p class="fnote">' + [s.rpe ? 'Оценка тренировки: ' + s.rpe + '/10' : '', s.dur ? 'Длительность: ' + s.dur + ' мин' : '', s.note ? esc(s.note) : ''].filter(Boolean).join(' · ') + '</p>';
-    return h + (exs.length ? context : '') + '<div class="sect7"><h2>Сводка</h2></div>' + homeStats() + progressCard() + backupReminder();
+    if (s && (s.rpe || (s.dur && !setCount(s)) || s.note)) h += '<p class="fnote">' + [s.rpe ? 'Оценка тренировки: ' + s.rpe + '/10' : '', s.dur && !setCount(s) ? 'Длительность: ' + s.dur + ' мин' : '', s.note ? esc(s.note) : ''].filter(Boolean).join(' · ') + '</p>';
+    return h + (exs.length ? context : '') + progressCard() + backupReminder();
   }
 
   function volSection() {
@@ -6114,9 +6133,10 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var s = petState(), paused = state.pet.pause && state.pet.pause >= todayStr(), cur = AVATARS.filter(function (x) { return x.id === state.pet.id; })[0], quote = petHomeQuote();
     var name = cur ? cur.name : 'Стальной', material = cur ? cur.material : 'Сталь', hintOpen = !!ui.petHint;
     return '<section class="card petcard" aria-label="Боевой дух"><div class="pethead"><div><h2>Боевой дух</h2><p class="pet-kicker">Твой спутник тренировок</p></div><div class="pet-head-tools"><span class="petlv ' + s.st + '">' + s.label + '</span><button type="button" class="pet-settings-shortcut sec" data-act="sub" data-t="profile" data-s="settings" aria-label="Настроить боевой дух" title="Настроить боевой дух">' + ic('gear') + '</button></div></div>' +
-      '<div class="pet-scene"><div class="pet-figure"><div class="pet-health"><div class="pet-healthline"><span>Здоровье</span><b>' + s.hp + ' / 100</b></div><div class="hpbar ' + s.st + '" role="img" aria-label="Здоровье ' + s.hp + ' из 100"><i style="width:' + s.hp + '%"></i></div></div>' +
-      '<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="' + hintOpen + '" aria-label="Нажми на образ ' + esc(name) + ', чтобы узнать, как поддержать бодрость"><span class="pet-avatar-frame" data-spirit="' + esc(state.pet.id) + '"><img src="' + s.file + '" alt="' + esc(name) + ', ' + esc(s.label) + '">' + armorMark(journeyArmor()) + '</span><span class="pet-tap-label">Нажми на меня</span></button>' +
-      '<small class="pet-material">Доспех: ' + esc(material) + '</small>' + armorCaption() + '</div>' + (quote ? '<div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(quote.text) + '»</p></div>' : '') + '</div>' +
+      '<div class="pet-scene"><div class="pet-health"><div class="pet-healthline"><span>Здоровье</span><b>' + s.hp + ' / 100</b></div><div class="hpbar ' + s.st + '" role="img" aria-label="Здоровье ' + s.hp + ' из 100"><i style="width:' + s.hp + '%"></i></div></div>' +
+      '<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="' + hintOpen + '" aria-label="Нажми на образ ' + esc(name) + ', чтобы узнать, как поддержать бодрость"><span class="pet-avatar-frame" data-spirit="' + esc(state.pet.id) + '"><img src="' + s.file + '" alt="' + esc(name) + ', ' + esc(s.label) + '"></span><span class="pet-tap-label">Нажми на меня</span></button>' +
+      (quote ? '<div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(quote.text) + '»</p></div>' : '') +
+      '<div class="pet-rank">' + armorMark(journeyArmor()) + '<div><b class="pet-material">Доспех · ' + esc(material) + '</b>' + armorCaption() + '</div></div></div>' +
       (hintOpen ? '<div class="pet-hint" role="status"><b>Как поддержать бодрость</b><span>' + esc(petSupportHint(s, paused)) + '</span></div>' : '') + '</section>';
   }
   function petSettings() {
@@ -6364,7 +6384,6 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     for (var i = 0; i < FD_ICON.length; i++) if (FD_ICON[i][0].test(n)) return 'assets/ic/' + FD_ICON[i][1] + '.png';
     return '';
   }
-  function dotK(v) { return v >= 1000 ? String(Math.round(v / 100) / 10) + 'k' : String(Math.round(v)); }
   function hms(min) { var s = Math.round(min * 60); return Math.floor(s / 3600) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60); }
   function fmtDMY(s) { var d = pd(s); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); }
   function logoMark() { return '<img class="logo7" src="icons/icon-192.png" alt="TrainLog" width="46" height="46">'; }
@@ -6520,12 +6539,17 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return '<section class="statcard' + (perch ? ' pet-with-perch' : '') + '" role="button" tabindex="0" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит">' + perch + '<div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
       '<div class="sc-t"><b class="big">' + big + '</b>' + cap + '</div></section>' + (ui.info === 'str' ? infoCard() : '');
   }
-  function homeStats() {
-    var s = state.sessions[ui.date], k = dayKcal(ui.date), vol = s ? sessionVolume(s) : 0, dur = s && s.dur ? s.dur : 0;
-    function tile(k, icon, val, lab) { return '<button class="stile" data-act="info" data-k="' + k + '" aria-expanded="' + (ui.info === k) + '" aria-label="' + lab + ': что это значит">' + ic(icon) + val + '<span>' + lab + '</span></button>'; }
-    return '<div class="stiles">' + tile('kcal', 'flame', '<b class="num">' + fmtInt(k) + '</b>', 'ккал') +
-      tile('time', 'timer', dur ? '<b class="num">' + hms(dur) + '</b>' : sessRun(s, ui.date) ? '<b class="num" data-live="' + s.t0 + '">' + hms((Date.now() - s.t0) / 60000) + '</b>' : '<b class="num">—</b>', 'тренировка') +
-      tile('vol', 'dumbbell', '<b class="num">' + (vol ? dotK(vol) : '—') + '</b>', 'объём') + '</div>' + (ui.info && ui.info !== 'str' && ui.info !== 'trend' ? infoCard() : '');
+  function homeStats(s) {
+    var vol = s ? sessionVolume(s) : 0, live = sessRun(s, ui.date);
+    function tile(key, icon, label, value, start) {
+      return '<button class="stile" data-act="info" data-k="' + key + '" aria-expanded="' + (ui.info === key) + '">' +
+        '<span>' + ic(icon) + label + '</span><b class="num"' + (start ? ' data-live="' + start + '"' : '') + '>' + value + '</b></button>';
+    }
+    return '<section class="card day-summary" aria-label="Сводка за ' + fmtShort(ui.date) + '"><div class="stiles">' +
+      tile('kcal', 'flame', 'Питание', fmtInt(dayKcal(ui.date)) + ' ккал') +
+      tile('time', 'timer', live ? 'Идёт' : 'Время', live ? hms((Date.now() - s.t0) / 60000) : s && s.dur ? hms(s.dur) : '—', live && s.t0) +
+      tile('vol', 'dumbbell', 'Объём', (vol || setCount(s)) ? fmtInt(vol) + ' кг' : '—') + '</div>' +
+      dayLine(s) + '</section>' + (ui.info && ui.info !== 'str' && ui.info !== 'trend' ? infoCard() : '');
   }
   function infoCard() {
     var k = ui.info, si = strengthInfo(), s = state.sessions[ui.date], g = state.goals.kcal, when = ui.date === todayStr() ? 'сегодня' : fmtShort(ui.date), t = '', b = '', act = '';
@@ -6548,7 +6572,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       act = '<button class="sec" data-act="sub" data-t="profile" data-s="history">' + ic('calendar') + 'История тренировок</button>';
     } else if (k === 'vol') {
       t = 'Объём: нагрузка за день';
-      b = '<p>Суммарный тоннаж за день: вес × повторы по всем рабочим подходам, в килограммах (разминки не считаются). Запись 12,4k значит 12 400 кг. Чем больше объём, тем выше нагрузка.</p><p>' + (s && sessionVolume(s) ? 'За ' + when + ': ' + fmtInt(sessionVolume(s)) + ' кг.' : 'Прочерк значит, что подходов с весом за этот день ещё нет.') + '</p>';
+      b = '<p>Суммарный тоннаж за день: вес × повторы по всем рабочим подходам, в килограммах (разминки не считаются). Чем больше объём, тем выше нагрузка.</p><p>' + (s && sessionVolume(s) ? 'За ' + when + ': ' + fmtInt(sessionVolume(s)) + ' кг.' : 'Прочерк значит, что подходов с весом за этот день ещё нет.') + '</p>';
       act = '<button class="sec" data-act="tab" data-t="progress">' + ic('bars') + 'Объём по неделям</button>';
     }
     return '<section class="card infocard" role="region" aria-label="' + esc(t) + '"><div class="pethead"><h2>' + esc(t) + '</h2><button class="qi" data-act="info" data-k="" aria-label="Закрыть пояснение">' + ic('x') + '</button></div>' + b + '<div class="acts">' + act + '</div></section>';
@@ -9499,9 +9523,9 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   }
   function timeLine(s, date) {
     if (!s || !setCount(s)) return '';
-    if (sessRun(s, date)) return '<p class="tline">' + ic('timer') + '<span>Старт ' + clk(s.t0) + '</span><i class="liv" aria-hidden="true"></i><b data-live="' + s.t0 + '">' + hms((Date.now() - s.t0) / 60000) + '</b><span>идёт</span></p>';
-    if (s.dur) return '<p class="tline">' + ic('timer') + '<span>Тренировка: <b>' + timeTxt(s) + '</b></span></p>';
-    if (s.t0) return '<p class="tline">' + ic('timer') + '<span>Старт ' + clk(s.t0) + '. Нажми на флажок, чтобы записать время.</span></p>';
+    if (sessRun(s, date)) return '<p class="tline"><i class="liv" aria-hidden="true"></i>Старт в ' + clk(s.t0) + '</p>';
+    if (s.dur) return '<p class="tline">' + timeTxt(s) + '</p>';
+    if (s.t0) return '<p class="tline">Старт в ' + clk(s.t0) + '</p>';
     return '';
   }
   setInterval(function () {
