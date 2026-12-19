@@ -286,25 +286,11 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .scan .frame { position: absolute; left: 8%; right: 8%; top: 32%; height: 22%; border: 3px solid var(--red-hi); border-radius: 14px; box-shadow: 0 0 0 9999px rgba(0,0,0,.45); pointer-events: none; }
 .scan .cap { position: absolute; left: 16px; right: 16px; top: calc(env(safe-area-inset-top) + 16px); margin: 0; color: #fff; font-size: 15px; text-align: center; text-shadow: 0 1px 4px #000; }
 .scan .x { margin: 12px 16px; }
-.food-cam-modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; z-index:2; }
+.food-cam-modes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; z-index:2; }
 .food-cam-modes button { min-height:50px; padding:6px 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; border:1px solid rgba(255,255,255,.14); border-radius:16px; background:rgba(255,255,255,.16); color:#fff; font:500 12px/1.1 var(--text); backdrop-filter:blur(12px); }
 .food-cam-modes button .ic { width:21px; height:21px; }
 .food-cam-modes button[aria-pressed="true"] { background:#fff; border-color:#fff; color:#171719; }
 .scan .food-cam-modes { margin:0 20px 10px; }
-.food-camera { padding:0; overflow:hidden; color:#fff; }
-.food-camera video { position:absolute; inset:0; flex:none; width:100%; height:100%; object-fit:cover; }
-.food-camera .frame { left:7%; right:7%; top:31%; height:26%; border:3px solid #fff; border-radius:20px; box-shadow:0 0 0 9999px rgba(0,0,0,.38); }
-.food-cam-top { position:absolute; z-index:3; top:calc(env(safe-area-inset-top) + 10px); left:18px; right:18px; display:flex; justify-content:space-between; }
-.food-cam-top button,.food-cam-gallery { width:48px; height:48px; padding:0; display:grid; place-items:center; border:1px solid rgba(255,255,255,.3); border-radius:50%; background:rgba(0,0,0,.36); color:#fff; backdrop-filter:blur(12px); }
-.food-cam-top .ic,.food-cam-gallery .ic { width:24px; height:24px; }
-.food-cam-bottom { position:absolute; z-index:3; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 16px); display:grid; gap:18px; padding:30px 18px 4px; background:linear-gradient(180deg,transparent,rgba(0,0,0,.56)); }
-.food-cam-actions { min-height:72px; display:flex; align-items:center; justify-content:center; position:relative; }
-.food-cam-gallery { position:absolute; left:16px; }
-.food-cam-shutter { width:68px; height:68px; padding:0; border:5px solid rgba(255,255,255,.72); border-radius:50%; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.3); }
-.food-cam-help { margin:0; min-height:18px; color:rgba(255,255,255,.92); text-align:center; font-size:13px; line-height:1.35; text-shadow:0 1px 4px #000; }
-.food-cam-error { color:#fff; }
-
-
 /* Nutrition redesign + scanner/photo workflows */
 .facts.food-tools { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .facts.food-tools button { min-height:86px; grid-template-columns:54px minmax(0,1fr); padding:12px; border:1px solid var(--line); background:linear-gradient(145deg,#1b1b1e,#111113); border-radius:20px; }
@@ -312,13 +298,6 @@ svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: tran
 .facts.food-tools .fat { font-size:15px; }
 .facts.food-tools .fat small { display:block; margin-top:4px; color:var(--muted); font:400 12px/1.3 var(--text); }
 .food-search-entry { margin:0 0 4px; }
-.meal-photo-card { gap:12px; }
-.meal-photo-preview { display:block;width:100%;max-height:230px;object-fit:cover;border-radius:18px;border:1px solid var(--line); }
-.mp-selected { display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--raise); }
-.mp-items { display:grid;gap:7px; }
-.mp-total { display:grid;gap:4px;padding:14px;border-radius:16px;background:var(--raise); }
-.mp-total b { font-size:23px; }
-.mp-total span { color:var(--muted);font-size:13px; }
 .scan .scan-manual { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 16px 4px;align-items:end; }
 .scan .scan-manual input { background:#171719;color:#fff;border-color:#444; }
 .scan .scan-manual .pri { min-height:48px; }
@@ -1819,8 +1798,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .meal-manual-entry .entry { margin:0; }
 .meal-manual-entry input { min-width:0; }
 .meal-manual-entry .meal-manual-submit { width:100%; min-height:46px; }
-.meal-label-start { display:flex; flex-direction:column; gap:8px; align-items:flex-start; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--raise); }
-.meal-label-start p { margin:0; }
 
 :root { --protein:#8CCAF5; --fat:#F0BD67; --carbs:#F39BB4; }
 :root[data-theme="beige"], :root[data-theme="stone"] { --protein:#18577D; --fat:#764900; --carbs:#953452; }
@@ -1925,7 +1902,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .meal-card .food-tools { margin-top: 10px; }
 
 /* Muscle load levels use clearly separated colors and outlines in every theme. */
-:root { --muscle-low-level:#9e704c; --muscle-mid-level:#89453d; --muscle-high-level:#602737; }
+:root { --muscle-low-level:#b58054; --muscle-mid-level:#a14d42; --muscle-high-level:#762f42; }
 .knight-overlay .mu1, .knight-overlay .mu2, .knight-overlay .mu3 { stroke:#08090B !important; stroke-width:1.6px !important; stroke-linejoin:round !important; stroke-linecap:round !important; vector-effect:non-scaling-stroke; paint-order:stroke fill; filter:none !important; }
 .knight-overlay .mu1 { fill:var(--muscle-low-level) !important; }
 .knight-overlay .mu2 { fill:var(--muscle-mid-level) !important; }
@@ -1942,7 +1919,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 /* Press depth varies with the size of the control. */
 button { --press-scale: .97; --release-ms: 145; }
 button:is(.wide, .arow, .fh, .ex-title, .mi) { --press-scale: .986; }
-button:is(.ib, .chip, .food-cam-shutter), .nav button { --press-scale: .94; }
+button:is(.ib, .chip, #scan-read), .nav button { --press-scale: .94; }
 .entry-pad-grid button, .search-key-row button, .stp button { --press-scale: .93; --release-ms: 95; }
 @media (prefers-reduced-motion: no-preference) {
   button:enabled:not([aria-disabled="true"]):active { scale: var(--press-scale); }
@@ -1985,7 +1962,7 @@ body.picking-food { overflow:hidden; }
 .tv-banner button { border-radius:50%; background:#1b141390; color:#fff; border:1px solid #fff4; padding:0; width:44px; flex:none; }
 .tv-banner.tv-short { min-height:98px; }
 .tv-short h2,.tv-banner h2.tv-long { font-size:24px; }
-.tavern #food-picker,.tavern .meal-photo-card { margin:-22px 0 0; border:none; position:relative; border-radius:26px 26px 0 0; background:var(--tv-paper); padding:18px var(--tv-pad) calc(18px + env(safe-area-inset-bottom)); }
+.tavern #food-picker { margin:-22px 0 0; border:none; position:relative; border-radius:26px 26px 0 0; background:var(--tv-paper); padding:18px var(--tv-pad) calc(18px + env(safe-area-inset-bottom)); }
 .tavern #food-picker:not(.food) { padding-bottom:22px; }
 .tavern .tv-quick { display:flex; gap:clamp(8px,3vw,16px); overflow:auto; scrollbar-width:none; margin-right:calc(-1 * var(--tv-pad)); padding:3px var(--tv-pad) 6px 0; }
 .tv-quick button { --press-scale:.91; flex:none; width:clamp(48px,15.2vw,68px); flex-direction:column; border:0; padding:0; gap:6px; }
@@ -2063,6 +2040,13 @@ body.picking-food { overflow:hidden; }
 .scan-screen { position:relative;overflow:hidden;flex:1;min-height:145px;background:radial-gradient(ellipse,#38383b,#16171c); }
 .scan-screen video { height:100%;position:absolute;inset:0; }
 #scan .frame {left:6%;right:6%;top:50%;transform:translateY(-50%);height:min(76%,36vw,245px);border:1px solid #fffa;border-radius:22px;box-shadow:0 0 0 140vmax #06080c78}
+#scan[data-mode=label] .frame {height:min(78%,75vw,460px)}
+#scan .scan-actions {display:flex;align-items:center;gap:10px;padding-top:12px}
+#scan-read {flex:1;min-height:50px;border-radius:26px;gap:8px}
+#scan-read:disabled {opacity:.55}
+#scan #scan-light {background:var(--raise);color:var(--ink);border-color:var(--line)}
+#scan #scan-light[aria-pressed=true] {background:var(--red);color:var(--on-red)}
+#scan #scan-light[hidden],#scan.offline .scan-actions,#scan.offline .frame {display:none}
 #scan .frame:before,.label-photo:before { content:"";position:absolute;inset:-1px;border:3px solid white;border-radius:inherit;pointer-events:none;mask:linear-gradient(to right,#000 32px,transparent 32px calc(100% - 32px),#000 0),linear-gradient(#000 32px,transparent 32px calc(100% - 32px),#000 0);mask-composite:intersect; }
 #scan .frame i,.label-photo.busy:after {content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:var(--beam,#ffbb73);box-shadow:0 0 10px var(--beam,#ffbb73); }
 @media(prefers-reduced-motion:no-preference){#scan .frame i,.label-photo.busy:after{animation:readerLine 1.8s ease-in-out infinite alternate}}
@@ -2134,13 +2118,13 @@ body.picking-food { overflow:hidden; }
 .atlas-stage:has(.pressed) .unit-name {display:none}
 .atlas-model {width:98%;position:relative;mix-blend-mode:screen}
 .atlas-model svg {width:100%;max-width:none;aspect-ratio:384/856;overflow:hidden;background:#000;isolation:isolate}
-.atlas-model .atlas-art {filter:brightness(2.05) saturate(.44)}
+.atlas-model .atlas-art {filter:brightness(2.22) saturate(.46)}
 .atlas-model .atlas-tints {mix-blend-mode:multiply}
 .atlas-model .zone {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;stroke-linejoin:round;stroke:#21191c;stroke-opacity:.23;stroke-width:1.35}
 .atlas-model .load-0 {fill:#edecf3;stroke:none}
-.atlas-model .load-1 {fill:#ffd094}
-.atlas-model .load-2 {fill:#ff7971}
-.atlas-model .load-3 {fill:#bb456c}
+.atlas-model .load-1 {fill:#ffd69d}
+.atlas-model .load-2 {fill:#ff8676}
+.atlas-model .load-3 {fill:#cb506c}
 .atlas-model .zone:active,.atlas-model .zone.pressed {fill:#ffdea3;stroke:white;stroke-opacity:1;stroke-width:7}
 .atlas-key {display:flex;justify-content:space-evenly;gap:6px;padding:12px 4px;background:#0c0d113f;border-top:1px solid #fff2;font-size:13px}
 .atlas-key span,.atlas-tip {display:flex;gap:6px;align-items:center}
@@ -2195,15 +2179,19 @@ body.picking-food { overflow:hidden; }
 .scan-pick {display:none}
 #scan.offline .scan-screen {display:grid;place-items:center}
 #scan.offline .scan-pick {display:flex;gap:8px;align-items:center;color:#fff;cursor:pointer;background:#ffffff15;border-radius:28px;padding:14px 20px;position:relative}
-#scan.offline .frame i {display:none}
-#scan.offline .frame {min-height:84px}
+body:has(#scan) {overflow:hidden}
 .lbl-macros label>small {order:1}
 .lbl-macros .f {justify-content:flex-start}
 /* Журнал дня */
 #app .hero {margin:0 2px 9px}
+.day-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.day-heading .rest-day {display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:22px;font:650 13px/1.3 var(--text);color:var(--red);background:var(--surface);border:1px solid var(--line)}
+.rest-day .ic {width:17px;height:17px}
+@media(max-width:365px){.hero .day-heading h2 {font-size:24px}.day-heading .rest-day {font-size:12px;padding:6px 9px}}
 #app .day {padding:6px 13px 10px}
 #app .day .training-add {background:var(--red-soft);border:1px solid var(--line);box-shadow:none;color:var(--red);min-height:48px}
 #app .day .training-add .ic {color:inherit}
+#app .day.resting .training-add {background:transparent;color:var(--muted);min-height:44px}
 #app .day .training-add[aria-expanded=true] {background:none;border-color:transparent;color:var(--muted);margin:0}
 #app .hero .pet-home-quote {border-radius:20px 20px 20px 8px;box-shadow:0 3px 0 #0002}
 #app .ex.highlight {animation:journal-focus .62s ease-out}
@@ -2596,8 +2584,6 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 </section>
 <input type="file" id="import-file" accept=".json,application/json" hidden>
 <input type="file" id="lbl-file" accept="image/*" hidden>
-<input type="file" id="lbl-camera-file" accept="image/*" capture="environment" hidden>
-<input type="file" id="meal-photo-file" accept="image/*" hidden>
 <input type="file" id="cat-file" accept=".json,.csv,application/json,text/csv" hidden>
 
 <script type="application/json" id="prog-db">{"schema_version":"1.1.0","programs":[{"id":"tl_pdf_sibam_01","display_name":"Сплит на 5 дней (Бамстед)","subtitle":"Пятидневный сплит с акцентом на отдельные мышечные группы","source_name":"Пятидневный сплит Криса Бамстеда","source_creator":"Крис Бамстед","source_type":"user_provided_pdf","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":5,"duration_weeks":null,"split":["Спина","Грудь и бицепс","Задняя поверхность бедра","Плечи и трицепс","Квадрицепсы"],"content_status":"ready_from_user_source","available_to_start":true,"notes":["Перенесено по исходному PDF без изменения назначенных подходов и повторений.","Высокий объём в день спины; перед публикацией желательно проверить переносимость объёма."],"workouts":[{"day":1,"name":"Спина","exercises":[{"name":"Становая тяга","sets":4,"reps":[10,8,8,"макс"]},{"name":"Тяга штанги в наклоне","sets":4,"reps":[12,10,10,8]},{"name":"Тяга верхнего блока","sets":4,"reps":"12-15"},{"name":"Пуловер","sets":4,"reps":"12-15"},{"name":"Тяга гантели","sets":4,"reps":[15,12,10,10]},{"name":"Тяга в тренажёре","sets":3,"reps":20},{"name":"Гиперэкстензия","sets":2,"reps":"до отказа"}]},{"day":2,"name":"Грудь и бицепс","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":5,"reps":[15,15,12,12,10]},{"name":"Жим в Смите","sets":4,"reps":[12,10,8,8]},{"name":"Разведение гантелей на наклонной скамье","sets":3,"reps":[15,12,12]},{"name":"Сведение рук в кроссовере","sets":3,"reps":"12-15"},{"name":"Отжимания","sets":3,"reps":"до отказа"},{"name":"Сгибание рук со штангой","sets":3,"reps":15},{"name":"Сгибание рук со штангой обратным хватом","sets":3,"reps":"до отказа"},{"name":"Сгибание рук в тренажёре","sets":3,"reps":"10-12"},{"name":"Молотки","sets":2,"reps":"8-10"}]},{"day":3,"name":"Задняя поверхность бедра","exercises":[{"name":"Сгибание ног лёжа","sets":4,"reps":15},{"name":"Тяга на прямых ногах","sets":4,"reps":"15-20"},{"name":"Сгибание ног сидя","sets":2,"reps":"4-6"},{"name":"Жим ногами","sets":4,"reps":"15-20"}]},{"day":4,"name":"Плечи и трицепс","exercises":[{"name":"Махи на средние дельты","sets":3,"reps":15},{"name":"Армейский жим","sets":3,"reps":12},{"name":"Махи на передние дельты","sets":3,"reps":12},{"name":"Тяга каната на задние дельты","sets":3,"reps":[15,12,12]},{"name":"Брусья","sets":4,"reps":"12-15"},{"name":"Французский жим","sets":4,"reps":"12-15"},{"name":"Разгибание на трицепс в блоке одной рукой","sets":3,"reps":[12,10,8]}]},{"day":5,"name":"Квадрицепсы","exercises":[{"name":"Разгибания ног","sets":3,"reps":15},{"name":"Приседания","sets":2,"reps":8},{"name":"Жим ногами","sets":4,"reps":[40,30,20,10]},{"name":"Разгибания ног","sets":4,"reps":15}]}],"source_file":"Бамстед.pdf","source_page":1},{"id":"tl_pdf_david_02","display_name":"Сплит на 5 дней (Лэйд)","subtitle":"Сплит с приоритетом верхней части тела","source_name":"Пятидневный сплит Дэвида Лэйда","source_creator":"Дэвид Лэйд","source_type":"user_provided_pdf","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":5,"duration_weeks":null,"split":["Грудь и трицепс","Спина и бицепс","Отдых","Плечи","Ноги","Грудь и спина","Отдых"],"content_status":"ready_from_user_clarification","available_to_start":true,"notes":["Третий и седьмой дни — дни отдыха (Отдых), подтверждено пользователем.","Пять тренировочных дней сохранены по исходному PDF без изменения состава упражнений."],"workouts":[{"day":1,"name":"Грудь и трицепс","exercises":[{"name":"Жим лёжа","sets":4,"reps":"8-12"},{"name":"Жим гантелей на наклонной скамье","sets":4,"reps":"8-12"},{"name":"Сведение рук в кроссовере","sets":3,"reps":"12-15"},{"name":"Брусья","sets":3,"reps":"до отказа"},{"name":"Французский жим","sets":4,"reps":"10-12"},{"name":"Разгибание рук на трицепс","sets":3,"reps":"12-15"}]},{"day":2,"name":"Спина и бицепс","exercises":[{"name":"Становая тяга","sets":4,"reps":"6-10"},{"name":"Подтягивания","sets":4,"reps":"до отказа"},{"name":"Тяга штанги в наклоне","sets":4,"reps":"8-12"},{"name":"Тяга горизонтального блока","sets":3,"reps":"12-15"},{"name":"Сгибание рук со штангой","sets":4,"reps":"10-12"},{"name":"Молоток с гантелями","sets":3,"reps":"12-15"}]},{"day":3,"name":"Отдых","type":"rest","exercises":[]},{"day":4,"name":"Плечи","exercises":[{"name":"Армейский жим","sets":4,"reps":"8-12"},{"name":"Махи в стороны","sets":4,"reps":"12-15"},{"name":"Подъём гантелей перед собой","sets":3,"reps":"12-15"},{"name":"Разведение на задние дельты","sets":3,"reps":"12-15"},{"name":"Шраги","sets":4,"reps":"10-12"}]},{"day":5,"name":"Ноги","exercises":[{"name":"Приседания","sets":4,"reps":"6-10"},{"name":"Жим ногами","sets":4,"reps":"12-15"},{"name":"Сгибание ног","sets":3,"reps":"12-15"},{"name":"Разгибание ног","sets":3,"reps":"12-15"},{"name":"Подъёмы на икры","sets":4,"reps":"15-20"}]},{"day":6,"name":"Грудь и спина","exercises":[{"name":"Жим штанги на наклонной скамье","sets":4,"reps":"8-12"},{"name":"Подтягивания с весом","sets":4,"reps":"до отказа"},{"name":"Жим гантелей лёжа","sets":4,"reps":"8-12"},{"name":"Тяга Т-образного грифа","sets":4,"reps":"8-12"},{"name":"Суперсет: отжимания на брусьях + подтягивания","sets":4,"reps":"до отказа","superset":true}]},{"day":7,"name":"Отдых","type":"rest","exercises":[]}],"source_file":"Лэйд.pdf","source_page":1},{"id":"tl_phul_03","display_name":"Сила и гипертрофия: верх и низ","subtitle":"Сила и гипертрофия в четырёхдневном цикле","source_name":"Силовая программа «Верх/низ»","source_creator":"Brandon Campbell","source_type":"published_program","difficulty":{"rank":2,"label":"Средний"},"goal":["сила","гипертрофия"],"days_per_week":4,"duration_weeks":8,"split":["Верх — сила","Низ — сила","Верх — гипертрофия","Низ — гипертрофия"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Структура сплит «верх/низ» сохранена; конкретный набор упражнений — адаптация для TrainLog, а не утверждение о единственной авторской версии."],"source_url":"https://www.muscleandstrength.com/workouts/phul-workout","workouts":[{"day":1,"name":"Верх тела — силовой","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим штанги стоя","sets":3,"reps":"5-7","rest_seconds":150,"rir":2},{"name":"Подтягивания с отягощением","sets":3,"reps":"5-7","rest_seconds":150,"rir":2},{"name":"Французский жим","sets":2,"reps":"8-10","rest_seconds":90,"rir":2},{"name":"Сгибание рук со штангой","sets":2,"reps":"8-10","rest_seconds":90,"rir":2}]},{"day":2,"name":"Низ тела — силовой","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Становая тяга","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим ногами","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"6-8","rest_seconds":90,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"6-10","rest_seconds":90,"rir":2}]},{"day":3,"name":"Верх тела — гипертрофия","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга горизонтального блока","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук с гантелями","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Низ тела — гипертрофия","exercises":[{"name":"Приседания с паузой или фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Выпады с гантелями","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание ног сидя","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]}],"progression":"В силовых упражнениях повышать вес после выполнения верхней границы повторений во всех подходах с заданным повторов в запасе; в гипертрофийных — двойная прогрессия."},{"id":"tl_phat_04","display_name":"Сила и гипертрофия по дням","subtitle":"Два силовых дня и три дня гипертрофии","source_name":"Сплит с чередованием силы и объёма","source_creator":"Layne Norton","source_type":"published_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["сила","гипертрофия"],"days_per_week":5,"duration_weeks":8,"split":["Верх — сила","Низ — сила","Плечи и руки — гипертрофия","Ноги — гипертрофия","Грудь и спина — гипертрофия"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Пятидневная схема силовой сплит с объёмной работой; упражнения и объём адаптированы для TrainLog."],"source_url":"https://www.strengthprogression.com/programs","workouts":[{"day":1,"name":"Верх тела — силовой","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим штанги стоя","sets":3,"reps":"5-8","rest_seconds":150,"rir":2},{"name":"Подтягивания с отягощением","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Сгибание рук со штангой","sets":2,"reps":"8-10","rest_seconds":90,"rir":2},{"name":"Разгибание рук на блоке","sets":2,"reps":"8-10","rest_seconds":90,"rir":2}]},{"day":2,"name":"Низ тела — силовой","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Становая тяга","sets":3,"reps":"3-5","rest_seconds":180,"rir":2},{"name":"Жим ногами","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"6-8","rest_seconds":90,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"6-10","rest_seconds":90,"rir":2}]},{"day":3,"name":"Спина и плечи — гипертрофия","exercises":[{"name":"Тяга верхнего блока","sets":3,"reps":"8-12","rest_seconds":90,"rir":2},{"name":"Тяга гантели одной рукой","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Тяга горизонтального блока","sets":2,"reps":"12-15","rest_seconds":75,"rir":1},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Обратная бабочка","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Шраги с гантелями","sets":2,"reps":"10-15","rest_seconds":75,"rir":1}]},{"day":4,"name":"Ноги — гипертрофия","exercises":[{"name":"Приседания фронтальные","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-15","rest_seconds":120,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":4,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Грудь и руки — гипертрофия","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Сведение рук в кроссовере","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук на скамье Скотта","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Молотки","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Французский жим с гантелью","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]}],"progression":"Силовые дни: прибавлять вес при устойчивом выполнении диапазона. Гипертрофийные дни: сначала наращивать повторения, затем вес."},{"id":"tl_ppl_05","display_name":"Жимы, тяги и ноги · 6 дней","subtitle":"Жим, тяга и ноги — 3- или 6-дневная схема","source_name":"Шестидневный сплит: жимы, тяги и ноги","source_creator":"Metallicadpa","source_type":"published_program","difficulty":{"rank":2,"label":"Средний"},"goal":["гипертрофия"],"days_per_week":6,"duration_weeks":8,"split":["Жимовые мышцы","Тяговые мышцы","Ноги"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шестидневный жимы, тяги и ноги — адаптированная схема; предусмотрен один день отдыха после цикла из шести тренировок."],"source_url":"https://liftvault.com/programs/bodybuilding/","workouts":[{"day":1,"name":"Толкающие — тяжёлый акцент","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"5-8","rest_seconds":150,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-10","rest_seconds":120,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":3,"reps":"10-12","rest_seconds":60,"rir":1}]},{"day":2,"name":"Тяговые — тяжёлый акцент","exercises":[{"name":"Становая тяга","sets":2,"reps":"4-6","rest_seconds":180,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Обратная бабочка","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук со штангой","sets":3,"reps":"8-12","rest_seconds":75,"rir":1}]},{"day":3,"name":"Ноги — тяжёлый акцент","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"5-8","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":4,"reps":"8-12","rest_seconds":60,"rir":1}]},{"day":4,"name":"Толкающие — объём","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Жим Арнольда","sets":2,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Махи в стороны на блоке","sets":3,"reps":"15-20","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы на блоке","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Тяговые — объём","exercises":[{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Пуловер на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разведение на заднюю дельту","sets":3,"reps":"15-20","rest_seconds":60,"rir":1},{"name":"Сгибание рук на наклонной скамье","sets":3,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":6,"name":"Ноги — объём","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Болгарские сплит-приседания","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":4,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия: достигнуть верхней границы повторений во всех рабочих подходах при заданном повторов в запасе, затем увеличить нагрузку."},{"id":"tl_arnold_07","display_name":"Сплит Арнольда","subtitle":"Классический высокообъёмный шестидневный сплит","source_name":"Сплит Арнольда","source_creator":"Arnold Schwarzenegger","source_type":"published_training_split","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":6,"duration_weeks":8,"split":["Грудь и спина","Плечи и руки","Ноги","Грудь и спина","Плечи и руки","Ноги"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шестидневная схема по принципу Arnold split; это тренировочная адаптация, а не дословная реконструкция конкретной исторической программы."],"source_url":"https://liftvault.com/programs/bodybuilding/","workouts":[{"day":1,"name":"Грудь и спина I","exercises":[{"name":"Жим штанги лёжа","sets":4,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Подтягивания","sets":4,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Сведение рук в кроссовере","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Пуловер","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Плечи и руки I","exercises":[{"name":"Жим штанги стоя","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Обратная бабочка","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук со штангой","sets":3,"reps":"8-12","rest_seconds":75,"rir":1},{"name":"Французский жим","sets":3,"reps":"8-12","rest_seconds":75,"rir":1},{"name":"Молотки","sets":2,"reps":"10-12","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Ноги I","exercises":[{"name":"Приседания со штангой","sets":4,"reps":"6-10","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":4,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Грудь и спина II","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"8-12","rest_seconds":90,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Разведение гантелей","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Пуловер на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Плечи и руки II","exercises":[{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Махи в стороны на блоке","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Разведение на заднюю дельту","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Сгибание рук на скамье Скотта","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Сгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы","sets":3,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":6,"name":"Ноги II","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Становая тяга на прямых ногах","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Болгарские сплит-приседания","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":4,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия; при снижении результатов и накоплении усталости уменьшить число рабочих подходов на 30–40% на одну неделю."},{"id":"tl_gvt_08","display_name":"Немецкая объёмная тренировка 10×10","subtitle":"Высокообъёмный метод 10×10","source_name":"Немецкая объёмная тренировка","source_creator":"Историческая система; авторство зависит от версии","source_type":"training_method","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":3,"duration_weeks":6,"split":["Вариант сплита зависит от выбранной версии немецкая объёмная система"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Упрощённая трёхтренировочная адаптация немецкая объёмная система с двумя движениями 10×10 за занятие. Не смешивать с любыми вариантами немецкая объёмная система, имеющими иные пары упражнений."],"workouts":[{"day":1,"name":"Грудь и спина","exercises":[{"name":"Жим штанги лёжа","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система: один рабочий вес на все 10 подходов."},{"name":"Тяга штанги в наклоне","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система."},{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2}]},{"day":2,"name":"Ноги и пресс","exercises":[{"name":"Приседания со штангой","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система."},{"name":"Сгибание ног лёжа","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система."},{"name":"Подъём на носки стоя","sets":3,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Скручивания","sets":3,"reps":"12-20","rest_seconds":45,"rir":2}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Руки и плечи","exercises":[{"name":"Жим узким хватом","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система."},{"name":"Сгибание рук со штангой","sets":10,"reps":"10","rest_seconds":90,"rir":2,"note":"Основной блок немецкая объёмная система."},{"name":"Разведение гантелей в стороны","sets":3,"reps":"10-15","rest_seconds":60,"rir":2},{"name":"Разведение на заднюю дельту","sets":3,"reps":"10-15","rest_seconds":60,"rir":2}]},{"day":5,"name":"Отдых","exercises":[]}],"progression":"Использовать консервативный вес, позволяющий завершить 10×10 с заданным запасом. Когда выполнены все 100 повторений, увеличить вес на 2,5–5%. Не доводить каждый подход до отказа."},{"id":"tl_blood_guts_09","display_name":"Сила и объём Дориана Йейтса","subtitle":"Низкий объём и высокая интенсивность","source_name":"Программа Дориана Йейтса: сила и объём","source_creator":"Dorian Yates","source_type":"published_training_system","difficulty":{"rank":4,"label":"Экспертный"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":6,"split":["Сплит зависит от конкретной версии тренировочного цикла"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Высокоинтенсивная TrainLog-адаптация с небольшим числом рабочих подходов. Не является точной копией конкретного цикла сила и объём."],"workouts":[{"day":1,"name":"Грудь и бицепс","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Жим в тренажёре","sets":1,"reps":"6-10","rest_seconds":150,"rir":0,"note":"Один тяжёлый рабочий подход после разминки."},{"name":"Сведение рук в кроссовере","sets":1,"reps":"8-12","rest_seconds":90,"rir":0},{"name":"Сгибание рук со штангой","sets":2,"reps":"6-10","rest_seconds":120,"rir":1},{"name":"Сгибание рук на блоке","sets":1,"reps":"8-12","rest_seconds":90,"rir":0}]},{"day":2,"name":"Ноги","exercises":[{"name":"Жим ногами","sets":2,"reps":"8-12","rest_seconds":180,"rir":1},{"name":"Разгибание ног","sets":1,"reps":"10-15","rest_seconds":90,"rir":0},{"name":"Сгибание ног лёжа","sets":2,"reps":"8-12","rest_seconds":90,"rir":1},{"name":"Румынская тяга","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Подъём на носки стоя","sets":2,"reps":"10-15","rest_seconds":60,"rir":0}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Спина и трицепс","exercises":[{"name":"Тяга верхнего блока","sets":2,"reps":"6-10","rest_seconds":120,"rir":1},{"name":"Тяга с упором грудью","sets":2,"reps":"8-12","rest_seconds":120,"rir":1},{"name":"Пуловер на блоке","sets":1,"reps":"10-12","rest_seconds":90,"rir":0},{"name":"Жим узким хватом","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Разгибание рук на блоке","sets":1,"reps":"8-12","rest_seconds":90,"rir":0}]},{"day":5,"name":"Плечи и пресс","exercises":[{"name":"Жим гантелей сидя","sets":2,"reps":"6-10","rest_seconds":150,"rir":1},{"name":"Разведение гантелей в стороны","sets":2,"reps":"10-15","rest_seconds":60,"rir":0},{"name":"Обратная бабочка","sets":2,"reps":"10-15","rest_seconds":60,"rir":0},{"name":"Подъём ног в висе","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]}],"progression":"Добавлять повторения или минимальный вес при сохранении техники. Отказ допустим только в безопасных изолирующих упражнениях; тяжёлые базовые движения выполнять с запасом."},{"id":"tl_joe_ul_10","display_name":"Верх и низ · 6 дней","subtitle":"Шестидневное чередование верха и низа","source_name":"Шестидневный сплит: верх и низ","source_creator":"Joe Delaney","source_type":"published_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["гипертрофия"],"days_per_week":6,"duration_weeks":8,"split":["Верх","Низ","Верх","Низ","Верх","Низ"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шестидневная upper/lower-адаптация, собранная для каталога TrainLog. Не выдаётся за точный официальный план Джо Делани."],"source_url":"https://liftvault.com/programs/bodybuilding/","workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Сгибание рук с гантелями","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-10","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Верх тела B","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга горизонтального блока","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Сгибание рук на скамье Скотта","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Французский жим","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Болгарские сплит-приседания","sets":3,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]},{"day":5,"name":"Верх тела C","exercises":[{"name":"Жим в тренажёре","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Тяга гантели одной рукой","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Жим Арнольда","sets":2,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Обратная бабочка","sets":2,"reps":"15-20","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы на блоке","sets":2,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":6,"name":"Низ тела C","exercises":[{"name":"Жим ногами","sets":3,"reps":"12-15","rest_seconds":120,"rir":2},{"name":"Гиперэкстензия","sets":3,"reps":"10-15","rest_seconds":90,"rir":2},{"name":"Сгибание ног лёжа","sets":3,"reps":"12-15","rest_seconds":75,"rir":1},{"name":"Выпады с гантелями","sets":2,"reps":"12 на ногу","rest_seconds":90,"rir":2},{"name":"Подъём на носки стоя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия. При шести тренировках в неделю следить за восстановлением; при устойчивом падении рабочих показателей добавить день отдыха."},{"id":"tl_ripped_11","display_name":"Бодибилдинг · средний уровень","subtitle":"Пятидневная программа с силовым началом недели","source_name":"Программа бодибилдинга среднего уровня","source_creator":"Andy Morgan / Ripped Body","source_type":"published_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":8,"split":["Низ — силовой акцент","Верх — силовой акцент","Низ — гипертрофия","Жимовые мышцы","Тяговые мышцы"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Четырёхдневная программа среднего уровня в стиле рекомендаций RippedBody; это самостоятельная адаптация, не конкретный авторский шаблон."],"source_url":"https://rippedbody.com/intermediate-bodybuilding-program/","workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Тяга штанги в наклоне","sets":3,"reps":"6-8","rest_seconds":150,"rir":2},{"name":"Жим гантелей сидя","sets":3,"reps":"8-10","rest_seconds":120,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Разведение гантелей в стороны","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание рук со штангой","sets":2,"reps":"10-12","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-12","rest_seconds":60,"rir":1}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-8","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":3,"reps":"10-12","rest_seconds":120,"rir":2},{"name":"Сгибание ног лёжа","sets":2,"reps":"10-12","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Верх тела B","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"8-12","rest_seconds":90,"rir":2},{"name":"Жим в тренажёре","sets":2,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":1},{"name":"Обратная бабочка","sets":2,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Французский жим","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-10","rest_seconds":150,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Болгарские сплит-приседания","sets":2,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Работать в заданном повторов в запасе. Сначала повышать повторения внутри диапазона; затем увеличивать вес. При необходимости проводить разгрузочную неделю."},{"id":"tl_israetel_12","display_name":"Гипертрофия RP","subtitle":"Управление объёмом и утомлением по мезоциклам","source_name":"Программа Майка Исраэля по набору мышц / методика RP","source_creator":"Mike Israetel / Renaissance Periodization","source_type":"training_methodology","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":5,"split":["Сплит выбирается отдельно; единого фиксированного расписания нет"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Это пример TrainLog-мезоцикла, построенный на принципах RP: управление объёмом, повторов в запасе: и разгрузка. Не является единственной официальной программой Майка Исрателя."],"workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-10","rest_seconds":150,"rir":3},{"name":"Тяга с упором грудью","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Жим гантелей сидя","sets":2,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Тяга верхнего блока","sets":3,"reps":"10-15","rest_seconds":90,"rir":3},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":3},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":3},{"name":"Сгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":3}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-10","rest_seconds":180,"rir":3},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":150,"rir":3},{"name":"Жим ногами","sets":2,"reps":"10-15","rest_seconds":120,"rir":3},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":3},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":3}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Верх тела B","exercises":[{"name":"Жим гантелей на наклонной скамье","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Тяга горизонтального блока","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Жим в тренажёре","sets":2,"reps":"10-15","rest_seconds":90,"rir":3},{"name":"Подтягивания или верхний блок","sets":3,"reps":"8-12","rest_seconds":90,"rir":3},{"name":"Обратная бабочка","sets":3,"reps":"12-20","rest_seconds":60,"rir":3},{"name":"Французский жим на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":3},{"name":"Сгибание рук с гантелями","sets":2,"reps":"10-15","rest_seconds":60,"rir":3}]},{"day":5,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-12","rest_seconds":150,"rir":3},{"name":"Ягодичный мост","sets":3,"reps":"8-12","rest_seconds":120,"rir":3},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":3},{"name":"Сгибание ног лёжа","sets":3,"reps":"10-15","rest_seconds":75,"rir":3},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":3}]}],"progression":"Неделя 1 начать примерно с 3 повторов в запасе; каждую следующую неделю постепенно приближаться к 1 повторов в запасе, добавляя подходы только при хорошем восстановлении. Неделя 5 — разгрузка: сократить подходы примерно вдвое и держать 4–5 повторов в запасе."},{"id":"tl_531_bbb_13","display_name":"5/3/1: сила и объём","subtitle":"Силовая прогрессия с дополнительным объёмом 5×10","source_name":"Силовая программа 5/3/1: базовое движение и объём","source_creator":"Jim Wendler","source_type":"published_strength_program","difficulty":{"rank":3,"label":"Продвинутый"},"goal":["сила","гипертрофия"],"days_per_week":4,"duration_weeks":4,"split":["Присед","Жим лёжа","Становая тяга","Жим стоя"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Шаблон 5/3/1 объёмный блок. Для корректного расчёта рабочих весов приложению необходимо хранить тренировочный максимум и таблицу процентов выбранного цикла. объёмный блок 5×10 — отдельный объёмный блок."],"workouts":[{"day":1,"name":"Жим лёжа","exercises":[{"name":"Жим штанги лёжа — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":180,"rir":2,"note":"Проценты рассчитываются от тренировочный максимум; требуется отдельная таблица недельных процентов."},{"name":"Жим штанги лёжа","sets":5,"reps":"10","rest_seconds":120,"rir":3,"note":"объёмный блок: ориентир 50– F?% TM; точный процент выбирается по уровню восстановления."},{"name":"Тяга гантели одной рукой","sets":5,"reps":"10","rest_seconds":90,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Приседания","exercises":[{"name":"Приседания со штангой — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":180,"rir":2,"note":"Проценты от тренировочный максимум."},{"name":"Приседания со штангой","sets":5,"reps":"10","rest_seconds":120,"rir":3,"note":"объёмный блок back-off."},{"name":"Сгибание ног лёжа","sets":5,"reps":"10","rest_seconds":75,"rir":2},{"name":"Подъём на пресс","sets":3,"reps":"12-20","rest_seconds":45,"rir":2}]},{"day":3,"name":"Жим стоя","exercises":[{"name":"Жим штанги стоя — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":180,"rir":2,"note":"Проценты от тренировочный максимум."},{"name":"Жим штанги стоя","sets":5,"reps":"10","rest_seconds":120,"rir":3,"note":"объёмный блок back-off."},{"name":"Подтягивания","sets":5,"reps":"10","rest_seconds":90,"rir":2},{"name":"Разгибание рук на блоке","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]},{"day":4,"name":"Становая тяга","exercises":[{"name":"Становая тяга — 5/3/1","sets":3,"reps":"по неделе: 5/3/1+","rest_seconds":210,"rir":2,"note":"Проценты от тренировочный максимум."},{"name":"Становая тяга","sets":5,"reps":"10","rest_seconds":150,"rir":3,"note":"объёмный блок back-off; при чрезмерной усталости использовать облегчённый вариант."},{"name":"Тяга верхнего блока","sets":5,"reps":"10","rest_seconds":90,"rir":2},{"name":"Подъём на носки","sets":3,"reps":"12-15","rest_seconds":60,"rir":1}]}],"progression":"тренировочный максимум обычно задаётся консервативно относительно 1ПМ. Основные проценты и прибавки веса выполнять по выбранной редакции 5/3/1; не смешивать таблицы разных редакций."},{"id":"tl_alberto_ul_14","display_name":"Верх и низ · 4 дня","subtitle":"Четырёхдневный верх/низ","source_name":"Четырёхдневный план верх/низ","source_creator":"Alberto Nuñez","source_type":"unverified_reference","difficulty":{"rank":2,"label":"Средний"},"goal":["гипертрофия"],"days_per_week":4,"duration_weeks":8,"split":["Верх","Низ","Верх","Низ"],"content_status":"trainlog_adaptation","available_to_start":true,"notes":["Четырёхдневная upper/lower-адаптация для TrainLog на основе общих принципов гипертрофийного тренинга; не заявляется как точная программа Альберто Нуньеса."],"workouts":[{"day":1,"name":"Верх тела A","exercises":[{"name":"Жим штанги лёжа","sets":3,"reps":"6-10","rest_seconds":150,"rir":2},{"name":"Тяга с упором грудью","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Жим гантелей на наклонной скамье","sets":2,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Тяга верхнего блока","sets":3,"reps":"10-12","rest_seconds":90,"rir":2},{"name":"Разведение гантелей в стороны","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Сгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":2,"name":"Низ тела A","exercises":[{"name":"Приседания со штангой","sets":3,"reps":"6-10","rest_seconds":180,"rir":2},{"name":"Румынская тяга","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Жим ногами","sets":2,"reps":"10-15","rest_seconds":120,"rir":2},{"name":"Сгибание ног сидя","sets":3,"reps":"10-15","rest_seconds":75,"rir":1},{"name":"Подъём на носки стоя","sets":3,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":3,"name":"Отдых","exercises":[]},{"day":4,"name":"Верх тела B","exercises":[{"name":"Жим гантелей сидя","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Подтягивания","sets":3,"reps":"6-10","rest_seconds":120,"rir":2},{"name":"Жим в тренажёре","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Тяга горизонтального блока","sets":3,"reps":"10-15","rest_seconds":90,"rir":1},{"name":"Обратная бабочка","sets":3,"reps":"12-20","rest_seconds":60,"rir":1},{"name":"Молотки","sets":2,"reps":"10-15","rest_seconds":60,"rir":1},{"name":"Разгибание рук из-за головы на блоке","sets":2,"reps":"10-15","rest_seconds":60,"rir":1}]},{"day":5,"name":"Низ тела B","exercises":[{"name":"Фронтальные приседания","sets":3,"reps":"8-12","rest_seconds":150,"rir":2},{"name":"Ягодичный мост","sets":3,"reps":"8-12","rest_seconds":120,"rir":2},{"name":"Болгарские сплит-приседания","sets":2,"reps":"10-12 на ногу","rest_seconds":90,"rir":2},{"name":"Разгибание ног","sets":2,"reps":"12-15","rest_seconds":60,"rir":1},{"name":"Сгибание ног лёжа","sets":2,"reps":"12-15","rest_seconds":75,"rir":1},{"name":"Подъём на носки сидя","sets":3,"reps":"12-20","rest_seconds":60,"rir":1}]}],"progression":"Двойная прогрессия с контролем повторов в запасе. Добавлять объём постепенно, если рабочие показатели растут и восстановление достаточное."}]}</script>
@@ -2706,7 +2692,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   }
 
   var state = { sessions: {}, body: [], measurements: [], cal: {}, mealSlots: {}, mealFavorites: [], plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange', voice: 'short' } };
-  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, mealFavDraft: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, mealPhoto: null, petHint: false };
+  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, mealFavDraft: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, petHint: false };
   var msgTimer = null;
   var DRIVE_ENABLED_KEY = 'trainlog-drive-enabled';
   var DRIVE_SYNC_TIME_KEY = 'trainlog-drive-sync-time';
@@ -4100,8 +4086,6 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     ui.foodSel = null; ui.foodNew = false; ui.mealEntryMode = 'database'; ui.recMode = ''; ui.rec = null;
     ui.lbl = null; lblCanvas = lblTable = null; ui.foodOpen = true; ui.nfEditId = null; ui.nfDup = null;
     ui.nfForce = false; ui.nfNote = ''; tray.portion = null;
-    if (ui.mealPhoto) URL.revokeObjectURL(ui.mealPhoto.url);
-    ui.mealPhoto = null;
     if (!tray.picks.size) tray.review = false;
   }
   function trayExit(save) {
@@ -4192,10 +4176,10 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   }
   function trayView(dest) {
     if (!tray || tray.day !== ui.date || tray.slot !== dest.id) startTray(dest);
-    var detail = !!(ui.foodNew || ui.foodSel || ui.recMode || ui.lbl || ui.mealPhoto || ui.mealEntryMode !== 'database');
+    var detail = !!(ui.foodNew || ui.foodSel || ui.recMode || ui.lbl || ui.mealEntryMode !== 'database');
     var page = detail ? 'detail' : tray.review ? 'review' : 'list';
     var start = '<section class="tavern" aria-label="Добавить еду" data-page="' + esc(page) + '"><div class="tv-scroll">' + trayScene(dest, detail);
-    if (detail) return start + (ui.mealPhoto ? mealPhotoHtml() : foodPanel()) + '</div></section>';
+    if (detail) return start + foodPanel() + '</div></section>';
     if (!localDb.products && !localDb.search && !localDb.error) loadLocalProducts();
     var status = localDb.products ? '' : '<p class="fnote">' + (localDb.error ? 'Каталог не загрузился. <button data-act="foodload">Повторить</button>' : 'Загружаю каталог…') + '</p>';
     var tabs = ['Недавние','Избранное','Все'].map(function (name,i) {
@@ -4311,12 +4295,10 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         '<p class="fnote">Если калории оставить пустыми, они посчитаются по БЖУ.</p>' + nfMoreHtml() +
         '<div class="inline"><div class="f"><span>Штрихкод (необязательно)</span><input id="nf-b" autocomplete="off" value="' + esc(ui.nf.bc) + '"></div>' +
         '<button class="sec" data-act="scan">' + ic('scan') + 'Скан</button></div>' +
-        '<button class="linkbtn" data-act="lblopen">' + 'Заполнить по фото этикетки</button>' + '<p class="fnote" id="nf-note">' + esc(ui.nfNote) + '</p>' + nfDupHtml() +
+        '<button class="linkbtn" data-act="lblopen">' + 'Сканировать этикетку</button>' + '<p class="fnote" id="nf-note">' + esc(ui.nfNote) + '</p>' + nfDupHtml() +
         '<div class="acts"><button class="pri" data-act="foodsave">Сохранить продукт</button><button class="sec" data-act="foodback">Отмена</button></div>';
     } else if (dest && mode === 'manual') {
       h += mealManualForm(dest);
-    } else if (dest && mode === 'label') {
-      h += '<div class="meal-label-start"><p class="fnote">Сфотографируй таблицу пищевой ценности, затем проверь распознанные КБЖУ.</p><button class="pri" data-act="meal-label-open">' + ic('scan') + 'Открыть камеру</button><button class="linkbtn" data-act="lblpick">Выбрать фото</button></div>';
     } else if (f) {
       var favorite = state.mealFavorites.some(function (m) { return m.productId === f.id; });
       var ch = '';
@@ -5015,7 +4997,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function viewToday() {
     var s = cur(), exs = s ? s.exercises : [];
     var rest = dayType(ui.date) === 'rest';
-    var h = pendCard() + heroCard() + homeStrengthCard() + homeStats(s) + '<section class="card day">' +
+    var h = pendCard() + heroCard() + homeStrengthCard() + homeStats(s) + '<section class="card day' + (rest ? ' resting' : '') + '">' +
       weekStrip() + exerciseRail(exs) + ('<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>' + (ui.exercisePanel ? addCard() : '')) + '<div class="links">' + typeLink() + (rest ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
     var context = cyCard() + progTodayCard() + progBanner(s);
     if (!rest) context += ciCard() + (ui.dlHide ? '' : deloadHint());
@@ -6517,14 +6499,19 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return homeQuote(auto ? pet.st : 'training', next);
   }
   function heroCard() {
-    if (ui.date !== todayStr()) return '<section class="hero"><h2>' + fmtShort(ui.date) + '</h2></section>';
-    if (petOn()) {
+    var today = ui.date === todayStr(), rest = dayType(ui.date) === 'rest';
+    var title = '<div class="day-heading"><h2>' + (today ? 'Сегодня' : fmtShort(ui.date)) + '</h2>' +
+      (rest ? '<span class="rest-day">' + ic('moon') + 'День отдыха</span>' : '') + '</div>';
+    var content = '';
+    if (today && petOn()) {
       var quote = petHomeQuote();
       var cycle = quote && quote.canCycle ? '<button class="quote-next" data-act="quote-next" aria-label="Следующая фраза боевого духа">' + ic('repeat') + '</button>' : '';
-      return '<section class="hero"><h2>Сегодня</h2>' + (quote ? '<div class="pet-home-quote"><span>Боевой дух говорит</span><p aria-live="polite">«' + esc(quote.text) + '»</p>' + cycle + '</div>' : '') + '</section>';
+      if (quote) content = '<div class="pet-home-quote"><span>Боевой дух говорит</span><p aria-live="polite">«' + esc(quote.text) + '»</p>' + cycle + '</div>';
+    } else if (today && !rest) {
+      var si = strengthPts();
+      content = '<p>' + (si && si.pct > 0 ? 'Расчётная сила за месяц растёт' + ic('arrowup') : dayHint()) + '</p>';
     }
-    var si = strengthPts(), up = si && si.pct > 0;
-    return '<section class="hero"><h2>Сегодня</h2><p>' + (up ? 'Расчётная сила за месяц растёт' + ic('arrowup') : dayHint()) + '</p></section>';
+    return '<section class="hero">' + title + content + '</section>';
   }
   function homeStrengthCard() {
     var perch = petOn() && ui.date === todayStr() ? '<span class="pet-perch" data-spirit="' + esc(state.pet.id) + '"><img src="./assets/avatars/' + esc(state.pet.id) + '-perch-v1.png" alt=""></span>' : '';
@@ -6752,30 +6739,6 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       '<button class="fgoal set" data-act="goaledit">' + ic('target') + '<span>Цели на день</span><em class="fgedit">' +
       (goals.kcal ? 'Изменить' : 'Задать') + '</em>' + ic('right') + '</button></section>';
   }
-  function photoFoodRows() {
-    var mp = ui.mealPhoto, q = nrm(mp.q || '').trim(), arr = allFoods().filter(function (f) { return !q || nrm(f.n).indexOf(q) >= 0; }).slice(0, 8);
-    if (!arr.length) return '<p class="fnote">Ничего не найдено. Попробуй другое название или сначала добавь продукт в базу.</p>';
-    return arr.map(function (f) { return '<button class="fpick" data-act="mpick" data-id="' + esc(f.id) + '">' + esc(f.n) + '<span>на 100 г: ' + macTxt(f) + '</span></button>'; }).join('');
-  }
-  function mealPhotoHtml() {
-    var mp = ui.mealPhoto; if (!mp) return '';
-    var total = { k: 0, p: 0, f: 0, c: 0, g: 0 };
-    mp.items.forEach(function (x) { var f = findFood(x.id); if (!f) return; var m = x.g / 100; total.k += f.k*m; total.p += f.p*m; total.f += f.f*m; total.c += f.c*m; total.g += x.g; });
-    var h = '<section class="card meal-photo-card"><div class="kc"><h2>Разбор блюда по фото</h2><button class="ib ghost" data-act="mpcancel" aria-label="Закрыть">' + ic('x') + '</button></div>' +
-      '<img class="meal-photo-preview" src="' + esc(mp.url) + '" alt="Фото блюда">' +
-      '<p class="fnote">Фото помогает не потерять контекст блюда, но автоматическое распознавание состава требует отдельного AI-сервера. Здесь ты отмечаешь ингредиенты и их примерный вес — TrainLog сам рассчитает КБЖУ. Проверь порции перед сохранением.</p>' +
-      '<div class="f"><span>Найти ингредиент</span><input id="mp-q" autocomplete="off" placeholder="Например, рис, курица, овощи" value="' + esc(mp.q || '') + '"></div>' +
-      '<div class="fl" id="mp-list">' + photoFoodRows() + '</div>';
-    if (mp.selected) {
-      var sf = findFood(mp.selected);
-      if (sf) h += '<div class="mp-selected"><b>' + esc(sf.n) + '</b><div class="inline"><div class="f"><span>Количество, г</span><input id="mp-g" inputmode="decimal" value="' + esc(mp.grams || '100') + '"></div><button class="pri" data-act="mpadd">Добавить</button></div></div>';
-    }
-    if (mp.items.length) h += '<h3>Состав порции</h3><div class="mp-items">' + mp.items.map(function (x, i) { var f = findFood(x.id); return f ? '<div class="frow"><div class="fpick"><b>' + esc(f.n) + '</b><span>' + x.g + ' г · ' + fmtInt(f.k*x.g/100) + ' ккал · ' + macroValues(f, x.g/100) + '</span></div><button class="ib ghost" data-act="mpdel" data-i="' + i + '" aria-label="Удалить ингредиент">' + ic('trash') + '</button></div>' : ''; }).join('') + '</div>' +
-        '<div class="mp-total"><b>' + fmtInt(total.k) + ' ккал</b><span>' + macroValues(total, 1) + ' г · всего ' + fmtInt(total.g) + ' г</span></div>' +
-        '<button class="pri wide" data-act="mpcommit">Добавить блюдо в дневник</button>';
-    else h += '<p class="fnote">Добавь хотя бы один ингредиент — появится итоговая пищевая ценность.</p>';
-    return h + '</section>';
-  }
   function portionEditor(e,i) {
     var unit = e.bs === 'ml' ? 'мл' : 'г';
     return '<div class="portion-editor"><label>Порция, ' + unit + '<input id="portion-size" inputmode="none" data-entry-pad="integer" aria-label="Порция, ' + unit + '" value="' + fmtInt(e.g).replace(/\s/g,'') + '"></label>' +
@@ -6822,7 +6785,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       out += '<section class="meal-card' + (ui.meal === m.id ? ' active' : '') + '"><header class="meal-card-head"><span class="meal-card-icon">' + ic(m.i) + '</span><div class="meal-card-title"><h3>' + esc(m.n) + '</h3><span>' + (rows.length ? rows.length + ' ' + pl(rows.length, 'продукт', 'продукта', 'продуктов') : 'Пока нет еды') + '</span></div><div class="meal-card-total"><b>' + fmtInt(k) + '</b><span>ккал</span></div></header>' +
         (rows.length ? '<div class="meal-foods">' + rows.join('') + '</div>' : '') +
         (p || f || c ? '<p class="meal-card-macros">' + macroValues({ p: p, f: f, c: c }, 1) + ' г</p>' : '') +
-        '<button class="sec wide meal-add" data-act="mealsel" data-m="' + m.id + '" aria-expanded="' + (ui.meal === m.id) + '">' + ic(ui.meal === m.id ? 'check' : 'plus') + (ui.meal === m.id ? 'Готово' : 'Добавить еду') + '</button>' + (ui.meal === m.id ? foodPanel() + mealPhotoHtml() : '') + '</section>';
+        '<button class="sec wide meal-add" data-act="mealsel" data-m="' + m.id + '" aria-expanded="' + (ui.meal === m.id) + '">' + ic(ui.meal === m.id ? 'check' : 'plus') + (ui.meal === m.id ? 'Готово' : 'Добавить еду') + '</button>' + (ui.meal === m.id ? foodPanel() : '') + '</section>';
     });
     var other = [];
     arr.forEach(function (e, i) { if (mealId(e && e.m) === null) other.push(mealEntryRow(e, i)); });
@@ -6835,10 +6798,10 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   }
   function viewFood() {
     var dest = ui.meal !== null && mealById(ui.date, ui.meal);
-    if (dest && (ui.foodOpen || ui.mealPhoto) && !ui.mealFavDraft) return trayView(dest);
+    if (dest && ui.foodOpen && !ui.mealFavDraft) return trayView(dest);
     var ak = nutAvgK();
     return dayStrip() + foodHead() + undoBar() + (ui.goalEdit ? goalEditor() : '') +
-      '<div class="sect7 food-day-title"><h2>Приёмы пищи</h2><span>' + fmtInt(dayKcal(ui.date)) + ' ккал за день</span></div>' + entryCards() + (ui.meal === null && ui.foodOpen ? foodPanel() + mealPhotoHtml() : '') +
+      '<div class="sect7 food-day-title"><h2>Приёмы пищи</h2><span>' + fmtInt(dayKcal(ui.date)) + ' ккал за день</span></div>' + entryCards() + (ui.meal === null && ui.foodOpen ? foodPanel() : '') +
       '<span id="nuth-anchor"></span>' + fold('nuth', false, 'clock', 'История питания', ak ? 'ср. ' + fmtInt(ak) : '', nutHistory()) +
       fold('nutp', false, 'trend', 'Графики', '', kcalSection());
   }
@@ -8063,97 +8026,25 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
     return null;
   }
-  var scan = { stream: null, timer: 0, done: null };
-  var foodCamStream = null, foodCamMode = 'label', foodCamFlash = false;
+  var scan = { stream: null, timer: 0 };
   function foodCamModesMarkup(active) {
     return '<div class="food-cam-modes" role="group" aria-label="Режим сканера">' +
-      [['label', 'camera', 'Этикетка'], ['dish', 'fork', 'Блюдо'], ['barcode', 'barcode', 'Штрихкод']].map(function (x) {
+      [['label', 'camera', 'Этикетка'], ['barcode', 'barcode', 'Штрихкод']].map(function (x) {
         return '<button type="button" data-act="food-cam-mode" data-mode="' + x[0] + '" aria-pressed="' + (active === x[0]) + '">' + ic(x[1]) + '<span>' + x[2] + '</span></button>';
       }).join('') + '</div>';
   }
-  function stopFoodCamera() {
-    if (foodCamStream) { foodCamStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); foodCamStream = null; }
-    foodCamFlash = false;
-    var o = document.getElementById('food-camera'); if (o) o.remove();
-  }
-  function foodLabelCameraOpen() {
-    stopFoodCamera(); stopScan();
-    var input = document.getElementById('lbl-camera-file');
-    if (!input) { setMsg('Не удалось открыть камеру. Попробуй выбрать фото с устройства.'); return; }
-    input.value = '';
-    input.click();
-  }
-  function foodCameraOpen(mode) {
-    mode = mode === 'dish' ? 'dish' : mode === 'barcode' ? 'barcode' : 'label';
-    if (mode === 'label') { foodLabelCameraOpen(); return; }
-    stopFoodCamera();
-    if (mode === 'barcode') { ui.foodOpen = true; render(); startScan(handleCode); return; }
-    stopScan(); foodCamMode = mode; foodCamFlash = false; ui.foodOpen = true;
-    var o = document.createElement('div'); o.id = 'food-camera'; o.className = 'scan food-camera'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', mode === 'dish' ? 'Камера для фото блюда' : 'Камера для фото этикетки');
-    o.innerHTML = '<video playsinline muted autoplay></video><div class="frame"></div>' +
-      '<div class="food-cam-top"><button type="button" data-act="food-cam-close" aria-label="Закрыть камеру">' + ic('x') + '</button><button type="button" data-act="food-cam-flash" aria-label="Вспышка" title="Вспышка">' + ic('bolt') + '</button></div>' +
-      '<p class="cap" id="food-cam-cap">Подключаю камеру…</p><div class="food-cam-bottom">' + foodCamModesMarkup(mode) +
-      '<div class="food-cam-actions"><button type="button" class="food-cam-gallery" data-act="food-cam-gallery" aria-label="Выбрать фото из галереи">' + ic('upload') + '</button><button type="button" class="food-cam-shutter" data-act="food-cam-capture" aria-label="Снять фото"></button></div>' +
-      '<p class="food-cam-help">' + (mode === 'dish' ? 'Сними блюдо целиком. Состав и порцию можно будет добавить дальше.' : 'Помести таблицу КБЖУ в рамку и держи телефон ровно.') + '</p></div>';
-    document.body.appendChild(o);
-    var cap = document.getElementById('food-cam-cap'), md = navigator.mediaDevices;
-    if (!window.isSecureContext && location.hostname !== 'localhost') { if (cap) cap.textContent = 'Для камеры нужен защищённый HTTPS-адрес. Выбери фото из галереи ниже.'; return; }
-    if (!md || !md.getUserMedia) { if (cap) cap.textContent = 'Этот браузер не открыл камеру. Выбери фото из галереи ниже.'; return; }
-    md.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 1600 } }, audio: false }).then(function (st) {
-      if (!document.getElementById('food-camera')) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
-      foodCamStream = st; var video = document.querySelector('#food-camera video');
-      if (video) { video.srcObject = st; video.play().catch(function () {}); }
-      if (cap) cap.textContent = '';
-    }).catch(function (err) {
-      if (!document.getElementById('food-camera')) return;
-      if (cap) cap.textContent = err && err.name === 'NotAllowedError' ? 'Нет доступа к камере. Разреши её в настройках браузера или выбери фото из галереи.' : 'Не удалось включить камеру. Выбери фото из галереи ниже.';
-    });
-  }
-  function foodCameraMode(mode) {
-    if (mode === 'barcode') { stopFoodCamera(); ui.foodOpen = true; render(); startScan(handleCode); return; }
-    if (document.getElementById('scan')) {stopScan(); if(mode==='label' && !ui.foodNew){ui.mealEntryMode='label';render();}}
-    foodCameraOpen(mode === 'dish' ? 'dish' : 'label');
-  }
-  function foodCameraCapture() {
-    var video = document.querySelector('#food-camera video');
-    if (!foodCamStream || !video || !video.videoWidth || !video.videoHeight) { setMsg('Камера ещё не готова. Подожди немного или выбери фото из галереи.'); return; }
-    var frame = document.querySelector('#food-camera .frame'), vr = video.getBoundingClientRect(), fr = frame && frame.getBoundingClientRect(), fit = Math.max(vr.width / video.videoWidth, vr.height / video.videoHeight);
-    var sx = 0, sy = 0, sw = video.videoWidth, sh = video.videoHeight;
-    if (fr && vr.width && vr.height && fit) {
-      var ox = (vr.width - video.videoWidth * fit) / 2, oy = (vr.height - video.videoHeight * fit) / 2;
-      sx = Math.max(0, (fr.left - vr.left - ox) / fit); sy = Math.max(0, (fr.top - vr.top - oy) / fit);
-      sw = Math.min(video.videoWidth - sx, fr.width / fit); sh = Math.min(video.videoHeight - sy, fr.height / fit);
-    }
-    if (!(sw > 10 && sh > 10)) { sx = 0; sy = 0; sw = video.videoWidth; sh = video.videoHeight; }
-    var scale = Math.min(1, 1800 / Math.max(sw, sh)), cv = document.createElement('canvas');
-    cv.width = Math.max(1, Math.round(sw * scale)); cv.height = Math.max(1, Math.round(sh * scale));
-    var ctx = cv.getContext('2d'); if (!ctx) { setMsg('Не удалось сохранить снимок. Попробуй ещё раз.'); return; }
-    try { ctx.drawImage(video, sx, sy, sw, sh, 0, 0, cv.width, cv.height); } catch (e) { setMsg('Не удалось сохранить снимок. Попробуй ещё раз.'); return; }
-    var mode = foodCamMode; stopFoodCamera();
-    if (mode === 'label') { ui.foodOpen = true; lblSetCanvas(cv, true); return; }
-    cv.toBlob(function (blob) {
-      if (!blob) { setMsg('Фото блюда не сохранилось. Попробуй ещё раз.'); return; }
-      if (ui.mealPhoto && ui.mealPhoto.url) URL.revokeObjectURL(ui.mealPhoto.url);
-      ui.mealPhoto = { url: URL.createObjectURL(blob), q: '', selected: null, grams: '100', items: [] };
-      ui.foodOpen = false; render();
-    }, 'image/jpeg', 0.9);
-  }
-  function foodCameraFlash() {
-    var track = foodCamStream && foodCamStream.getVideoTracks()[0], caps;
-    try { caps = track && track.getCapabilities ? track.getCapabilities() : null; } catch (e) { caps = null; }
-    if (!track || !caps || !caps.torch) { setMsg('Вспышка недоступна на этой камере.'); return; }
-    foodCamFlash = !foodCamFlash;
-    track.applyConstraints({ advanced: [{ torch: foodCamFlash }] }).then(function () {
-      var b = document.querySelector('#food-camera [data-act="food-cam-flash"]'); if (b) b.setAttribute('aria-pressed', String(foodCamFlash));
-    }).catch(function () { foodCamFlash = false; setMsg('Не удалось включить вспышку.'); });
-  }
-  window.addEventListener('pagehide', function () { stopFoodCamera(); stopScan(); });
-  function stopScan() {
+  window.addEventListener('pagehide', stopScan);
+  function releaseCamera() {
     clearTimeout(scan.timer); scan.timer = 0;
-    scan.done = null;
-    if (scan.stream) { scan.stream.getTracks().forEach(function (t) { t.stop(); }); scan.stream = null; }
+    if (scan.stream) {
+      scan.stream.getTracks().forEach(function (t) { t.onended = null; t.stop(); });
+      scan.stream = null;
+    }
+  }
+  function stopScan() {
+    releaseCamera();
     var o = document.getElementById('scan');
-    if (o) o.remove();
+    if (o) { o.querySelector('video').srcObject = null; o.remove(); }
   }
   var zxingP = null;
   function loadZXing() {
@@ -8180,15 +8071,22 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       } catch(e) { return ''; }
     };
   }
-  function barcodeFrame(video,frame,canvas) {
+  function scanFrame(video,frame,canvas,label) {
     // Match object-fit:cover exactly, even when a landscape camera feeds a portrait view.
     var v=video.getBoundingClientRect(), f=frame.getBoundingClientRect();
     var scale=Math.max(v.width/video.videoWidth,v.height/video.videoHeight);
-    if(!scale || !f.width || !f.height) return false;
+    if(!video.videoWidth || !video.videoHeight || !scale || !f.width || !f.height) return false;
     var x=(video.videoWidth-v.width/scale)/2+(f.left-v.left)/scale;
     var y=(video.videoHeight-v.height/scale)/2+(f.top-v.top)/scale;
     var w=f.width/scale,h=f.height/scale;
-    var zoom=Math.min(2,1200/w);
+    // Include nearby column headings even when the first row sits at the top guide.
+    if(label){
+      var padX=Math.min(x,w*.05),padY=Math.min(y,h*.26);
+      x-=padX; y-=padY;
+      w=Math.min(video.videoWidth-x,w+padX*2);
+      h=Math.min(video.videoHeight-y,h+padY+h*.06);
+    }
+    var zoom=label ? Math.min(1,1800/Math.max(w,h)) : Math.min(2,1200/w);
     canvas.width=Math.round(w*zoom); canvas.height=Math.round(h*zoom);
     canvas.getContext('2d',{willReadFrequently:true}).drawImage(video,x,y,w,h,0,0,canvas.width,canvas.height);
     return true;
@@ -8212,22 +8110,82 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       return '';
     } finally { URL.revokeObjectURL(url); }
   }
-  function startScan(done) {
-    stopScan(); scan.done = done;
-    var o = document.createElement('div');
-    o.id='scan'; o.className='scan'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Сканер штрихкода');
-    o.innerHTML='<header><button class="ib" id="scan-x" aria-label="Закрыть">'+ic('x')+'</button><b>Штрихкод</b>'+
-      '<label class="ib" aria-label="Фото из галереи">'+ic('upload')+'<input type="file" id="scan-photo" accept="image/*" aria-label="Фото штрихкода"></label></header>'+
-      '<div class="scan-screen"><video playsinline muted autoplay></video><div class="frame"><i></i></div><label class="scan-pick" for="scan-photo">'+ic('upload')+'Выбрать фото</label></div>'+
+  function foodCameraOpen(mode) {
+    var label = mode === 'label';
+    stopScan();
+    ui.foodOpen = true;
+    var o = document.createElement('div'), title = label ? 'Этикетка' : 'Штрихкод';
+    o.id='scan'; o.className='scan'; o.dataset.mode=mode;
+    o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Сканер · '+title);
+    o.innerHTML='<header><button class="ib" id="scan-x" aria-label="Закрыть">'+ic('x')+'</button><b>'+title+'</b>'+
+      '<label class="ib" aria-label="Фото из галереи">'+ic('upload')+'<input type="file" id="scan-photo" accept="image/*" aria-label="Выбрать фото"></label></header>'+
+      '<div class="scan-screen"><video playsinline muted autoplay></video><div class="frame">'+(label?'':'<i></i>')+'</div><label class="scan-pick" for="scan-photo">'+ic('upload')+'Выбрать фото</label></div>'+
       '<p class="cap" id="scan-cap" role="status">Подключаю камеру…</p>'+
-      '<footer>'+foodCamModesMarkup('barcode')+'<form class="scan-manual"><input id="scan-code" inputmode="numeric" autocomplete="off" enterkeyhint="search" placeholder="Введи цифры" aria-label="Код вручную"><button class="pri" type="submit">Найти</button></form></footer>';
+      '<footer>'+foodCamModesMarkup(mode)+(label ?
+        '<div class="scan-actions"><button class="ib" id="scan-light" aria-label="Фонарик" aria-pressed="false" hidden>'+ic('bolt')+'</button><button class="pri" id="scan-read" disabled>'+ic('camera')+'Считать КБЖУ</button></div>' :
+        '<form class="scan-manual"><input id="scan-code" inputmode="numeric" autocomplete="off" enterkeyhint="search" placeholder="Введи цифры" aria-label="Код вручную"><button class="pri" type="submit">Найти</button></form>')+'</footer>';
     document.body.appendChild(o);
     o.querySelector('#scan-x').onclick=stopScan;
     var video=o.querySelector('video'), frame=o.querySelector('.frame'), caption=o.querySelector('.cap'), md=navigator.mediaDevices;
+    var read=o.querySelector('#scan-read'), light=o.querySelector('#scan-light');
+    function offline(err) {
+      if(!o.isConnected) return;
+      releaseCamera();
+      o.classList.add('offline');
+      var denied=err && err.name==='NotAllowedError';
+      caption.textContent=(denied?'Разреши доступ к камере в настройках браузера. ':'Камера недоступна. ')+
+        (label?'Можно выбрать фото таблицы или закрыть сканер и ввести данные вручную.':'Выбери фото или введи цифры.');
+    }
+    if(label) {
+      o.querySelector('#scan-photo').onchange=function(){
+        if(!this.files.length || !o.isConnected) return;
+        stopScan();
+        lblFile(this);
+      };
+      read.onclick=function(){
+        var cv=document.createElement('canvas');
+        try {
+          if(video.readyState<2 || !scanFrame(video,frame,cv,true)) throw new Error('frame');
+        } catch(e) {
+          caption.textContent='Не удалось получить кадр. Подожди секунду и попробуй ещё раз.';
+          return;
+        }
+        stopScan();
+        lblSetCanvas(cv,true,true);
+      };
+    }
+    var startReader=label ? null : readBarcodes(o,video,frame,caption);
+    if(!md || !md.getUserMedia){offline();return;}
+    md.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1920},height:{ideal:1080}},audio:false}).then(async function(stream){
+      if(!o.isConnected){stream.getTracks().forEach(function(t){t.stop();});return;}
+      scan.stream=stream;
+      var track=stream.getVideoTracks()[0];
+      track.onended=function(){offline();};
+      video.srcObject=stream;
+      await video.play();
+      if(!o.isConnected || o.classList.contains('offline')) return;
+      if(!label) { startReader(); return; }
+      caption.textContent='Помести в рамку таблицу вместе с заголовками.';
+      read.disabled=false;
+      var caps;
+      try { caps=track.getCapabilities && track.getCapabilities(); } catch(e) { return; }
+      if(caps && caps.torch) {
+        light.hidden=false;
+        light.onclick=async function(){
+          var next=light.getAttribute('aria-pressed')!=='true';
+          try {
+            await track.applyConstraints({advanced:[{torch:next}]});
+            light.setAttribute('aria-pressed',String(next));
+          } catch(e) {caption.textContent='Фонарик недоступен. Попробуй изменить угол съёмки.';}
+        };
+      }
+    }).catch(offline);
+  }
+  function readBarcodes(o,video,frame,caption) {
     var detector=null, reader=null, canvas=document.createElement('canvas'), attempt=0, loading=false;
     function finish(code) {
       if(!o.isConnected) return;
-      stopScan(); done(code);
+      stopScan(); handleCode(code);
     }
     o.querySelector('form').onsubmit=function(e){
       e.preventDefault();
@@ -8252,7 +8210,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       var code='';
       if(!loading && video.readyState>=2 && video.videoWidth && !o.querySelector('#scan-code').value){
         try {
-          if(barcodeFrame(video,frame,canvas)){
+          if(scanFrame(video,frame,canvas,false)){
             attempt++;
             if(detector){
               try {
@@ -8269,25 +8227,17 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
           }
         } catch(e){ /* a frame can disappear on rotation */ }
       }
-      if(!o.isConnected) return;
+      if(!o.isConnected || o.classList.contains('offline')) return;
       if(code && !loading && !o.querySelector('#scan-code').value){finish(code);return;}
       if(attempt===18 && !loading && !o.querySelector('#scan-code').value){
         caption.textContent='Попробуй чуть отдалить камеру и убрать блик.';
       }
       scan.timer=setTimeout(tick,160);
     }
-    if(!md || !md.getUserMedia){o.classList.add('offline');caption.textContent='Выбери фото или введи код вручную.';return;}
-    md.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1920},height:{ideal:1080}},audio:false}).then(async function(stream){
-      if(!o.isConnected){stream.getTracks().forEach(function(t){t.stop();});return;}
-      scan.stream=stream;video.srcObject=stream;
-      await video.play();
+    return function () {
       if(!loading) caption.textContent='Помести все полосы в рамку';
       tick();
-    }).catch(function(){
-      if(!o.isConnected) return;
-      if(scan.stream){scan.stream.getTracks().forEach(function(t){t.stop();});scan.stream=null;}
-      o.classList.add('offline'); caption.textContent='Камера недоступна. Выбери фото или введи цифры.';
-    });
+    };
   }
   function setNote(t) { ui.nfNote = t; var el = document.getElementById('nf-note'); if (el) el.textContent = t; }
   /* ---------- локальная база продуктов (data/foods/*.json.gz, собирается tools/build_food_db.py) ---------- */
@@ -8395,6 +8345,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     if (!code) { setMsg('Впиши цифры кода.'); return; }
     function canonical(s){return s.length===12?'0'+s:s;}
     var own=state.foods.find(function(f){return f.bc && canonical(f.bc)===canonical(code);});
+    ui.lbl = null; lblCanvas = lblTable = null;
     ui.foodOpen = true; ui.codeIn = ''; ui.mealEntryMode = 'database';
     if (own) { ui.foodNew = false; ui.foodSel = own.id; ui.foodG = '100'; render(); setMsg('Нашёл в твоих продуктах: ' + own.n + '.'); return; }
     var replaceLookup = ui.foodNew && !ui.nfEditId && ui.nf.src==='off' && ui.nf.bc && ui.nf.bc!==code;
@@ -8897,7 +8848,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return c;
   }
   // Find parallel row dividers before OCR so ingredients and addresses stay outside the table.
-  function lblTablePhoto(source) {
+  function lblTablePhoto(source, framed) {
     var scale = Math.min(1, 780 / Math.max(source.width, source.height));
     var sample = document.createElement('canvas');
     sample.width = Math.round(source.width * scale); sample.height = Math.round(source.height * scale);
@@ -8945,7 +8896,9 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
     if (!best) return null;
     var rows = best.rows, left = Math.min.apply(null,rows.map(function (r) {return r.l;})), right = Math.max.apply(null,rows.map(function (r) {return r.r;}));
-    var width = right-left, margin = Math.ceil(width*.062), x0 = Math.max(0,(left-margin)/scale), y0 = (rows[0].y-width*.14)/scale;
+    // A glare can split a rule halfway across a table. Keep every column the user framed.
+    if (framed) { left=0; right=w; }
+    var width = right-left, margin = framed ? 0 : Math.ceil(width*.062), x0 = Math.max(0,(left-margin)/scale), y0 = (rows[0].y-width*.14)/scale;
     var table = document.createElement('canvas'), factor = Math.min(2, 1500/((width+2*margin)/scale));
     table.width = Math.ceil((width+2*margin)/scale*factor); table.height = Math.ceil(((rows[rows.length-1].y+width*.39)/scale-y0)*factor);
     table.lightInk = best.light;
@@ -9078,6 +9031,21 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
           else if (/^(кдж|kj)/.test(unit)) key='kj';
           else {
             if(unit==='%' || v>col.mass) return;
+            // A final Cyrillic г can look like 7. Require a second reading of the
+            // same cell with an explicit unit and the exact preceding digits.
+            if(!unit && w.conf<.6 && /^\d+[.,]\d+7$/.test(m[1])) {
+              var stem=m[1].slice(0,-1).replace(',','.');
+              var corroborated=passes.some(function(other){
+                return other!==words && other.some(function(u){
+                  if(!near(w,u) || Math.abs(w.x-u.x)>w.h*.65) return false;
+                  var gram=u.s.match(/^(\d+(?:[.,]\d+)?)(?:г|g|r)$/);
+                  if(!gram) return false;
+                  var alt=gram[1].replace(',','.');
+                  return alt===stem || (Number(alt)>col.mass && alt===stem.replace('.',''));
+                });
+              });
+              if(corroborated) v=Number(stem);
+            }
             var nearby=labels.filter(function(u){return near(w,u) && LBL_KEYS.some(function(pair){return pair[1].test(u.s);});});
             nearby.sort(function(a,b){return Math.abs(a.y-w.y)-Math.abs(b.y-w.y);});
             if(!nearby.length) return;
@@ -9147,15 +9115,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return lblTessP;
   }
   function lblProg(t) { if (ui.lbl) ui.lbl.msg = t; var el = document.getElementById('lbl-prog'); if (el) el.textContent = t; }
-  function mealPhotoFile(inp) {
-    var f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
-    if (!/^image\//.test(f.type)) { setMsg('Выбери изображение блюда.'); return; }
-    if (f.size > 12 * 1024 * 1024) { setMsg('Фото слишком большое. Выбери файл до 12 МБ.'); return; }
-    if (ui.mealPhoto && ui.mealPhoto.url) URL.revokeObjectURL(ui.mealPhoto.url);
-    ui.mealPhoto = { url: URL.createObjectURL(f), q: '', selected: null, grams: '100', items: [] };
-    ui.foodOpen = false; render();
-  }
-  function lblSetCanvas(source, runNow) {
+  function lblSetCanvas(source, runNow, framed) {
     if (!source || !source.width || !source.height) { ui.lbl = { stage: 'pick', text: '', msg: '', res: null, issues: ['Фото не удалось подготовить для распознавания.'] }; render(); return; }
     var sc = Math.min(1, 1800 / Math.max(source.width, source.height)), cv = source;
     if (sc < 1) {
@@ -9165,7 +9125,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       try { cctx.drawImage(source, 0, 0, cv.width, cv.height); } catch (e) { ui.lbl = { stage: 'pick', text: '', msg: '', res: null, issues: ['Фото не удалось подготовить для распознавания.'] }; render(); return; }
     }
     lblCanvas = cv;
-    lblTable = lblTablePhoto(source);
+    lblTable = lblTablePhoto(source, framed);
     var q = lblQuality(cv);
     ui.lbl = { stage: 'crop', crop: null, quality: q, text: '', msg: '', res: null, issues: q.issues };
     if (runNow) lblRun(); else render();
@@ -9197,7 +9157,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     function progress(text) { if (active()) lblProg(text); }
     try {
       var crop = (job.crop || previous.fullImage) ? lblCropImage() : (lblTable || lblCropImage());
-      if(job.crop) crop=lblTablePhoto(crop)||crop;
+      if(job.crop) crop=lblTablePhoto(crop,true)||crop;
       if (!crop.rules) crop.lightInk = lblQuality(crop).mean < 108;
       job.preview = crop;
       progress('Загружаю модуль распознавания…');
@@ -9308,7 +9268,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     if (L.stage === 'pick') {
       h += '<p class="fnote">Сними таблицу пищевой ценности ровно и при хорошем свете. Фото обрабатывается на устройстве.</p>';
       if (L.issues && L.issues.length) h += '<div class="warn"><p>' + L.issues.map(esc).join('<br>') + '</p>' + (L.canForce ? '<div class="acts"><button class="sec" data-act="lblforce">Распознать как есть</button></div>' : '') + '</div>';
-      return h + '<button class="pri wide" data-act="lblopen">' + ic('camera') + 'Снять этикетку</button>';
+      return h + '<button class="pri wide" data-act="lblopen">' + ic('camera') + 'Открыть сканер</button>';
     }
     var R = L.res || { f: {}, basis: '100', ml: false, servG: 0 }, basis = R.basis === 'serv' ? 'serv' : R.ml ? 'ml' : 'g';
     if(lblCanvas) h+='<button type="button" class="label-photo" data-act="lblzoom" aria-expanded="false" aria-label="Увеличить фото этикетки"><canvas id="label-preview"></canvas><span>'+ic('search')+'</span></button>';
@@ -9599,8 +9559,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       var mval = b.dataset.m; ui.mealManual = { n:'', k:'', p:'', f:'', c:'', g:'' };
       if (mval === '-1') ui.meal = null;
       else { var chosenMeal = mealById(ui.date, mval); if (!chosenMeal) return; var openingMeal = ui.meal !== chosenMeal.id; ui.meal = openingMeal ? chosenMeal.id : null; ui.foodOpen = openingMeal; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.mealEntryMode = 'database'; ui.recMode = ''; ui.rec = null; }
-      if (ui.mealPhoto) URL.revokeObjectURL(ui.mealPhoto.url);
-      ui.mealPhoto = null; ui.lbl = null; lblCanvas = null;
+      ui.lbl = null; lblCanvas = lblTable = null;
       render();
       var activeMeal = document.querySelector('.meal-card.active .meal-add'); if (activeMeal && !tray) activeMeal.focus();
     }
@@ -9636,23 +9595,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
     else if (a === 'foodnewq') { ui.foodOpen = true; ui.foodSel = null; ui.lbl = null; ui.recMode = ''; ui.nf = newNf(''); ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; ui.nfMore = false; ui.nfNote = ''; ui.foodNew = true; render(); var nfe = document.getElementById('nf-n'); if (nfe) { nfe.scrollIntoView({ block: 'center' }); } }
     else if (a === 'foodscanq' || a === 'scan') foodCameraOpen('barcode');
-    else if (a === 'mealphoto') foodCameraOpen('dish');
-    else if (a === 'food-cam-mode') foodCameraMode(b.dataset.mode);
-    else if (a === 'food-cam-close') stopFoodCamera();
-    else if (a === 'food-cam-capture') foodCameraCapture();
-    else if (a === 'food-cam-flash') foodCameraFlash();
-    else if (a === 'food-cam-gallery') {
-      var photoMode = foodCamMode; stopFoodCamera();
-      var photoInput = document.getElementById(photoMode === 'dish' ? 'meal-photo-file' : 'lbl-file');
-      if (photoInput) { photoInput.value = ''; photoInput.click(); }
-    }
-    else if (a === 'mpick') { if (ui.mealPhoto) { ui.mealPhoto.selected = b.dataset.id; ui.mealPhoto.grams = '100'; render(); } }
-    else if (a === 'mpadd') { var mpf = ui.mealPhoto && findFood(ui.mealPhoto.selected), mpg = num((document.getElementById('mp-g') || {}).value || ui.mealPhoto.grams); if (!mpf || !(mpg > 0) || mpg > 5000) { setMsg('Укажи количество от 1 до 5000 г.'); return; } ui.mealPhoto.items.push({ id: mpf.id, g: Math.round(mpg) }); ui.mealPhoto.selected = null; ui.mealPhoto.q = ''; render(); }
-    else if (a === 'mpdel') { if (ui.mealPhoto) { ui.mealPhoto.items.splice(i, 1); render(); } }
-    else if (a === 'mpcancel') { if (ui.mealPhoto && ui.mealPhoto.url) URL.revokeObjectURL(ui.mealPhoto.url); ui.mealPhoto = null; if (tray) trayList(); render(); }
-    else if (a === 'mpcommit') { if (ui.mealPhoto && ui.mealPhoto.items.length) { var mt = { k: 0, p: 0, f: 0, c: 0, g: 0, names: [] }; ui.mealPhoto.items.forEach(function (x) { var f = findFood(x.id), m = x.g / 100; if (!f) return; mt.k += f.k*m; mt.p += f.p*m; mt.f += f.f*m; mt.c += f.c*m; mt.g += x.g; mt.names.push(f.n); }); mt.n = ('Фото: ' + mt.names.join(', ')).slice(0, 60);
-      if (tray) { if (traySelect(trayPortion(mt,'dish-' + ++tray.seq), mt.g)) { trayList(); render(); } return; }
-      if (addMeal(mt)) { URL.revokeObjectURL(ui.mealPhoto.url); ui.mealPhoto = null; render(); setMsg('Блюдо добавлено. Проверь оценку порций.'); } } }
+    else if (a === 'food-cam-mode' && b.getAttribute('aria-pressed') !== 'true') foodCameraOpen(b.dataset.mode);
     else if (a === 'fab') {
       var ac = document.querySelector('.addcard');
       if (ac) ac.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -10090,9 +10033,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       if (['database', 'manual'].indexOf(mealMode) < 0) return;
       ui.mealEntryMode = mealMode; ui.foodSel = null; ui.foodNew = false; ui.lbl = null; lblCanvas = null; ui.recMode = ''; ui.rec = null; render();
     }
-    else if (a === 'meal-label' || a === 'meal-label-open') {
-      ui.mealEntryMode = 'label'; ui.foodOpen = true; ui.foodSel = null; ui.foodNew = false; ui.lbl = null; lblCanvas = null; ui.recMode = ''; ui.rec = null; render(); foodCameraOpen('label');
-    }
+    else if (a === 'meal-label') foodCameraOpen('label');
     else if (a === 'foodload') { loadLocalProducts(true); render(); }
     else if (a === 'food-favorite') {
       var product = findFood(ui.foodSel);
@@ -10146,8 +10087,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (a === 'foodedit') { var ef = state.foods.filter(function (x) { return x.id === b.dataset.id; })[0]; if (ef) { if (tray) tray.portion = null; ui.nf = nfFrom(ef); ui.nfEditId = ef.id; ui.nfMore = nfHasExtra(ui.nf); ui.nfDup = null; ui.nfForce = false; ui.foodNew = true; ui.foodSel = null; ui.nfNote = ''; render(); } }
     else if (a === 'catexp') { var kv = b.dataset.v; dlText('trainlog-foods-' + todayStr() + '.' + kv, catText(kv), kv === 'json' ? 'application/json' : kv === 'csv' ? 'text/csv' : 'text/plain'); setMsg('Каталог сохранён: ' + state.foods.length + ' продуктов, формат ' + kv.toUpperCase() + '.'); }
     else if (a === 'catimp') document.getElementById('cat-file').click();
-    else if (a === 'lblopen') { ui.foodOpen = true; foodLabelCameraOpen(); }
-    else if (a === 'lblclose') { ui.lbl = null; lblCanvas = null; render(); }
+    else if (a === 'lblopen') foodCameraOpen('label');
+    else if (a === 'lblclose') { ui.lbl = null; lblCanvas = lblTable = null; render(); }
     else if (a === 'lblpick') { var lblPicker = document.getElementById('lbl-file'); if (lblPicker) { lblPicker.value = ''; lblPicker.click(); } }
     else if (a === 'lblzoom') b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'));
     else if (a === 'lblbasis') {
@@ -10290,8 +10231,6 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (id === 'rc-w' && ui.rec) { ui.rec.w = e.target.value; var rt2 = document.getElementById('rc-tot'); if (rt2) rt2.innerHTML = recSummary(); }
     else if (id === 'rc-g' && ui.rec) ui.rec.g = e.target.value;
     else if (id === 'rc-q' && ui.rec) { ui.rec.q = e.target.value; var rl = document.getElementById('rc-list'); if (rl) rl.innerHTML = recRows(); }
-    else if (id === 'mp-q' && ui.mealPhoto) { ui.mealPhoto.q = e.target.value; clearTimeout(foodT); foodT = setTimeout(function () { var ml = document.getElementById('mp-list'); if (ml) ml.innerHTML = photoFoodRows(); }, 120); }
-    else if (id === 'mp-g' && ui.mealPhoto) ui.mealPhoto.grams = e.target.value;
     else if (id === 'food-q') { ui.foodQ = e.target.value; if (tray) trayInput(); clearTimeout(foodT); foodT = setTimeout(function () { var fl = document.getElementById('food-list'); if (fl) fl.innerHTML = tray ? trayRows() : foodRows(); }, 140); }
     else if (id === 'food-g') { ui.foodG = e.target.value; var cf = chosenFood(), rs = document.getElementById('food-res'); if (cf && rs) rs.innerHTML = foodRes(cf); }
     else if (id === 'nf-n') { ui.nf.n = e.target.value; ui.nfDup = null; ui.nfForce = false; }
@@ -10316,8 +10255,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (e.target.id === 'post-dk' || e.target.id === 'post-dr') savePostDrop();
     else if (e.target.id === 'import-file') readImport(e.target);
     else if (e.target.id === 'cat-file') readCatalog(e.target);
-    else if (e.target.id === 'lbl-file' || e.target.id === 'lbl-camera-file') lblFile(e.target);
-    else if (e.target.id === 'meal-photo-file') mealPhotoFile(e.target);
+    else if (e.target.id === 'lbl-file') lblFile(e.target);
   });
 
   document.addEventListener('keydown', function (e) {

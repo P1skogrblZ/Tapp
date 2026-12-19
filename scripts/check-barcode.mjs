@@ -25,4 +25,21 @@ for(let y=133;y<141;y++) row.forEach((value,x)=>{
 assert.equal(ctx.decodeEAN({width,height,data},true),'96385074');
 assert.equal(ctx.checkOK(Array.from('4620262301323',Number)),true);
 assert.equal(ctx.checkOK(Array.from('4620262301324',Number)),false);
+
+// A landscape camera in a portrait viewfinder uses object-fit: cover.
+const frame = runInNewContext(html.slice(html.indexOf('  function scanFrame('),
+  html.indexOf('  async function barcodePhoto(')) + '\nscanFrame');
+const rect = (left,top,width,height) => ({getBoundingClientRect:()=>({left,top,width,height})});
+const video = {...rect(0,60,360,540),videoWidth:1920,videoHeight:1080};
+const guide = rect(20,180,320,240);
+let crop;
+const canvas = {getContext:()=>({drawImage:(_video,...args)=>{crop=args.slice(0,4);}})};
+assert.equal(frame(video,guide,canvas,false),true);
+assert.deepEqual(crop,[640,240,640,480]);
+assert.equal(frame(video,guide,canvas,true),true);
+assert.ok(crop[0]<640 && crop[1]<240 && crop[0]+crop[2]>1280 && crop[1]+crop[3]>720);
+assert.equal(frame({...video,videoWidth:0},guide,canvas,true),false);
+const portrait = {...video,videoWidth:720,videoHeight:1080};
+assert.equal(frame(portrait,rect(0,60,360,540),canvas,true),true);
+assert.deepEqual(crop,[0,0,720,1080]);
 console.log('Barcode: EAN scanlines, off-centre, reverse, clipping and checksum passed.');

@@ -62,4 +62,11 @@ assert.deepEqual(numbers(table(otherOrder)), {p:20,f:20,c:40,k:430});
 assert.equal(table(otherOrder.slice(3)), null);
 assert.equal(table([...both,word('3,5г',200,100)]).basis, 'serv');
 assert.equal(table(words.map(w => w.text==='16г' ? {...w,text:'41г'} : w)).f.c,undefined);
+// A faint decimal point in one pass and a Cyrillic unit read as a digit in the other.
+const faint = otherOrder.map(w => w.text==='20,0г' ? {...w,text:'20,07',confidence:39} : w);
+const merged = extra => columns([{data:{words:faint}},{data:{words:extra}}]);
+assert.equal(merged([word('200r',340,60)]).f.p.v,20);
+assert.equal(merged([word('200r',340,100)]).f.p.v,20.07);
+assert.equal(merged([word('20,07г',340,60)]).f.p.v,20.07);
+assert.equal(merged([]).f.p.v,20.07);
 console.log('Nutrition label parser: all fixtures passed.');
