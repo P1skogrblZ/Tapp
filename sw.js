@@ -1,10 +1,15 @@
 /* Офлайн-режим для T/app.
    Страница: сначала сеть (чтобы обновления приходили сами), при отсутствии связи берётся копия из памяти.
    Остальные файлы приложения кэшируются при первом запросе; большие изображения не скачиваются при установке. */
-const SHELL_CACHE = 'trainlog-shell-v120';
+const SHELL_CACHE = 'trainlog-shell-v121';
 const FONT_CACHE = 'trainlog-fonts-v1';
 const CATALOG_CACHE = 'trainlog-exercise-catalog-v1';
 const SHELL = [
+  'assets/atlas-knights/k-crimson_q-crimson.png',
+  'assets/atlas-knights/k-ember_q-blood.png',
+  'assets/atlas-knights/k-iron_q-flame.png',
+  'assets/atlas-knights/k-orange_q-steel.png',
+  'assets/atlas-knights/k-steel_q-silver.png',
   'assets/zxing-0.21.3.min.js',
   'assets/ocr-v1/tesseract.min.js','assets/ocr-v1/worker.min.js',
   'assets/ocr-v1/tesseract-core-lstm.wasm.js','assets/ocr-v1/rus.traineddata.gz','assets/ocr-v1/eng.traineddata.gz',

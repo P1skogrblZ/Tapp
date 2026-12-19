@@ -49,16 +49,22 @@ for (const avatar of ctx.AVATARS) {
   for (const view of ['front','back']) {
     const svg = ctx.mmFigure(view,levels);
     assert.ok(svg.includes('data-avatar="'+avatar.id+'"'));
-    // A profile photo clipped to the face must not stand in for the suit.
-    assert.doesNotMatch(svg, /<image|<clipPath/);
-    const torso = svg.slice(svg.indexOf('class="zone '),svg.indexOf('class="atlas-mirror"'));
-    const unpainted = torso.replace(/#[0-9a-f]{6}/gi, '#neutral');
-    assert.ok(!suits.has(unpainted), avatar.id+' must also have its own armour below the helmet');
-    suits.add(unpainted);
+    // Only distinct full-body views belong in this frame, never a clipped portrait.
+    assert.doesNotMatch(svg, /assets\/avatars|<clipPath/);
+    const art = svg.match(/<image class="atlas-art" pointer-events="none" href="(assets\/atlas-knights\/([^"]+)\.png)" x="-(\d+)" y="0" width="1774" height="887"/);
+    assert.ok(art,avatar.id);
+    const [,file,sheet,x]=art;
+    assert.ok(sheet.split('_').includes(avatar.id));
+    const pixels = readFileSync(new URL('../'+file,import.meta.url));
+    assert.deepEqual([pixels.readUInt32BE(16),pixels.readUInt32BE(20)],[1774,887]);
+    const column = (avatar.id.startsWith('q-') ? 2 : 0) + Number(view==='back');
+    assert.ok(Math.abs(+x - [263,666,1119,1527][column]) < 22);
+    assert.ok(!suits.has(file+x));
+    suits.add(file+x);
     assert.ok(!svg.includes('undefined'));
     assert.ok(!figures.has(svg));
     figures.add(svg);
-    const halves = svg.split('<g class="atlas-mirror" transform="translate(440 0) scale(-1 1)">');
+    const halves = svg.split('<g class="atlas-mirror" transform="scale(-1 1)">');
     assert.equal(halves.length,2);
     const regions = halves.map(half=>Array.from(half.matchAll(/class="zone load-(\d)" data-act="mmsel" data-m="(\w+)" d="([^"]+)"/g), m=>m.slice(1)));
     assert.deepEqual(regions[0],regions[1]);
@@ -70,9 +76,6 @@ for (const avatar of ctx.AVATARS) {
       ? ['abs_up','abs_low','biceps','chest_up','chest_mid','chest_low','delt_front','quads']
       : ['delt_rear','midback','lowback','glutes','hamstrings'])
       .concat(['delt_side','adductors','forearms','calves','lats','obliques','traps','triceps']).sort());
-    // The relief must match the interactive shapes exactly and never intercept a tap.
-    const relief = Array.from(svg.matchAll(/class="atlas-bevel" pointer-events="none" stroke="none" d="([^"]+)"/g),m=>m[1]);
-    assert.deepEqual(relief,regions.flat().map(([, , d])=>d));
     if (view === 'back') {
       const ids = regions[0].map(([,id])=>id);
       assert.ok(ids.includes('delt_rear') && ids.includes('midback'));
