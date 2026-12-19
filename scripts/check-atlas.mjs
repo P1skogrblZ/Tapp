@@ -26,7 +26,7 @@ runInNewContext([
 assert.equal(ctx.MM_IDS.length, 21);
 // Every selectable region must appear on both sides, in its assigned colour.
 assert.deepEqual(Object.keys(ctx.atlasLooks).sort(),Array.from(ctx.AVATARS,a=>a.id).sort());
-const figures = new Set();
+const figures = new Set(), suits = new Set(), outlines = new Map();
 for (const avatar of ctx.AVATARS) {
   ctx.state.prof = {avatar:avatar.id};
   assert.ok(existsSync(new URL('../'+avatar.file,import.meta.url)));
@@ -35,7 +35,12 @@ for (const avatar of ctx.AVATARS) {
   for (const view of ['front','back']) {
     const svg = ctx.mmFigure(view,levels);
     assert.ok(svg.includes('data-avatar="'+avatar.id+'"'));
-    if (view === 'front') assert.ok(svg.includes('href="'+avatar.file+'"'));
+    // A profile photo clipped to the face must not stand in for the suit.
+    assert.doesNotMatch(svg, /<image|<clipPath/);
+    const torso = svg.slice(svg.indexOf('class="zone '),svg.indexOf('class="atlas-mirror"'));
+    const unpainted = torso.replace(/#[0-9a-f]{6}/gi, '#neutral');
+    assert.ok(!suits.has(unpainted), avatar.id+' must also have its own armour below the helmet');
+    suits.add(unpainted);
     assert.ok(!svg.includes('undefined'));
     assert.ok(!figures.has(svg));
     figures.add(svg);
@@ -43,6 +48,14 @@ for (const avatar of ctx.AVATARS) {
     assert.equal(halves.length,2);
     const regions = halves.map(half=>Array.from(half.matchAll(/class="zone load-(\d)" data-act="mmsel" data-m="(\w+)" d="([^"]+)"/g), m=>m.slice(1)));
     assert.deepEqual(regions[0],regions[1]);
+    const key=avatar.id[0]+'-'+view;
+    const paths=Object.fromEntries(regions[0].map(([,id,d])=>[id,d]));
+    if(outlines.has(key)) assert.deepEqual(paths,outlines.get(key));
+    outlines.set(key,paths);
+    assert.deepEqual(Object.keys(paths).sort(), (view==='front'
+      ? ['abs_up','abs_low','biceps','chest_up','chest_mid','chest_low','delt_front','quads']
+      : ['delt_rear','midback','lowback','glutes','hamstrings'])
+      .concat(['delt_side','adductors','forearms','calves','lats','obliques','traps','triceps']).sort());
     // The relief must match the interactive shapes exactly and never intercept a tap.
     const relief = Array.from(svg.matchAll(/class="atlas-bevel" pointer-events="none" stroke="none" d="([^"]+)"/g),m=>m[1]);
     assert.deepEqual(relief,regions.flat().map(([, , d])=>d));
@@ -58,6 +71,10 @@ for (const avatar of ctx.AVATARS) {
     }
   }
   assert.deepEqual([...covered].sort(),Array.from(ctx.MM_IDS).sort());
+}
+for (const view of ['front','back']) {
+  const male=outlines.get('k-'+view), female=outlines.get('q-'+view);
+  for(const id of Object.keys(male)) assert.notEqual(male[id],female[id],view+' '+id);
 }
 for (const id of ctx.MM_IDS) {
   assert.ok(existsSync(new URL('../assets/'+ctx.MM_DETAIL_ART[id],import.meta.url)),id);

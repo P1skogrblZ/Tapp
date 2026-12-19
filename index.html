@@ -1921,7 +1921,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .meal-card .food-tools { margin-top: 10px; }
 
 /* Muscle load levels use clearly separated colors and outlines in every theme. */
-:root { --muscle-low-level:#FFA32F; --muscle-mid-level:#F23B2D; --muscle-high-level:#921C31; }
+:root { --muscle-low-level:#c4854a; --muscle-mid-level:#b34f3e; --muscle-high-level:#782d40; }
 .knight-overlay .mu1, .knight-overlay .mu2, .knight-overlay .mu3 { stroke:#08090B !important; stroke-width:1.6px !important; stroke-linejoin:round !important; stroke-linecap:round !important; vector-effect:non-scaling-stroke; paint-order:stroke fill; filter:none !important; }
 .knight-overlay .mu1 { fill:var(--muscle-low-level) !important; }
 .knight-overlay .mu2 { fill:var(--muscle-mid-level) !important; }
@@ -1932,18 +1932,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .mmpick em.l1, .mmrow.l1 b small { background:var(--muscle-low-level) !important; color:#3B1A00 !important; }
 .mmpick em.l2, .mmrow.l2 b small { background:var(--muscle-mid-level) !important; color:#fff !important; }
 .mmpick em.l3, .mmrow.l3 b small { background:var(--muscle-high-level) !important; color:#fff !important; }
-.journey.card {position:relative;padding:0;overflow:visible}.journey-scene {border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}.hero:has(+ .statcard.pet-with-perch):not(:has(.pet-home-quote)){padding-bottom:58px}
-.journey-scene { position:relative; isolation:isolate; padding:20px; min-height:122px; display:grid; align-content:center; gap:5px; background:#1b201e; color:#fff4df; }
-.journey-scene::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; background:linear-gradient(90deg,#141718cc 4%,#17191888 52%,transparent 80%),var(--day-art, url('./assets/journey-horizon.jpg')) right top / contain no-repeat; mask-image:linear-gradient(to bottom,#000 0,max(0px,min(100% - 12px, var(--art-height) - 12px)),transparent min(100%,var(--art-height))); }
-.journey.card { container-type:inline-size; }
-.journey-scene { --art-height:33.3333cqw; }
-.journey-scene.rest { --day-art:url('./assets/journey-sanctuary.jpg'); }
-.journey-scene.rest small {color:#dae6c9}
-.journey-scene h2 { font:700 clamp(24px,7vw,36px)/1.1 Georgia,serif; margin:0; max-width:80%; overflow-wrap:anywhere; }
-.journey-scene small {color:#ffcf93;font-weight:700}.journey-scene>span {font-size:13px}
-.journey-body {display:grid;gap:10px;padding:14px 16px 6px}.journey-level {display:flex;align-items:center;gap:10px}.journey-level small {display:block;color:var(--muted)}
+.hero:has(+ .statcard.pet-with-perch):not(:has(.pet-home-quote)){padding-bottom:58px}
 .armor-mark {width:34px;height:38px;display:inline-grid;place-items:center;flex:none;color:#ffedce;background:#544338;clip-path:polygon(0 0,100% 0,95% 68%,50% 100%,5% 68%)}.armor-mark {position:relative}.armor-mark i {position:absolute;right:3px;top:0;font:12px/1.2 sans-serif;color:#ffe39a}.armor-mark.tier-3 {background:#98592e}.armor-mark.tier-8 {background:#5a6475}.armor-mark.tier-20 {background:#8c640e}.pet-avatar-frame>.armor-mark {position:absolute;right:6px;bottom:8px}
-.journey-ring {margin-left:auto;display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--red) var(--pct),var(--line) 0)}.journey-ring b {border-radius:50%;background:var(--surface);width:38px;height:38px;display:grid;place-items:center;font-size:12px}.journey-scene .journey-reward {font-size:11px;margin-top:4px}
 .fin {justify-content:flex-start}.fin>* {flex-shrink:0}.fin details summary {cursor:pointer}.finish-knight {width:72px;height:84px;object-fit:contain}.card.ex,.card.day,.training-add {scroll-margin-top:60px}.nutrition-balance {margin:0;padding:8px 16px;color:var(--ink);font-weight:600}.lbl-macros small {font-size:12px;color:var(--ink)}
 /* Press depth varies with the size of the control. */
 button { --press-scale: .97; --release-ms: 145; }
@@ -2143,17 +2133,21 @@ body.picking-food { overflow:hidden; }
 .atlas-model .zone:active,.atlas-model .zone.pressed {stroke:#fff2cf;stroke-width:6;filter:brightness(1.35)}
 .atlas-model .atlas-bevel {pointer-events:none}
 .atlas-model .load-0 {fill:var(--armour)}
-.atlas-model .insignia {opacity:.85}
-.atlas-model svg:has(.zone:not(.load-0)) .insignia {opacity:.56}
 .atlas-model .load-1 {fill:var(--muscle-low-level)}
 .atlas-model .load-2 {fill:var(--muscle-mid-level)}
 .atlas-model .load-3 {fill:var(--muscle-high-level)}
 .atlas-key {display:flex;justify-content:space-evenly;gap:6px;padding:12px 4px;background:#0c0d113f;border-top:1px solid #fff2;font-size:13px}
 .atlas-key span,.atlas-tip {display:flex;gap:6px;align-items:center}
-.atlas-key span:before,.atlas-row i {content:"";display:block;width:11px;height:11px;border-radius:4px;background:#656670;box-shadow:inset 0 0 0 1px #fff3}
+.atlas-key span:before,.atlas-row i {content:"";display:block;width:11px;height:11px;border-radius:4px;background:var(--armour,#656670);box-shadow:inset 0 0 0 1px #fff3}
 .atlas-key span:nth-child(2):before,.atlas-row .level-1 {background:var(--muscle-low-level)}
 .atlas-key span:nth-child(3):before,.atlas-row .level-2 {background:var(--muscle-mid-level)}
 .atlas-key span:nth-child(4):before,.atlas-row .level-3 {background:var(--muscle-high-level)}
+@media (max-height:740px) {
+  .atlas-totals {margin-block:10px}
+  .atlas-stage {padding-top:10px}
+  #app .atlas .mmfig7 {padding-top:8px}
+  .atlas-key {padding-block:8px}
+}
 .atlas-tip {justify-content:center;margin:12px;color:var(--muted);font-size:13px}
 .atlas-tip .ic {color:var(--red)}
 .atlas-plate {margin-top:10px}
@@ -2201,20 +2195,6 @@ body.picking-food { overflow:hidden; }
 .lbl-macros .f {justify-content:flex-start}
 /* Журнал дня */
 #app .hero {margin:0 2px 9px}
-#app .journey-scene {padding:28px 18px 18px;min-height:clamp(155px,45cqw,208px);gap:6px}
-#app .journey-scene::before {
-  background:linear-gradient(90deg,rgba(14,15,16,.91),rgba(17,17,18,.61) 45%,transparent 86%),
-    linear-gradient(0deg,#10141691,transparent 58%),var(--day-art, url('./assets/journey-horizon.jpg')) right center/cover no-repeat;
-  mask-image:none;
-}
-#app .journey-scene h2 {max-width:79%;font-size:clamp(23px,7.6cqw,35px);text-wrap:balance;text-shadow:0 2px 6px #0008}
-.journey-scene small:first-child {font-size:12px;letter-spacing:.04em}
-.journey-scene .journey-reward {justify-self:start;margin:1px 0 0;padding:4px 9px;border:1px solid #ffc88a47;border-radius:20px;background:#1f170f90}
-.journey-scene>span {max-width:75%;text-wrap:balance}
-.journey-body {padding:12px 15px 15px}
-.journey-body>.linkbtn {justify-self:center;min-height:34px;margin:-5px 0 -7px}
-.journey-level {line-height:1.35}
-.journey-level small {font-size:12px;margin-top:3px}
 #app .day {padding:6px 13px 10px}
 #app .day .training-add {background:var(--red-soft);border:1px solid var(--line);box-shadow:none;color:var(--red);min-height:48px}
 #app .day .training-add .ic {color:inherit}
@@ -2316,7 +2296,6 @@ html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-
   .ex .entry .stp .ib {width:32px}
   #app .ex .entry .stp input {font-size:16px}
   .ex .tonrow b {font-size:13px}
-  .journey-level b {font-size:14px}
 }
 
 .goal-fold {order:6;border:1px solid var(--line);border-radius:16px;margin:2px 0 4px;padding:0 10px}
@@ -4735,7 +4714,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     if (ui.sub === 'programs') body = programsPage();
     else if (ui.sub === 'history') body = historyList();
     else if (ui.sub === 'awards') body = '<section class="card">' + awardsBody() + '</section>';
-    else if (ui.sub === 'plan') body = '<section class="card">' + planBody() + '</section>';
+    else if (ui.sub === 'plan') body = '<section class="card">' + planBody() + moveControls() + '</section>';
     else if (ui.sub === 'cycles') body = cyPage();
     else if (ui.sub === 'data') body = dataCard() + (hasData() ? catCard() : '');
     else if (ui.sub === 'settings') body = settingsPage();
@@ -4975,50 +4954,24 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function armorMark(armor) {
     return '<span class="armor-mark tier-' + armor.tier.at + '" title="' + armor.tier.name + '" aria-label="' + armor.tier.name + '">' + ic(armor.tier.icon) + (armor.clasp ? '<i aria-label="Звезда за выполнение плана">★</i>' : '') + '</span>';
   }
-  function journeySlot() {
-    var at = progAt(state.prog, ui.date);
+  function journeySlot(date) {
+    var at = progAt(state.prog, date);
     return at && at.wi >= 0 && !progDoneMap(state.prog)[at.w + '|' + at.wi] ? at : null;
   }
-  function journeyCard() {
-    var s = cur(), rest = dayType(ui.date) === 'rest';
-    if (s && s.exercises.length) return '';
-    var at = journeySlot(), wk = at && at.p.workouts[at.wi];
-    var lv = lvInfo(totalXP()), armor = journeyArmor(), next = lv.span - lv.into;
-    var title = rest ? 'День отдыха' : wk ? wk.name : 'Тренировка';
-    var plannedSets = wk ? pgSets(wk) : 0;
-    var reward = plannedSets ? workoutXP(plannedSets) + ' XP за ' + plannedSets + ' ' + plural(plannedSets) : 'Первый подход · +' + workoutXP(1) + ' XP';
-    var upcoming = '';
-    if (rest) {
-      for (var offset = 1; offset <= 14; offset++) {
-        var date = addDays(ui.date,offset);
-        if (dayType(date) === 'train') { upcoming = fmtShort(date); break; }
-      }
-    }
-    var detail = rest ? (upcoming ? 'Следующее занятие · ' + upcoming : 'Впереди две недели без занятий') : wk ? wk.exercises.length + ' упр.' : 'Выбери первое упражнение';
-    var action = rest ? 'Расписание недели' : 'Начать тренировку';
-    var destination = rest ? 'data-act="sub" data-t="profile" data-s="plan"' : 'data-act="journey-go"';
-    return '<section class="journey card"><div class="journey-scene' + (rest ? ' rest' : '') + '"><small>' + fmtShort(ui.date) + ' · ' + (rest ? 'Привал' : 'Задание дня') + '</small><h2>' + esc(title) + '</h2><span>' + esc(detail) + '</span>' + (rest ? '' : '<small class="journey-reward">' + esc(reward) + '</small>') + '</div>' +
-      '<div class="journey-body"><div class="journey-level">' + armorMark(armor) + '<div><b>Уровень ' + lv.l + ' · ' + lv.rank + '</b><small>До следующего уровня ' + next + ' XP</small></div><span class="journey-ring" role="img" aria-label="Прогресс уровня ' + lv.pct + '%" style="--pct:' + lv.pct + '%"><b>' + lv.pct + '%</b></span></div>' +
-      '<button class="pri wide" ' + destination + '>' + ic(rest ? 'calendar' : 'dumbbell') + esc(action) + '</button>' +
-      moveControls(s) + '</div></section>';
-  }
-  function moveControls(s) {
-    return (journeyCanMove(s) ? '<button class="linkbtn" data-act="journey-move">Перенести тренировку</button>' : '') +
-      (ui.moveQuest === ui.date && journeyCanMove(s) ? '<label class="f">Свободный день<input type="date" id="journey-date" min="' + addDays(ui.date,1) + '"></label><button class="sec" data-act="journey-save">Сохранить перенос</button>' : '');
-  }
-  function journeyGo() {
-    var at = journeySlot();
-    if (at && ui.date === todayStr()) progRun(at.w, at.wi);
-    else { ui.exercisePanel = true; render(); document.getElementById('new-ex').focus(); }
+  function moveControls() {
+    var date = todayStr();
+    if (!journeyCanMove(state.sessions[date])) return '';
+    return '<button class="linkbtn" data-act="journey-move" aria-expanded="' + (ui.moveQuest === date) + '">Перенести сегодняшнюю тренировку</button>' +
+      (ui.moveQuest === date ? '<label class="f">Свободный день<input type="date" id="journey-date" min="' + addDays(date,1) + '"></label><button class="sec" data-act="journey-save">Сохранить перенос</button>' : '');
   }
   function journeyCanMove(s) {
-    return ui.date === todayStr() && dayType(ui.date) === 'train' && !setCount(s) && !(s && s.exercises.some(function (ex) { return ex.warm && ex.warm.length; }));
+    return dayType(todayStr()) === 'train' && !setCount(s) && !(s && s.exercises.some(function (ex) { return ex.warm && ex.warm.length; }));
   }
   function moveJourney() {
-    var input = document.getElementById('journey-date'), dest = input && input.value, src = ui.date;
-    if (!dest || !DATE_RE.test(dest) || dest <= src || !journeyCanMove(cur())) { setMsg('Выбери будущую дату.'); return; }
+    var input = document.getElementById('journey-date'), dest = input && input.value, src = todayStr(), session = state.sessions[src];
+    if (!dest || !DATE_RE.test(dest) || dest <= src || !journeyCanMove(session)) { setMsg('Выбери будущую дату.'); return; }
     if (dayType(dest) !== 'rest' || state.sessions[dest] && state.sessions[dest].exercises.length) { setMsg('Этот день уже занят. Выбери свободный день.'); return; }
-    var act = state.prog, at = journeySlot();
+    var act = state.prog, at = journeySlot(src);
     if (at) {
       var targetSlot = progAt(act, dest);
       if (targetSlot && targetSlot.wi >= 0) { setMsg('На эту дату стоит занятие программы. Выбери другой день.'); return; }
@@ -5028,7 +4981,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       act.moves[src] = act.moves[dest] || dest;
       act.moves[dest] = orig;
     }
-    if (cur()) { state.sessions[dest] = cur(); delete state.sessions[src]; }
+    if (session) { session.date = dest; state.sessions[dest] = session; delete state.sessions[src]; }
     state.plan.days[src] = 'rest'; state.plan.days[dest] = 'train'; ui.moveQuest = ''; persistPlan(); render();
     setMsg('Тренировка перенесена на ' + fmtShort(dest));
   }
@@ -5041,8 +4994,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function viewToday() {
     var s = cur(), exs = s ? s.exercises : [];
     var rest = dayType(ui.date) === 'rest';
-    var h = pendCard() + heroCard() + homeStrengthCard() + journeyCard() + '<section class="card day">' +
-      weekStrip() + dayLine(s) + (exs.length ? moveControls(s) : '') + exerciseRail(exs) + ('<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>' + (ui.exercisePanel ? addCard() : '')) + '<div class="links">' + typeLink() + (rest ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
+    var h = pendCard() + heroCard() + homeStrengthCard() + '<section class="card day">' +
+      weekStrip() + dayLine(s) + exerciseRail(exs) + ('<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>' + (ui.exercisePanel ? addCard() : '')) + '<div class="links">' + typeLink() + (rest ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
     var context = cyCard() + progTodayCard() + progBanner(s);
     if (!rest) context += ciCard() + (ui.dlHide ? '' : deloadHint());
     h += undoBar() + (exs.length ? '' : context);
@@ -6645,7 +6598,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         '<button class="atlas-zoom" data-act="atlas-zoom" data-view="'+view+'" aria-label="'+(zoomed?'Свернуть':'Увеличить')+' вид '+label+'">'+
         ic(zoomed?'minus':'search')+(zoomed?'Оба вида':label.charAt(0).toUpperCase()+label.slice(1))+'</button></div>';
     }
-    return pendCard()+'<section class="atlas">'+mmPeriodSeg()+mmStats(L,log)+
+    var suit=atlasLooks[selectedAvatar().id];
+    return pendCard()+'<section class="atlas" style="--armour:'+suit.base+'">'+mmPeriodSeg()+mmStats(L,log)+
       '<div class="atlas-stage"><div class="atlas-head"><h2>Карта нагрузки</h2><span class="unit-name">подходы в неделю</span><span class="zone-name"></span></div>'+
       '<div class="mmfig7'+(ui.atlasZoom?' enlarged':'')+'">'+col('front','спереди')+col('back','сзади')+'</div>'+
       '<div class="atlas-key"><span>Нет</span><span>До 4</span><span>От 4</span><span>От 10</span></div></div>'+
@@ -7901,166 +7855,312 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   }
   function mmLevel(w) { return w <= 0 ? 0 : w < 4 ? 1 : w < 10 ? 2 : 3; }
   var MM_LV = ['нет нагрузки', 'низкая', 'средняя', 'высокая'];
-  // Coordinates use the left half of a 440 × 960 plate. Adjacent muscles
-  // share edges. The very same paths receive taps and carry the load colours.
-  var atlasArms = [
-    ['delt_side','M127 165 C83 156 56 194 73 255 L87 235 Q94 191 127 165Z'],
-    ['forearms','M63 315 Q29 344 30 395 L21 446 48 453 Q59 417 88 393 Q105 375 96 334 L71 352Z']
-  ];
-  var atlasFront = [
-    ['traps','M190 125 Q175 149 127 165 Q189 180 220 189Z'],
-    ['delt_front','M127 165 Q94 191 87 235 L116 218 Q125 199 154 173Z'],
-    ['chest_up','M154 173 Q193 172 219 188 L220 215 Q172 190 127 201Z'],
-    ['chest_mid','M127 201 Q172 190 220 215 Q222 230 219 240 Q162 247 116 218Z'],
-    ['chest_low','M116 218 Q162 247 219 240 Q220 253 209 257 Q143 280 116 218Z'],
-    ['lats','M123 233 Q136 248 155 258 L149 308 Q127 283 123 233Z'],
-    ['obliques','M155 258 L173 262 Q185 315 189 395 L157 365 149 308Z'],
-    ['abs_up','M173 262 Q201 254 219 254 Q221 269 219 287 Q197 282 179 292Z M179 292 Q197 282 219 287 Q221 307 219 322 Q195 317 184 327Z'],
-    ['abs_low','M184 327 Q195 317 219 322 L219 356 Q201 351 187 361Z M187 361 Q201 351 219 356 V405 Q201 404 189 395Z'],
-    ['biceps','M87 235 L116 218 C132 263 112 310 81 334 Q53 285 87 235Z'],
-    ['triceps','M73 255 L87 235 Q53 285 81 334 L71 352 Q42 288 73 255Z M118 262 Q116 303 81 334 L71 352 96 334 Q129 304 118 262Z'],
-    ['adductors','M163 405 L218 473 Q204 514 201 561 Q179 505 163 405Z'],
-    ['quads','M163 405 C112 472 95 560 136 615 Q156 587 158 550 Q130 505 163 405Z M163 405 Q130 505 158 550 Q202 490 163 405Z M186 508 C167 538 146 590 178 628 Q218 588 186 508Z M136 615 Q150 587 158 550 Q151 590 178 628Z'],
-    ['calves','M137 666 C99 712 112 763 135 810 Q153 716 137 666Z M178 669 Q214 733 164 805 Q150 747 178 669Z']
-  ];
-  // On the posterior view the deltoid wraps around the shoulder. The
-  // rhomboid window is medial, between the scapula and the spinal groove.
-  var atlasBack = [
-    ['traps','M197 111 Q178 147 127 165 Q151 172 183 191 L216 210 220 316 V112Z M186 258 L216 210 220 316 Q201 290 186 258Z'],
-    ['delt_rear','M127 165 Q94 191 87 235 L119 213 Q153 222 168 243 Q180 219 183 191 Q151 172 127 165Z'],
-    ['midback','M183 191 L216 210 186 258 168 243 Q180 219 183 191Z'],
-    ['lats','M119 213 Q153 222 168 243 L186 258 Q201 290 205 293 Q192 333 170 357 Q130 316 119 213Z'],
-    ['lowback','M205 293 L220 316 V423 L181 391 170 357 Q192 333 205 293Z'],
-    ['obliques','M147 321 L170 357 181 391 148 405Z'],
-    ['triceps','M73 255 L87 235 119 213 C130 257 104 310 83 331 L71 352 Q43 288 73 255Z M119 246 Q113 300 83 331 L71 352 96 334 Q132 295 119 246Z'],
-    ['glutes','M148 405 Q195 373 218 423 V465 Q207 506 158 496 Q120 463 148 405Z'],
-    ['adductors','M183 497 L214 481 203 568Z'],
-    ['hamstrings','M137 453 Q139 481 158 496 Q133 561 141 650 Q98 553 137 453Z M158 496 L183 495 Q211 562 182 660 L165 605 141 650 Q133 561 158 496Z'],
-    ['calves','M143 654 Q87 719 139 800 Q161 767 155 692Z M155 692 L178 659 Q212 731 168 800 Q152 766 155 692Z']
-  ];
-  // Helmet masks are in the native portrait coordinates. Keep the profile
-  // artwork as the single source, including its crest, horns or plume.
-  var atlasLooks = {
-    'k-orange': {tint:'#d07137', base:'#625851', crest:'peak', w:417,x:222,y:261,
-      mask:'M228 16 L246 66 Q274 78 288 113 L294 110 L282 186 L284 215 L274 222 L232 262 L182 218 L161 207 L169 178 L154 108 L166 112 Q180 78 210 66 L208 57Z'},
-    'k-steel': {tint:'#e2d6c6', base:'#8e8782', crest:'peak',w:382,x:188,y:266,
-      mask:'M185 15 L203 77 Q231 87 248 122 L256 119 L250 178 L244 187 L245 220 L201 267 L137 220 L140 190 L126 174 L119 120 L129 122 Q141 90 173 77Z'},
-    'k-crimson': {tint:'#b12f37',base:'#554747',crest:'horns',w:383,x:197,y:270,
-      mask:'M144 18 L130 99 L148 115 L188 82 L199 67 L212 85 Q239 93 251 114 L263 102 L244 16 L292 117 L265 153 L257 197 L260 232 L246 246 L214 272 L163 228 L136 215 L145 186 L134 151 L98 116Z'},
-    'k-ember': {tint:'#ff8435',base:'#67534a',crest:'wings',w:383,x:199,y:280,
-      mask:'M176 16 L171 98 L191 86 L200 76 L244 99 L230 61 L271 137 L258 243 L220 282 L141 223 L149 193 L131 153Z'},
-    'k-iron': {tint:'#a89a8d',base:'#504c4d',crest:'guard',w:389,x:208,y:281,
-      mask:'M141 117 L151 116 L208 75 Q247 93 280 136 L277 193 L270 224 L273 263 L255 257 L240 282 L128 212 L139 183Z'},
-    'q-steel': {tint:'#c9b9ae',base:'#7a706b',crest:'plume',w:395,x:211,y:260,
-      mask:'M14 203 Q53 205 70 147 L61 175 Q79 110 107 97 L81 110 Q118 51 149 40 Q208 -6 235 44 L234 69 Q260 86 274 116 L284 143 L263 231 L226 261 L158 214 L147 158 L109 200 L120 172 L75 240 L86 198 L49 256 L68 192Z'},
-    'q-crimson': {tint:'#b93237',base:'#544548',crest:'curl',w:368,x:183,y:260,
-      mask:'M108 16 Q120 55 108 84 L109 100 L133 115 L182 68 L218 94 L244 116 L242 98 L217 50 L217 22 Q223 47 247 65 L270 122 L252 164 L238 233 L212 262 L144 223 L123 158 L85 117 Q80 78 102 56Z'},
-    'q-silver': {tint:'#ddd1c6',base:'#8f837c',crest:'crown',w:363,x:184,y:266,
-      mask:'M135 21 L154 77 L178 60 L206 78 L210 17 L231 97 L247 114 L257 97 L256 162 L234 249 L208 266 L143 223 L104 163 L113 107 L130 91Z'},
-    'q-blood': {tint:'#a2252d',base:'#484449',crest:'crown',w:383,x:213,y:255,
-      mask:'M155 23 L161 90 L202 70 L234 100 L217 29 L253 89 L273 108 L285 102 L271 37 L301 121 L253 230 L232 256 L164 170 L131 110Z'},
-    'q-flame': {tint:'#db6631',base:'#5b4b46',crest:'plume',w:393,x:222,y:264,
-      mask:'M208 22 Q250 8 260 65 L249 80 L289 120 L299 113 L296 161 L282 201 L246 265 L170 214 L164 168 L135 214 L99 253 L121 209 L49 241 L95 202 L151 117 L91 147 L144 80 L107 92Z'}
+  // A plate is both the painted surface and the hit target. Coordinates on
+  // the left of the centre seam (x=220) are reflected for the opposite side.
+  var atlasMan = {
+    limbs: {
+      delt_side:'M128 164 C80 148 47 183 61 254 L78 236 Q80 193 128 164Z',
+      forearms:'M60 340 C30 370 34 396 30 417 L22 462 57 469 Q66 437 92 401 Q104 381 95 342 L71 359Z',
+      adductors:'M169 432 L218 481 Q219 551 192 594 Q192 505 169 432Z'
+    },
+    front: {
+      traps:'M191 122 Q183 144 128 164 L155 181 220 193Z',
+      delt_front:'M128 164 Q80 193 78 236 L111 212 155 181Z',
+      chest_up:'M155 181 Q187 177 219 193 L219 216 Q172 196 111 212Z',
+      chest_mid:'M111 212 Q172 196 219 216 L219 249 C186 256 139 253 111 212Z',
+      chest_low:'M111 212 C139 253 186 256 219 249 Q218 266 199 268 C149 281 126 248 111 212Z',
+      lats:'M114 222 Q130 251 150 263 L142 318 Q122 281 114 222Z',
+      obliques:'M150 263 L175 270 186 390 151 368 142 318Z',
+      abs_up:'M175 270 L219 263 V295 Q197 291 178 301Z M178 301 Q197 291 219 295 V329 Q194 323 181 336Z',
+      abs_low:'M181 336 Q194 323 219 329 V361 Q201 355 184 368Z M184 368 Q201 355 219 361 V411 L186 390Z',
+      biceps:'M78 236 L111 212 Q117 227 115 257 Q104 312 77 342 Q54 301 78 236Z',
+      triceps:'M61 254 L78 236 Q54 301 77 342 L71 359 Q39 308 61 254Z M115 257 Q127 316 95 342 L71 359 77 342 Q104 312 115 257Z',
+      quads:'M147 410 L169 432 Q192 505 192 594 Q188 633 168 656 L127 646 C105 570 111 494 147 410Z',
+      calves:'M127 690 C97 744 109 788 129 834 Q145 747 127 690Z M171 689 C204 737 176 797 157 826 Q142 738 171 689Z'
+    },
+    back: {
+      traps:'M220 118 H191 Q182 145 128 164 L172 184 203 205 194 263 220 323Z',
+      delt_rear:'M128 164 Q80 193 78 236 L111 212 Q136 213 155 228 L172 184Z',
+      midback:'M172 184 L203 205 194 263 155 228Z',
+      lats:'M111 212 Q136 213 155 228 L194 263 205 289 Q196 336 170 365 Q126 319 111 212Z',
+      lowback:'M205 289 L220 323 220 426 181 396 170 365 Q196 336 205 289Z',
+      obliques:'M141 317 L170 365 181 396 149 411Z',
+      triceps:'M61 254 L78 236 111 212 C119 251 107 303 71 359 Q44 303 61 254Z M113 256 Q123 318 95 342 L71 359 Q102 307 113 256Z',
+      glutes:'M149 411 Q180 383 219 426 V477 C214 506 178 510 149 498 Q120 466 149 411Z',
+      adductors:'M175 503 Q200 501 218 482 Q218 544 195 590 Q193 539 175 503Z',
+      hamstrings:'M136 459 Q134 486 149 498 L175 503 Q193 539 195 590 L171 679 Q154 655 149 621 L125 672 Q98 544 136 459Z',
+      calves:'M128 677 Q91 742 122 812 Q147 789 146 720Z M146 720 L170 674 Q203 762 160 825 Q145 791 146 720Z'
+    }
   };
-  function atlasHelm(avatar,look,front) {
-    var c=look.tint, kind=look.crest;
-    if (front) {
-      return '<g transform="translate(220 146) scale(.53) translate(-'+look.x+' -'+look.y+')">'+
-        '<clipPath id="atlas-visor-'+avatar.id+'"><path d="'+look.mask+'"/></clipPath>'+
-        '<path d="'+look.mask+'" fill="#161416" stroke="#080709" stroke-width="10"/>'+
-        '<image href="'+avatar.file+'" width="'+look.w+'" height="560" clip-path="url(#atlas-visor-'+avatar.id+')" style="filter:brightness(1.72)"/>'+
-        '<path d="'+look.mask+'" stroke="'+c+'" stroke-width="2.8" opacity=".8" fill="none"/></g>';
+  var atlasWoman = {
+    limbs: {
+      delt_side:'M145 168 C102 159 84 190 86 244 L101 227 Q107 194 145 168Z',
+      forearms:'M82 341 Q57 374 54 412 L43 459 73 465 Q82 427 103 396 Q112 379 107 347 L92 356Z',
+      adductors:'M172 436 L219 482 Q218 554 195 596 Q196 526 172 436Z'
+    },
+    front: {
+      traps:'M194 123 Q188 149 145 168 L167 184 219 199Z',
+      delt_front:'M145 168 Q107 194 101 227 L135 214 167 184Z',
+      chest_up:'M167 184 Q195 181 219 199 V228 Q185 199 135 214Z',
+      chest_mid:'M135 214 Q185 199 219 228 L219 254 C193 268 141 263 135 214Z',
+      chest_low:'M135 214 C141 263 193 268 219 254 Q217 276 185 276 C148 276 130 245 135 214Z',
+      lats:'M135 237 Q145 262 162 271 L159 313 Q138 275 135 237Z',
+      obliques:'M162 271 L185 276 192 381 153 397 Q181 356 159 313Z',
+      abs_up:'M185 276 L219 272 V303 Q203 298 187 306Z M187 306 Q203 298 219 303 V333 Q201 328 189 338Z',
+      abs_low:'M189 338 Q201 328 219 333 V365 Q205 358 191 369Z M191 369 Q205 358 219 365 V411 L192 390Z',
+      biceps:'M101 227 L135 214 Q139 284 92 341 Q76 296 101 227Z',
+      triceps:'M86 244 L101 227 Q76 296 92 341 L92 356 Q65 300 86 244Z M133 259 Q134 310 107 347 L92 356 92 341 Q121 301 133 259Z',
+      quads:'M145 399 L172 436 Q196 526 195 596 Q195 628 176 657 L137 657 C105 574 86 471 145 399Z',
+      calves:'M135 694 Q102 746 133 825 Q148 730 135 694Z M176 694 Q197 752 161 827 Q148 751 176 694Z'
+    },
+    back: {
+      traps:'M220 121 H194 Q187 150 145 168 L178 188 205 210 198 263 220 315Z',
+      delt_rear:'M145 168 Q107 194 101 227 L135 214 164 230 178 188Z',
+      midback:'M178 188 L205 210 198 263 164 230Z',
+      lats:'M135 214 L164 230 198 263 209 289 Q198 336 179 355 Q142 309 135 214Z',
+      lowback:'M209 289 L220 315 V427 L174 393 179 355 Q198 336 209 289Z',
+      obliques:'M154 309 L179 355 174 393 147 405 Q178 362 154 309Z',
+      triceps:'M86 244 L101 227 135 214 Q131 294 92 356 Q65 300 86 244Z M133 257 Q134 310 107 347 L92 356 Q118 308 133 257Z',
+      glutes:'M147 398 Q183 378 219 427 V479 Q204 516 146 501 Q89 488 147 398Z',
+      adductors:'M178 504 Q203 502 218 481 Q219 551 198 595 Q196 530 178 504Z',
+      hamstrings:'M123 445 Q108 481 146 501 L178 504 Q196 530 198 595 L177 676 155 628 135 670 Q94 548 123 445Z',
+      calves:'M137 684 Q103 747 128 804 Q146 789 151 716Z M151 716 L174 681 Q198 750 164 818 Q148 789 151 716Z'
     }
-    var silhouette={
-      peak:'M210 51 L220 9 224 61Z',
-      horns:'M188 83 L164 61 192 9 181 54 199 67Z',
-      wings:'M193 83 L177 58 193 9 193 53 205 68Z',
-      guard:'M180 68 L196 60 191 113 176 118Z',
-      curl:'M193 83 Q152 62 187 26 L183 10 Q197 27 185 50 L204 65Z',
-      crown:'M193 90 L171 65 187 8 187 56 198 65 201 36 208 75Z',
-      plume:'M196 82 L179 50 196 70Z'
-    };
-    var side='<path fill="url(#metal-back)" d="M220 39 Q191 44 182 72 L186 112 176 122 220 111Z"/>'+
-      '<path fill="#141315" d="M181 81 L220 67 V78 L191 89 190 104Z"/>'+
-      '<path fill="'+c+'" d="'+silhouette[kind]+'"/>'+
-      '<path fill="none" stroke="'+c+'" stroke-width="3" d="M182 118 L218 108 M188 72 Q194 53 213 47"/>';
-    var plume=kind==='plume'?'<path fill="'+c+'" d="M221 58 Q240 8 206 13 Q170 12 156 78 L146 120 161 104 156 127 Q198 100 200 59 L203 71Z"/>'+
-      '<path fill="#151114a6" stroke="none" d="M154 115 Q190 74 188 38 L190 57 Q207 26 225 33 Q189 49 181 96 L181 78Z"/>':'';
-    return '<g stroke="#0c090a" stroke-width="4" stroke-linejoin="round">'+side+'<g transform="translate(440 0) scale(-1 1)">'+side+'</g>'+plume+'</g>';
-  }
+  };
+  // Match each portrait's silhouette, metal, painted heraldry and plume.
+  // The head and the rest of the harness are drawn in the same coordinate system.
+  var atlasLooks = {
+    'k-orange': {base:'#5b524e', edge:'#e18a4d', ink:'#b2582d', crest:'lance', trim:'sweep'},
+    'k-steel': {base:'#928984', edge:'#efe5d6', ink:'#aaa098', crest:'spire', trim:'steel'},
+    'k-crimson': {base:'#544b4b', edge:'#ca4740', ink:'#9b2b30', crest:'horns', trim:'thorn'},
+    'k-ember': {base:'#665954', edge:'#ff9950', ink:'#bf5c28', crest:'blade', trim:'bolt'},
+    'k-iron': {base:'#615b5b', edge:'#baae9f', ink:'#83252a', crest:'guard', trim:'iron'},
+    'q-steel': {base:'#817978', edge:'#ded2c6', ink:'#ac542c', crest:'plume', trim:'wing'},
+    'q-crimson': {base:'#584b4a', edge:'#ce4842', ink:'#a72e34', crest:'curl', trim:'thorn'},
+    'q-silver': {base:'#857e7b', edge:'#ede3d9', ink:'#ae9c91', crest:'crown', trim:'wing'},
+    'q-blood': {base:'#433e44', edge:'#bc3436', ink:'#89292d', crest:'tiara', trim:'onyx'},
+    'q-flame': {base:'#655751', edge:'#e37d40', ink:'#b9582a', crest:'mane', trim:'sweep'}
+  };
   function mmFigure(view,lv) {
-    var avatar=selectedAvatar(), look=atlasLooks[avatar.id], slim=avatar.id.indexOf('q-')===0;
-    var front=view==='front', steel='metal-'+view, metal='url(#'+steel+')', tint=look.tint;
-    function path(d,fill) {return '<path d="'+d+'" fill="'+fill+'"/>'; }
-    function line(d,stroke,w) {
-      return '<path pointer-events="none" fill="none" d="'+d+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+    var avatar=selectedAvatar(), look=atlasLooks[avatar.id], female=avatar.id.startsWith('q-');
+    var front=view==='front', body=female?atlasWoman:atlasMan;
+    var parts=Object.assign({},body.limbs,body[view]);
+    var edge=look.edge, ink=look.ink, base=look.base, kind=look.crest, trim=look.trim;
+    var black='#0d0c0f', dark='#242125', light='#f3e7d8', metal='url(#metal-'+view+')';
+    function path(d,fill,stroke,width) {
+      return '<path d="'+d+'" fill="'+fill+'" stroke="'+(stroke||'none')+'"'+(stroke?' stroke-width="'+(width||3)+'"':'')+'/>';
     }
-    var fitted={
-      chest_up:'M154 173 Q195 173 219 194 V218 Q175 184 127 207Z',
-      chest_mid:'M127 207 Q175 184 219 218 V240 Q159 262 116 221Z',
-      chest_low:'M116 221 Q159 262 219 240 Q214 266 169 264 Q124 258 116 221Z',
-      obliques:'M155 258 L173 262 Q185 315 189 395 L157 365 Q172 319 155 258Z',
-      lats:'M123 233 Q136 248 155 258 L162 317 Q133 294 123 233Z'
-    };
-    function part(pair) {
-      var id=pair[0], shape=pair[1];
-      if (slim && front && fitted[id]) shape=fitted[id];
+    function line(d,color,width) { return path(d,'none',color,width); }
+    function plate(d) { return path(d,metal,black,3.8); }
+    function fade(opacity,content) { return '<g opacity="'+opacity+'">'+content+'</g>'; }
+    function shift(x,y,content) { return '<g transform="translate('+x+' '+y+')">'+content+'</g>'; }
+    function both(half) {return half+'<g transform="translate(440 0) scale(-1 1)">'+half+'</g>';}
+    function art(content) {return '<g pointer-events="none">'+content+'</g>';}
+    var defs='<defs><linearGradient id="metal-'+view+'" x1="0" x2=".95" y1=".15" y2=".6">'+
+      '<stop stop-color="#211f23"/><stop offset=".31" stop-color="'+base+'"/><stop offset=".47" stop-color="'+base+'"/><stop offset=".49" stop-color="#373337"/><stop offset="1" stop-color="#161519"/></linearGradient>'+
+      '<linearGradient id="relief-'+view+'" x1=".2" y1="0" x2=".65" y2="1">'+
+      '<stop stop-color="#08070c" stop-opacity=".16"/><stop offset=".15" stop-color="#ffedd9" stop-opacity=".09"/>'+
+      '<stop offset=".4" stop-color="#fcf1ec" stop-opacity="0"/><stop offset=".54" stop-color="#120c12" stop-opacity=".14"/><stop offset=".56" stop-color="#100c11" stop-opacity=".22"/>'+
+      '<stop offset=".92" stop-color="#09070d" stop-opacity=".56"/><stop offset="1" stop-color="#040309" stop-opacity=".88"/></linearGradient>'+
+      '<pattern id="hatch-'+view+'" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">'+
+      '<path stroke="#09080d" stroke-width="2" d="M1 0V9 M5 1V5"/></pattern>'+
+      '<pattern id="grain-'+view+'" width="91" height="73" patternUnits="userSpaceOnUse">'+
+      '<path fill="#060408" opacity=".27" d="M1 21 L45 1 32 9 47 4 22 17 26 13Z M14 41 L75 21 68 26 83 21 31 37 29 40Z M30 70 L78 48 59 59 64 58Z M44 39 L63 30 55 38 59 34Z"/>'+
+      '<path fill="#ffefdf" opacity=".19" d="M14 30 L40 19 29 26 31 24Z M63 68 L84 57 77 63Z M33 58 L62 41 54 48 42 51Z"/></pattern></defs>';
+    function part(id) {
+      var shape=parts[id];
       return '<path class="zone load-'+lv[id]+'" data-act="mmsel" data-m="'+id+'" d="'+shape+'"/>'+
-        '<path class="atlas-bevel" pointer-events="none" stroke="none" d="'+shape+'" fill="url(#relief-'+view+')"/>';
+        '<path class="atlas-bevel" pointer-events="none" stroke="none" d="'+shape+'" fill="url(#relief-'+view+')"/>'+
+        '<path pointer-events="none" stroke="none" d="'+shape+'" fill="url(#grain-'+view+')" opacity=".52"/>';
     }
-    // Armour and brushwork never intercept a press. Only the coloured plate
-    // itself can open a muscle, including when its current load is zero.
-    var frame=path('M220 65 L186 82 190 127 125 168 79 246 63 312 71 352 96 334 119 231 Q129 304 149 308 L157 365 149 415 185 472 220 481Z','#181619')+
-      (front?path('M159 365 L189 395 220 407 V475 L148 405Z',metal):'')+
-      path('M183 129 L177 117 Q195 133 220 140 V187Z','#100f11');
-    var cuff=path('M19 428 L55 437 51 459 65 483 57 492 51 485 45 505 22 501 12 485Z',metal)+
-      path('M13 463 L41 466 53 478 46 505 22 501 12 485Z','#302d2e')+
-      path('M19 433 L51 442 50 449 17 438Z',tint)+
-      line('M17 475 L41 481 50 489 M25 479 L23 495 M36 483 L33 501','#100f11',3)+
-      line('M18 453 L32 454 M19 470 L34 473 M17 484 L20 490','#d9c7ab80',2);
-    var waist=front?path('M157 375 Q177 394 220 407 V421 Q177 410 151 390Z','#231f20')+
-        path('M154 380 L190 403 172 398 153 388Z',tint)+
-        path('M220 396 L204 410 220 432Z',metal):'';
-    var greave=path('M163 405 L132 493 141 621 139 690 135 808 130 881 102 930 102 940 178 940 168 874 164 800 181 685 176 628 194 568 217 474 220 476 220 452Z','#1d1b1d')+
-      path('M138 661 L151 693 176 666 164 800 168 874 151 863 130 881 135 808Z',metal)+
-      path('M130 881 L151 863 168 874 167 891 178 926 177 940 99 940 Q106 916 118 907Z',metal);
-    var knee=(front ? path('M134 617 Q155 603 180 628 L181 650 157 679 131 655Z',metal)+
-        path('M141 647 L157 654 176 640 158 671Z','#211e21')+
-        path('M138 627 Q147 616 170 625 L151 625Z',tint)+
-        path('M138 672 L156 684 176 672 Q150 739 164 799 L153 848 135 808 Q149 722 138 672Z',metal)+
-        line('M154 691 Q148 730 149 772','#d8c8b96b',2) :
-        path('M133 792 L148 801 167 794 166 810 149 818 134 811Z',metal))+
-      line('M103 929 Q143 922 175 930 M119 908 Q149 900 171 910 M127 891 Q151 880 168 890','#0c0b0c',3)+
-      line('M106 924 L134 922 M136 878 L152 869','#ae9e90',2);
-    var etch=front?
-      'M147 185 Q188 173 208 191 L182 182 192 189Z M130 211 Q157 195 194 207 L165 206 170 209Z M133 228 Q173 246 208 234 L176 243Z M178 272 L211 259 200 267 206 264 201 272Z M184 300 L212 292 192 302Z M189 335 L211 328 195 337Z M100 239 Q80 264 84 295 L92 266 91 275Z':
-      'M139 171 L184 149 175 159 181 156 165 174Z M108 202 Q122 178 166 198 L136 193 142 197Z M129 237 Q146 269 164 280 L142 253 150 259Z M157 277 L172 293 180 317Z M201 327 L210 319 194 368Z M93 241 Q82 268 85 283Z';
-    var details=path(etch+' M80 219 Q84 175 119 171 L97 186 102 185Z M43 357 L63 333 52 366 54 351 37 384Z','#fff2dd55')+
-      path('M39 418 L73 348 92 339 80 385 79 375Z M78 247 L110 222 95 279 83 307 91 259Z'+
-        (front?' M134 218 Q172 236 215 221 L216 234 Q166 245 134 218Z M149 279 L172 303 156 302Z M157 336 L178 344 170 370Z':' M127 225 L161 260 172 332 152 300Z M180 175 L204 161 215 204Z'),'#130f1259')+
-      line('M70 357 L39 424 M87 369 L72 389 M92 196 L109 180'+
-        (front?' M173 286 L153 275 M182 323 L157 309 M183 351 L159 334 M188 381 L164 357':' M112 252 Q97 268 83 316 M164 257 L177 302 M169 295 L176 329 M200 334 L189 373'),'#100d10a6',2);
-    var paint=avatar.id==='k-ember'?
-      'M82 187 Q112 158 171 184 L146 182 187 198 180 190 208 207 216 232 184 207 160 204 132 185 144 198 116 180Z M201 250 L212 254 218 293Z':
-      avatar.id==='k-orange'?
-      'M74 203 Q88 169 118 169 L94 180 122 179 100 185 103 184 82 195Z M125 173 Q165 168 207 201 L197 196 218 227 192 201 167 193 176 199 142 181Z M137 177 L187 191 172 191 203 206 185 203 213 222 194 213 211 231 167 199Z':
-      'M77 213 Q80 181 116 171 L91 188 101 183Z M120 170 L163 177 190 190 165 184 176 191 152 180Z';
-    var accents=path((front?paint:'M77 213 Q80 181 116 171 L91 188 101 183Z M120 170 L163 177 190 190 165 184 176 191 152 180Z')+' M60 319 L74 353 67 368 68 350Z M31 409 L38 427 27 425Z',tint);
-    var legInk=path((front?'M151 438 Q121 499 134 554 L136 506 139 517Z M166 434 Q179 474 163 517 L170 473Z':'M151 425 Q168 395 203 410 L178 408 192 411Z M149 515 L137 590 135 547Z M171 505 L178 555 181 543Z')+' M120 731 L136 680 128 727 128 716Z','#ffeed842')+
-      path((front?'M171 551 L186 520 175 608Z':'M152 469 Q177 487 215 455 Q208 491 164 491Z M161 509 L168 599 152 616Z')+' M132 774 L126 715 138 745Z M179 699 L166 788 181 744Z','#130f1252');
-    var plates=atlasArms.concat(front?atlasFront:atlasBack);
-    var legs=['adductors','quads','calves','hamstrings','glutes'];
-    function isLeg(pair) {return legs.indexOf(pair[0])>=0;}
-    var brush='<g pointer-events="none" stroke="none">';
-    var upper=frame+plates.filter(function(p){return !isLeg(p);}).map(part).join('')+
-      brush+details+'<g class="insignia">'+accents+'</g></g><g pointer-events="none">'+cuff+waist+'</g>';
-    var lower=plates.filter(isLeg).map(part).join('')+brush+legInk+'</g><g pointer-events="none">'+knee+'</g>';
-    var half=greave+(slim?'<g transform="translate(24.2 0) scale(.89 1)">'+upper+'</g>':upper)+lower;
-    return '<svg viewBox="0 0 440 960" data-avatar="'+avatar.id+'" style="--armour:'+look.base+'" aria-label="'+avatar.name+' · вид '+(front?'спереди':'сзади')+'"><defs>'+
-      '<linearGradient id="'+steel+'" x2="1" y2=".28"><stop stop-color="#121114"/><stop offset=".31" stop-color="#393537"/><stop offset=".48" stop-color="'+look.base+'"/><stop offset=".52" stop-color="#373334"/><stop offset="1" stop-color="#181619"/></linearGradient>'+
-      '<radialGradient id="relief-'+view+'" cx=".29" cy=".21" r=".83"><stop stop-color="#fff5df" stop-opacity=".2"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".44" stop-color="#100919" stop-opacity="0"/><stop offset=".8" stop-color="#090816" stop-opacity=".35"/><stop offset="1" stop-color="#080611" stop-opacity=".7"/></radialGradient></defs>'+
-      '<g stroke="#0a080a" stroke-width="3.6" stroke-linejoin="round">'+half+'<g class="atlas-mirror" transform="translate(440 0) scale(-1 1)">'+half+'</g></g>'+
-      '<g pointer-events="none">'+atlasHelm(avatar,look,front)+'</g></svg>';
+    var horn={
+      horns:'M191 89 L156 62 180 9 170 54 201 70Z',
+      curl:'M189 92 Q148 76 170 40 Q179 30 173 10 Q191 37 178 50 Q175 61 203 71Z',
+      blade:'M180 91 L174 66 190 6 191 57 207 65Z',
+      crown:'M190 82 L186 6 205 72Z M187 106 L167 57 193 75Z',
+      tiara:'M220 88 L180 54 171 10 162 62 184 96 205 112Z'
+    }[kind];
+    var high=kind==='spire'||kind==='lance', guard=kind==='guard', plume=kind==='plume'||kind==='mane';
+    var crestColor=kind==='blade'||kind==='curl'||kind==='horns'?edge:metal;
+    var spike=horn?path(horn,crestColor,black,4)+fade(.65,path(horn,metal))+line(horn,edge,1.8):'';
+    var plumeInk=kind==='mane'?ink:'#a99e98';
+    var tail=plume?path('M236 54 Q234 -11 179 16 C125 31 123 119 58 154 L88 143 50 176 Q94 164 129 127 L109 157 Q157 133 169 73 Q193 20 215 62Z',plumeInk,black,4)+
+      path('M76 160 Q140 120 153 66 L148 98 Q183 19 218 38 Q187 40 170 91 L175 67 Q150 136 120 142 L144 97 Q121 140 76 160Z',dark)+
+      path('M96 124 Q148 79 151 55 L148 75 Q185 4 216 27 Q188 18 153 76 L168 60 136 93 141 81Z',kind==='mane'?edge:light)+
+      line('M58 159 Q107 150 148 66 M120 92 Q145 41 178 22',plumeInk,2):'';
+    var shell=guard?'M220 40 L202 44 179 66 178 103 170 122 199 134 220 145Z':
+      'M220 37 Q185 47 181 78 L185 111 177 126 197 130 220 147Z';
+    var helmHalf=plate(shell)+path('M220 41 L189 63 182 81 198 61 192 70 220 57Z',base)+
+      line('M185 70 L195 57 214 44',light,1.8);
+    if(front) {
+      var visor=guard?'M220 91 L182 77 179 116 220 149Z':'M220 100 L180 72 187 118 220 150Z';
+      helmHalf+=plate(visor)+path(guard?'M220 94 L184 80 192 114 220 145Z':'M219 103 L186 82 195 117 219 145Z',base)+
+        path(guard?'M220 90 L181 77 187 89 220 102Z':'M220 98 L181 69 192 91 211 102 220 122Z','#060508')+
+        path(guard?'M220 40 L202 44 178 65 181 76 220 90Z':'M220 38 L201 70 177 60 181 72 220 99Z',metal,black,2)+
+        line(guard?'M180 68 L218 89':'M178 62 L184 72 215 93',edge,2.4)+
+        path(guard?'M192 91 L198 94 200 120 195 117Z M205 96 L211 98 213 135 207 131Z':
+          kind==='lance'?'M194 96 L198 98 201 123 198 121Z M203 101 L207 105 210 133 206 130Z':'M189 91 L198 108 201 124 196 118Z',black)+
+        path('M220 91 L211 68 220 38Z',guard?base:'#c0b4a877')+spike;
+      if(kind==='crown'||kind==='plume') helmHalf+=path('M220 135 L205 103 191 96 197 116Z M219 93 L193 65 209 77 215 63Z',edge);
+      if(kind==='blade'||kind==='tiara') helmHalf+=path('M185 65 L201 76 191 82 208 125 190 106Z',ink);
+      if(kind==='tiara') helmHalf+=path('M220 84 L202 54 220 70Z',edge);
+    } else {
+      helmHalf+=spike+plate('M182 83 L220 64 V93 L182 105Z')+plate('M183 105 L220 93 220 114 174 124Z')+
+        line('M184 85 L220 67 M186 106 L220 96',edge,2.4)+path('M208 52 L217 40 217 61 198 71Z',base);
+    }
+    var keel=high?plate(kind==='spire'?'M210 50 L220 4 230 50 220 79Z':'M207 43 L220 8 233 43 220 82Z')+line('M220 12 V75',light,2.2):'';
+    if(guard) helmHalf+=plate('M181 78 L174 79 175 107 167 119 189 129Z')+
+      path('M177 85 L181 84 184 90 181 95 177 94Z',dark,black,1.8);
+    var head=both(helmHalf)+keel+line(front?'M220 106 L220 144':'M220 59 V112',black,2);
+    // Light strikes the left brow. A dark turn on the opposite cheek
+    // keeps the helmet legible against either a steel or a black gorget.
+    head+=fade(.49,path('M222 40 L251 62 258 72 256 106 261 122 246 123 220 147 230 104 227 91 239 70Z',black))+
+      path('M187 64 L215 41 203 55 211 52 195 61 197 57Z',light)+
+      line('M181 79 L185 102 M187 110 L194 120 M222 41 L245 57',trimColor,1.8);
+    if(front) head+=fade(.56,path(guard?'M184 84 L193 89 190 93 198 118 188 106Z':'M183 78 L195 94 190 92 197 115 189 104Z',light))+
+      path('M237 112 L248 94 241 123 226 140Z','url(#hatch-'+view+')');
+    if(female) head='<g transform="translate(22 7) scale(.9 .94)">'+head+'</g>';
+    var helmet=front?tail+head:head+tail;
+    // Articulated gauntlets and greaves follow the wrist, knee and ankle pivots.
+    var wrist=female?18:0, knee=female?9:0, shoulder=female?22:0, waist=female?9:0;
+    var trimColor=trim==='iron'?'#99908a':edge;
+    var hand=shift(wrist,0,
+      plate('M22 459 L57 465 65 487 54 512 29 526 15 509 13 482Z')+
+      plate('M22 421 L62 437 59 469 17 458Z')+
+      path('M17 459 L60 469 58 475 16 465Z M27 500 L53 491 58 508 29 525Z',dark,black,3)+
+      plate(front?'M56 477 L71 499 62 504 48 489Z':'M15 485 L46 481 58 501 27 514Z')+
+      line('M24 430 L58 441 M21 444 L58 455 M18 479 L41 483',black,3)+
+      line('M24 432 L51 441 M20 455 L53 464 M25 488 L40 486',trimColor,2.4)+
+      line('M21 499 L29 517 M30 496 L38 515 M40 495 L46 511',black,3));
+    if(female) hand='<g transform="translate(9 50) scale(.86 .885)">'+hand+'</g>';
+    var shin=shift(knee,0,
+      path('M124 641 L177 640 173 699 162 821 161 880 130 882 126 816 133 697Z',dark,black,4)+
+      plate('M126 785 L144 819 164 792 162 874 177 924 172 940 89 940 93 926 122 888Z')+
+      path('M127 828 L145 853 160 832 160 883 143 874 125 886Z',dark)+
+      path('M97 921 L125 887 145 878 162 892 128 898Z',base)+
+      line('M96 925 L141 916 175 923 M112 907 L142 899 168 905 M124 886 L146 875 162 882 M127 855 L144 864 161 852',black,4)+
+      line('M102 920 L137 914 M129 889 L146 880 M127 813 L142 836',trimColor,2.5)+
+      path('M89 940 H174 L171 929 90 933Z',black));
+    if(female) shin='<g transform="translate(19 0) scale(.88 1)">'+shin+'</g>';
+    var kneecap=shift(knee,0,front?
+      plate('M128 687 L148 703 171 685 Q151 777 158 822 L142 865 127 824 Q144 745 128 687Z')+
+      path('M148 704 L162 696 148 796 141 847Z',dark)+
+      line('M149 709 L140 790 M142 799 L141 827',trimColor,2.3)+
+      plate('M123 651 L147 627 177 645 176 674 147 706 121 675Z')+
+      path('M122 652 L148 641 173 651 147 688Z',metal,black,2.5)+
+      path('M124 651 L147 634 166 643 146 641 141 646 145 638Z',trimColor)+
+      line('M127 670 L146 695 167 678',black,3):
+      plate('M121 649 L149 664 173 652 171 679 147 699 127 680Z')+
+      line('M130 676 L147 687 167 676 M131 805 L142 825 160 805',trimColor,2.6));
+    var under=path(female?
+      'M220 119 L193 115 189 148 144 175 97 221 82 341 51 438 70 455 107 348 133 234 164 334 151 394 132 460 156 661 178 646 220 488Z':
+      'M220 119 L190 115 186 140 113 173 66 242 60 340 30 447 52 448 95 342 113 231 148 335 146 416 136 470 138 649 169 648 220 488Z',black)+shin;
+    var belt=front?shift(waist,0,
+      plate('M148 372 L'+(220-waist)+' 414 V480 L145 413Z')+
+      path('M149 389 L204 425 209 450 175 424 184 436 140 415Z',dark,black,3)+
+      line('M147 395 L183 420 M164 412 L198 433',trimColor,3))+
+      plate('M220 404 L202 420 220 452Z')+path('M220 414 L209 422 220 437Z',trimColor):
+      path('M220 428 L181 398 147 412 148 400 180 385 220 414Z',metal,black,3)+
+      line('M154 402 L178 393 212 417',trimColor,2.5);
+    var hip=shift(female?-3:0,0,
+      plate('M144 392 L161 414 130 483 118 492 127 428Z')+
+      path('M129 433 L146 403 137 448 131 462 136 438 122 475Z',trimColor)+
+      line('M126 444 L146 456 M135 418 L155 435',black,3));
+    var collar=front?path('M220 141 L186 118 173 131 189 168 220 192Z',dark,black,3)+
+      path('M220 151 L188 135 201 165 195 157 220 190Z',black)+line('M176 136 L194 166 203 174',trimColor,2.4):
+      path('M220 118 L181 119 188 139 220 149Z',metal,black,3)+line('M185 123 L220 132',trimColor,2);
+    // The paint is confined to the edges of loaded plates so the data
+    // remains legible even on a crimson or copper suit.
+    var shoulderPaint={
+      sweep:'M61 218 Q80 156 133 171 L95 187 107 187 72 201Z M110 174 L143 171 194 188 217 217 193 204 205 216 160 190 165 197Z',
+      steel:'M66 207 Q85 161 126 169 L92 182 96 181Z M137 180 L154 185 177 184 202 197 164 191Z',
+      thorn:'M65 199 Q79 161 125 164 L163 180 142 179 188 194 162 190 110 169Z M125 215 L176 230 207 231 216 249 206 244 189 240 197 238Z',
+      bolt:'M62 227 Q76 155 130 170 L82 190 91 188Z M108 180 L142 178 206 210 215 236 183 211 192 226 153 197Z M127 206 L162 221 215 265 180 248 185 253Z',
+      iron:'M71 194 L88 173 105 170 93 177 101 177Z M119 167 L152 177 168 183 156 182Z',
+      wing:'M64 211 Q78 158 128 168 L89 185 107 182Z M129 174 L176 186 171 189 209 207 166 198Z',
+      onyx:'M65 203 Q80 161 120 165 L141 177 116 171Z M118 184 Q162 184 210 215 L178 203 188 210 154 197Z'
+    }[trim];
+    var shoulderArt=female?'<g transform="translate(40 14) scale(.817 .95)">'+path(shoulderPaint,trimColor)+'</g>':path(shoulderPaint,trimColor);
+    // Hand-fitted outer edges. Nothing here changes the tap targets.
+    // The points refer to the outside of the left shoulder, wrist and knee.
+    var harness={
+      lance:['M58 226 Q50 150 133 162 L91 179Z','M21 424 L23 387 60 439 59 449Z','M118 633 L147 627 176 645 144 643 127 672Z'],
+      spire:['M54 243 Q46 170 100 161 L141 167 Q80 160 54 243Z','M14 442 L21 398 36 430 60 438 58 448Z','M145 616 L185 655 148 643 120 656Z'],
+      horns:['M58 236 L38 162 71 185 72 143 96 162 133 159 84 179Z','M17 444 L7 390 28 421 22 397 58 441Z','M102 610 L128 640 151 627 178 650 144 647 121 682Z'],
+      blade:['M52 248 L52 181 94 140 86 165 136 166 75 188Z','M17 454 L11 403 25 421 27 381 43 420 63 447Z','M108 642 L154 609 173 648 148 638 120 672Z'],
+      guard:['M56 228 L52 194 74 164 112 158 136 167 95 172 72 190Z','M12 451 L19 412 60 430 58 447Z','M116 649 L126 627 156 623 179 644 151 640 122 664Z'],
+      plume:['M62 231 Q51 169 105 165 L133 145 146 169 Q80 157 62 231Z','M23 411 L64 431 55 456 44 435 17 434Z','M118 668 Q114 626 146 622 L178 648 142 640Z'],
+      curl:['M60 221 Q52 202 63 162 L73 179 116 156 142 168 Q80 162 60 221Z','M19 440 L10 389 34 424 62 434 55 452Z','M116 617 L140 637 150 622 179 656 142 643 120 679Z'],
+      crown:['M62 215 L43 152 77 176 87 140 105 161 138 166 92 174Z','M20 437 L8 394 27 421 31 402 40 430 59 439Z','M114 630 L139 640 152 611 182 653 144 643 123 664Z'],
+      tiara:['M57 225 L43 155 65 177 81 148 113 165 137 161 81 178Z','M19 438 L15 390 32 425 50 402 57 446Z','M110 606 L136 633 152 616 179 639 146 646 124 677Z'],
+      mane:['M59 237 Q49 169 105 161 L148 168 95 171 73 190Z','M21 405 L32 423 52 415 60 449 16 436Z','M117 641 L139 618 174 644 149 640 125 670Z']
+    }[kind];
+    var rim=shift(shoulder,0,plate(harness[0])+fade(.76,line(harness[0],trimColor,1.8))+
+      path('M60 218 L68 195 94 173 81 192 82 187Z',trimColor));
+    var plateEdges=shift(wrist,0,plate(harness[1])+line('M21 424 L57 439',trimColor,3))+
+      shift(knee,0,plate(harness[2])+line('M125 647 L145 634 170 645',trimColor,2.4));
+    var forearm=shift(wrist,0,
+      path('M27 415 L47 373 45 387 62 356 44 408 54 391 31 432Z',dark)+
+      path('M27 417 L34 391 44 370 39 393 51 372 38 409 39 405Z',trimColor)+
+      line('M56 428 L84 378 M69 407 L83 390 M70 359 L91 350',black,2.3));
+    var torso=front?
+      'M119 215 Q155 246 196 240 L168 244 184 246 156 244Z M147 276 L170 305 156 297Z M160 347 L178 357 182 384Z M174 275 L211 269 191 282 199 277Z':
+      'M134 236 L175 268 183 307 174 290 174 336Z M152 181 L178 174 200 195 175 186Z M175 355 L196 311 187 353Z';
+    var glints=front?
+      'M114 209 L144 195 137 202 173 196 153 201 188 199 167 203Z M131 217 Q153 206 201 218 L183 216 190 220 169 215 177 219Z M191 302 L216 297 204 304 210 302 194 310Z M189 339 L212 332 197 340Z':
+      'M148 171 L191 149 181 161 192 154 161 174Z M111 204 L130 177 153 186 134 184 140 189 125 186Z M133 239 L161 269 144 256 148 265Z M180 205 L197 215 184 213Z M200 331 L213 310 204 344Z';
+    var etching=front?
+      'M81 321 Q78 275 104 238 L88 281 93 274Z M147 305 L174 315 171 326Z M155 344 L181 351 170 357Z':
+      'M77 316 L87 266 104 233 93 284 92 267Z M158 293 L176 314 169 333Z';
+    var engraving=fade(.46,path(torso,black))+fade(.32,path(glints,light))+
+      fade(.52,path(etching,'url(#hatch-'+view+')'))+
+      line(front?'M148 291 L171 304 M151 315 L178 329 M153 344 L181 354 M104 253 L92 272 M89 279 L79 318':
+        'M120 239 L149 270 M156 279 L170 306 M101 246 L88 290 77 310 M185 358 L196 339',black,2.2);
+    if(female) engraving='<g transform="translate(44 17) scale(.8 .95)">'+engraving+'</g>';
+    var legInk=shift(knee,0,fade(.24,path((front?
+      'M140 459 Q110 523 128 579 L126 540 132 553Z M153 460 L151 510 161 482 151 563 142 530Z':
+      'M145 432 Q161 396 196 419 L170 416 180 422Z M139 509 L128 558 137 543 129 591Z')+
+      ' M120 732 L130 706 128 729 132 722 120 767Z',light))+
+      fade(.52,path(front?'M148 589 Q180 548 178 487 L161 576 182 547 Q154 593 163 629Z':'M144 469 Q174 491 213 469 L192 498 165 494Z M158 538 L172 608 157 596Z',black))+
+      path('M124 565 L132 582 135 607 139 596 144 619 133 610Z M117 753 L125 775 126 796 120 785Z',trimColor));
+    var thighCuts=shift(knee,0,
+      line(front?'M148 450 C129 509 133 548 151 588 M152 583 Q157 551 174 532 M151 588 L145 614 M158 590 Q153 611 164 631':
+        'M149 508 Q127 554 149 621 M155 605 Q175 579 169 536 M183 566 L177 608',black,2.4)+
+      fade(.39,path(front?'M145 475 C117 539 137 589 142 605 L141 588 156 614 142 567 143 574 136 550Z M136 608 L123 584 139 637 152 629Z':
+        'M142 518 L135 566 148 613 144 595 150 606 141 571Z M185 570 L175 611 175 602 162 625 171 647Z','url(#hatch-'+view+')')));
+    var skirt=trim==='thorn'||trim==='onyx'||trim==='bolt'?hip:'';
+    var seams=front?
+      path('M219 194 L213 199 219 215 214 245 219 257Z M219 273 L215 295 220 318Z',black)+
+      path('M192 373 L211 366 198 377 198 372Z M190 348 L216 332 196 350Z',light):
+      path('M219 130 L213 162 215 187 220 223 214 240 220 303Z M217 328 L213 362 219 410Z',black)+
+      line('M184 215 L199 223 M193 249 L174 226 M200 311 L194 347 M199 345 L195 373',dark,2.4)+
+      path('M177 160 L199 147 214 158 215 168 203 158Z M197 196 L215 213 211 238 206 205Z',base);
+    var strong=trim==='iron'||trim==='steel';
+    var trimWork=shift(wrist,0,plate('M52 343 L65 352 72 360 94 345 90 359 67 371 49 361Z')+
+      line('M52 349 L67 362 85 353',trimColor,2));
+    var plateMarks=front?
+      'M138 234 L161 242 156 238 194 248 178 252 185 254 158 248Z M175 289 L184 296 205 293 191 298 181 298Z':
+      'M135 214 L151 217 162 224 155 223 172 240 144 223Z M179 174 L201 172 211 178 203 177Z M166 303 L182 290 173 314Z';
+    var shading=fade(.58,path(plateMarks,black))+
+      fade(.26,path('M74 208 L89 185 83 201 107 181 95 196 100 196 82 214Z M80 274 L101 237 88 268 95 265 76 293Z',light));
+    if(female) shading='<g transform="translate(40 14) scale(.817 .95)">'+shading+'</g>';
+    var layers=art(under)+Object.keys(parts).map(part).join('')+
+      art(engraving+legInk+thighCuts+forearm+hand+belt+skirt+kneecap+fade(.46,seams)+collar+rim+shading+
+        plateEdges+(strong?'':trimWork)+
+        fade(lv[front?'chest_mid':'traps'] ? .57 : .93,shoulderArt));
+    // Dry-brush flecks follow the diagonal painted behind the profile portrait.
+    var brush=fade(.42,path('M44 195 L77 155 63 166 119 106 115 114 157 80 132 108 163 89 142 118 150 115 86 178 96 161Z M256 136 L329 69 319 84 380 36 358 63 365 61 337 93 346 88 327 108 388 62 344 117 357 110 296 175Z',ink));
+    var paintStrokes='';
+    for(var i=0;i<42;i++){
+      var x=i<19?29+(i*13)%79:250+(i*19)%72;
+      var y=172+(i*31)%56-(i<19?x-29:x-250);
+      var length=34+(i*67)%78, width=1+(i*29)%8;
+      paintStrokes+='M'+x+' '+y+'l'+length+' -'+(length+(i%7)*3)+' -'+(length-width)+' '+(length+width)+'Z';
+    }
+    brush+=fade(.46,path(paintStrokes,ink));
+    return '<svg viewBox="0 0 440 960" data-avatar="'+avatar.id+'" style="--armour:'+base+'" aria-label="'+avatar.name+' · вид '+(front?'спереди':'сзади')+'">'+defs+
+      '<g stroke="'+black+'" stroke-width="3.6" stroke-linejoin="round">'+art(brush)+layers+
+      '<g class="atlas-mirror" transform="translate(440 0) scale(-1 1)">'+layers+'</g>'+art(helmet)+'</g></svg>';
   }
   function mmWarn(id) { return !MM.filter(function (m) { return m.id === id; })[0].nw; }
   function lowList(L) { return MM_IDS.filter(function (id) { return mmWarn(id) && mmLevel(L.week[id]) <= 1; }); }
@@ -9756,7 +9856,6 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       persistPlan();
       render();
     }
-    else if (a === 'journey-go') journeyGo();
     else if (a === 'ex-tools') {
       ui.workoutTools = b.getAttribute('aria-expanded') === 'true' ? null : s.exercises[i];
       ui.ctxEdit = null; ui.exCfg = null; render();
@@ -9773,7 +9872,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       ui.lastExercise = s.exercises[i];
       revealWorkoutEntry(ui.lastExercise);
     }
-    else if (a === 'journey-move') { ui.moveQuest = ui.moveQuest ? '' : ui.date; render(); }
+    else if (a === 'journey-move') { ui.moveQuest = ui.moveQuest === todayStr() ? '' : todayStr(); render(); }
     else if (a === 'journey-save') moveJourney();
     else if (a === 'dayshift') { var dd = pd(ui.date); dd.setDate(dd.getDate() + (+b.dataset.n)); ui.date = dstr(dd); render(); }
     else if (a === 'weekshift') { var wd = pd(ui.date); wd.setDate(wd.getDate() + (+b.dataset.n) * 7); ui.date = dstr(wd); render(); }
