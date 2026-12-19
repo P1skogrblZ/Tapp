@@ -9,6 +9,20 @@ function section(start, end) {
   return html.slice(pos, until);
 }
 
+// An incomplete curve truncates the SVG path and silently removes part of
+// the touch target. Check the absolute commands used by our muscle outlines.
+function checkOutline(path, id) {
+  assert.match(path, /^M[MLHVQCZ\d .,-]+Z$/,id);
+  const arity = {M:2,L:2,H:1,V:1,Q:4,C:6};
+  for (const [,command,coords] of path.matchAll(/([MLHVQCZ])([^MLHVQCZ]*)/g)) {
+    if(command==='Z') { assert.equal(coords.trim(),'',id); continue; }
+    const numbers=coords.trim().split(/[\s,]+/);
+    assert.ok(coords.trim() && numbers.every(n=>Number.isFinite(Number(n))), id);
+    assert.equal(numbers.length%arity[command],0,id+' has an incomplete '+command+' command');
+  }
+}
+assert.throws(()=>checkOutline('M124 463 Q118 498 151 501 183 502Z','test'),/incomplete Q/);
+
 const ctx = {
   state:{sessions:{}}, ui:{mmDays:7, range:'1m'},
   todayStr:()=>100, addDays:(t,d)=>t+d,
@@ -66,7 +80,7 @@ for (const avatar of ctx.AVATARS) {
     }
     for(const [level,id,path] of regions[0]){
       assert.equal(+level,levels[id]);
-      assert.match(path,/^M.*Z$/);
+      checkOutline(path,avatar.id+' '+view+' '+id);
       covered.add(id);
     }
   }
