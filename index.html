@@ -140,7 +140,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--red-hi); ou
 .tile .ic.face { width: 30px; height: 30px; }
 .toast { display: flex; align-items: center; gap: 10px; }
 .toast .ic.face { width: 30px; height: 30px; color: var(--on-red); stroke-width: 1.7; }
-.toast .xp-mark { flex: none; display: block; width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+.toast .xp-mark { flex: none; display: block; width: 38px; height: 46px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
 .toast[hidden] { display: none; }
 
 .ex header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1109,7 +1109,8 @@ body { background: radial-gradient(760px 520px at 108% -6%, rgba(255, 106, 26, .
 .gchips .chip.on { border-color: var(--red); background: var(--red-soft); color: var(--ink); }
 .alist { display: flex; flex-direction: column; gap: 6px; }
 .arow { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 58px; padding: 8px 14px; text-align: left; border-radius: 16px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .06); color: var(--ink); }
-.arow .ex-thumb { width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.05);overflow:hidden; }
+:root { --exercise-icon:clamp(54px,16vw,64px); }
+.arow .ex-thumb { width:var(--exercise-icon);height:var(--exercise-icon);flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.05);overflow:hidden; }
 .ex-vicon { display:block;width:100%;height:100%;object-fit:contain; }
 .arow .an { display: flex; flex-direction: column; gap: 2px; min-width: 0; font: 600 15px/1.25 var(--text); }
 .arow .an small { color: var(--muted); font: 400 12px/1.3 var(--text); }
@@ -1245,8 +1246,7 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .mlist { padding: 4px 14px; border-radius: 24px; }
 .mex { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .06); }
 .mex:first-child { border-top: 0; }
-.exth { width: 62px; height: 62px; border-radius: 16px; background: #141416; overflow: hidden; display: grid; place-items: center; }
-.exth .ex-vicon { width: 100%; height: 100%; display: block; }
+.exth { width: var(--exercise-icon); height: var(--exercise-icon); border-radius: 16px; background: #141416; overflow: hidden; display: grid; place-items: center; }
 .exth.ph { color: #FF6A1A; } .exth.ph .ic { width: 28px; height: 28px; }
 .mxb b { display: block; font: 600 17px/1.2 var(--text); overflow-wrap: anywhere; }
 .mxb span { color: #a9a9af; font-size: 14px; }
@@ -1886,7 +1886,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .prog-beast .ic.face, .fl-beast { color:var(--red-hi); }
 .prog-beast .ic.face { background:rgba(255,106,26,.1); }
 .prog-mark { flex:none; display:block; width:42px; height:42px; overflow:visible; }
-.prog-mark-hero { width:38px; height:44px; transform:scale(1.2); object-fit:contain; object-position:center; filter:drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
+.prog-mark-hero { width:var(--exercise-icon); height:calc(var(--exercise-icon) + 10px); object-fit:contain; object-position:center; filter:drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
 .prog-strong .ic.face, .fl-strong { color:var(--red-hi); }
 @media (max-width:380px) {
   .meal-card { padding:12px; }
@@ -2203,10 +2203,9 @@ body.picking-food.pad-open .entry-pad {box-shadow:0 -4px 14px #0001}
 .atlas-compare+.atlas-compare {color:var(--muted)}
 .atlas-compare+.atlas-compare i {background:currentColor}
 .atlas-note {margin:12px 0 0}
-.atlas-ex,.atlas-row {display:grid;grid-template-columns:46px minmax(0,1fr) auto 16px;width:100%;text-align:left;gap:10px;align-items:center;padding:13px 0;font:600 15px/1.3 var(--text);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow-wrap:anywhere}
+.atlas-ex,.atlas-row {display:grid;grid-template-columns:auto minmax(0,1fr) auto 16px;width:100%;text-align:left;gap:10px;align-items:center;padding:13px 0;font:600 15px/1.3 var(--text);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow-wrap:anywhere}
 .atlas-row {grid-template-columns:12px minmax(0,1fr) auto 16px}
 .atlas-row small,.atlas-ex small {display:block;font:400 12px/1.4 var(--text);color:var(--muted);margin:3px 0}
-.atlas-ex .exth {width:46px;height:46px}
 .atlas-ex .atlas-track {height:4px;margin-top:6px}
 .atlas-ex>.ic,.atlas-row>.ic{width:16px;color:var(--muted)}
 .atlas-dyn {display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -2336,14 +2335,12 @@ html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-
 .ex-rail b {background:var(--surface);width:25px;height:25px;display:grid;place-items:center;border-radius:50%;font-size:11px}
 .ex-rail .ic {color:var(--red);width:15px}
 #app .card.ex {padding:14px;gap:0}
-#app .ex .ex-title {padding:0;text-align:left;background:none;border:0;display:grid;grid-template-columns:48px minmax(0,1fr) 12px;gap:10px;align-items:center;color:var(--ink);box-shadow:none}
-.ex-title>.exth {width:48px;height:48px;border-radius:16px;transform:scale(1.16)}
+#app .ex .ex-title {--exercise-icon:clamp(54px,17.5vw,72px);padding:0;text-align:left;background:none;border:0;display:grid;grid-template-columns:auto minmax(0,1fr) 12px;gap:8px;align-items:center;color:var(--ink);box-shadow:none}
+.ex-title>.exth {border-radius:18px}
 .ex-caption {display:grid;gap:3px;overflow-wrap:anywhere;min-width:0}
 @media(max-width:380px) {
-  #app .ex .ex-title {grid-template-columns:38px minmax(0,1fr) 12px;gap:6px}
-  .ex-title>.exth {width:38px;height:38px;border-radius:12px}
+  #app .ex .ex-title {gap:6px}
   .ex-title b {font-size:16px}
-  .ex-caption small {font-size:11px}
   .pet-home-quote::before {left:-23px;width:27px}
   .pet-home-quote::after {left:-17px;width:22px}
 }
@@ -2486,23 +2483,22 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 .daily-heading {display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin:0 2px 8px}
 .daily-heading strong {font:700 16px/1.3 var(--text);color:var(--ink)}
 .daily-heading span {font:600 12px/1.3 var(--text);color:var(--red)}
-.daily-picks {display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.daily-picks {--pick-width:calc(var(--exercise-icon) + 128px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
 .daily-picks button {
-  position:relative;flex:0 0 min(calc(50% - 4px),200px);scroll-snap-align:start;
+  position:relative;flex:0 0 clamp(var(--pick-width),calc(50% - 4px),208px);scroll-snap-align:start;
   display:flex;align-items:center;gap:6px;min-height:76px;border:1px solid var(--stroke7);border-radius:18px;
   padding:8px 10px 8px 6px;background:linear-gradient(115deg,var(--red-soft),transparent 90%),var(--surface);
   color:var(--ink);text-align:left
 }
-.daily-picks button:first-child:nth-last-child(n+3),.daily-picks button:first-child:nth-last-child(n+3) ~ button {flex-basis:min(44%,200px)}
+.daily-picks button:first-child:nth-last-child(n+3),.daily-picks button:first-child:nth-last-child(n+3) ~ button {flex-basis:clamp(var(--pick-width),45%,208px)}
 .daily-picks button:only-child {flex-basis:100%;min-height:62px}
-.daily-picks .daily-icon {width:48px;height:48px;flex:none}
-.daily-picks .daily-name {flex:1;min-width:0;font:650 13px/1.22 var(--text);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.daily-picks .ic {position:absolute;left:35px;bottom:6px;width:19px;height:19px;padding:3px;border-radius:50%;background:var(--red);color:var(--on-red)}
+.daily-picks .daily-icon {width:var(--exercise-icon);height:var(--exercise-icon);flex:none}
+.daily-picks .daily-name {flex:1;min-width:0;hyphens:auto;font:650 13px/1.22 var(--text);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.daily-picks .ic {position:absolute;left:calc(var(--exercise-icon) - 10px);bottom:3px;width:19px;height:19px;padding:3px;border-radius:50%;background:var(--red);color:var(--on-red)}
 @media (max-width:365px) {
   .daily-picks button {padding:6px;gap:4px}
-  .daily-picks .daily-icon {width:35px;height:40px}
   .daily-picks .daily-name {font-size:12px}
-  .daily-picks .ic {left:24px;width:17px;height:17px}
+  .daily-picks .ic {width:17px;height:17px}
 }
 .catalog-panel {scroll-margin-top:calc(16px + env(safe-area-inset-top,0px))}
 .catalog-panel .daily-heading {margin:12px 2px 4px}
@@ -5300,7 +5296,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     (rest ? [] : exs).forEach(function (ex, i) {
       var prev = lastBefore(ex.name, ui.date), dr = ex.plan ? progDraft(ex) : draftFor(ex.name, ui.date), wn = weekPer(ui.date).per[ex.name] || 0;
       var muscleOpen = ui.muscleOpen === ex.name, savedCount = ex.sets.length + (ex.warm ? ex.warm.length : 0);
-      var major = musclesFor(ex.name).p.map(mmName).slice(0,2).join(', ');
+      var major = musclesFor(ex.name).p.slice(0,2).map(mmShortName).join(', ');
       var toolsOpen = ui.workoutTools === ex || ui.ctxEdit === i || ui.exCfg === ex.name;
       var lastSet = prev && prev.sets[ex.sets.length];
       h += '<article class="card ex"><header class="ex-header"><button class="ex-title" data-act="muscle-toggle" data-i="' + i + '" aria-expanded="' + muscleOpen + '">' + exThumb(ex.name) +
@@ -8044,6 +8040,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   var MM_LEGACY = { chest: ['chest_up', 'chest_mid', 'chest_low'], back: ['lats', 'midback'], shoulders: ['delt_front', 'delt_side', 'delt_rear'], abs: ['abs_up', 'abs_low'] };
   var MM_IDS = MM.map(function (m) { return m.id; });
   function mmName(id) { return MM.filter(function (m) { return m.id === id; })[0].n; }
+  function mmShortName(id) { return MM.find(function (m) { return m.id === id; }).s; }
   var MM_RULES = [
     [/сведени[а-я]*\s+ног|приводящ|adductor/, ['adductors'], []],
     [/разведени[а-я]*\s+ног|отведени[а-я]*\s+ног|abduct/, ['glutes'], []],
