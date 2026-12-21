@@ -78,7 +78,7 @@ ui.meal = '1';
 const original = {...milk};
 state.cal[today] = [original];
 ui.portionEdit = original;
-for (grams of ['0','5001','2.1','-1','']) {
+for (grams of ['0','5001','2.123','3,2,1','-1','']) {
   ctx.changePortion(0);
   assert.equal(state.cal[today][0], original);
 }
@@ -92,4 +92,11 @@ ctx.changePortion(0);
 assert.deepEqual({...state.cal[today][0]}, {...milk,g:100,k:52,p:2.8,f:2.5,c:4.7});
 assert.equal(ui.portionEdit,null);
 assert.equal(milk.g,200);
+for (grams of ['42,5','42.75']) {
+  ui.portionEdit = state.cal[today][0];
+  ctx.changePortion(0);
+  assert.equal(state.cal[today][0].g,Number(grams.replace(',','.')));
+  assert.equal(state.cal[today][0].bs,'ml');
+  assert.equal(state.cal[today][0].m,'0');
+}
 console.log('Portion editing passed: validation, scaling, units, slot and failed save.');
