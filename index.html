@@ -2482,6 +2482,33 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 #app .catalog-panel .ex-thumb {background:var(--raise);border-radius:15px}
 .catalog-panel .arow .an {flex:1;overflow-wrap:anywhere}
 .catalog-panel .alist {gap:0}
+.daily-exercises {margin-top:12px;min-width:0}
+.daily-heading {display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin:0 2px 8px}
+.daily-heading strong {font:700 16px/1.3 var(--text);color:var(--ink)}
+.daily-heading span {font:600 12px/1.3 var(--text);color:var(--red)}
+.daily-picks {display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.daily-picks button {
+  position:relative;flex:0 0 min(calc(50% - 4px),200px);scroll-snap-align:start;
+  display:flex;align-items:center;gap:6px;min-height:76px;border:1px solid var(--stroke7);border-radius:18px;
+  padding:8px 10px 8px 6px;background:linear-gradient(115deg,var(--red-soft),transparent 90%),var(--surface);
+  color:var(--ink);text-align:left
+}
+.daily-picks button:first-child:nth-last-child(n+3),.daily-picks button:first-child:nth-last-child(n+3) ~ button {flex-basis:min(44%,200px)}
+.daily-picks button:only-child {flex-basis:100%;min-height:62px}
+.daily-picks .daily-icon {width:48px;height:48px;flex:none}
+.daily-picks .daily-name {flex:1;min-width:0;font:650 13px/1.22 var(--text);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.daily-picks .ic {position:absolute;left:35px;bottom:6px;width:19px;height:19px;padding:3px;border-radius:50%;background:var(--red);color:var(--on-red)}
+@media (max-width:365px) {
+  .daily-picks button {padding:6px;gap:4px}
+  .daily-picks .daily-icon {width:35px;height:40px}
+  .daily-picks .daily-name {font-size:12px}
+  .daily-picks .ic {left:24px;width:17px;height:17px}
+}
+.catalog-panel {scroll-margin-top:calc(16px + env(safe-area-inset-top,0px))}
+.catalog-panel .daily-heading {margin:12px 2px 4px}
+#app .catalog-panel .day-row {background:linear-gradient(95deg,var(--red-soft),transparent);border:0;border-radius:18px;padding:7px 8px;margin:2px 0}
+.catalog-next {font:600 13px/1.3 var(--text);color:var(--muted);margin:16px 2px 2px}
+
 #app .catalog-panel .asearch {border-radius:28px;padding:0 12px;gap:6px;background:var(--raise)}
 #app .catalog-panel .asearch input {padding:0 3px;border:none;background:none;box-shadow:none}
 #app .catalog-panel .asearch .ic {color:var(--red)}
@@ -3922,28 +3949,106 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var ex = catalogExercise(name);
     return ex && ex.displayName || name;
   }
+  function exerciseKey(name) { return nrm(exerciseLabel(name)).trim().replace(/\s+/g, ' '); }
+  // One vote per workout. Follow a program slot even if it moved to another weekday.
+  function dayExercises() {
+    var date = ui.date, today = todayStr(), session = cur();
+    if (dayType(date) !== 'train' || (session && (session.finished || session.dur))) return [];
+    var have = new Set((session ? session.exercises : []).map(function (ex) { return exerciseKey(ex.name); }));
+    var slot = session && session.prog, at = progAt(state.prog, date);
+    if (!slot && at && at.wi >= 0) slot = { id: state.prog.id, d: at.wi };
+    var weekday = wIdx(date), same = [], related = [], cutoff = addDays(date, -84);
+    sortedDates().reverse().some(function (d) {
+      if (d < cutoff) return true;
+      if (d >= date || d > today) return false;
+      var prev = state.sessions[d];
+      var match = slot ? prev.prog && prev.prog.id === slot.id && prev.prog.d === slot.d : wIdx(d) === weekday;
+      if (!match && (slot || !have.size)) return false;
+      var names = new Map(), overlap = 0;
+      prev.exercises.forEach(function (ex) {
+        if (!ex.sets.length) return;
+        var key = exerciseKey(ex.name);
+        if (names.has(key)) return;
+        names.set(key, ex.name);
+        if (have.has(key)) overlap++;
+      });
+      if (!names.size) return false;
+      var row = { names: names, overlap: overlap };
+      if (match) same.push(row);
+      if (overlap) related.push(row);
+      return false;
+    });
+    // Prefer the usual weekday. If the split changed, follow repeated combinations.
+    var days = same;
+    if (!slot && related.length >= 2) {
+      var common = same.filter(function (row) { return row.overlap; });
+      days = common.length >= 2 ? common : related;
+      days.sort(function (a, b) { return b.overlap - a.overlap; });
+    }
+    days = days.slice(0, 6);
+    var counts = new Map();
+    days.forEach(function (row, index) {
+      row.names.forEach(function (name, key) {
+        if (have.has(key) || (state.exset[name] && state.exset[name].off)) return;
+        if (!counts.has(key)) counts.set(key, { name: name, count: 0, last: index });
+        counts.get(key).count++;
+      });
+    });
+    return Array.from(counts.values()).filter(function (item) {
+      return days.length === 1 || item.count >= Math.max(2, Math.ceil(days.length / 2));
+    }).sort(function (a,b) { return b.count - a.count || a.last - b.last; })
+      .map(function (item) { return item.name; });
+  }
+  function dayExerciseHeading(names) {
+    var groups = new Set();
+    names.forEach(function (name) { musclesFor(name).p.forEach(function (m) { groups.add(mmGroupOf(m)); }); });
+    var label = groups.size <= 2 ? MM_GROUPS.filter(function (g) { return groups.has(g[0]); }).map(function (g) { return g[1]; }).join(' · ') : '';
+    return '<div class="daily-heading"><strong>Упражнения дня</strong>' + (label ? '<span>' + label + '</span>' : '') + '</div>';
+  }
+  function dayExerciseRail() {
+    var names = dayExercises();
+    if (!names.length) return '';
+    return '<section class="daily-exercises">' + dayExerciseHeading(names) +
+      '<div class="daily-picks">' + names.map(function (name) {
+        var title = esc(exerciseLabel(name));
+        return '<button data-act="addquick" data-n="' + esc(name) + '" aria-label="Добавить ' + title + '">' +
+          exIconMarkup(name,'daily-icon') + '<span class="daily-name">' + title + '</span>' + ic('plus') + '</button>';
+      }).join('') + '</div></section>';
+  }
   function addPool() {
-    var popular = popularNames(), seen = {}, out = [];
-    popular.concat(usedNames(), PRESETS, EX_CATALOG.map(function(x){return x.displayName || localizedExerciseName(x.name, x);})).forEach(function (n) { var k = exerciseLabel(n).toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(n); } });
-    return out;
+    var pool = popularNames().concat(usedNames(), PRESETS, EX_CATALOG.map(function (x) { return x.displayName || localizedExerciseName(x.name, x); }));
+    var seen = new Set((cur() ? cur().exercises : []).map(function (ex) { return exerciseKey(ex.name); }));
+    return pool.filter(function (name) {
+      var key = exerciseKey(name);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
   }
   function addMatches() {
-    var have = (cur() ? cur().exercises : []).map(function (e) { return exerciseLabel(e.name).toLowerCase(); });
-    var q = nrm(ui.newEx || ''), pool = addPool().filter(function (n) { var c = catalogExercise(n); return have.indexOf((c && c.displayName || n).toLowerCase()) < 0; });
+    var q = nrm((ui.newEx || '').trim()), pool = addPool();
     if (q) return pool.filter(function (n) { var c = catalogExercise(n); return nrm(n).indexOf(q) >= 0 || (c && (nrm(c.displayName).indexOf(q) >= 0 || nrm(c.name).indexOf(q) >= 0 || c.aliases.some(function(a){return catClean(a).indexOf(catClean(q)) >= 0;}))); });
     if (ui.addG) return pool.filter(function (n) { var pr = musclesFor(n).p[0]; return pr && mmGroupOf(pr) === ui.addG; });
-    var pop = popularNames().filter(function (n) { return have.indexOf(n.toLowerCase()) < 0; });
-    return pop.concat(pool.filter(function (n) { return pop.indexOf(n) < 0; }));
+    return pool;
+  }
+  function addRow(n, daily) {
+    return '<button class="arow' + (daily ? ' day-row' : '') + '" data-act="addquick" data-n="' + esc(n) + '">' + exIconMarkup(n, 'ex-thumb') + '<span class="an">' + esc(exerciseLabel(n)) + '<small>' + esc(musclesFor(n).p.map(mmName).join(', ') || 'Мышцы не указаны') + '</small></span>' + ic('plus') + '</button>';
   }
   function addRows() {
     var ms = addMatches(), q = (ui.newEx || '').trim(), lim = Math.max(40, ui.addLimit || 40), h = '';
+    if (!q && !ui.addG) {
+      var daily = dayExercises();
+      if (daily.length) {
+        var keys = new Set(daily.map(exerciseKey));
+        ms = ms.filter(function (n) { return !keys.has(exerciseKey(n)); });
+        h += dayExerciseHeading(daily) + daily.map(function (n) { return addRow(n, true); }).join('');
+        if (ms.length) h += '<div class="catalog-next">Другие упражнения</div>';
+      }
+    }
     var exact = q && ms.find(function (n) { var ce = catalogExercise(n); return catClean(n) === catClean(q) || catClean(exerciseLabel(n)) === catClean(q) || (ce && catClean(ce.name) === catClean(q)); });
     if (exact) ms = [exact].concat(ms.filter(function (n) { return n !== exact; }));
     if (q && !exact) h += '<button class="arow new" data-act="addex">' + '<span class="an">Создать «' + esc(q) + '»<small>Потом выберешь, какие мышцы он качает</small></span>' + ic('plus') + '</button>';
-    ms.slice(0, lim).forEach(function (n) {
-      var label = exerciseLabel(n);
-      h += '<button class="arow" data-act="addquick" data-n="' + esc(n) + '">' + exIconMarkup(n, 'ex-thumb') + '<span class="an">' + esc(label) + '<small>' + esc(musclesFor(n).p.map(mmName).join(', ') || 'Мышцы не указаны') + '</small></span>' + ic('plus') + '</button>';
-    });
+    ms.slice(0, lim).forEach(function (n) { h += addRow(n, false); });
     if (ms.length > lim) h += '<button class="linkbtn" data-act="addmore">Показать ещё ' + Math.min(40, ms.length - lim) + ' из ' + (ms.length - lim) + '</button>';
     if (!h) h = '<p class="fnote">В этой группе пока ничего нет. Впиши название сверху, и оно появится в списке.</p>';
     return h;
@@ -5187,7 +5292,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var s = cur(), exs = s ? s.exercises : [];
     var rest = dayType(ui.date) === 'rest';
     var h = pendCard() + heroCard() + homeStrengthCard() + homeStats(s) + '<section class="card day' + (rest ? ' resting' : '') + '">' +
-      weekStrip() + (rest ? restLandscape() : '') + exerciseRail(exs) + ('<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>' + (ui.exercisePanel ? addCard() : '')) + '<div class="links">' + typeLink() + (rest ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
+      weekStrip() + (rest ? restLandscape() : ui.exercisePanel ? '' : dayExerciseRail()) + exerciseRail(exs) + ('<button class="pri wide training-add" data-act="exercise-panel" aria-expanded="' + !!ui.exercisePanel + '">' + ic(ui.exercisePanel ? 'x' : 'plus') + (ui.exercisePanel ? 'Закрыть каталог' : 'Добавить упражнение') + '</button>' + (ui.exercisePanel ? addCard() : '')) + '<div class="links">' + typeLink() + (rest ? '' : '<button class="linkbtn" data-act="restcycle">Таймер отдыха: ' + restLabel() + '</button><button class="linkbtn" data-act="waketoggle">' + (ui.wakeOn ? 'Экран не гаснет · выкл.' : 'Не гасить экран') + '</button>') + '</div></section>';
     var context = cyCard() + progTodayCard() + progBanner(s);
     if (!rest) context += ciCard() + (ui.dlHide ? '' : deloadHint());
     h += undoBar() + (exs.length ? '' : context);
@@ -9572,7 +9677,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var name = String(raw).trim().replace(/\s+/g, ' ');
     if (!name) { setMsg('Впиши название упражнения.'); return false; }
     var sess = ensure(ui.date);
-    if (sess.exercises.some(function (x) { return exerciseLabel(x.name).toLowerCase() === exerciseLabel(name).toLowerCase(); })) { setMsg('Это упражнение уже есть в тренировке.'); return false; }
+    if (sess.exercises.some(function (x) { return exerciseKey(x.name) === exerciseKey(name); })) { setMsg('Это упражнение уже есть в тренировке.'); return false; }
     var known = PRESETS.concat(usedNames()).filter(function (n) { return n.toLowerCase() === name.toLowerCase(); })[0];
     if (known || state.mmap[name] || catalogExercise(name)) { revealAddedExercise(addExerciseDirect(known || name)); return true; }
     var g = guessMuscles(name);
@@ -9798,8 +9903,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (a === 'profsave') saveProf();
     else if (a === 'qago') { qaGo(b.dataset.v); }
     else if (a === 'exercise-panel') {
-      ui.exercisePanel = !ui.exercisePanel; render();
-      if (ui.exercisePanel) document.getElementById('new-ex').focus();
+      ui.exercisePanel = !ui.exercisePanel;
+      if (ui.exercisePanel) { ui.addG = ''; ui.addLimit = 40; ui.newEx = ''; }
+      render();
+      if (ui.exercisePanel) {
+        var firstDaily = document.querySelector('#add-list .day-row');
+        if (firstDaily) document.querySelector('.catalog-panel').scrollIntoView({block:'start'});
+        else document.getElementById('new-ex').focus();
+      }
       else document.querySelector('.training-add').focus();
     }
     else if (a === 'foodnewq') { ui.foodOpen = true; ui.foodSel = null; ui.lbl = null; ui.recMode = ''; ui.nf = newNf(''); ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; ui.nfMore = false; ui.nfNote = ''; ui.foodNew = true; render(); var nfe = document.getElementById('nf-n'); if (nfe) { nfe.scrollIntoView({ block: 'center' }); } }
