@@ -28,6 +28,8 @@ runInNewContext([
   section('  function recentMeals(', '  function mealQuickHtml()'),
   section('  function mealId(v)', '  function cleanMealSlots('),
   section('  var tray = null;', '  function trayQuick('),
+  section('  function chooseTrayPortion(', '  function trayInput()'),
+  section('  function foodGrams(', '  function foodRes('),
   section('  function changePortion(', '  function mealEntryRow('),
   section('  function mealEntry(o)', '  var chartDrag = null;')
 ].join('\n'), ctx);
@@ -39,10 +41,25 @@ ctx.startTray({id:'0'});
 assert.equal(ctx.tray.recent.length, 1);
 assert.deepEqual(ctx.previousMeal('0').rows.map(e => e.n), ['Напиток']);
 const drink = ctx.tray.recent[0];
+const button = {dataset:{id:drink.id}};
+ctx.trayAction('tv-portion',button);
+assert.equal(ui.foodG,'200');
+assert.equal(ctx.tray.picks.size,0);
+ctx.trayAction('tv-back',button);
+assert.equal(ctx.tray.picks.size,0);
+const unknownWeight = ctx.trayPortion({n:'Суп',k:300},'unknown');
+ui.foodG = '0,5';
+const half = ctx.mealEntry(ctx.trayValue(unknownWeight,ctx.foodGrams(unknownWeight)));
+assert.equal(half.k,150);
+assert.equal(half.g,undefined);
 assert.ok(ctx.traySelect(drink, 200));
 assert.ok(ctx.traySelect(drink, 125));
 assert.equal(ctx.tray.picks.size, 1);
 assert.equal(ctx.traySelect(drink, 6000), false);
+ctx.trayAction('tv-portion',button);
+assert.equal(ui.foodG,'125');
+ui.foodG = '300';
+ctx.trayAction('tv-back',button);
 assert.equal(ctx.trayGrams(drink), 125);
 const manual = ctx.trayPortion({ n:'Тост', k:0, p:3, c:20, g:50 }, 'manual-1');
 assert.ok(ctx.traySelect(manual, 50));

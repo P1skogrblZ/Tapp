@@ -1770,7 +1770,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .meal-quicks[open] > :not(summary) { margin-top:8px; }
 .meal-quick-list { display:flex; flex-direction:column; gap:5px; }
 .meal-quick-row { display:flex; gap:6px; align-items:center; }
-.meal-quick-row .chip { flex:1; justify-content:flex-start; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.meal-quick-row > :first-child { flex:1; justify-content:flex-start; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .meal-quick-row .ib { flex:0 0 34px; width:34px; height:34px; }
 .meal-fav-editor { padding-top:8px; border-top:1px solid var(--line); }
 .meal-card-macros { margin:10px 0 0; color:var(--muted); font-size:12px; }
@@ -1967,6 +1967,30 @@ body.picking-food { overflow:hidden; }
 .tavern #food-picker h3 { font:700 21px/1.26 var(--text); letter-spacing:-.4px; text-transform:none; overflow-wrap:anywhere; }
 .tv-scroll .foodres .mm { display:block; }
 .tv-scroll .foodres { display:block; }
+.portion-title,.portion-input {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.portion-title .chip {flex:none;width:42px;height:42px;min-height:42px;border-radius:50%;padding:0}
+.portion-title [aria-pressed=true] .ic {fill:currentColor}
+.portion-input {padding:8px 10px 8px 15px;border-radius:20px;background:var(--tv-trim,var(--raise))}
+.portion-input label {font:600 15px/1.26 var(--text)}
+.portion-input #food-g {width:47%;min-width:0;padding:7px 8px;min-height:46px;font:650 22px/1.15 var(--display);text-align:center;letter-spacing:-.3px;border-radius:14px}
+.portion-options {display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.portion-options .chip {min-height:42px;flex:1 0 auto;justify-content:center;white-space:nowrap;font-size:13px;padding:0 12px}
+.portion-options .chip[aria-pressed=true] {font-weight:700}
+.portion-base summary {cursor:pointer;color:var(--muted);font:500 13px/1.4 var(--text);padding:9px 0}
+#food-picker .foodres {font-size:23px;margin:2px 0 4px}
+#food-picker .foodres .macro-values {width:100%;margin-top:5px}
+#food-picker .foodres .macro-value {font-size:15px}
+#food-picker .foodres .macro-value > span {font-size:12px}
+#food-picker .foodres .mm + .mm {font:400 12px/1.4 var(--text);margin-top:6px;color:var(--muted)}
+@media(max-height:740px) {
+  .tavern.tv-keyboard:has(#food-g) .tv-banner {padding-block:4px 26px;min-height:74px}
+  .tavern.tv-keyboard:has(#food-g) .tv-banner small {display:none}
+  .tavern.tv-keyboard:has(#food-g) .tv-banner h2 {font-size:20px}
+  .tavern.tv-keyboard:has(#food-g) #food-picker {gap:7px;padding-top:9px}
+  .tavern.tv-keyboard #food-picker .portion-title h3 {font-size:17px}
+  .tavern.tv-keyboard .portion-input {padding-block:5px}
+  .tavern.tv-keyboard #food-picker .foodres {margin:0}
+}
 .tv-banner button { border-radius:50%; background:#1b141390; color:#fff; border:1px solid #fff4; padding:0; width:44px; flex:none; }
 .tv-banner.tv-short { min-height:98px; }
 .tv-short h2,.tv-banner h2.tv-long { font-size:24px; }
@@ -2023,7 +2047,7 @@ body.picking-food.pad-open #app {padding-bottom:0}
 body.picking-food.pad-open .entry-pad {box-shadow:0 -4px 14px #0001}
 .entry-pad-head span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 #food-picker input[data-entry-pad]:focus,.tavern #food-q:focus {outline:2px solid var(--red);outline-offset:1px}
-@media (max-height:640px) {
+@media (max-height:700px) {
   .entry-pad-grid button {min-height:40px}
   .entry-pad-grid {gap:5px}
   .entry-pad-head {padding-bottom:5px}
@@ -2690,6 +2714,12 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         var list = input.closest('.tv-scroll');
         if (list) {
           var area = list.getBoundingClientRect();
+          if (input.id === 'food-g') {
+            var confirm = list.querySelector('[data-act="foodadd"]');
+            var overflow = confirm.getBoundingClientRect().bottom-area.bottom+8;
+            if (overflow > 0) list.scrollTop += Math.min(rect.top-area.top-8, overflow);
+            return;
+          }
           list.scrollTop += rect.top - area.top - Math.max(34, (area.height-rect.height)*.32);
         }
         return;
@@ -3258,7 +3288,9 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     if (!favs.length && !ui.mealFavDraft) return '';
     h = '<details class="meal-quicks"' + (ui.mealFavDraft ? ' open' : '') + '><summary>Сохранённые порции</summary>';
     if (favs.length) h += '<div class="meal-quick-list">' + favs.map(function (m) {
-      return '<div class="meal-quick-row"><button class="chip" data-act="meal-fav-add" data-id="' + esc(m.id) + '">' + ic('plus') + esc(m.n) + ' · ' + fmtInt(m.k) + ' ккал</button><button class="ib ghost" data-act="meal-fav-remove" data-id="' + esc(m.id) + '" aria-label="Убрать ' + esc(m.n) + ' из быстрых добавлений">' + ic('x') + '</button></div>';
+      var label = esc(m.n) + ' · ' + fmtInt(m.k) + ' ккал';
+      var pick = ui.meal !== null ? '<button class="chip" data-act="meal-fav-add" data-id="' + esc(m.id) + '">' + ic('plus') + label + '</button>' : '<span>' + label + '</span>';
+      return '<div class="meal-quick-row">' + pick + '<button class="ib ghost" data-act="meal-fav-remove" data-id="' + esc(m.id) + '" aria-label="Убрать ' + esc(m.n) + ' из быстрых добавлений">' + ic('x') + '</button></div>';
     }).join('') + '</div>';
     if (ui.mealFavDraft) h += '<div class="meal-fav-editor"><label class="f"><span>Название быстрого добавления</span><input id="meal-fav-name" aria-label="Название порции" maxlength="48" autocomplete="off" value="' + esc(ui.mealFavDraft.name || '') + '"></label><div class="acts"><button class="sec" data-act="meal-fav-save">Сохранить</button><button class="linkbtn" data-act="meal-fav-cancel">Отмена</button></div></div>';
     return h + '</details>';
@@ -4038,9 +4070,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }).join('');
   }
   function chosenFood() { return tray && tray.portion || (ui.foodSel ? findFood(ui.foodSel) : null); }
-  function foodGrams() { return portionAmount(ui.foodG); }
+  function foodGrams(f) {
+    var amount = portionAmount(ui.foodG);
+    // Older entries without a weight are scaled in servings, never labelled as grams.
+    if (f && f.fixed) return amount <= 50 ? Math.round(amount*100) : 0;
+    return amount;
+  }
   function foodRes(f) {
-    var g = foodGrams(), m = g / 100;
+    var g = foodGrams(f), m = g / 100;
     return '<b class="num">' + fmtInt(portionKcal(f,g)) + '</b><i>ккал</i><small class="mm">' + macroValues(f, m) + '</small>' + (NF_EXTRA.some(function (x) { return f[x[0]] !== undefined; }) ? '<small class="mm">' + nutLine(f, m) + '</small>' : '');
   }
   /* ---------- recipes ---------- */
@@ -4214,7 +4251,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       var pic = art < 0 ? ic(/куриц|говядин|мясо/.test(nrm(f.n)) ? 'steak' : f.rec ? 'fork' : 'bowl') :
         '<i style="background-position:' + (art%3)*50 + '% ' + Math.floor(art/3)*50 + '%"></i>';
       var on = tray.picks.has(f.id);
-      return '<button data-act="tv-toggle" data-id="' + esc(f.id) + '" aria-label="' + esc(f.n) + '" aria-pressed="' + on + '"><span>' + pic +
+      return '<button data-act="tv-portion" data-id="' + esc(f.id) + '" aria-label="' + esc(f.n) + '" aria-pressed="' + on + '"><span>' + pic +
         (on ? ic('check','tv-tick') : '') + '</span><small>' + esc(f.productId ? f.n : f.n.split(' ')[0].replace(',','')) + '</small></button>';
     }).join('') + '</div>';
   }
@@ -4240,14 +4277,13 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
     return rows.slice(0,tray.review ? rows.length : limit).map(function (f) {
       var g = trayGrams(f), on = tray.picks.has(f.id), id = esc(f.id), n = esc(f.n);
-      var detail = f.fixed ? 'tv-toggle' : 'tv-portion';
-      return '<div class="tv-row"><button class="tv-product" data-act="' + detail + '" data-id="' + id + '"><b>' + n + '</b>' +
-        '<small>' + (f.fixed ? 'Порция' : portionText(g) + (f.bs === 'ml' ? ' мл' : ' г')) + ' · ' + fmtInt(portionKcal(f,g)) + ' ккал</small>' +
+      return '<div class="tv-row"><button class="tv-product" data-act="tv-portion" data-id="' + id + '"><b>' + n + '</b>' +
+        '<small>' + (f.fixed ? portionText(g/100) + ' порц.' : portionText(g) + (f.bs === 'ml' ? ' мл' : ' г')) + ' · ' + fmtInt(portionKcal(f,g)) + ' ккал</small>' +
         (f.br || f.rec || f.own ? '<span class="tv-origin">' + esc(f.br || (f.rec ? 'Мой рецепт' : 'Мой продукт')) + '</span>' : '') +
         macroValues(f, g/100) + '</button>' +
         (f.id.indexOf('portion-') === 0 && !tray.review ? '<button data-act="meal-fav-remove" data-id="' + esc(f.id.slice(8)) + '" aria-label="Убрать из избранного">' + ic('bookmark') + '</button>' : '') +
-        '<button class="tv-toggle" aria-pressed="' + on + '" data-act="tv-toggle" data-id="' + id + '" aria-label="' + (on ? 'Убрать ' : 'Добавить ') + n + '">' +
-        ic(on ? (tray.review ? 'minus' : 'check') : 'plus') + '</button></div>';
+        '<button class="tv-toggle" aria-pressed="' + on + '" data-act="' + (on ? 'tv-remove' : 'tv-portion') + '" data-id="' + id + '" aria-label="' + (on ? 'Убрать ' : 'Выбрать порцию · ') + n + '">' +
+        ic(on ? 'minus' : 'plus') + '</button></div>';
     }).join('') + extra;
   }
   function trayScene(dest, detail) {
@@ -4282,6 +4318,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       '<span>' + size + ' ' + pl(size,'продукт','продукта','продуктов') + '<b>' + fmtInt(total) + ' ккал</b></span></button>' +
       '<button class="pri" data-act="tv-save"' + (!size ? ' disabled' : '') + '>Добавить ' + ic('check') + '</button></div></div></section>';
   }
+  function chooseTrayPortion(key) {
+    var food = trayFood(key);
+    if (!food) return;
+    tray.portion = food;
+    ui.foodSel = food.id;
+    ui.foodG = portionText(food.fixed ? trayGrams(food)/100 : trayGrams(food));
+    render();
+  }
   function trayAction(action, button) {
     var key = button && button.dataset.id, food;
     if (action === 'tv-back') {
@@ -4303,26 +4347,15 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       }
       tray.review = true;
       tray.repeatDate = prev.date;
-    } else if (action === 'tv-toggle') {
-      if (tray.picks.has(key)) tray.picks.delete(key);
-      else {
-        food = trayFood(key);
-        if (!food || !traySelect(food, trayGrams(food))) return;
-      }
+    } else if (action === 'tv-remove') {
+      tray.picks.delete(key);
       if (!tray.picks.size) tray.review = false;
       if (!Array.from(tray.picks.keys()).some(function (id) { return id.indexOf('repeat-') === 0; })) tray.repeatDate = '';
     } else if (action === 'tv-portion') {
-      food = trayFood(key);
-      if (!food) return;
-      tray.portion = food;
-      ui.foodSel = food.id; ui.foodG = portionText(trayGrams(food));
+      chooseTrayPortion(key);
+      return;
     }
     render();
-    if (action === 'tv-toggle' && !reducedMotion.matches) {
-      document.querySelectorAll('.tavern [data-act="tv-toggle"][data-id="'+CSS.escape(key)+'"] .ic').forEach(function(icon){
-        if (icon.animate) icon.animate([{scale:'.6',rotate:'-16deg'},{scale:'1.14',rotate:'0deg'},{scale:'1'}], {duration:205,easing:'ease-out'});
-      });
-    }
   }
   function trayInput() {
     if (!tray || !document.getElementById('food-q')) return;
@@ -4359,6 +4392,45 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
   }
 
+  function portionPanel(f) {
+    var favorite = state.mealFavorites.some(function (m) { return m.productId === f.id; });
+    var unit = f.fixed ? 'порц.' : f.bs === 'ml' ? 'мл' : 'г';
+    var title = f.fixed ? 'Количество порций' : f.bs === 'ml' ? 'Объём порции, мл' : 'Вес порции, г';
+    var options = new Map(), editing = tray && tray.picks.has(f.id);
+    if (f.u && f.ug && !f.fixed) {
+      for (var n=1; n<=3 && f.ug*n<=5000; n++) options.set(f.ug*n, n+' '+f.u+' · '+portionText(f.ug*n)+' '+unit);
+    }
+    (f.fixed ? [0.5,1,2] : [100,150,200]).forEach(function(value){
+      if (!options.has(value)) options.set(value,portionText(value)+' '+unit);
+    });
+    var buttons = '';
+    options.forEach(function(label,value){
+      buttons += '<button class="chip" data-act="foodunit" data-g="'+value+'" aria-pressed="'+(value===portionAmount(ui.foodG))+'">'+esc(label)+'</button>';
+    });
+    return (tray ? '' : '<div><button class="chip" data-act="foodback">'+ic('left')+'К списку</button></div>') +
+      '<div class="portion-title"><h3>'+esc(f.n)+'</h3>' +
+      (f.portion ? '' : '<button class="chip" data-act="food-favorite" aria-label="В избранное" aria-pressed="'+favorite+'">'+ic('bookmark')+'</button>')+'</div>' +
+      '<div class="portion-input"><label for="food-g">'+title+'</label><input id="food-g" inputmode="decimal" aria-label="'+title+'" autocomplete="off" value="'+esc(ui.foodG)+'"></div>' +
+      '<div class="portion-options">'+buttons+'</div>' +
+      '<p class="foodres" id="food-res">'+foodRes(f)+'</p>' +
+      '<button class="pri wide" data-act="foodadd">'+ic('check')+(tray ? (editing ? 'Сохранить порцию' : 'Выбрать порцию') : 'Добавить в приём пищи')+'</button>' +
+      (f.fixed ? '<p class="fnote">Вес не указан. Одна порция соответствует исходной записи.</p>' :
+        '<details class="portion-base"><summary>На '+per(f)+' · '+fmtInt(f.k)+' ккал</summary><div class="fnote">'+macroValues(f,1)+
+          (f.bc ? '<span class="product-code">Штрихкод '+esc(f.bc)+'</span>' : '')+'</div></details>') +
+      (f.own ? '<p class="fnote">'+nutLine(f)+'</p>'+(provLine(f)?'<p class="fnote">'+provLine(f)+'</p>':'')+
+        (validateFood(f).warn.length ? '<p class="fnote">'+ic('alert')+validateFood(f).warn.map(esc).join(' ')+'</p>' : '')+
+        '<div><button class="linkbtn" data-act="foodedit" data-id="'+esc(f.id)+'">Изменить продукт</button></div>' : '')+
+      (tray && f.own ? '<button class="linkbtn" aria-haspopup="dialog" data-act="fooddel" data-id="'+esc(f.id)+'">Удалить свой продукт</button>' : '');
+  }
+  function updatePortion(value) {
+    ui.foodG = value;
+    var f = chosenFood(), result = document.getElementById('food-res');
+    if (!f || !result) return;
+    result.innerHTML = foodRes(f);
+    document.querySelectorAll('[data-act="foodunit"]').forEach(function(button){
+      button.setAttribute('aria-pressed',String(+button.dataset.g===portionAmount(value)));
+    });
+  }
   function foodPanel() {
     if (!ui.foodOpen) return '';
     var dest = ui.meal !== null ? mealById(ui.date, ui.meal) : null;
@@ -4389,18 +4461,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     } else if (dest && mode === 'manual') {
       h += mealManualForm(dest);
     } else if (f) {
-      var favorite = state.mealFavorites.some(function (m) { return m.productId === f.id; });
-      var ch = '';
-      if (f.u) for (var n = 1; n <= 3; n++) ch += '<button class="chip" data-act="foodunit" data-g="' + (f.ug * n) + '">' + n + ' ' + esc(f.u) + ' · ' + (f.ug * n) + ' г</button>';
-      [100, 150, 200].forEach(function (g) { ch += '<button class="chip" data-act="foodunit" data-g="' + g + '">' + g + ' ' + (f.bs === 'ml' ? 'мл' : 'г') + '</button>'; });
-      h += (tray ? '' : '<div><button class="chip" data-act="foodback">' + ic('left') + 'К списку</button></div>') +
-        '<h3>' + esc(f.n) + '</h3>' + (f.portion ? '' : '<button class="chip" data-act="food-favorite" aria-pressed="' + favorite + '">' + ic('bookmark') + (favorite ? 'В избранном' : 'В избранное') + '</button>') + '<p class="fnote">На ' + per(f) + ': ' + macTxt(f) + (f.bc ? '<span class="product-code">Штрихкод ' + esc(f.bc) + '</span>' : '') + '</p>' +
-        (f.own ? '<p class="fnote">' + nutLine(f) + '</p>' + (provLine(f) ? '<p class="fnote">' + provLine(f) + '</p>' : '') + (validateFood(f).warn.length ? '<p class="fnote">' + ic('alert') + validateFood(f).warn.map(esc).join(' ') + '</p>' : '') + '<div><button class="linkbtn" data-act="foodedit" data-id="' + esc(f.id) + '">Изменить продукт</button></div>' : '') +
-        '<div class="chips">' + ch + '</div>' +
-        '<div class="f"><span>' + (f.bs === 'ml' ? 'Объём порции, мл' : 'Вес порции, г') + '</span><input id="food-g" inputmode="decimal" autocomplete="off" value="' + esc(ui.foodG) + '"></div>' +
-        '<p class="foodres" id="food-res">' + foodRes(f) + '</p>' +
-        '<button class="pri wide" data-act="foodadd">' + ic(tray && tray.picks.has(f.id) ? 'check' : 'plus') + (tray ? (tray.picks.has(f.id) ? 'Сохранить порцию' : 'Выбрать порцию') : 'Добавить в приём пищи') + '</button>' +
-        (tray && f.own ? '<button class="linkbtn" aria-haspopup="dialog" data-act="fooddel" data-id="' + esc(f.id) + '">Удалить свой продукт</button>' : '');
+      h += portionPanel(f);
     } else {
       h += '<label class="food-search">' + ic('search') + '<input id="food-q" type="search" aria-label="Поиск продукта" autocomplete="off" placeholder="Найти продукт" value="' + esc(ui.foodQ) + '"></label>' +
         status + favoriteProductsHtml() +
@@ -6277,6 +6338,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var a = document.activeElement, fid = a && a.id, ss = null, se = null;
     try { ss = a.selectionStart; se = a.selectionEnd; } catch (e) { /* not a text input */ }
     var views = { today: viewToday, progress: viewOverview, muscle: viewMuscle, dyn: viewProgress, food: viewFood, profile: viewProfile };
+    var wasChoosingPortion = !!document.getElementById('food-g');
     var previousPanel = document.querySelector('.tavern');
     var oldPage = previousPanel && previousPanel.dataset.page;
     var oldOrder = previousPanel && previousPanel.querySelector('.tv-order:not([hidden])');
@@ -6311,6 +6373,11 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
     if (nativeSearchKeys && !document.getElementById(nativeSearchKeys)) nativeSearchKeys = false;
     if (entryPadInputId) { var padTarget = document.getElementById(entryPadInputId); if (padTarget && padTarget.dataset.entryPad) showEntryPad(padTarget, false); else hideEntryPad(false); }
+    var portionField = document.getElementById('food-g');
+    if (portionField && !wasChoosingPortion) {
+      portionField.focus({preventScroll:!!tray});
+      portionField.select();
+    }
     if (ui.lbl && ui.lbl.stage === 'crop') lblCropDraw();
     var preview=document.getElementById('label-preview'), source=ui.lbl && (ui.lbl.preview || lblTable || lblCanvas);
     if(preview && source){
@@ -9613,10 +9680,10 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         if (input.isConnected && document.activeElement === input && entryPadInputId !== input.id) showEntryPad(input, true);
       });
     } else if (input) showEntryPad(input, entryPadInputId !== input.id);
-    else if (entryPadInputId && !(e.target && e.target.closest && e.target.closest('#entry-pad'))) hideEntryPad(false);
+    else if (entryPadInputId && !(e.target && e.target.closest && e.target.closest('#entry-pad, .tavern button'))) hideEntryPad(false);
   });
   document.addEventListener('click', function (e) {
-    if (entryPadInputId && !e.target.closest('#entry-pad') && !e.target.closest('[data-entry-pad]')) hideEntryPad(true);
+    if (entryPadInputId && !e.target.closest('#entry-pad, [data-entry-pad], .portion-options')) hideEntryPad(true);
     var b = e.target.closest('[data-act]');
     if (!b) return;
     var a = b.dataset.act, i = +b.dataset.i, s = cur();
@@ -10129,8 +10196,11 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (a === 'fold') { var fk = b.dataset.k; ui.fold[fk] = !isOpen(fk, b.dataset.def === '1'); render(); }
     else if (a === 'kquick') { if (addMeal({ k: +b.dataset.k, p: +b.dataset.p, f: +b.dataset.f, c: +b.dataset.c, n: b.dataset.n, g: +b.dataset.g })) render(); }
     else if (a === 'meal-fav-add') {
-      var savedFood = (state.mealFavorites || []).filter(function (x) { return x.id === b.dataset.id; })[0];
-      if (savedFood && addMeal(savedFood)) { render(); setMsg('Добавлено: ' + savedFood.n + '.'); }
+      var favSlot = mealById(ui.date,ui.meal);
+      if (!favSlot) return;
+      ui.mealFavDraft = null;
+      startTray(favSlot);
+      chooseTrayPortion('portion-'+b.dataset.id);
     }
     else if (a === 'meal-fav-remove') { state.mealFavorites = (state.mealFavorites || []).filter(function (x) { return x.id !== b.dataset.id; }); saveLocal(); render(); }
     else if (a === 'kfav') {
@@ -10168,7 +10238,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
     else if (a === 'foodpick') { var pf = findFood(b.dataset.id); if (pf) { ui.foodSel = pf.id; ui.foodG = String(pf.ug || 100); render(); } }
     else if (a === 'foodback') { if (tray) trayList(); ui.foodSel = null; ui.foodNew = false; ui.nfNote = ''; ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; render(); }
-    else if (a === 'foodunit') { ui.foodG = b.dataset.g; var uf = chosenFood(); var gi = document.getElementById('food-g'); if (gi) gi.value = ui.foodG; var fr = document.getElementById('food-res'); if (fr && uf) fr.innerHTML = foodRes(uf); }
+    else if (a === 'foodunit') {
+      var gi = document.getElementById('food-g');
+      if (gi) {
+        gi.value = portionText(b.dataset.g);
+        updatePortion(gi.value);
+        if (entryPadInputId === gi.id) { gi.focus({preventScroll:true}); gi.select(); }
+      }
+    }
     else if (a === 'mealmanualback') { ui.mealManual.portion = false; render(); }
     else if (a === 'mealmanualnext' || a === 'mealmanualadd') {
       var md = ui.mealManual, values = ['k','p','f','c'].map(function (key) {
@@ -10190,11 +10267,18 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       if (addMeal(manualEntry)) { ui.mealManual = { n: '', k: '', p: '', f: '', c: '', g: '' }; render(); setMsg('Запись добавлена в приём пищи.'); }
     }
     else if (a === 'foodadd') {
-      var af = chosenFood(), ag = foodGrams();
+      var af = chosenFood(), ag = foodGrams(af);
       if (!af) return;
-      if (!ag) { setMsg('Укажи порцию от 0,01 до 5 000, до двух знаков после запятой.'); return; }
+      if (!ag) { setMsg(af.fixed ? 'Укажи от 0,01 до 50 порций.' : 'Укажи порцию от 0,01 до 5 000, до двух знаков после запятой.'); return; }
       if (tray) {
-        if (traySelect(af, ag)) { trayList(); ui.foodQ = ''; render(); }
+        if (traySelect(af, ag)) {
+          trayList(); ui.foodQ = ''; render();
+          if (!reducedMotion.matches) {
+            document.querySelectorAll('.tavern [data-id="'+CSS.escape(af.id)+'"] .tv-tick, .tavern .tv-toggle[data-id="'+CSS.escape(af.id)+'"] .ic').forEach(function(icon){
+              if (icon.animate) icon.animate([{scale:'.6',rotate:'-16deg'},{scale:'1.14',rotate:'0deg'},{scale:'1'}], {duration:205,easing:'ease-out'});
+            });
+          }
+        }
         return;
       }
       if (addMeal({ k: portionKcal(af,ag), p: af.p * ag / 100, f: (af.f || 0) * ag / 100, c: (af.c || 0) * ag / 100, n: af.n, g: ag, bs:af.bs })) { ui.foodSel = null; ui.foodQ = ''; ui.foodG = ''; render(); }
@@ -10352,7 +10436,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (id === 'rc-g' && ui.rec) ui.rec.g = e.target.value;
     else if (id === 'rc-q' && ui.rec) { ui.rec.q = e.target.value; var rl = document.getElementById('rc-list'); if (rl) rl.innerHTML = recRows(); }
     else if (id === 'food-q') { ui.foodQ = e.target.value; if (tray) trayInput(); clearTimeout(foodT); foodT = setTimeout(function () { var fl = document.getElementById('food-list'); if (fl) fl.innerHTML = tray ? trayRows() : foodRows(); }, 140); }
-    else if (id === 'food-g') { ui.foodG = e.target.value; var cf = chosenFood(), rs = document.getElementById('food-res'); if (cf && rs) rs.innerHTML = foodRes(cf); }
+    else if (id === 'food-g') updatePortion(e.target.value);
     else if (id === 'nf-n') { ui.nf.n = e.target.value; ui.nfDup = null; ui.nfForce = false; }
     else if (id === 'nf-fi' || id === 'nf-su' || id === 'nf-sa' || id === 'nf-sf' || id === 'nf-br' || id === 'nf-cat') { ui.nf[id.slice(3)] = e.target.value; ui.nfDup = null; }
     else if (id === 'nf-k') ui.nf.k = e.target.value;
