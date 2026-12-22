@@ -2637,6 +2637,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 .spirit-line {margin-top:14px;align-items:flex-start;gap:12px}
 .spirit-line img {width:23%;height:115px;object-fit:contain;object-position:center top}
 .spirit-answer {margin:0;background:var(--raise);padding:14px 15px;flex:1;line-height:1.45;font-size:15px;overflow-wrap:anywhere;border-radius:20px 20px 20px 5px}
+.ex li.origin-set:focus-within {background:var(--red-soft);border-radius:14px;box-shadow:inset 3px 0 var(--red)}
+.spirit-comparison:not(:empty) {margin:14px 0 5px}
+.spirit-best {display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.8em;gap:8px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums;padding:4px 0}
+.spirit-best strong {text-align:right}
+.spirit-best i,.spirit-best b {display:block;border-radius:20px;height:7px;background:var(--raise)}
+.spirit-best b {background:var(--muted)}
+.spirit-best:last-child b {background:var(--red)}
 .spirit-tools button {padding:0 4px;color:var(--red);font-size:13px;border:0}
 .spirit-tools [aria-pressed=true] {color:var(--muted)}
 #spirit-panel form {margin:8px 0 14px}
@@ -7054,7 +7061,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return {text:exercise ? text.replace('{exercise}', function () { return exercise; }) : text, canCycle:true};
   }
   var spiritPanel=document.getElementById('spirit-panel');
-  var spiritTopics={today:'Сегодня',next:'Когда в зал?',week:'За неделю',last:'Прошлая тренировка',records:'Рекорды',muscles:'Карта мышц',food:'Питание',motivate:'Подбодри'};
+  var spiritFocus=null;
+  var spiritTopics={today:'Сегодня',next:'Когда в зал?',week:'За неделю',path:'Мой путь',last:'Прошлая тренировка',records:'Рекорды',muscles:'Карта мышц',food:'Питание',motivate:'Подбодри'};
   var spiritPref='trainlog-spirit-pref-1', spiritMode='', spiritTopic='today', spiritTurn=0;
   function spiritMemory() {
     try {
@@ -7065,6 +7073,70 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function spiritRemember(pin) {
     try {localStorage.setItem(spiritPref,JSON.stringify({style:spiritMode,pin:pin}));}
     catch(e){setMsg('Не удалось запомнить настройку на устройстве.');}
+  }
+  // Rebuild on demand from the diary. Editing or removing a set changes the story immediately.
+  function spiritHistory(today) {
+    var cutoff=addDays(today,-89), frequent=new Map(), best=new Map(), days=0, latest='', comparison=null;
+    sortedDates().forEach(function(date) {
+      if(date>today) return;
+      var seen=new Set(), byLoad=new Map();
+      state.sessions[date].exercises.forEach(function(ex) {
+        if(!ex.sets.length) return;
+        seen.add(ex.name);
+        ex.sets.forEach(function(st) {
+          if(st.d || st.pain || !Number.isFinite(st.kg) || st.kg<0 || !Number.isInteger(st.reps) || st.reps<=0) return;
+          var key=JSON.stringify([ex.name,ctxOf(ex),st.kg]);
+          if(!byLoad.has(key) || byLoad.get(key).reps<st.reps) {
+            byLoad.set(key,{date:date,ex:ex,set:st,kg:st.kg,reps:st.reps});
+          }
+        });
+      });
+      if(!seen.size) return;
+      latest=date;
+      if(date>=cutoff) {
+        days++;
+        seen.forEach(function(name) {
+          var row=frequent.get(name)||{name:name,count:0};
+          row.count++; row.date=date; frequent.set(name,row);
+        });
+      }
+      byLoad.forEach(function(now,key) {
+        var before=best.get(key);
+        if(before && before.reps>=now.reps) return;
+        if(before && date>=cutoff && (!comparison || date>comparison.now.date ||
+             now.reps-before.reps>comparison.now.reps-comparison.before.reps)) comparison={before:before,now:now};
+        best.set(key,now);
+      });
+    });
+    var top=Array.from(frequent.values()).sort(function(a,b){return b.count-a.count || String(b.date).localeCompare(String(a.date));})[0];
+    return {days:days,top:top,latest:latest,comparison:comparison};
+  }
+  function spiritMilestone(topic) {
+    var today=todayStr(), h=spiritHistory(today), c=h.comparison;
+    if(topic==='path' && c) {
+      var now=c.now, before=c.before, diff=now.reps-before.reps;
+      var load=now.kg ? (bwOn(now.ex.name)?'+':'')+String(now.kg).replace('.',',')+' кг' :
+        (bwOn(now.ex.name)?'без дополнительного веса':'без отягощения');
+      var gain='на '+diff+' '+pl(diff,'повтор','повтора','повторов')+' больше';
+      var phrase=spiritMode==='story'?'Помнишь свой прошлый рекорд? Теперь '+gain+'.':
+        spiritMode==='bold'?'Рекорд побит! Ещё '+diff+' '+pl(diff,'повтор','повтора','повторов')+' в одном подходе.':
+        'Получилось '+gain+', чем в прежнем лучшем подходе.';
+      return {text:exerciseLabel(now.ex.name)+' · '+load+'. '+phrase,
+        compare:c,date:before.date,ex:before.ex,set:before.set};
+    }
+    if(!h.top) return {text:h.latest?'Последняя тренировка была '+fmtShort(h.latest)+' '+h.latest.slice(0,4)+'. За последние 90 дней рабочих подходов нет.':'Здесь появится твоя история, когда в журнале будут рабочие подходы.',date:h.latest};
+    var f=h.top, name=exerciseLabel(f.name);
+    var ex=state.sessions[f.date].exercises.find(function(x){return x.name===f.name && x.sets.length;});
+    var line=f.count===1?'За 90 дней ни одно упражнение пока не повторилось. В последней записи есть «'+name+'».':
+      'За последние 90 дней «'+name+'» встречается в '+f.count+' из '+h.days+' тренировок.';
+    return {text:line,date:f.date,ex:ex};
+  }
+  function spiritComparison(c) {
+    if(!c) return '';
+    return [c.before,c.now].map(function(row) {
+      var date=fmtShort(row.date)+(row.date.slice(0,4)!==todayStr().slice(0,4)?' '+row.date.slice(0,4):'');
+      return '<div class="spirit-best"><span>'+date+'</span><i aria-hidden="true"><b style="width:'+Math.round(100*row.reps/c.now.reps)+'%"></b></i><strong>'+row.reps+' повт.</strong></div>';
+    }).join('');
   }
   function spiritAnswer(topic) {
     var today=todayStr(), first=weekStart(today), current=state.sessions[today], count=setCount(current);
@@ -7110,6 +7182,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var week=foodWeek(first,false);
       return week.count?'С '+fmtShort(first)+' заполнено дней · '+week.count+' из 7. В среднем '+fmtInt(week.avg.k)+' ккал за записанный день. '+diaryHint(week):'За эту неделю записей о еде нет. '+diaryHint(week);
     }
+    if (topic==='awards') {
+      var earned=earnedIds(), namesEarned=AWARDS.filter(function(w){return earned.includes(w.id);}).map(function(w){return '«'+w.n+'»';});
+      return earned.length?'Открыто наград · '+earned.length+' из '+AWARDS.length+'. '+list(namesEarned)+'.':'Наград пока нет. Условия для каждой можно посмотреть в профиле.';
+    }
     if (topic==='records') {
       var wins=[];
       days.forEach(function(d){
@@ -7140,6 +7216,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var id=MM_IDS.find(function(item){return [mmShortName(item),mmName(item)].some(function(n){return key.includes(n.toLowerCase().replace(/ё/g,'е'));});});
     if (id) return 'muscle:'+id;
     if (/что (я )?ел|съел|калори|ккал|бжу|питани/.test(key)) return 'food';
+    if (/мой путь|стал сильнее|прогресс|прежн.*рекорд|сравни.*подход/.test(key)) return 'path';
+    if (/любим.*упражнен|часто делаю|чаще всего|частые упражнен/.test(key)) return 'frequent';
+    if (/наград|достижени|медал/.test(key)) return 'awards';
     if (/рекорд/.test(key)) return 'records';
     if (/мышц|нагрузк/.test(key)) return 'muscles';
     if (/(^|\s)вчера(?![а-я])/.test(key)) return 'yesterday';
@@ -7150,9 +7229,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     spiritTurn++;
     spiritTopic=topic;
     var id=topic.startsWith('muscle:')?topic.slice(7):'', m=MOTION[id];
-    var answer=m?mmName(id)+'. '+m[1]+' Пример — '+m[2]+'.':spiritAnswer(topic);
+    spiritFocus=topic==='path' || topic==='frequent'?spiritMilestone(topic):null;
+    var answer=spiritFocus?spiritFocus.text:m?mmName(id)+'. '+m[1]+' Пример — '+m[2]+'.':spiritAnswer(topic);
+    spiritPanel.querySelector('.spirit-comparison').innerHTML=spiritComparison(spiritFocus && spiritFocus.compare);
     var out=spiritPanel.querySelector('.spirit-answer');
-    var intro=spiritMode==='story'?'Из летописи. ':spiritMode==='bold'?'К делу! ':'';
+    var intro=spiritFocus?'':spiritMode==='story'?'Из летописи. ':spiritMode==='bold'?'К делу! ':'';
     out.textContent=(topic && topic!=='motivate' && !m ? intro : '')+answer;
     appear(out,4);
     spiritPanel.querySelectorAll('[data-topic]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.topic===topic));});
@@ -7162,8 +7243,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     pin.textContent=spiritMemory().pin===topic?(topic==='today'?'Стартовая тема':'Снять закрепление'):'Закрепить тему';
     pin.disabled=topic==='today' && spiritMemory().pin===topic;
     var link=spiritPanel.querySelector('[data-jump]');
-    link.hidden=!m && !['food','muscles','today','next','week','last','records','yesterday','tomorrow'].includes(topic);
-    link.textContent=m?'В атлас':topic==='food'?'К питанию':topic==='muscles'?'К карте':'К журналу';
+    link.hidden=!(spiritFocus && spiritFocus.date) && !m && !['food','muscles','today','next','week','last','records','yesterday','tomorrow','awards'].includes(topic);
+    link.textContent=spiritFocus?(spiritFocus.compare?'Открыть '+fmtShort(spiritFocus.date):'К записи'):m?'В атлас':topic==='awards'?'К наградам':topic==='food'?'К питанию':topic==='muscles'?'К карте':'К журналу';
     spiritPanel.querySelector('input[type=search]').value='';
     spiritPanel.querySelector('.spirit-copy').hidden=true;
     spiritPanel.scrollTop=0;
@@ -7237,14 +7318,14 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     spiritMode=pref.style;
     spiritPanel.innerHTML='<header><div><small>Помощник по журналу</small><h2 id="spirit-title">Боевой дух</h2></div><button class="ib ghost" data-dismiss aria-label="Закрыть" autofocus>'+ic('x')+'</button></header>'+
       '<div class="spirit-line"><img src="'+esc(petState().file)+'" alt=""><p class="spirit-answer" role="status"></p></div>'+
-      '<div class="spirit-tools"><button data-pin></button><button data-jump></button></div>'+
-      '<form><input type="search" maxlength="160" placeholder="Например, когда в зал?" aria-label="Спросить о журнале"><button class="pri" aria-label="Спросить">'+ic('right')+'</button></form>'+
+      '<div class="spirit-comparison"></div><div class="spirit-tools"><button data-pin></button><button data-jump></button></div>'+
+      '<form><input type="search" maxlength="160" placeholder="Когда в зал?" aria-label="Спросить о журнале"><button class="pri" aria-label="Спросить">'+ic('right')+'</button></form>'+
       '<div class="spirit-copy" hidden></div><div class="spirit-topics">'+Object.keys(spiritTopics).map(function(k){
         return '<button data-topic="'+k+'">'+spiritTopics[k]+'</button>';
       }).join('')+'</div><details class="explain"><summary>Характер и память</summary>'+
       '<div class="chips">'+[['quiet','Спокойный'],['bold','Боевой'],['story','Сказитель']].map(function(pair){
         return '<button class="chip" data-style="'+pair[0]+'" aria-pressed="'+(pair[0]===spiritMode)+'">'+pair[1]+'</button>';
-      }).join('')+'</div><p>Помню выбранный характер и стартовую тему на этом устройстве. Ответы строю по журналу. Текст вопросов не сохраняю.</p></details>';
+      }).join('')+'</div><p>На устройстве сохраняются характер и стартовая тема. «Мой путь» сравнивает лучшие подходы с одинаковым весом в одном варианте упражнения. Спроси «Что я делаю чаще всего?» или «Какие у меня награды?». Вопросы не сохраняются.</p></details>';
     showSpiritTopic(pref.pin);
     spiritPanel.showModal();
     appear(spiritPanel,10);
@@ -7277,15 +7358,24 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if(atlas) ui.mmSel=spiritTopic.slice(7);
       ui.tab=atlas?'muscle':spiritTopic==='muscles'?'progress':spiritTopic==='food'?'food':'today';
       ui.date=todayStr();
+      if(spiritTopic==='awards'){ui.tab='profile';ui.sub='awards';}
+      if(spiritFocus && spiritFocus.date) ui.date=spiritFocus.date;
       if(spiritTopic==='yesterday' || spiritTopic==='tomorrow') ui.date=addDays(ui.date,spiritTopic==='yesterday'?-1:1);
       if(spiritTopic==='last') ui.date=sortedDates().reverse().find(function(d){return d<todayStr() && setCount(state.sessions[d]);})||todayStr();
       if(spiritTopic==='next') for(var i=1;i<=35;i++){var next=addDays(todayStr(),i);if(dayType(next)==='train'){ui.date=next;break;}}
       if(ui.tab==='food'){ui.foodReport=true;ui.foodRolling=ui.foodClosedOnly=false;foodDate(ui.date);}
       else render();
-      window.scrollTo(0,0);
+      if(spiritFocus && spiritFocus.ex) {
+        revealWorkoutEntry(spiritFocus.ex,spiritFocus.set);
+        var row=document.activeElement.closest('.ex li');
+        if(row && spiritFocus.set) {
+          row.classList.add('origin-set');
+          row.scrollIntoView({block:'center',behavior:'instant'});
+        }
+      } else window.scrollTo(0,0);
     }
   });
-  spiritPanel.addEventListener('close',function(){if(!spiritPanel.open){spiritTurn++;spiritPanel.innerHTML='';}});
+  spiritPanel.addEventListener('close',function(){if(!spiritPanel.open){spiritTurn++;spiritFocus=null;spiritPanel.innerHTML='';}});
 
   function petHomeQuote(next) {
     if (state.pet.voice === 'off') return null;
