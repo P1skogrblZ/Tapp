@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import webpush from 'web-push';
+import calendar from '../data/calendar.js';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const topics=['today','next','week','last','records','food','muscles','motivate','unknown'];
@@ -29,28 +30,42 @@ export function makeService(env, send=webpush.sendNotification.bind(webpush)) {
   const cfg={ai,publicKey:push?env.PUSH_PUBLIC:''};
   const db=new DatabaseSync(push?(env.TAPP_DB||fileURLToPath(new URL('reminders.sqlite',import.meta.url))):':memory:');
   db.exec('CREATE TABLE IF NOT EXISTS reminders(endpoint TEXT PRIMARY KEY, subscription TEXT, zone TEXT, at TEXT, sent TEXT)');
+  // Preserve subscriptions from the single-reminder schema.
+  const columns=db.prepare('PRAGMA table_info(reminders)').all().map(row=>row.name);
+  for(const name of ['schedule','sent2','skip']){
+    if(!columns.includes(name)) db.exec('ALTER TABLE reminders ADD COLUMN '+name+' TEXT');
+  }
   const drop=db.prepare('DELETE FROM reminders WHERE endpoint=?');
+  const save=db.prepare(`INSERT INTO reminders(endpoint,subscription,zone,at,schedule) VALUES(?,?,?,?,?)
+    ON CONFLICT(endpoint) DO UPDATE SET subscription=excluded.subscription,zone=excluded.zone,at=excluded.at,schedule=excluded.schedule`);
   async function tick(now=new Date()){
     if(!push)return;
     for(const row of db.prepare('SELECT * FROM reminders').all()){
       const [date,minute]=localMinute(now,row.zone);
-      if(minute!==row.at||date===row.sent) continue;
-      db.prepare('UPDATE reminders SET sent=? WHERE endpoint=?').run(date,row.endpoint);
+      const schedule=row.schedule?JSON.parse(row.schedule):calendar.schedule(row);
+      const weekday=(new Date(date+'T00:00:00Z').getUTCDay()+6)%7;
+      if(row.skip===date || !schedule.days[weekday] || calendar.inQuiet(minute,schedule.quiet)) continue;
+      const slot=minute===schedule.at?'sent':minute===schedule.second?'sent2':null;
+      if(!slot || row[slot]===date) continue;
+      const claim=db.prepare('UPDATE reminders SET '+slot+'=? WHERE endpoint=? AND '+slot+' IS NOT ? AND skip IS NOT ? AND schedule IS ?');
+      if(!claim.run(date,row.endpoint,date,date,row.schedule).changes)continue;
       try {
-        await send(JSON.parse(row.subscription),'diary',{TTL:1800,timeout:10000,vapidDetails:{subject:env.PUSH_CONTACT,publicKey:env.PUSH_PUBLIC,privateKey:env.PUSH_PRIVATE}});
+        await send(JSON.parse(row.subscription),'diary',{TTL:0,timeout:10000,vapidDetails:{subject:env.PUSH_CONTACT,publicKey:env.PUSH_PUBLIC,privateKey:env.PUSH_PRIVATE}});
       } catch(e) {if([404,410].includes(e.statusCode))drop.run(row.endpoint);else console.warn('Reminder not delivered',e.statusCode||'network');}
     }
   }
-  async function classify(text) {
+  async function complete(instructions,input,maxTokens) {
     const api=new URL(env.CHAT_URL);
     if(api.protocol!=='https:' && !['127.0.0.1','localhost','[::1]'].includes(api.hostname))throw Error('Use HTTPS');
     const r=await fetch(api,{method:'POST',redirect:'error',signal:AbortSignal.timeout(9000),
       headers:{'Content-Type':'application/json',...(env.CHAT_TOKEN?{Authorization:'Bearer '+env.CHAT_TOKEN}:{})},
-      body:JSON.stringify({model:env.CHAT_MODEL,stream:false,temperature:0,max_tokens:16,messages:[
-        {role:'system',content:'Classify a Russian training diary query. Output exactly one English label. today = training today, next = next scheduled workout, week = weekly training summary, last = previous workout, records = personal records, food = food diary, muscles = workload map, motivate = encouragement, unknown = anything else including medical advice.'},
-        {role:'user',content:text}]})});
+      body:JSON.stringify({model:env.CHAT_MODEL,stream:false,temperature:0,max_tokens:maxTokens,messages:[
+        {role:'system',content:instructions},{role:'user',content:input}]})});
     if(!r.ok)throw Error('Provider unavailable');
-    const label=(await r.json()).choices?.[0]?.message?.content?.trim();
+    return (await r.json()).choices?.[0]?.message?.content?.trim();
+  }
+  async function classify(text) {
+    const label=await complete('Classify a Russian diary question. Output one English label. today = training today, next = next workout, week = weekly training summary, last = previous workout, records = records, food = food diary, muscles = workload map, motivate = encouragement, unknown = anything else including medical advice.',text,16);
     return topics.includes(label)?label:'unknown';
   }
   let requests=0,since=Date.now();
@@ -70,13 +85,30 @@ export function makeService(env, send=webpush.sendNotification.bind(webpush)) {
           if(!body || typeof body.text!=='string'||!body.text.trim()||body.text.length>160)return reply(400);
           return reply(200,{intent:await classify(body.text)});
         }
+        if(path==='/api/spirit/week' && ai) {
+          const facts=calendar.weekFacts(body?.current,body?.prior);
+          if(!facts) return reply(400);
+          // The model can select emphasis only. No unverified text reaches the UI.
+          const choices=calendar.topics(facts);
+          if(choices.length<2)return reply(200,{focus:null});
+          const label=await complete('Select the most informative weekly workout comparison. Respond with exactly one of these keys: '+choices.join(', ')+'. Definitions: frequency = number of days changed, density = change in mean sets per session, distribution = sets on newly active days (added) or absent days (lost), shared = net change on matching weekdays (shifted), peak = largest session changed. Prefer the explanation accounting for most of the difference. Equal totals can hide changes in distribution.',JSON.stringify(facts),16);
+          return reply(200,{focus:choices.includes(label)?label:null});
+        }
         if(!push||path!=='/api/spirit/reminder')return reply(404);
         if(!validSubscription(body?.sub))return reply(400);
         const {sub,zone,at}=body;
         if(at===null){drop.run(sub.endpoint);return reply(200);}
-        if(typeof zone!=='string'||typeof at!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(at))return reply(400);
+        if(body.action==='skip'){
+          const row=db.prepare('SELECT zone FROM reminders WHERE endpoint=?').get(sub.endpoint);
+          if(!row)return reply(404);
+          const [date]=localMinute(new Date(),row.zone);
+          db.prepare('UPDATE reminders SET skip=? WHERE endpoint=?').run(date,sub.endpoint);
+          return reply(200,{skip:date});
+        }
+        const rule=calendar.schedule(body);
+        if(typeof zone!=='string'||calendar.issue(rule))return reply(400);
         try{localMinute(new Date(),zone);}catch{return reply(400);}
-        db.prepare('INSERT INTO reminders VALUES(?,?,?,?,NULL) ON CONFLICT(endpoint) DO UPDATE SET subscription=excluded.subscription,zone=excluded.zone,at=excluded.at').run(sub.endpoint,JSON.stringify({endpoint:sub.endpoint,keys:sub.keys}),zone,at);
+        save.run(sub.endpoint,JSON.stringify({endpoint:sub.endpoint,keys:sub.keys}),zone,at,JSON.stringify(rule));
         return reply(200);
       }
       const f=path==='/'?'index.html':path.slice(1);
