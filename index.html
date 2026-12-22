@@ -14,6 +14,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="drive-sync.js"></script>
+<script defer src="data/spirit.js"></script>
 <script src="data/exercise-names-ru.js"></script>
 
 <style>
@@ -2571,6 +2572,82 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 .diary-hint {padding:12px 16px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
 .diary-hint b {color:var(--red);font-size:13px}
 .diary-hint p {margin:3px 0 0}
+.explain {font-size:14px;line-height:1.45;color:var(--muted)}
+.explain summary {cursor:pointer;color:var(--red);font-weight:600;padding:10px 0}
+#macro-check:empty {display:none}
+.motion-panel {padding:0 16px 4px;border-bottom:1px solid var(--line);color:var(--ink)}
+.motion-panel summary {display:flex;align-items:center;gap:12px;padding:14px 0}
+.motion-panel summary::-webkit-details-marker {display:none}
+.motion-panel summary span {flex:1}
+.motion-panel small {display:block;font-weight:500;color:var(--muted);font-size:13px}
+.motion-panel[open] summary .ic:last-child {transform:rotate(90deg)}
+.motion-panel>div {display:flex;align-items:center;gap:12px}
+.motion-panel p {margin:0 0 10px}
+.motion-panel>p {font-size:13px;padding:10px 12px;border-radius:14px;background:var(--raise)}
+.motion-cue {flex:none;width:64px;background:var(--red-soft);border-radius:50%;color:var(--red);stroke:currentColor;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.motion-cue circle {fill:var(--surface)}
+.motion-cue .joint {transform-origin:38px 52px}
+.motion-cue .bend {transform:rotate(-94deg)}
+@media(prefers-reduced-motion:no-preference) {
+  .motion-panel[open] .joint {animation:joint-move 1.15s ease-in-out 2 alternate}
+  .motion-panel[open] .extend {animation-direction:alternate-reverse}
+  .motion-panel[open] .motion-cue>g:not(.joint) path,.motion-panel[open] .motion-cue>path:only-child {stroke-dasharray:170;animation:draw-motion 1.2s ease-out 2}
+  @keyframes draw-motion {from{stroke-dashoffset:170}to{stroke-dashoffset:0}}
+  @keyframes joint-move {from{transform:rotate(0)}to{transform:rotate(-94deg)}}
+}
+.ex .tonrow {background:none;border-block:1px solid var(--line);border-radius:0;margin:6px 0 2px;padding:8px 0}
+.ex .sets {margin:0 0 6px}
+.ex .sets li {min-height:40px}
+.ex .sets li:first-child {border-top:0}
+.ex .sets .tg {font-size:11px;padding:3px 7px}
+.ex .nextset {order:10;display:grid;gap:6px;margin:9px 0}
+.nextset>div {display:flex;align-items:center;gap:5px}
+.nextset .next-types {flex-wrap:wrap}
+#app .nextset .chip {flex:1;padding:0 6px;min-height:36px;font-size:12px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:24px}
+#app .nextset .chip[aria-pressed=true] {border-color:var(--red);background:var(--red-soft);color:var(--red)}
+#app .next-rir .chip {flex:0 1 36px;padding:0;border:0;background:var(--raise)}
+#app .next-rir .chip[aria-pressed=true] {background:var(--red);color:var(--on-red)}
+.next-rir span,.next-drop label {color:var(--muted);font-size:12px}
+.next-rir span {margin-right:auto;white-space:nowrap}
+.next-drop label {flex:1;min-width:0}
+.next-drop input {display:block;width:100%;margin-top:4px;text-align:center;padding:6px}
+#app .ex>.entry .stp {background:none;border-width:0 0 1px;border-radius:0;min-height:44px}
+@media(max-width:365px) {
+  #app .next-types .chip {font-size:11px;padding:0 4px}
+  .nextset>div {gap:3px}
+  .next-rir span {font-size:11px}
+}
+#app .next-types .ic {display:none}
+#app .next-types {display:grid;grid-template-columns:1fr 1.05fr .68fr 1.25fr;gap:4px}
+#app .next-types .chip {padding:0 2px;white-space:nowrap;min-width:0;font:550 clamp(10px,3vw,13px)/1.2 var(--text)}
+#app .nextset {margin:6px 0}
+#app .sets li:not(.ed) {min-height:40px}
+#app .ex .sets li:has(.set-more) .ib {min-height:40px;height:40px}
+#app .statcard .pet-perch {pointer-events:auto;background:none;padding:0;border:0}
+#app .statcard .strength-hit {position:absolute;inset:0;z-index:2;border:none;padding:0;border-radius:inherit;background:none;width:100%;height:100%}
+#app .statcard:has(.strength-hit[aria-expanded=true]) {box-shadow:0 0 0 2px var(--red)}
+#app .spirit-open {margin-top:12px;border-radius:24px}
+html:has(#spirit-panel[open]) {overflow:hidden}
+#spirit-panel {margin:auto;padding:20px;max-height:88dvh;overscroll-behavior:contain;width:min(94vw,440px);border:1px solid var(--line);border-radius:29px;background:var(--surface);color:var(--ink);box-shadow:0 16px 70px #0005}
+#spirit-panel::backdrop {background:#100d12a1;backdrop-filter:blur(4px)}
+#spirit-panel header,.spirit-tools,#spirit-panel form,.spirit-line {display:flex;justify-content:space-between;align-items:center;gap:8px}
+#spirit-panel small {color:var(--muted)}
+#spirit-panel h2 {margin:0;font-size:23px}
+#spirit-title .ic {display:none}
+.spirit-line {margin-top:14px;align-items:flex-start;gap:12px}
+.spirit-line img {width:23%;height:115px;object-fit:contain;object-position:center top}
+.spirit-answer {margin:0;background:var(--raise);padding:14px 15px;flex:1;line-height:1.45;font-size:15px;overflow-wrap:anywhere;border-radius:20px 20px 20px 5px}
+.spirit-tools button {padding:0 4px;color:var(--red);font-size:13px;border:0}
+.spirit-tools [aria-pressed=true] {color:var(--muted)}
+#spirit-panel form {margin:8px 0 14px}
+#spirit-panel input {min-width:0;font-size:16px;flex:1;padding:10px 14px;border-radius:24px}
+#spirit-panel form .pri {width:46px;height:46px;min-height:46px;border-radius:50%;padding:0}
+.spirit-topics {display:flex;flex-wrap:wrap;gap:6px}
+.spirit-topics button {font-size:13px;border:1px solid var(--line);min-height:39px;border-radius:23px;padding:0 12px}
+.spirit-topics [aria-pressed=true],#spirit-panel .chip[aria-pressed=true] {background:var(--red-soft);border-color:var(--red);color:var(--red)}
+#spirit-panel details {margin-top:10px;border-top:1px solid var(--line)}
+#spirit-panel details p,.spirit-copy {font-size:13px;color:var(--muted)}
+#spirit-panel [hidden] {display:none}
 </style>
 </head>
 <body>
@@ -2725,6 +2802,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 <button class="fab" id="fab" data-act="fab" aria-label="Добавить упражнение" hidden><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
 <div class="toast" id="msg" role="status" aria-live="polite" hidden></div>
 <div class="qasheet" id="qa" hidden></div>
+<dialog id="spirit-panel" aria-labelledby="spirit-title"></dialog>
 <dialog id="decision" aria-labelledby="decision-title" aria-describedby="decision-body">
   <div class="decision-panel">
     <div class="decision-icon" aria-hidden="true"></div>
@@ -2901,7 +2979,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   }
 
   var state = { sessions: {}, body: [], measurements: [], cal: {}, foodClosed: {}, mealSlots: {}, mealFavorites: [], plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange', voice: 'short' } };
-  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealCollapsed: {}, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, mealFavDraft: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, petHint: false };
+  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealCollapsed: {}, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, mealFavDraft: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, noteOpen: null, dlHide: false, ci: null, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, petHint: false };
   var msgTimer = null;
   var DRIVE_ENABLED_KEY = 'trainlog-drive-enabled';
   var DRIVE_SYNC_TIME_KEY = 'trainlog-drive-sync-time';
@@ -3015,14 +3093,27 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
   }
   function persistUi() {
-    try { localStorage.setItem(SESS_KEY, JSON.stringify({ ts: Date.now(), date: ui.date, drafts: ui.drafts, sm: ui.sm })); } catch (e) { /* не страшно */ }
+    try {
+      var pending=[];
+      if (advOn() && cur()) cur().exercises.forEach(function(ex) {
+        if (setOptions.has(ex)) pending.push([ex.name,setOptions.get(ex)]);
+      });
+      localStorage.setItem(SESS_KEY,JSON.stringify({ts:Date.now(),date:ui.date,drafts:ui.drafts,pending:pending}));
+    } catch (e) { /* не страшно */ }
   }
   function restoreUi() {
     try {
       var o = JSON.parse(localStorage.getItem(SESS_KEY) || 'null');
       if (!o || !isFinite(o.ts) || Date.now() - o.ts > 8 * 3600000) return false;
       if (o.drafts && typeof o.drafts === 'object') Object.keys(o.drafts).forEach(function (k) { var d = o.drafts[k]; if (d && typeof d.kg === 'string' && typeof d.reps === 'string') ui.drafts[k] = { kg: d.kg.slice(0, 8), reps: d.reps.slice(0, 5) }; });
-      if (o.sm && typeof o.sm === 'object') Object.keys(o.sm).forEach(function (k) { var m = o.sm[k]; if (m && typeof m === 'object') ui.sm[k] = { t: m.t === 'd' ? 'd' : '', rir: isFinite(m.rir) && m.rir !== null && +m.rir >= 0 && +m.rir <= 5 ? Math.round(+m.rir) : null, pain: !!m.pain }; });
+      if (advOn() && Array.isArray(o.pending) && DATE_RE.test(o.date) && state.sessions[o.date]) {
+        o.pending.forEach(function(pair) {
+          if (!Array.isArray(pair) || !pair[1]) return;
+          var ex=state.sessions[o.date].exercises.find(function(x){return x.name===pair[0];}), opt=pair[1];
+          if (!ex || !['','w','d'].includes(opt.type) || !['','0','1','2','3','4'].includes(opt.rir)) return;
+          setOptions.set(ex,{type:opt.type,rir:opt.rir,pain:!!opt.pain,dk:String(opt.dk||'').slice(0,8),dr:String(opt.dr||'').slice(0,3)});
+        });
+      }
       if (typeof o.date === 'string' && DATE_RE.test(o.date) && Date.now() - o.ts < 3 * 3600000) ui.date = o.date;
       return true;
     } catch (e) { return false; }
@@ -3170,13 +3261,20 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   /* ---------- derived data ---------- */
   function cur() { return state.sessions[ui.date]; }
   function ensure(date) { if (!state.sessions[date]) state.sessions[date] = { date: date, exercises: [] }; return state.sessions[date]; }
-  function sortedDates() { return Object.keys(state.sessions).sort(); }
+  // One frame may request the same history hundreds of times. Never cache across edits.
+  var renderMemo = null;
+  function sortedDates() {
+    if (!renderMemo) return Object.keys(state.sessions).sort();
+    if (!renderMemo.dates) renderMemo.dates = Object.keys(state.sessions).sort();
+    return renderMemo.dates.slice();
+  }
   function exVolume(sets) { var v = 0; sets.forEach(function (st) { v += st.kg * st.reps; if (st.d && isFinite(st.dk) && isFinite(st.dr) && st.dr > 0) v += st.dk * st.dr; }); return v; }
   /* ---------- тоннаж по упражнению ---------- */
   var BW_RE = /подтягиван|pull.?up|chin.?up|брус|\bdips?\b|отжиман|push.?up/i;
   function bwOn(name) { var c = state.exset[name]; if (c && c.bw !== undefined) return c.bw === 1; return BW_RE.test(name); }
   function bodyAt(date) {
-    var b = state.body.slice().sort(function (x, y) { return x.date < y.date ? -1 : 1; }), r = null;
+    var b = renderMemo && renderMemo.body || state.body.slice().sort(function (x, y) { return x.date < y.date ? -1 : 1; }), r = null;
+    if (renderMemo) renderMemo.body=b;
     if (!b.length) return 0;
     b.forEach(function (e) { if (e.date <= date) r = e; });
     return (r || b[0]).kg;
@@ -3359,12 +3457,17 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function r1(x) { return Math.round(x * 10) / 10; }
   function dayKcal(date) { var t = 0; (state.cal[date] || []).forEach(function (e) { t += eK(e); }); return t; }
   function dayProtein(date) { var t = 0; (state.cal[date] || []).forEach(function (e) { t += eP(e); }); return t; }
-  function proteinGoal() {
-    if (state.goals.protein > 0) return state.goals.protein;
-    if (!(state.goals.kcal || state.goals.fat || state.goals.carbs)) return 0;
-    var bw = state.body.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).pop();
-    var goalKg = state.prof.g && state.prof.g.t === 'cut' && state.prof.g.kg > 0 ? state.prof.g.kg : (bw && bw.kg);
-    return goalKg ? Math.max(20, Math.round(goalKg * 2 / 5) * 5) : 140;
+  function proteinGoal() { return state.goals.protein || 0; }
+  function macroCheck(d) {
+    var values = [d.k,d.p,d.f,d.c].map(function(v){ return Math.round(Number(String(v).replace(',','.'))); });
+    if (!values.every(function(n){return Number.isFinite(n) && n > 0;})) return '';
+    var sum = Math.round(4 * values[1] + 9 * values[2] + 4 * values[3]), delta = sum - Math.round(values[0]);
+    return Math.abs(delta) <= 10 ? '' : 'По БЖУ выходит примерно ' + fmtInt(sum) + ' ккал. Это на ' +
+      fmtInt(Math.abs(delta)) + ' ккал ' + (delta > 0 ? 'больше' : 'меньше') + ' указанной цели. Проверь цифры перед сохранением.';
+  }
+  function estimateRestingEnergy(profile, weight) {
+    if (!(profile.age >= 19 && profile.age <= 78 && profile.h > 0 && weight > 0) || !['m','f'].includes(profile.sex)) return null;
+    return 10 * weight + 6.25 * profile.h - 5 * profile.age + (profile.sex === 'm' ? 5 : -161);
   }
   function protLevel(p, goal) {
     if (!(goal > 0) || !(p > 0)) return 'sleep';
@@ -3640,7 +3743,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     if (st.t === 'top') t += '<b class="tg r">топ-сет</b>';
     if (st.t === 'bo') t += '<b class="tg">бэк-офф</b>';
     if (st.d) t += '<b class="tg">дроп</b>';
-    if (st.rir !== undefined && st.rir !== null) t += '<b class="tg r">повторов в запасе: ' + (st.rir >= 4 ? '4+' : st.rir) + '</b>';
+    if (st.rir !== undefined && st.rir !== null) t += '<b class="tg r">запас ' + (st.rir >= 4 ? '4+' : st.rir) + '</b>';
     if (st.pain) t += '<b class="tg p">дискомфорт</b>';
     if (st.rs) t += '<b class="tg">отдых ' + Math.floor(st.rs / 60) + ':' + pad(st.rs % 60) + '</b>';
     return t;
@@ -3701,7 +3804,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var ref = postSetRef(ex, i); if (!ref) return '';
     var p = ref.p, st = ref.st, warm = !!p.w, type = warm ? 'w' : st.d ? 'd' : '';
     var attrs = 'data-i="' + i + '" data-j="' + p.j + '" data-w="' + (warm ? 1 : 0) + '"';
-    var h = '<section class="postset" aria-label="Параметры записанного подхода"><div class="postset-head"><b>' + (warm ? 'Разминочный подход' : 'Подход ' + ((ex.warm ? ex.warm.length : 0) + p.j + 1) + ' записан') + '</b><span>Параметры можно менять после записи</span></div>' +
+    var h = '<section class="postset" aria-label="Параметры записанного подхода"><div class="postset-head"><b>' + (warm ? 'Разминочный подход' : 'Подход ' + (p.j + 1) + ' записан') + '</b><span>Параметры можно менять после записи</span></div>' +
       '<div class="postset-group"><span class="postset-label">Тип подхода</span><div class="chiprow" role="group" aria-label="Тип подхода">' +
       chipBtn('posttype', attrs + ' data-t=""', 'Рабочий', type === '') + chipBtn('posttype', attrs + ' data-t="w"', 'Разминка', type === 'w') + chipBtn('posttype', attrs + ' data-t="d"', 'Дроп-сет', type === 'd') + '</div></div>';
     if (!warm) {
@@ -4415,7 +4518,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     closeMealTray(slot, save ? rows.length : 0);
   }
   function closeMealTray(slot, savedCount) {
-    if (savedCount) delete ui.mealCollapsed[slot];
+    if (savedCount) { delete ui.mealCollapsed[slot]; actionFeedback(); }
     trayList(); tray = null; ui.foodOpen = false; ui.meal = null; ui.foodQ = '';
     render();
     var trigger = document.querySelector('.meal-add[data-m="' + slot + '"]');
@@ -4681,13 +4784,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   }
   function goalEditor() {
     var d = ui.gd;
-    var ageLimited = state.prof.age < 19;
+    var ageLimited = state.prof.age < 19 || state.prof.age > 78;
     function fld(id, label, v) { return '<div class="f"><span>' + label + '</span><input id="goal-' + id + '" inputmode="numeric" autocomplete="off" value="' + esc(v) + '"></div>'; }
     return '<div class="goaled" id="nutrition-goal-editor"><p class="sub">Цели на день</p><div class="entry" style="margin:0">' + fld('k', 'Ккал', d.k) + fld('p', 'Белок, г', d.p) + fld('f', 'Жиры, г', d.f) + fld('c', 'Углеводы, г', d.c) + '</div>' +
-      '<p class="fnote">Пустое поле: белок рассчитывается по весу или целевому весу. Для расчёта калорий нужны рост, возраст и пол в профиле; до 19 лет взрослый калькулятор калорий не даёт рекомендаций.</p>' +
-      (ageLimited ? '<p class="fnote"><b>Автоматический калькулятор доступен только с 19 лет.</b> Для подросткового питания обсуди подходящую норму со взрослым и специалистом. Значения можно внести вручную.</p>' :
+      '<p class="fnote" id="macro-check" role="status">' + macroCheck(d) + '</p>' +
+      '<details class="explain"><summary>Как проверить цифры</summary>Пустые поля останутся без цели. Для сверки БЖУ используем приближение 4 ккал на грамм белка или углеводов и 9 на грамм жира. На этикетке возможны отличия. Введённые значения сохраняются как есть.</details>' +
+      (ageLimited ? '<p class="fnote">Авторасчёт доступен для возраста от 19 до 78 лет. Можно оставить цели пустыми и вести дневник.</p>' :
         '<p class="sub">Рассчитать по весу тела</p><div class="chips"><button class="chip" data-act="goalcalc" data-m="-1">Снижение веса</button><button class="chip" data-act="goalcalc" data-m="0">Поддержание</button><button class="chip" data-act="goalcalc" data-m="1">Набор массы</button></div>' +
-        '<p class="fnote">Калории рассчитываются по Миффлину — Сан-Жеору с уровнем активности и целью из профиля. Это приблизительная оценка, не медицинская рекомендация.</p>') +
+        '<details class="explain"><summary>Откуда берётся оценка</summary>Формула Миффлина — Сан-Жеора оценивает расход энергии в покое. Уровень активности, поправка на цель и пропорции БЖУ — отдельные допущения приложения. Результат можно изменить до сохранения.</details>') +
       '<div class="acts"><button class="pri" data-act="goalsave">Сохранить</button><button class="sec" data-act="goalno">Отмена</button><button class="linkbtn" aria-haspopup="dialog" data-act="goalreset">Сбросить</button></div></div>';
   }
   /* ---------- v3.1: pill style ---------- */
@@ -5022,13 +5126,18 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
      Для каждого упражнения: последнее занятие против медианы первых 2–3 занятий окна. Итог: медиана по упражнениям.
      Если подходящих упражнений меньше трёх, общий процент не считаем. */
   function strengthInfo() {
+    if (!renderMemo) return computeStrengthInfo();
+    if (!renderMemo.strength) renderMemo.strength=computeStrengthInfo();
+    return renderMemo.strength;
+  }
+  function computeStrengthInfo() {
     var today = todayStr(), t0 = addDays(today, -30), items = [], k;
     function sessionEstimate(ex, date) { var m = 0, base = estimateBase(ex.name, date); ex.sets.forEach(function (st) { if (!st.d) m = Math.max(m, e1rm(base + st.kg, st.reps)); }); return m; }
     function med(a) { var q = a.slice().sort(function (x, y) { return x - y; }), h = q.length >> 1; return q.length % 2 ? q[h] : (q[h - 1] + q[h]) / 2; }
     usedNames().forEach(function (n) {
       var cx = lineCtx(n, END_DATE), pts = [];
       sortedDates().forEach(function (d) {
-        if (d <= t0) return;
+        if (d <= t0 || d > today) return;
         var ex = state.sessions[d].exercises.find(function (e) { return e.name === n && e.sets.length && ctxOf(e) === cx; });
         var v = ex ? sessionEstimate(ex, d) : 0; if (v > 0) pts.push({ d: d, v: v });
       });
@@ -5128,6 +5237,10 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       avatarPicker() + profFields() + '<div class="setg"><p class="sub">Таймер отдыха между подходами</p><div class="chips">' + opts.map(function (o) {
         return '<button class="chip' + (restSec === o[0] ? ' on' : '') + '" data-act="restset" data-s="' + o[0] + '" aria-pressed="' + (restSec === o[0]) + '">' + o[1] + '</button>';
       }).join('') + '</div></div>' +
+      reminderSettings() +
+      '<div class="setg"><p class="sub">При записи подхода или еды</p><div class="chips">'+
+        (navigator.vibrate ? chipBtn('fxset','data-k="h"','Короткая вибрация',fxOn('h')) : '') +
+        chipBtn('fxset','data-k="a"','Звук записи',fxOn('a'))+'</div></div>' +
       '<div class="setg"><p class="sub">Сигнал после отдыха</p><div class="chips">' + chipBtn('fxset', 'data-k="v"', 'Вибрация', fxOn('v')) + chipBtn('fxset', 'data-k="s"', 'Звук', fxOn('s')) + '</div><p class="fnote">Браузер может не подавать сигнал, если приложение свёрнуто или экран выключен. Таймер при возвращении сам пересчитает остаток.</p></div>' +
       '<div class="setg"><p class="sub">Ввод подхода</p><div class="chips">' + chipBtn('advset', 'data-v="1"', 'Тип подхода и запас повторов', advOn()) + chipBtn('advset', 'data-v="0"', 'Только вес и повторы', !advOn()) + '</div><p class="fnote">Расширенный ввод добавляет разминку, дроп-сет, запас повторов и отметку дискомфорта. Всё необязательно.</p></div>' +
       '<div class="setg"><p class="sub">Питание</p><p class="fnote">' + ((g.kcal || g.fat || g.carbs || g.protein) ? 'Цели заданы.' : 'Цель по белку считается сама, остальные не заданы.') + '</p>' +
@@ -5444,8 +5557,9 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     if (!rest) context += ciCard() + (ui.dlHide ? '' : deloadHint());
     h += undoBar() + (exs.length ? '' : context);
     if (rest) h += (state.prog ? progFold([]) : '');
+    var weekCounts = !rest && exs.length ? weekPer(ui.date).per : {};
     (rest ? [] : exs).forEach(function (ex, i) {
-      var prev = lastBefore(ex.name, ui.date), dr = ex.plan ? progDraft(ex) : draftFor(ex.name, ui.date), wn = weekPer(ui.date).per[ex.name] || 0;
+      var prev = lastBefore(ex.name, ui.date), dr = ex.plan ? progDraft(ex) : draftFor(ex.name, ui.date), wn = weekCounts[ex.name] || 0;
       var muscleOpen = ui.muscleOpen === ex.name, savedCount = ex.sets.length + (ex.warm ? ex.warm.length : 0);
       var major = musclesFor(ex.name).p.slice(0,2).map(mmShortName).join(', ');
       var toolsOpen = ui.workoutTools === ex || ui.ctxEdit === i || ui.exCfg === ex.name;
@@ -5456,10 +5570,10 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         (toolsOpen ? '<div class="ex-tools">' + ctxBlock(ex,i) + (ex.plan ? '' : exCfg(ex)) + '<button class="linkbtn" data-act="delex" data-i="' + i + '">' + ic('trash') + 'Убрать упражнение</button></div>' : '') +
         (muscleOpen ? '<p class="purp ex-muscles">' + mmText(musclesFor(ex.name)) + ' <button class="linkbtn" data-act="mmedit" data-n="' + esc(ex.name) + '">изменить</button></p>' : '') + (ex.sets.length || (ex.warm && ex.warm.length) ? '' : '<p class="ex-swap"><button class="linkbtn" data-act="swapex" data-i="' + i + '">Заменить упражнение</button></p>') + (ex.var ? '<p class="fnote">Вместо: ' + esc(ex.var) + '</p>' : '') + swapPanel(ex, i) + repeatBlock(ex, i) +
         tonLine(ex, prev) + (function () { var ln = lastNote(ex.name, ui.date); return ln ? '<p class="fnote">Заметка с ' + fmtShort(ln.date) + ': ' + esc(ln.note) + '</p>' : ''; })() +
-        (ex.plan ? progPlanLine(ex, i) : goalLine(ex, i)) + tipFor(ex.name) + (ex.plan ? '' : progBadge(ex)) + (savedCount ? '<div class="sets-heading"><span>Записанные подходы</span><span>' + savedCount + ' ' + pl(savedCount, 'подход', 'подхода', 'подходов') + '</span></div><ol class="sets">' + warmRows(ex, i) + ex.sets.map(function (st, j) { return setRow(ex, i, st, j); }).join('') + '</ol>' + postSetPanel(ex, i) : '') +
+        (ex.plan ? progPlanLine(ex, i) : goalLine(ex, i)) + tipFor(ex.name) + (ex.plan ? '' : progBadge(ex)) + (savedCount ? '<ol class="sets" aria-label="Записанные подходы">' + warmRows(ex, i) + ex.sets.map(function (st, j) { return setRow(ex, i, st, j); }).join('') + '</ol>' + postSetPanel(ex, i) : '') +
         (lastSet && !lastSet.d && !ex.plan ? '<button class="prev-fill" data-act="ex-fill" data-i="' + i + '">' + ic('repeat') + 'Подставить из №' + (ex.sets.length + 1) + ' за ' + fmtShort(prev.date) + '<b>' + fmtNum(lastSet.kg) + ' кг × ' + lastSet.reps + '</b></button>' : '') +
         '<div class="entry">' + stepper('kg', i, dr.kg, 'Вес, кг', 2.5) + stepper('rp', i, dr.reps, 'Повторы', 1) + '</div>' +
-        '<button class="pri wide" data-act="addset" data-i="' + i + '">' + ic('plus') + 'Записать подход №' + (ex.sets.length + 1) + '</button>' + exExtras(ex, i) + '</article>';
+        nextSetControls(ex,i) + '<button class="pri wide" data-act="addset" data-i="' + i + '">' + ic('plus') + nextSetLabel(ex) + '</button>' + exExtras(ex, i) + '</article>';
     });
     if (!rest) h += progFold(exs);
     if (s && (s.rpe || (s.dur && !setCount(s)) || s.note)) h += '<p class="fnote">' + [s.rpe ? 'Оценка тренировки: ' + s.rpe + '/10' : '', s.dur && !setCount(s) ? 'Длительность: ' + s.dur + ' мин' : '', s.note ? esc(s.note) : ''].filter(Boolean).join(' · ') + '</p>';
@@ -6551,6 +6665,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       '<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="' + hintOpen + '" aria-label="Нажми на образ ' + esc(name) + ', чтобы узнать, как поддержать бодрость"><span class="pet-avatar-frame" data-spirit="' + esc(state.pet.id) + '"><img src="' + s.file + '" alt="' + esc(name) + ', ' + esc(s.label) + '"></span><span class="pet-tap-label">Нажми на меня</span></button>' +
       (quote ? '<div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(quote.text) + '»</p></div>' : '') +
       '<div class="pet-rank">' + armorMark(journeyArmor()) + '<div><b class="pet-material">Доспех · ' + esc(material) + '</b>' + armorCaption() + '</div></div></div>' +
+      '<button class="sec wide spirit-open" data-act="spirit-open" aria-haspopup="dialog">Спросить Боевого духа'+ic('right')+'</button>' +
       (hintOpen ? '<div class="pet-hint" role="status"><b>Как поддержать бодрость</b><span>' + esc(petSupportHint(s, paused)) + '</span></div>' : '') + '</section>';
   }
   function petSettings() {
@@ -6581,6 +6696,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var replacement = '';
     if (['food-report','food-hint','food-filter','food-close-day'].indexOf(action) >= 0) replacement = '[data-act="'+action+'"]';
     if (action === 'meal-fold') replacement = '[data-act="meal-fold"][data-m="'+CSS.escape(button.dataset.m)+'"]';
+    if (action && action.indexOf('draft-')===0) replacement = '[data-act="'+action+'"][data-i="'+button.dataset.i+'"][data-v="'+button.dataset.v+'"]';
     if (action === 'tab') replacement = '.nav [data-act="tab"][data-t="' + CSS.escape(button.dataset.t) + '"]';
     if (action === 'addset') replacement = '[data-act="addset"][data-i="' + CSS.escape(button.dataset.i) + '"]';
     if (action === 'entrypad-key') replacement = '#entry-pad [data-k="' + CSS.escape(button.dataset.k) + '"]';
@@ -6615,6 +6731,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     insCache = null;
     if (ui.tab !== 'profile') ui.sub = '';
     if (ui.tab !== 'dyn') ui.fromMuscle = false;
+    if (ui.tab !== 'muscle') ui.openMotion = '';
     if (['progress','muscle','dyn'].indexOf(ui.tab) < 0) ui.atlasZoom = '';
     if (ui.tab === 'food' && ui.meal !== null && !mealById(ui.date, ui.meal)) ui.meal = null;
     if (ui.sub !== 'settings') { ui.pgT = undefined; ui.pgDraft = null; }
@@ -6633,7 +6750,11 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       tray.left = oldList.querySelector('.tv-quick').scrollLeft;
     }
     if (!ui.loaded) app.innerHTML = '<section class="card empty">' + ic('clock', 'lg') + '<div><p>Загружаю записи…</p></div></section>';
-    else app.innerHTML = ui.onboard ? onboardingHtml() : saveBanner() + (views[ui.tab] || viewToday)();
+    else {
+      renderMemo={};
+      try { app.innerHTML = ui.onboard ? onboardingHtml() : saveBanner() + (views[ui.tab] || viewToday)(); }
+      finally { renderMemo=null; }
+    }
     var tabs = [['today', 'home', 'Главная'], ['progress', 'prog', 'Прогресс'], ['food', 'fork', 'Питание'], ['profile', 'user', 'Профиль']];
     if (ui.loaded) topBar();
     var di = document.getElementById('date-input'); if (di) di.value = ui.date;
@@ -6932,6 +7053,240 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var text = lines[pos.index];
     return {text:exercise ? text.replace('{exercise}', function () { return exercise; }) : text, canCycle:true};
   }
+  var spiritPanel=document.getElementById('spirit-panel');
+  var spiritTopics={today:'Сегодня',next:'Когда в зал?',week:'За неделю',last:'Прошлая тренировка',records:'Рекорды',muscles:'Карта мышц',food:'Питание',motivate:'Подбодри'};
+  var spiritPref='trainlog-spirit-pref-1', spiritMode='', spiritTopic='today', spiritTurn=0;
+  function spiritMemory() {
+    try {
+      var pref=JSON.parse(localStorage.getItem(spiritPref)||'{}');
+      return {style:['quiet','bold','story'].includes(pref.style)?pref.style:'quiet',pin:Object.hasOwn(spiritTopics,pref.pin)?pref.pin:'today'};
+    } catch (e) {return {style:'quiet',pin:'today'};}
+  }
+  function spiritRemember(pin) {
+    try {localStorage.setItem(spiritPref,JSON.stringify({style:spiritMode,pin:pin}));}
+    catch(e){setMsg('Не удалось запомнить настройку на устройстве.');}
+  }
+  function spiritAnswer(topic) {
+    var today=todayStr(), first=weekStart(today), current=state.sessions[today], count=setCount(current);
+    var restDay=dayType(today)==='rest', done=current && (current.finished || current.dur);
+    var dates=sortedDates().reverse().filter(function(d){return d<=today && setCount(state.sessions[d]);});
+    var days=dates.filter(function(d){return d>=first;});
+    function moves(session) {
+      return session.exercises.filter(function(ex){return ex.sets.length;}).map(function(ex){return exerciseLabel(ex.name)+' × '+ex.sets.length;});
+    }
+    function list(a){return a.slice(0,3).join(', ')+(a.length>3?' и ещё '+(a.length-3):'');}
+    if (topic==='yesterday' || topic==='tomorrow') {
+      var isYesterday=topic==='yesterday', date=addDays(today,isYesterday?-1:1), session=state.sessions[date];
+      var tag=(isYesterday?'Вчера, ':'Завтра, ')+fmtShort(date);
+      if(setCount(session)) return tag+' · '+list(moves(session))+'.';
+      if(isYesterday) return tag+', рабочих подходов в журнале нет.';
+      if(session && session.exercises.length) return tag+' · в плане '+list(session.exercises.map(function(ex){return exerciseLabel(ex.name);}))+'.';
+      return tag+(dayType(date)==='rest'?', по расписанию отдых.':', по расписанию тренировка.');
+    }
+    if (topic==='today') {
+      if (count) return (done?'Тренировка завершена. ':'Уже в журнале · ')+count+' '+plural(count)+'. '+list(moves(current))+'.';
+      if (restDay) return 'Сегодня день отдыха. Следующее занятие можно посмотреть в расписании.';
+      var planned=current && current.exercises.map(function(ex){return exerciseLabel(ex.name);});
+      if(planned && planned.length) return 'В плане на сегодня · '+list(planned)+'. Рабочих подходов пока нет.';
+      var names=dayExercises().map(function(n){return exerciseLabel(n);});
+      return names.length?'В похожие дни у тебя в журнале были '+list(names)+'. Найдёшь их в «Упражнениях дня».':'По расписанию сегодня тренировка. Выбери упражнение на главной, когда будешь готов.';
+    }
+    if (topic==='next') {
+      for (var i=1;i<=35;i++) {
+        var next=addDays(today,i);
+        if (dayType(next)==='train') return 'По расписанию следующее занятие '+(i===1?'завтра, ':'')+fmtShort(next)+' ('+WDM[wIdx(next)]+').';
+      }
+      return 'На ближайшие пять недель тренировок в расписании нет.';
+    }
+    if (topic==='week') {
+      var sets=days.reduce(function(total,d){return total+setCount(state.sessions[d]);},0);
+      return 'С '+fmtShort(first)+' в журнале '+days.length+' '+pl(days.length,'тренировка','тренировки','тренировок')+' и '+sets+' '+plural(sets)+'. Разминки считаются отдельно.';
+    }
+    if (topic==='last') {
+      var last=dates.find(function(d){return d<today;});
+      return last?'Последняя тренировка до сегодняшнего дня · '+fmtShort(last)+'. По подходам — '+list(moves(state.sessions[last]))+'.':'До сегодняшнего дня тренировок с подходами в журнале нет.';
+    }
+    if (topic==='food') {
+      var week=foodWeek(first,false);
+      return week.count?'С '+fmtShort(first)+' заполнено дней · '+week.count+' из 7. В среднем '+fmtInt(week.avg.k)+' ккал за записанный день. '+diaryHint(week):'За эту неделю записей о еде нет. '+diaryHint(week);
+    }
+    if (topic==='records') {
+      var wins=[];
+      days.forEach(function(d){
+        state.sessions[d].exercises.forEach(function(ex){
+          var p=ex.sets.length && exProgress(ex,d);
+          if(p && p.lvl==='beast') wins.push(exerciseLabel(ex.name)+' ('+fmtShort(d)+')');
+        });
+      });
+      return wins.length?'Рекорды с '+fmtShort(first)+' · '+list(wins)+'.':'С '+fmtShort(first)+' новых рекордов в журнале нет.';
+    }
+    if (topic==='muscles') {
+      var load=mmLoad().raw, top=MM_IDS.filter(function(id){return load[id]>0;}).sort(function(a,b){return load[b]-load[a];}).slice(0,3);
+      return top.length?'За '+mmPeriod()+' дней больше всего подходов у этих групп · '+top.map(function(id){return mmShortName(id)+' — '+fmtNum(load[id]);}).join(', ')+'. Вспомогательные считаю за половину.':'За '+mmPeriod()+' дней нет рабочих подходов с привязкой к мышцам. На карте можно посмотреть, как они работают.';
+    }
+    if (topic==='motivate') {
+      var paused=state.pet.pause && state.pet.pause>=today;
+      var pain=current && current.exercises.some(function(x){return x.sets.concat(x.warm||[]).some(function(st){return st.pain;});});
+      if (pain) return 'В журнале есть отметка о дискомфорте. Остановись, если движение причиняет боль. Записи никуда не денутся.';
+      if (paused || restDay || done) return 'Броня тоже чинится во сне. Отдых — часть пути.';
+      if (count) return 'Уже записано · '+count+' '+plural(count)+'. Сегодня важнее аккуратное движение, чем цифра на штанге.';
+      return {quiet:'Можно начать с разминки и решить, как самочувствие.',bold:'Доспехи готовы. Открой план, выбери первое упражнение и начни с разминки.',story:'У ворот крепости не требуют рекордов. Для начала хватит разминки.'}[spiritMode];
+    }
+    return 'Я могу разобрать неделю, найти прошлую тренировку или объяснить движение. Попробуй спросить «Когда в зал?» или напиши «Бицепс».';
+  }
+  function identifyTopic(text) {
+    var key=text.toLowerCase().replace(/ё/g,'е').trim();
+    if (/болит|болят|боль|травм|похуд|лекарств|диет|норм[ау] калор/.test(key)) return '';
+    var id=MM_IDS.find(function(item){return [mmShortName(item),mmName(item)].some(function(n){return key.includes(n.toLowerCase().replace(/ё/g,'е'));});});
+    if (id) return 'muscle:'+id;
+    if (/что (я )?ел|съел|калори|ккал|бжу|питани/.test(key)) return 'food';
+    if (/рекорд/.test(key)) return 'records';
+    if (/мышц|нагрузк/.test(key)) return 'muscles';
+    if (/(^|\s)вчера(?![а-я])/.test(key)) return 'yesterday';
+    if (/(^|\s)завтра(?![а-я])/.test(key)) return 'tomorrow';
+    return typeof window.spiritIntent==='function'?window.spiritIntent(key):'';
+  }
+  function showSpiritTopic(topic) {
+    spiritTurn++;
+    spiritTopic=topic;
+    var id=topic.startsWith('muscle:')?topic.slice(7):'', m=MOTION[id];
+    var answer=m?mmName(id)+'. '+m[1]+' Пример — '+m[2]+'.':spiritAnswer(topic);
+    var out=spiritPanel.querySelector('.spirit-answer');
+    var intro=spiritMode==='story'?'Из летописи. ':spiritMode==='bold'?'К делу! ':'';
+    out.textContent=(topic && topic!=='motivate' && !m ? intro : '')+answer;
+    appear(out,4);
+    spiritPanel.querySelectorAll('[data-topic]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.topic===topic));});
+    var pin=spiritPanel.querySelector('[data-pin]');
+    pin.hidden=!Object.hasOwn(spiritTopics,topic);
+    pin.setAttribute('aria-pressed',String(spiritMemory().pin===topic));
+    pin.textContent=spiritMemory().pin===topic?(topic==='today'?'Стартовая тема':'Снять закрепление'):'Закрепить тему';
+    pin.disabled=topic==='today' && spiritMemory().pin===topic;
+    var link=spiritPanel.querySelector('[data-jump]');
+    link.hidden=!m && !['food','muscles','today','next','week','last','records','yesterday','tomorrow'].includes(topic);
+    link.textContent=m?'В атлас':topic==='food'?'К питанию':topic==='muscles'?'К карте':'К журналу';
+    spiritPanel.querySelector('input[type=search]').value='';
+    spiritPanel.querySelector('.spirit-copy').hidden=true;
+    spiritPanel.scrollTop=0;
+  }
+  async function spiritRequest(route,body) {
+    var control=new AbortController(), timer=setTimeout(function(){control.abort();},11000);
+    try {
+      var res=await fetch('./api/spirit/'+route,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:control.signal});
+      if(!res.ok) throw Error('offline');
+      return await res.json();
+    } finally {clearTimeout(timer);}
+  }
+  function offerOnline(question) {
+    var box=spiritPanel.querySelector('.spirit-copy'), turn=spiritTurn;
+    box.hidden=false;
+    box.textContent='Уточнить тему через сервер? Модели уйдёт только вопрос «'+question+'». Журнал останется на устройстве. ';
+    var ask=document.createElement('button');
+    ask.className='linkbtn';ask.textContent='Уточнить онлайн';box.appendChild(ask);
+    ask.onclick=async function(){
+      ask.disabled=true;ask.textContent='Уточняю…';
+      try {
+        var result=await spiritRequest('ask',{text:question});
+        if(turn!==spiritTurn || !spiritPanel.open)return;
+        if(Object.hasOwn(spiritTopics,result.intent))showSpiritTopic(result.intent);
+        else box.textContent='Не нашёл подходящую тему. Выбери вопрос ниже.';
+      } catch(e){if(turn===spiritTurn)box.textContent='Сервер недоступен. Все темы ниже работают без сети.';}
+    };
+  }
+  function reminderSettings() {
+    if (!window.TappServices || !window.TappServices.publicKey || !('PushManager' in window) || !('Notification' in window) || !navigator.serviceWorker) return '';
+    var hour='';
+    try {hour=localStorage.getItem('trainlog-remind')||'';} catch(e) { /* optional */ }
+    return '<details class="explain"><summary>Напоминание о дневнике'+(hour?' · '+esc(hour):'')+'</summary>'+
+      '<p>Раз в день по местному времени. Для доставки на сервер передаются push-подписка браузера, время и часовой пояс. Без подключения напоминание может не прийти.</p>'+
+      '<label>Время <input type="time" id="notify-time" value="'+esc(hour||'19:00')+'"></label><div class="chips">'+
+      '<button class="chip" data-act="remind-on">'+(hour?'Изменить':'Включить')+'</button><button class="chip" data-act="remind-off">Выключить</button></div><p role="status" id="notify-status"></p></details>';
+  }
+  async function changeReminder(on,button) {
+    var status=document.getElementById('notify-status'), time=document.getElementById('notify-time').value;
+    if(on && !time) {status.textContent='Выбери время.';return;}
+    var buttons=button.parentElement.querySelectorAll('button');
+    buttons.forEach(function(el){el.disabled=true;});
+    status.textContent='Проверяю подписку…';
+    var subscription,created=false;
+    try {
+      if(on && await Notification.requestPermission()!=='granted') {status.textContent='Разрешение на уведомления не получено.';return;}
+      var registration=await navigator.serviceWorker.getRegistration();
+      if(!registration || !registration.active)throw Error('offline');
+      subscription=await registration.pushManager.getSubscription();
+      if(on && !subscription){
+        subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:window.TappServices.publicKey});
+        created=true;
+      }
+      if(subscription){
+        await spiritRequest('reminder',{sub:subscription,zone:Intl.DateTimeFormat().resolvedOptions().timeZone,at:on?time:null});
+        created=false;
+        if(!on)await subscription.unsubscribe();
+      }
+      try{localStorage.setItem('trainlog-remind',on?time:'');}catch(e){ /* Server confirmed. */ }
+      status.textContent=on?'Включено на '+time+'.':'Уведомления отключены.';
+      status.closest('details').querySelector('summary').textContent='Напоминание о дневнике'+(on?' · '+time:'');
+      buttons[0].textContent=on?'Изменить':'Включить';
+    } catch(e) {
+      if(created && subscription)await subscription.unsubscribe().catch(function(){});
+      status.textContent='Не удалось подтвердить настройку. Проверь сеть и разрешения.';
+    } finally {buttons.forEach(function(el){el.disabled=false;});}
+  }
+
+  function openSpirit() {
+    var pref=spiritMemory();
+    spiritMode=pref.style;
+    spiritPanel.innerHTML='<header><div><small>Помощник по журналу</small><h2 id="spirit-title">Боевой дух</h2></div><button class="ib ghost" data-dismiss aria-label="Закрыть" autofocus>'+ic('x')+'</button></header>'+
+      '<div class="spirit-line"><img src="'+esc(petState().file)+'" alt=""><p class="spirit-answer" role="status"></p></div>'+
+      '<div class="spirit-tools"><button data-pin></button><button data-jump></button></div>'+
+      '<form><input type="search" maxlength="160" placeholder="Например, когда в зал?" aria-label="Спросить о журнале"><button class="pri" aria-label="Спросить">'+ic('right')+'</button></form>'+
+      '<div class="spirit-copy" hidden></div><div class="spirit-topics">'+Object.keys(spiritTopics).map(function(k){
+        return '<button data-topic="'+k+'">'+spiritTopics[k]+'</button>';
+      }).join('')+'</div><details class="explain"><summary>Характер и память</summary>'+
+      '<div class="chips">'+[['quiet','Спокойный'],['bold','Боевой'],['story','Сказитель']].map(function(pair){
+        return '<button class="chip" data-style="'+pair[0]+'" aria-pressed="'+(pair[0]===spiritMode)+'">'+pair[1]+'</button>';
+      }).join('')+'</div><p>Помню выбранный характер и стартовую тему на этом устройстве. Ответы строю по журналу. Текст вопросов не сохраняю.</p></details>';
+    showSpiritTopic(pref.pin);
+    spiritPanel.showModal();
+    appear(spiritPanel,10);
+  }
+  spiritPanel.addEventListener('submit',function(e) {
+    e.preventDefault();
+    var question=spiritPanel.querySelector('input[type=search]').value.trim();
+    if (!question) return;
+    var intent=identifyTopic(question);
+    showSpiritTopic(intent);
+    if (!intent && window.TappServices && window.TappServices.ai) offerOnline(question);
+  });
+  spiritPanel.addEventListener('click',function(e) {
+    var b=e.target.closest('button');
+    if(!b) return;
+    if(b.hasAttribute('data-dismiss')) spiritPanel.close();
+    if(b.dataset.topic) showSpiritTopic(b.dataset.topic);
+    if(b.hasAttribute('data-pin')) {
+      spiritRemember(spiritMemory().pin===spiritTopic?'today':spiritTopic);
+      showSpiritTopic(spiritTopic);
+    }
+    if(b.dataset.style) {
+      spiritMode=b.dataset.style; spiritRemember(spiritMemory().pin);
+      spiritPanel.querySelectorAll('[data-style]').forEach(function(el){el.setAttribute('aria-pressed',String(el===b));});
+      showSpiritTopic(spiritTopic);
+    }
+    if(b.hasAttribute('data-jump')) {
+      spiritPanel.close();
+      var atlas=spiritTopic.startsWith('muscle:');
+      if(atlas) ui.mmSel=spiritTopic.slice(7);
+      ui.tab=atlas?'muscle':spiritTopic==='muscles'?'progress':spiritTopic==='food'?'food':'today';
+      ui.date=todayStr();
+      if(spiritTopic==='yesterday' || spiritTopic==='tomorrow') ui.date=addDays(ui.date,spiritTopic==='yesterday'?-1:1);
+      if(spiritTopic==='last') ui.date=sortedDates().reverse().find(function(d){return d<todayStr() && setCount(state.sessions[d]);})||todayStr();
+      if(spiritTopic==='next') for(var i=1;i<=35;i++){var next=addDays(todayStr(),i);if(dayType(next)==='train'){ui.date=next;break;}}
+      if(ui.tab==='food'){ui.foodReport=true;ui.foodRolling=ui.foodClosedOnly=false;foodDate(ui.date);}
+      else render();
+      window.scrollTo(0,0);
+    }
+  });
+  spiritPanel.addEventListener('close',function(){if(!spiritPanel.open){spiritTurn++;spiritPanel.innerHTML='';}});
+
   function petHomeQuote(next) {
     if (state.pet.voice === 'off') return null;
     var today = todayStr(), pet = petState(), auto = state.pet.voice === 'auto';
@@ -6976,7 +7331,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return '<section class="hero">' + title + content + '</section>';
   }
   function homeStrengthCard() {
-    var perch = petOn() && ui.date === todayStr() ? '<span class="pet-perch" data-spirit="' + esc(state.pet.id) + '"><img src="./assets/avatars/' + esc(state.pet.id) + '-perch-v1.png" alt=""></span>' : '';
+    var perch = petOn() && ui.date === todayStr() ? '<button class="pet-perch" data-act="spirit-open" aria-label="Спросить Боевого духа" aria-haspopup="dialog" data-spirit="' + esc(state.pet.id) + '"><img src="./assets/avatars/' + esc(state.pet.id) + '-perch-v1.png" alt=""></button>' : '';
     var base = strengthInfo(), si = base.ok ? base : null, s = state.sessions[ui.date], pc = si ? Math.round(si.pct * 100) : null;
     var big = pc === null ? base.have + ' / ' + base.need : pctTxt(pc);
     var cap = si ? '<strong>Расчётный максимум</strong><span>медиана по ' + si.have + ' упр.<br>за ' + si.days + ' ' + pl(si.days, 'день', 'дня', 'дней') + '</span>' : '<strong>База для сравнения</strong><span>По 3 занятия на каждое упражнение за 30 дней</span>';
@@ -6985,7 +7340,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       return result && result.lvl === 'beast';
     }).length : 0;
     if (dailyRecords) cap += '<span class="sc-records">' + ic('trophy') + dailyRecords + ' ' + pl(dailyRecords, 'рекорд', 'рекорда', 'рекордов') + '</span>';
-    return '<section class="statcard' + (perch ? ' pet-with-perch' : '') + '" role="button" tabindex="0" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит">' + perch + '<div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
+    return '<section class="statcard' + (perch ? ' pet-with-perch' : '') + '">' + perch + '<button class="strength-hit" data-act="info" data-k="str" aria-expanded="' + (ui.info === 'str') + '" aria-label="Расчётная сила: что это значит"></button><div class="sc-img" aria-hidden="true"><img src="' + selectedAvatar().file + '" alt=""></div>' +
       '<div class="sc-t"><b class="big">' + big + '</b>' + cap + '</div></section>' + (ui.info === 'str' ? infoCard() : '');
   }
   function homeStats(s) {
@@ -7089,7 +7444,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var used=L.used.length?fold('mmx',false,'list','Связи упражнений и мышц','',L.used.sort().map(function(n){
       return '<div class="mmex"><span>'+esc(exerciseLabel(n))+'<small class="mn">'+mmText(musclesFor(n))+'</small></span><button class="sec" data-act="mmedit" data-n="'+esc(n)+'">Изменить</button></div>';
     }).join('')):'';
-    return '<p class="fnote">Подходы за '+mmPeriod()+' дней. Основная мышца получает целый подход, вспомогательная — половину. Разминка не учитывается. Цвет показывает среднее за неделю.</p>'+rows.join('')+used;
+    return '<p class="fnote">Подходы за '+mmPeriod()+' дней. Основная мышца получает целый подход, вспомогательная — половину. Разминка не учитывается. Цвет показывает среднее за неделю. Это оценка участия мышц в упражнении.</p>'+rows.join('')+used;
   }
 
   /* ----- Мышцы: карточка группы ----- */
@@ -7152,6 +7507,51 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       '<g fill="none" stroke-linecap="round"><path d="'+leader+'" stroke="#110e0c" stroke-width="3"/><path d="'+leader+'" stroke="#fff1d2" stroke-width="1.2"/>'+
       '<circle cx="'+tx+'" cy="'+ty+'" r="7" stroke="#fff1d2"/><circle cx="'+tx+'" cy="'+ty+'" r="3" fill="#fff1d2"/></g></svg>';
   }
+  // A zone names a region of the plate, not an isolated muscle.
+  var MOTION = {
+    chest_up:['Верх груди','Ключичная часть большой грудной мышцы помогает поднять руку вперёд и привести её к центру.','Жим на наклонной скамье','in'],
+    chest_mid:['Сведение рук','Большая грудная мышца приводит плечо к средней линии тела. Средняя зона — часть этой мышцы.','Сведение рук в тренажёре','in'],
+    chest_low:['Приведение плеча','Нижние волокна большой грудной мышцы помогают опустить поднятую вперёд руку и привести её к корпусу.','Сведение рук сверху вниз','down'],
+    delt_front:['Подъём вперёд','Передние пучки дельтовидной мышцы сгибают плечо. Рука поднимается перед корпусом.','Подъём гантелей перед собой','up'],
+    delt_side:['Отведение плеча','Средние пучки дельтовидной мышцы отводят руку в сторону от туловища.','Махи гантелями в стороны','out'],
+    delt_rear:['Отведение назад','Задние пучки дельтовидной мышцы отводят руку назад и участвуют в наружном вращении плеча.','Обратные разведения','out'],
+    traps:['Движение лопаток','Верхние пучки поднимают лопатку, средние тянут её к позвоночнику, нижние опускают. Верхние и нижние вместе разворачивают лопатку вверх.','Шраги — для верхней части','up'],
+    lats:['Тяга локтя к корпусу','Широчайшая мышца приводит и разгибает плечо. Поднятая рука движется вниз и назад.','Тяга верхнего блока','down'],
+    midback:['Сведение лопаток','Ромбовидные мышцы тянут лопатки к позвоночнику. Они лежат под трапециевидной мышцей. На рисунке показан глубокий слой.','Горизонтальная тяга','in'],
+    lowback:['Разгибание корпуса','Разгибатели идут вдоль позвоночника. При наклоне они также могут удерживать спину без движения.','Гиперэкстензия','extend'],
+    biceps:['Сгибание локтя','Двуглавая мышца плеча сгибает локоть и поворачивает предплечье ладонью вверх.','Сгибание рук с гантелями','bend'],
+    triceps:['Разгибание локтя','Трёхглавая мышца плеча выпрямляет руку в локте. Длинная головка также пересекает плечевой сустав.','Разгибание рук на блоке','extend'],
+    forearms:['Хват и движение кисти','Здесь объединены разные мышцы. Одни сгибают пальцы и кисть, другие разгибают их или поворачивают предплечье.','Перенос гантелей — удержание хвата','bend'],
+    abs_up:['Сгибание туловища','Прямая мышца живота сближает грудную клетку и таз. Верх и низ на карте — участки одной мышцы.','Скручивание','bend'],
+    abs_low:['Подкручивание таза','Прямая мышца живота помогает повернуть таз назад. Подъём бёдер без движения таза в основном выполняют сгибатели бедра.','Обратное скручивание','bend'],
+    obliques:['Поворот корпуса','Внутренние и наружные косые мышцы работают в паре при повороте. Они также помогают наклониться в сторону и удерживать корпус.','Боковая планка — удержание корпуса','rotate'],
+    quads:['Разгибание колена','Все четыре головки выпрямляют ногу в колене. Прямая мышца бедра также сгибает бедро.','Разгибание ног в тренажёре','extend'],
+    adductors:['Приведение бедра','Мышцы внутренней стороны бедра тянут ногу к средней линии тела.','Сведение ног в тренажёре','in'],
+    hamstrings:['Сгибание колена','Мышцы задней поверхности бедра сгибают колено. Почти все также разгибают бедро.','Сгибание ног в тренажёре','bend'],
+    glutes:['Разгибание бедра','Большая ягодичная мышца отводит бедро назад. Средняя и малая отводят его в сторону и стабилизируют таз.','Ягодичный мост','extend'],
+    calves:['Подъём пятки','Икроножная и камбаловидная мышцы направляют стопу вниз. Если носок на опоре, при этом поднимается пятка.','Подъём на носки','up']
+  };
+  function motionCue(kind) {
+    var direction = {up:-90,down:90,in:0,out:180}[kind], arc = kind === 'rotate';
+    var path = kind==='in' ? '<path d="M6 40H32M23 31L32 40 23 49M74 40H48M57 31L48 40 57 49"/>' :
+      kind==='out' ? '<path d="M32 40H6M15 31L6 40 15 49M48 40H74M65 31L74 40 65 49"/>' :
+      direction !== undefined ?
+      '<g transform="rotate('+direction+' 40 40)"><path d="M13 40H62M51 29L62 40 51 51"/></g>' :
+      arc ? '<path d="M15 42C12 19 70 21 65 42Q58 60 22 51L32 46M22 51L30 60"/>' :
+      '<path d="M12 52H38"/><g class="joint '+kind+'"><path d="M38 52H68"/><circle cx="68" cy="52" r="3"/></g><circle cx="38" cy="52" r="4"/>';
+    return '<svg class="motion-cue" viewBox="0 0 80 80" aria-hidden="true">'+path+'</svg>';
+  }
+  function motionPanel(id) {
+    var m=MOTION[id];
+    return '<details class="motion-panel explain" data-motion="'+id+'"'+(ui.openMotion===id?' open':'')+'><summary>'+ic('trend')+
+      '<span>Как работает мышца<small>'+m[0]+'</small></span>'+ic('right')+'</summary><div>'+motionCue(m[3])+
+      '<p>'+m[1]+'</p></div><p><b>Пример</b> · '+m[2]+'</p></details>';
+  }
+  document.addEventListener('toggle',function(e) {
+    var box=e.target;
+    if (box.isConnected && box.dataset && box.dataset.motion) ui.openMotion=box.open?box.dataset.motion:'';
+  },true);
+
   function viewMuscle() {
     var id=ui.mmSel;
     if(MM_IDS.indexOf(id)<0){ui.tab='progress';return viewOverview();}
@@ -7169,7 +7569,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     }
     var group=MM_GROUPS.find(function(g){return g[0]===mmGroupOf(id);})[1];
     return pendCard()+'<section class="atlas atlas-detail">'+mmPeriodSeg()+
-      '<div class="atlas-plate"><div class="plate-title"><small>Атлас · '+group+'</small><h2>'+esc(name)+'</h2></div>'+mmFocusFigure(id)+'</div>'+
+      '<div class="atlas-plate"><div class="plate-title"><small>Атлас · '+group+'</small><h2>'+esc(name)+'</h2></div>'+mmFocusFigure(id)+'</div>'+motionPanel(id)+
       '<div class="atlas-body"><div class="atlas-head"><h2>Подходы</h2><strong>'+diff+'</strong></div>'+
       compare('За '+days+' дней',raw)+compare('Предыдущие '+days,prev)+
       '<p class="atlas-note">В среднем за неделю · <b>'+fmtNum(r1(L.week[id]))+'</b></p></div></section>'+
@@ -7442,31 +7842,98 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     ui.drafts[ex.name] = { kg: document.getElementById('kg-' + i).value, reps: document.getElementById('rp-' + i).value, u: 1 };
     persistUi();
   }
+  var setOptions = new WeakMap();
+  function nextSetControls(ex,i) {
+    if (!advOn()) return '';
+    var opt = setOptions.get(ex) || {type:'',rir:''}, attrs = 'data-i="'+i+'" ';
+    function choice(kind,v,label,on) {return chipBtn('draft-'+kind,attrs+'data-v="'+v+'"',label,on);}
+    var types = [['','Рабочий'],['w','Разминка'],['d','Дроп']].map(function(t) {
+      return choice('type',t[0],t[1],opt.type===t[0]);
+    }).join('');
+    var rir = ['','0','1','2','3','4'].map(function(v) {
+      return choice('rir',v,v==='4'?'4+':v||'—',opt.rir===v);
+    }).join('');
+    return '<div class="nextset" role="group" aria-label="Следующий подход"><div class="next-types">'+types+
+      choice('pain','','Дискомфорт',!!opt.pain)+'</div>'+
+      (opt.type==='d'?'<div class="next-drop"><label>После снижения, кг<input id="drop-kg-'+i+'" data-entry-pad="decimal" inputmode="none" value="'+esc(opt.dk||'')+'"></label><label>Повторы<input id="drop-rp-'+i+'" data-entry-pad="integer" inputmode="none" value="'+esc(opt.dr||'')+'"></label></div>':'')+
+      (opt.type==='w'?'':'<div class="next-rir" role="group" aria-label="Повторы в запасе"><span>Запас повт.</span>'+rir+'</div>')+
+      (opt.pain?'<p class="fnote">Если движение вызывает боль, остановись. Можно сохранить отметку без продолжения упражнения.</p>':'')+'</div>';
+  }
+  function nextSetLabel(ex) {
+    var opt = advOn() && setOptions.get(ex);
+    return opt && opt.type==='w' ? 'Записать разминку' : opt && opt.type==='d' ? 'Записать дроп-сет' : 'Записать подход №'+(ex.sets.length+1);
+  }
+  function chooseSetOption(b,ex,i,action) {
+    if (!ex || !advOn()) return;
+    var opt=setOptions.get(ex)||{type:'',rir:''};
+    if (action==='draft-type') opt.type=b.dataset.v;
+    else if(action==='draft-pain') opt.pain=!opt.pain;
+    else opt.rir=b.dataset.v;
+    setOptions.set(ex,opt); persistUi();
+    var root=b.closest('.nextset'), btn=root.parentElement.querySelector('[data-act="addset"]');
+    var focusKey='[data-act="'+action+'"][data-v="'+b.dataset.v+'"]';
+    root.outerHTML=nextSetControls(ex,i);
+    btn.innerHTML=ic('plus')+nextSetLabel(ex);
+    btn.parentElement.querySelector(focusKey).focus({preventScroll:true});
+  }
+
   function addSet(i) {
     var s = cur(), ex = s && s.exercises[i];
     if (!ex) return;
     var kgRaw = document.getElementById('kg-' + i).value.trim();
-    var kg = kgRaw === '' ? 0 : num(kgRaw);
-    var reps = parseInt(document.getElementById('rp-' + i).value, 10);
-    if (isNaN(kg) || kg < 0 || kg > 1000) { setMsg('Проверь вес: нужно число от 0 до 1000.'); return; }
+    var kg = kgRaw === '' ? 0 : /^\d+([.,]\d{1,2})?$/.test(kgRaw) ? num(kgRaw) : NaN;
+    var enteredReps=document.getElementById('rp-' + i).value.trim();
+    var reps = /^\d+$/.test(enteredReps) ? +enteredReps : NaN;
+    if (isNaN(kg) || kg < 0 || kg > 1000) { setMsg('Укажи вес от 0 до 1000 кг, до двух знаков после запятой.'); return; }
     if (isNaN(reps) || reps < 1 || reps > 200) { setMsg('Проверь повторы: нужно целое число от 1 до 200.'); return; }
-    var ss0 = cur(); if (ss0 && !ss0.t0 && ui.date === todayStr()) ss0.t0 = Date.now();
-    undoSnap('подход');
-    var p0 = exProgress(ex, ui.date), xp0 = totalXP(), lv0 = lvInfo(xp0).l, aw0 = earnedIds(), st0 = streakInfo(), first = setCount(s) === 0;
+    var opt = advOn() && setOptions.get(ex) || {};
+    if (noSave) { setMsg('Запись приостановлена. Проверь журнал в профиле.'); return; }
     var ns = { kg: Math.round(kg * 100) / 100, reps: reps };
+    if (opt.pain) ns.pain=1;
+    if (opt.type==='d') {
+      var dropKg=document.getElementById('drop-kg-'+i).value.trim(), dropReps=document.getElementById('drop-rp-'+i).value.trim();
+      if (!/^\d+([.,]\d{1,2})?$/.test(dropKg) || num(dropKg)>=ns.kg || !/^\d+$/.test(dropReps) || +dropReps<1 || +dropReps>200) {
+        setMsg('Введи меньший вес и повторы после снижения.'); return;
+      }
+      ns.d=1; ns.dk=num(dropKg); ns.dr=+dropReps;
+    }
+    var oldUndo=ui.undo, oldDraft=ui.drafts[ex.name];
+    undoSnap(opt.type==='w'?'разминку':'подход');
+    if (!s.t0 && ui.date === todayStr()) s.t0 = Date.now();
+    function commitSet() {
+      persistSession(ui.date);
+      if (!saveInfo.ok) {
+        state.sessions[ui.date]=JSON.parse(ui.undo.json);
+        var restored=state.sessions[ui.date].exercises[i];
+        if (advOn()) setOptions.set(restored,opt);
+        if (oldDraft) ui.drafts[ex.name]=oldDraft; else delete ui.drafts[ex.name];
+        ui.undo=oldUndo;
+        render(); return false;
+      }
+      setOptions.delete(ex);
+      ui.postSet=null;
+      hideEntryPad(true); persistUi(); actionFeedback();
+      return true;
+    }
+    if(opt.type==='w') {
+      if(!ex.warm) ex.warm=[];
+      ex.warm.push(ns);
+      if(!commitSet()) return;
+      ui.lastExercise=ex; render(); revealWorkoutEntry(ex,ns);
+      setMsg('Разминка записана. В рабочий объём не входит.'); return;
+    }
+    if (opt.rir!==undefined && opt.rir!=='') ns.rir=+opt.rir;
+    var p0 = exProgress(ex, ui.date), xp0 = totalXP(), lv0 = lvInfo(xp0).l, aw0 = earnedIds(), st0 = streakInfo(), first = setCount(s) === 0;
     var nowT = Date.now(), lastT = ex.lastTs && nowT - ex.lastTs < 600000 && nowT - ex.lastTs > 5000 ? Math.round((nowT - ex.lastTs) / 1000) : 0;
     if (lastT) ns.rs = lastT;
     ex.lastTs = nowT;
     var cfgBo = state.exset[ex.name] && state.exset[ex.name].bo;
-    if (cfgBo) ns.t = ex.sets.some(function (x) { return x.t === 'top'; }) ? 'bo' : 'top';
+    if (!ns.d && cfgBo) ns.t = ex.sets.some(function (x) { return x.t === 'top'; }) ? 'bo' : 'top';
     ex.sets.push(ns);
-    ui.postSet = null;
-    hideEntryPad(true);
     ui.drafts[ex.name] = { kg: fmtNum(kg), reps: String(reps) };
     if (ns.t === 'top') { var stp = stepFor(ex.name, kg), bkg = Math.max(stp, Math.round(kg * cfgBo / stp) * stp); ui.drafts[ex.name] = { kg: fmtNum(Math.round(bkg * 100) / 100), reps: String(Math.min(60, reps + 2)) }; }
     progAfterSet(ex);
-    persistUi();
-    persistSession(ui.date);
+    if (!commitSet()) return;
     if (ssPending(ex)) setMsg('Суперсет: сначала запиши подход в паре, отдых запустится после неё.'); else startRest(ex.name);
     var p1 = exProgress(ex, ui.date), lv1 = lvInfo(totalXP()), aw1 = earnedIds(), st1 = streakInfo();
     var gained = '+' + (lv1.xp - xp0) + ' XP';
@@ -8104,8 +8571,26 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function restStop() { try { localStorage.removeItem(RESTEND_KEY); } catch (e) { /* ok */ } clearInterval(rest.iv); rest.iv = 0; clearTimeout(rest.hide); rest.paused = false; rest.remaining = 0; rest.done = false; var el = document.getElementById('rest'); if (el) { el.hidden = true; el.classList.remove('go'); } }
   function restSave() { try { localStorage.setItem(RESTEND_KEY, JSON.stringify({ end: rest.paused ? Date.now() + rest.remaining : rest.end, total: rest.total, paused: rest.paused, remaining: rest.paused ? rest.remaining : 0 })); } catch (e) { /* ok */ } }
   var FX_KEY = 'trainlog-fx';
-  function fxOn(k) { try { var v = localStorage.getItem(FX_KEY); return v === null ? true : v.indexOf(k) >= 0; } catch (e) { return true; } }
-  function fxToggle(k) { try { var v = localStorage.getItem(FX_KEY), cur_ = v === null ? 'vs' : v; cur_ = cur_.indexOf(k) >= 0 ? cur_.replace(k, '') : cur_ + k; localStorage.setItem(FX_KEY, cur_); } catch (e) { /* не сохранилось */ } }
+  function fxOn(k) { try { var v = localStorage.getItem(FX_KEY); return (v === null ? 'vsh' : v).indexOf(k) >= 0; } catch (e) { return false; } }
+  function fxToggle(k) { try { var v = localStorage.getItem(FX_KEY), cur_ = v === null ? 'vsh' : v; cur_ = cur_.indexOf(k) >= 0 ? cur_.replace(k, '') : cur_ + k; localStorage.setItem(FX_KEY, cur_); } catch (e) { /* не сохранилось */ } }
+  function actionFeedback() {
+    if (document.hidden) return;
+    if (fxOn('h') && navigator.vibrate) try { navigator.vibrate(12); } catch (e) { /* optional */ }
+    if (!fxOn('a')) return;
+    try {
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if (!AC) return;
+      var audio=new AC(), tone=audio.createOscillator(), gain=audio.createGain(), now=audio.currentTime;
+      tone.frequency.setValueAtTime(640,now);
+      tone.frequency.exponentialRampToValueAtTime(960,now+.065);
+      gain.gain.setValueAtTime(.035,now);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+.09);
+      tone.connect(gain); gain.connect(audio.destination);
+      tone.onended=function(){audio.close().catch(function(){});};
+      tone.start(); tone.stop(now+.1);
+      setTimeout(function(){if(audio.state==='suspended')audio.close().catch(function(){});},500);
+    } catch (e) { /* Sound is optional. */ }
+  }
   function buzz() {
     if (fxOn('v')) try { if (navigator.vibrate) navigator.vibrate([220, 110, 220]); } catch (e) { /* no vibration */ }
     if (!fxOn('s')) return;
@@ -8117,7 +8602,9 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     } catch (e) { /* no audio */ }
   }
   function restTick() {
-    var el = restEl(), left = rest.paused ? rest.remaining : rest.end - Date.now(), progress = Math.min(1, Math.max(0, 1 - left / rest.total));
+    var el = restEl(), left = rest.paused ? rest.remaining : rest.end - Date.now();
+    if (document.hidden && left > 0) return;
+    var progress = Math.min(1, Math.max(0, 1 - left / rest.total));
     document.getElementById('rest-ring').style.strokeDashoffset = String(150.8 * (1 - progress));
     if (left <= 0) {
       if (!rest.done) {
@@ -8270,7 +8757,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     [/жим[а-я ]*леж|жим гантел|хаммер|жим от груди|жим в тренажер|жим в смите|bench/, ['chest_mid'], ['chest_up', 'chest_low', 'delt_front', 'triceps']],
     [/пуловер|pullover/, ['lats'], ['chest_mid', 'triceps']],
     [/(^|\s)вис($|\s)|dead hang|фермер|farmer|удержани[а-я]* хвата/, ['forearms'], ['lats']],
-    [/подтягив|pull.?up|chin.?up/, ['lats', 'forearms'], ['biceps', 'midback']],
+    [/подтягив|pull.?up|chin.?up/, ['lats'], ['biceps', 'midback', 'forearms']],
     [/верхн[а-я]+ блок|lat pull/, ['lats'], ['biceps', 'midback', 'forearms']],
     [/тяга|\brow/, ['midback', 'lats'], ['biceps', 'lowback', 'delt_rear', 'traps', 'forearms']],
     [/предплеч|запяст/, ['forearms'], []]
@@ -8318,7 +8805,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
         if (!n) return;
         if (cur_) used[ex.name] = 1;
         var near = 0, easy = 0, known = 0;
-        ex.sets.forEach(function (st) { if (st.rir !== undefined && st.rir !== null) { known++; if (st.rir <= 4) near++; else easy++; } });
+        ex.sets.forEach(function (st) { if (st.rir !== undefined && st.rir !== null) { known++; if (st.rir < 4) near++; else easy++; } });
         m.p.forEach(function (g) {
           if (!cur_) { prev[g] += n; return; }
           load[g] += n; nf[g] += near; lw[g] += easy; rn[g] += known;
@@ -8326,7 +8813,13 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
           if (!freq[g + '_d']) freq[g + '_d'] = {};
           freq[g + '_d'][ss.date] = 1;
         });
-        m.s.forEach(function (g) { if (cur_) load[g] += n * 0.5; else prev[g] += n * 0.5; });
+        m.s.forEach(function (g) {
+          if (!cur_) { prev[g] += n * 0.5; return; }
+          load[g] += n * 0.5;
+          if (since[g] === null) since[g] = i;
+          if (!freq[g + '_d']) freq[g + '_d'] = {};
+          freq[g + '_d'][ss.date] = 1;
+        });
       });
     }
     MM_IDS.forEach(function (id) { freq[id] = freq[id + '_d'] ? Object.keys(freq[id + '_d']).length : 0; });
@@ -8336,10 +8829,10 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   }
   function mmDetail(L, id) {
     var out = [], f = L.freq[id], d = Math.round((L.raw[id] - L.prev[id]) * 10) / 10;
-    if (f) out.push(f + ' ' + (f === 1 ? 'тренировка' : f < 5 ? 'тренировки' : 'тренировок'));
+    if (f) out.push(f + ' ' + pl(f,'тренировка','тренировки','тренировок'));
     if (L.prev[id] > 0 || L.raw[id] > 0) out.push((d > 0 ? '+' : '') + fmtNum(d) + ' к прошлому периоду');
-    if (L.rn[id]) out.push('жёсткие подходы (повторов в запасе не более 4): ' + L.nf[id] + ' из ' + L.rn[id]);
-    if (L.lw[id]) out.push('лёгких: ' + L.lw[id]);
+    if (L.rn[id]) out.push('В запасе 0–3 повтора · ' + L.nf[id] + ' из ' + L.rn[id]);
+    if (L.lw[id]) out.push('В запасе 4 и более · ' + L.lw[id]);
     if (L.since[id] !== null) out.push(L.since[id] === 0 ? 'нагрузка сегодня' : 'пауза ' + L.since[id] + ' дн.');
     return out.join(' · ');
   }
@@ -8363,13 +8856,13 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   // controls both the load tint and the hit target, including unloaded areas.
   var atlasMan = {
     front: {
-      traps:'M0 160 L28 149 Q42 172 76 185 L48 197 0 201Z',
-      delt_side:'M79 183 Q133 185 122 267 L106 246 Q108 199 79 183Z',
+      traps:'M0 160 L28 149 Q42 172 76 185 L53 193 0 201Z',
+      delt_side:'M79 183 Q133 185 122 252 L106 246 Q108 199 79 183Z',
       delt_front:'M53 193 L79 183 Q108 199 106 246 L79 234Z',
       chest_up:'M0 201 L53 193 68 216 Q42 205 0 223Z',
       chest_mid:'M0 223 Q42 205 68 216 L79 234 Q50 256 0 242Z',
-      chest_low:'M0 242 Q50 256 79 234 Q55 270 0 257Z',
-      lats:'M79 234 Q85 268 61 306 L49 256 Q65 251 79 234Z',
+      chest_low:'M0 242 Q50 256 79 234 Q65 251 49 256 Q35 263 15 259 L0 257Z',
+      lats:'M79 234 Q72 251 75 274 L61 306 49 256 Q65 251 79 234Z',
       obliques:'M49 256 L61 306 53 323 60 345 22 367 30 314 34 286 15 259 Q35 263 49 256Z',
       abs_up:'M0 257 L15 259 34 286 30 314 0 314Z',
       abs_low:'M0 314 H30 L22 367 0 384Z',
@@ -8383,12 +8876,12 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     back: {
       traps:'M0 135 L25 145 Q34 160 75 185 L33 199 0 228Z',
       midback:'M0 228 L33 199 Q32 224 46 240 L0 293Z',
-      delt_side:'M84 186 Q132 199 119 269 L110 248Z',
+      delt_side:'M84 186 Q132 199 119 254 L110 248Z',
       delt_rear:'M33 199 Q63 179 84 186 L110 248 Q97 235 77 219 L52 248 46 240 Q32 224 33 199Z',
       lats:'M0 293 L46 240 52 248 77 219 Q98 268 54 312 L23 341Z',
       lowback:'M0 293 L23 341 42 323 56 348 0 367Z',
       obliques:'M54 312 L56 348 42 323 23 341Z',
-      triceps:'M77 219 L119 254 Q135 282 132 312 L115 343 Q73 307 77 219Z',
+      triceps:'M77 219 Q97 235 110 248 L119 254 Q135 282 132 312 L115 343 Q73 307 77 219Z',
       forearms:'M100 321 L115 343 132 312 Q157 335 157 411 L130 412 Q126 386 103 359Z',
       glutes:'M0 390 Q37 354 60 375 Q86 417 55 444 Q21 453 0 426Z',
       adductors:'M8 434 Q25 445 51 445 L28 526 Q11 497 8 434Z',
@@ -8399,12 +8892,12 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   var atlasWoman = {
     front: {
       traps:'M0 166 L23 160 Q33 181 64 193 L38 201 0 209Z',
-      delt_side:'M68 193 Q112 192 99 264 L85 239 Q88 205 68 193Z',
+      delt_side:'M68 193 Q112 192 99 254 L85 239 Q88 205 68 193Z',
       delt_front:'M42 199 L68 193 Q88 205 85 239 L61 232Z',
       chest_up:'M0 209 L42 199 57 225 Q24 211 0 239Z',
-      chest_mid:'M0 239 Q24 211 57 225 L65 247 Q46 264 0 249Z',
-      chest_low:'M0 249 Q46 264 65 247 Q57 292 0 266Z',
-      lats:'M65 247 Q71 274 49 302 L42 273 Q59 268 65 247Z',
+      chest_mid:'M0 239 Q24 211 57 225 L61 232 59 247 Q46 264 0 249Z',
+      chest_low:'M0 249 Q46 264 59 247 Q55 268 42 273 Q32 280 15 271 L0 266Z',
+      lats:'M59 247 Q62 274 49 302 L42 273 Q55 268 59 247Z',
       obliques:'M42 273 L49 302 40 322 51 342 18 372 24 318 26 301 15 271 Q32 280 42 273Z',
       abs_up:'M0 266 L15 271 26 301 24 318 0 318Z',
       abs_low:'M0 318 H24 L18 372 0 380Z',
@@ -8423,7 +8916,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       lats:'M0 288 L37 241 42 252 64 223 Q73 258 45 306 L18 335Z',
       lowback:'M0 288 L18 335 34 318 48 341 0 364Z',
       obliques:'M45 306 L48 341 34 318 18 335Z',
-      triceps:'M64 223 L96 253 Q119 283 114 313 L96 344 Q60 304 64 223Z',
+      triceps:'M64 223 L90 246 96 253 Q119 283 114 313 L96 344 Q60 304 64 223Z',
       forearms:'M81 322 L96 344 114 313 Q140 344 143 413 L119 411 Q106 378 84 357Z',
       glutes:'M0 383 Q27 350 59 367 Q87 405 60 440 Q24 450 0 426Z',
       adductors:'M7 433 Q25 445 51 443 L30 518 Q10 489 7 433Z',
@@ -9848,7 +10341,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function revealWorkoutEntry(ex, set) {
     var session = cur(), i = session ? session.exercises.indexOf(ex) : -1;
     if (ui.tab !== 'today' || i < 0) return;
-    var selector = set ? '.setb[data-i="' + i + '"][data-j="' + ex.sets.indexOf(set) + '"]' : '.ex-title[data-i="' + i + '"]';
+    var warmIndex=set && ex.warm ? ex.warm.indexOf(set) : -1;
+    var selector = warmIndex>=0 ? '[data-act="postopen"][data-w="1"][data-i="'+i+'"][data-j="'+warmIndex+'"]' : set ? '.setb[data-i="' + i + '"][data-j="' + ex.sets.indexOf(set) + '"]' : '.ex-title[data-i="' + i + '"]';
     var control = app.querySelector(selector);
     if (!control) return;
     var anchor = set ? control.closest('li') : control;
@@ -9993,6 +10487,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return '';
   }
   setInterval(function () {
+    if (document.hidden || ui.tab !== 'today') return;
     var els = document.querySelectorAll('[data-live]');
     for (var i = 0; i < els.length; i++) { var t0 = +els[i].getAttribute('data-live'); if (t0) els[i].textContent = hms((Date.now() - t0) / 60000); }
   }, 1000);
@@ -10163,6 +10658,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       var inp = document.getElementById('date-input');
       try { inp.showPicker(); } catch (err) { try { inp.focus(); inp.click(); } catch (err2) { /* use the arrows */ } }
     }
+    else if (a === 'draft-type' || a === 'draft-pain' || a === 'draft-rir') chooseSetOption(b,s && s.exercises[i],i,a);
     else if (a === 'addset') addSet(i);
     else if (a === 'postopen') {
       var postEx = s && s.exercises[i], postJ = +b.dataset.j, postWarm = b.dataset.w === '1', currentPost = ui.postSet;
@@ -10302,18 +10798,25 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       });
     }
     else if (a === 'goalcalc') {
-      var lw = state.body.slice().sort(function (x, y) { return x.date < y.date ? -1 : 1; }).pop();
+      var lw = state.body.filter(function (x) { return x.date <= todayStr(); }).sort(function (x, y) { return x.date.localeCompare(y.date); }).pop();
       if (!lw) { setMsg('Сначала запиши свой вес на вкладке «Прогресс».'); return; }
       var gm = +b.dataset.m, bw = lw.kg, pr = state.prof;
-      if (pr.age < 19) { setMsg('Взрослый калькулятор не рассчитывает калорийность до 19 лет. Для подросткового возраста план питания лучше обсудить с врачом или диетологом вместе со взрослым.'); return; }
+      if (pr.age && (pr.age < 19 || pr.age > 78)) { setMsg('Формула рассчитана на возраст от 19 до 78 лет. Цели не изменены.'); return; }
       if (!pr.h || !pr.age || !pr.sex) { setMsg('Заполни рост, возраст и пол в профиле.'); return; }
       var pg = pr.g, goalMode = pg ? (pg.t === 'cut' ? -1 : pg.t === 'mass' ? 1 : 0) : gm;
       if (pg && goalMode !== gm) { setMsg('Выбранная цель не совпадает с целью профиля.'); return; }
-      var bmr = 10 * bw + 6.25 * pr.h - 5 * pr.age + (pr.sex === 'm' ? 5 : -161), tdee = bmr * pr.activity;
+      var bmr = estimateRestingEnergy(pr,bw);
+      if (bmr === null || bmr <= 0) { setMsg('Нет данных для расчёта. Проверь профиль.'); return; }
+      if (pg && goalMode && pg.kg && ((pg.kg - bw) * goalMode <= 0 || (pg.date && pg.date <= todayStr()))) {
+        setMsg('Проверь вес и срок цели в профиле. Данные не изменены.'); return;
+      }
+      var tdee = bmr * pr.activity;
       var ratePct = goalMode < 0 ? 0.0075 : goalMode > 0 ? 0.00375 : 0, weeklyKg = bw * ratePct;
       if (pg && pg.kg > 0 && pg.date) { var daysLeft = Math.max(1, dayDiff(todayStr(), pg.date)); var requested = Math.abs(pg.kg - bw) * 7 / daysLeft; var minRate = bw * (goalMode < 0 ? 0.005 : 0.0025), maxRate = bw * (goalMode < 0 ? 0.01 : 0.005); weeklyKg = Math.max(minRate, Math.min(maxRate, requested)); }
       var shift = goalMode < 0 ? -1 : goalMode > 0 ? 1 : 0, adjust = Math.min(500, Math.max(0, weeklyKg * 7700 / 7)) * shift;
-      var gk = Math.round((tdee + adjust) / 50) * 50, proteinKg = pg && goalMode < 0 && pg.kg > 0 ? pg.kg : bw, gp = Math.round(proteinKg * 1.8 / 5) * 5, gf = Math.round(bw * 0.8 / 5) * 5, gc = Math.max(0, Math.round((gk - 4 * gp - 9 * gf) / 20) * 5);
+      var gk = Math.round((tdee + adjust) / 50) * 50, proteinKg = pg && goalMode < 0 && pg.kg > 0 ? pg.kg : bw, gp = Math.round(proteinKg * 1.8 / 5) * 5, gf = Math.round(bw * 0.8 / 5) * 5, gc = Math.round((gk - 4 * gp - 9 * gf) / 4);
+      var checked = cleanGoals({kcal:gk, protein:gp, fat:gf, carbs:gc});
+      if (!checked.kcal || !checked.protein || !checked.fat || !checked.carbs) { setMsg('Расчёт вне диапазона. Проверь данные профиля.'); return; }
       ui.gd = { k: String(gk), p: String(gp), f: String(gf), c: String(gc) };
       render();
     }
@@ -10322,7 +10825,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       [['k', 'kcal', 800, 10000, 'Ккал'], ['p', 'protein', 20, 600, 'Белок'], ['f', 'fat', 10, 400, 'Жиры'], ['c', 'carbs', 20, 1000, 'Углеводы']].forEach(function (q) {
         var t = String(ui.gd[q[0]]).trim();
         if (t === '') { out[q[1]] = 0; return; }
-        var v = Math.round(num(t));
+        var v = /^\d+([.,]\d+)?$/.test(t) ? Math.round(num(t)) : NaN;
         if (isNaN(v) || v < q[2] || v > q[3]) bad = bad || (q[4] + ': число от ' + q[2] + ' до ' + q[3] + '.');
         else out[q[1]] = v;
       });
@@ -10464,6 +10967,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (a === 'fxset') { fxToggle(b.dataset.k); render(); }
     else if (a === 'info') { ui.info = ui.info === b.dataset.k ? '' : b.dataset.k; render(); }
     else if (a === 'pet-tap') { ui.petHint = !ui.petHint; render(); }
+    else if (a === 'remind-on' || a === 'remind-off') changeReminder(a==='remind-on',b);
+    else if (a === 'spirit-open') openSpirit();
     else if (a === 'petpick') { if (AVATARS.some(function (x) { return x.id === b.dataset.id; })) { state.pet.id = b.dataset.id; saveLocal(); render(); } }
     else if (a === 'quote-next') {
       var nextQuote = petHomeQuote(true);
@@ -10473,7 +10978,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (a === 'petset') { state.pet.off = b.dataset.v !== '1'; saveLocal(); render(); }
     else if (a === 'petpause') { var pdv = document.getElementById('pet-pause'), pauseDate = pdv && pdv.value; if (pauseDate && DATE_RE.test(pauseDate) && pauseDate >= todayStr()) { state.pet.pause = pauseDate; saveLocal(); render(); setMsg('Пауза до ' + fmtDMY(pauseDate) + '. Боевой дух не теряет здоровье.'); } else setMsg('Выбери дату окончания паузы: сегодня или позже.'); }
     else if (a === 'petresume') { state.pet.pause = ''; state.pet.last = addDays(todayStr(), -1); saveLocal(); render(); }
-    else if (a === 'advset') { try { localStorage.setItem(ADV_KEY, b.dataset.v); } catch (e) { /* не сохранилось */ } render(); }
+    else if (a === 'advset') { try { localStorage.setItem(ADV_KEY, b.dataset.v); if(!advOn()) { setOptions=new WeakMap(); persistUi(); } } catch (e) { /* не сохранилось */ } render(); }
     else if (a === 'snapdismiss') { ui.restore = null; render(); }
     else if (a === 'startclean') { noSave = false; loadProblem = null; render(); }
     else if (a === 'snaprestore') {
@@ -10776,7 +11281,11 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   });
   document.addEventListener('input', function (e) {
     var id = e.target.id || '';
-    if (id.indexOf('kg-') === 0 || id.indexOf('rp-') === 0) updateDraft(+id.slice(3));
+    if (/^drop-(kg|rp)-\d+$/.test(id)) {
+      var pieces=id.split('-'), nextEx=cur().exercises[+pieces[2]], opt=nextEx && setOptions.get(nextEx);
+      if (opt) { opt[pieces[1]==='kg'?'dk':'dr']=e.target.value; persistUi(); }
+    }
+    else if (id.indexOf('kg-') === 0 || id.indexOf('rp-') === 0) updateDraft(+id.slice(3));
     else if (id === 'new-ex') { ui.newEx = e.target.value; ui.addLimit = 40; catLoad(); var al2 = document.getElementById('add-list'); if (al2) al2.innerHTML = addRows(); var gc = document.querySelectorAll('.gchips .chip'); for (var gi = 0; gi < gc.length; gi++) gc[gi].classList.toggle('on', !ui.newEx && (ui.addG || '') === gc[gi].dataset.g); }
     else if (id.indexOf('lbl-') === 0 && ui.lbl && ui.lbl.stage === 'review') lblReadFields();
     else if (id === 'bw-kg') ui.bwKg = e.target.value;
@@ -10786,7 +11295,10 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (id === 'fat-in') ui.fatIn = e.target.value;
     else if (id === 'carb-in') ui.carbIn = e.target.value;
     else if (id.indexOf('meal-manual-') === 0 && ui.mealManual) ui.mealManual[id.slice(12)] = e.target.value;
-    else if (id.indexOf('goal-') === 0 && ui.gd[id.slice(5)] !== undefined) ui.gd[id.slice(5)] = e.target.value;
+    else if (id.indexOf('goal-') === 0 && ui.gd[id.slice(5)] !== undefined) {
+      ui.gd[id.slice(5)] = e.target.value;
+      document.getElementById('macro-check').textContent = macroCheck(ui.gd);
+    }
     else if (id === 'rc-n' && ui.rec) ui.rec.n = e.target.value;
     else if (id === 'rc-por' && ui.rec) { ui.rec.por = e.target.value; var rt = document.getElementById('rc-tot'); if (rt) rt.innerHTML = recSummary(); }
     else if (id === 'rc-w' && ui.rec) { ui.rec.w = e.target.value; var rt2 = document.getElementById('rc-tot'); if (rt2) rt2.innerHTML = recSummary(); }

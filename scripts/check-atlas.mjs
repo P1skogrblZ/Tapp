@@ -110,6 +110,8 @@ for (const days of [7,30,90]) {
   const load=ctx.mmLoad();
   assert.equal(load.raw.chest_mid,2);
   assert.equal(load.raw.triceps,1);
+  assert.equal(load.freq.triceps,1);
+  assert.equal(load.since.triceps,days-1);
   assert.equal(load.prev.triceps,1);
   assert.equal(load.prev.chest_mid,2);
   assert.equal(load.week.triceps,7/days);
@@ -117,6 +119,14 @@ for (const days of [7,30,90]) {
   assert.equal(ctx.groupExercises(['chest_mid','triceps'])[0].load,2);
   ctx.state.sessions[100]={date:100,exercises:Array.from({length:8},(_,i)=>({name:'Движение '+i,sets:[{}]}))};
   const rows=ctx.groupExercises(['triceps']);
+  assert.equal(ctx.mmLoad().freq.triceps,2);
+  assert.equal(ctx.mmLoad().since.triceps,0);
+  ctx.state.sessions[100].exercises[0].sets[0].rir=4;
+  ctx.state.sessions[100].exercises[1].sets[0].rir=3;
+  const effort=ctx.mmLoad();
+  assert.equal(effort.rn.chest_mid,2);
+  assert.equal(effort.nf.chest_mid,1);
+  assert.equal(effort.lw.chest_mid,1);
   assert.equal(rows.length,9);
   assert.equal(rows.reduce((sum,row)=>sum+row.load,0),ctx.mmLoad().raw.triceps);
 }

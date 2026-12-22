@@ -18,7 +18,7 @@ const ui = { date: today, meal: '0', mealCollapsed: {0:true, 1:true} };
 let saves = 0, undo = 0;
 const ctx = {
   state, ui, saveInfo: {ok: true}, noSave: false,
-  setMsg() {}, proteinGoal: () => 0,
+  actionFeedback() {}, setMsg() {}, proteinGoal: () => 0,
   persistCal() { saves++; }, undoSnap() { undo++; },
   mealById: () => ({ id: '0' }), document: {querySelector: () => null},
   render() {}, lblCanvas: null
