@@ -2623,10 +2623,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 #app .nextset {margin:6px 0}
 #app .sets li:not(.ed) {min-height:40px}
 #app .ex .sets li:has(.set-more) .ib {min-height:40px;height:40px}
-#app .statcard .pet-perch {pointer-events:auto;background:none;padding:0;border:0}
 #app .statcard .strength-hit {position:absolute;inset:0;z-index:2;border:none;padding:0;border-radius:inherit;background:none;width:100%;height:100%}
 #app .statcard:has(.strength-hit[aria-expanded=true]) {box-shadow:0 0 0 2px var(--red)}
-#app .spirit-open {margin-top:12px;border-radius:24px}
+.top .hr {align-items:center;flex:none}
+.top .assistant-launch {display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--red-soft);color:var(--red);border-radius:24px;width:44px;height:44px;padding:0;border:1px solid color-mix(in srgb,var(--red) 22%,transparent)}
+.top .assistant-launch .ic {width:23px;height:23px;stroke-width:1.75}
+.top.home .assistant-launch {width:auto;padding:0 16px 0 12px;gap:7px;font-size:15px;font-weight:650}
+@media (max-width:355px){.top.left .ht {font-size:23px}.top .hr{gap:0}.top.home .assistant-launch{padding:0 12px;gap:5px}}
+#app .statcard .pet-perch {pointer-events:none}
 html:has(#spirit-panel[open]) {overflow:hidden}
 #spirit-panel {margin:auto;padding:20px;max-height:88dvh;overscroll-behavior:contain;width:min(94vw,440px);border:1px solid var(--line);border-radius:29px;background:var(--surface);color:var(--ink);box-shadow:0 16px 70px #0005}
 #spirit-panel::backdrop {background:#100d12a1;backdrop-filter:blur(4px)}
@@ -2644,6 +2648,20 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 .spirit-best i,.spirit-best b {display:block;border-radius:20px;height:7px;background:var(--raise)}
 .spirit-best b {background:var(--muted)}
 .spirit-best:last-child b {background:var(--red)}
+.spirit-week {border-radius:20px;padding:13px 12px 0;background:var(--raise);font-size:13px}
+.sw-heading,.sw-change {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sw-change span {overflow-wrap:anywhere}
+.sw-heading span,.spirit-week p {color:var(--muted)}
+.sw-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:8px -4px 10px}
+.sw-days > * {display:grid;justify-items:center;grid-template-rows:17px 32px 16px;align-items:center;gap:4px;padding:4px 0;background:none;color:var(--muted);font:inherit;font-variant-numeric:tabular-nums;border:0;border-radius:12px}
+.sw-days button {color:var(--ink)}
+.sw-days button:active {background:var(--red-soft)}
+.sw-days i {width:clamp(7px,2.4vw,11px);border-radius:8px;height:100%;display:flex;align-items:end;background:var(--surface)}
+.sw-days em {border-radius:8px;width:100%;background:var(--red)}
+.spirit-week details {border-top:1px solid var(--line);padding-bottom:1px}
+.spirit-week summary {cursor:pointer;color:var(--red);font-weight:600;line-height:42px}
+.spirit-week p {margin:0 0 10px;font-size:13px;line-height:1.4}
+.sw-change {margin-bottom:8px}
 .spirit-tools button {padding:0 4px;color:var(--red);font-size:13px;border:0}
 .spirit-tools [aria-pressed=true] {color:var(--muted)}
 #spirit-panel form {margin:8px 0 14px}
@@ -2654,6 +2672,12 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 .spirit-topics [aria-pressed=true],#spirit-panel .chip[aria-pressed=true] {background:var(--red-soft);border-color:var(--red);color:var(--red)}
 #spirit-panel details {margin-top:10px;border-top:1px solid var(--line)}
 #spirit-panel details p,.spirit-copy {font-size:13px;color:var(--muted)}
+.assistant-launch.has-note::after {content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--surface)}
+.quiet-controls {border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.quiet-controls label {font-weight:600}
+.quiet-controls > div,.quiet-note div {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiet-note {background:var(--red-soft);border-radius:16px;padding:12px 12px 0;margin-top:12px;font-size:14px}
+.quiet-note button {flex:1;background:none;color:var(--red);font-weight:600;border:0;padding:0;min-height:44px;font-size:13px}
 #spirit-panel [hidden] {display:none}
 </style>
 </head>
@@ -2782,6 +2806,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.700" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.700" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.700" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-basket" viewBox="0 0 24 24"><path d="M5 9h14l-1.200 10.200a2 2 0 0 1-2 1.800H8.200a2 2 0 0 1-2-1.800zM8.500 9V7.500a3.500 3.500 0 0 1 7 0V9M10 13v4.500M14 13v4.500"/></symbol>
   <symbol id="i-prog2" viewBox="0 0 24 24"><path d="M8 4.500H5.500a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2H8M16 4.500h2.500a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H16M8 14.500H5.500a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2H8M16 14.500h2.500a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H16M8 7h8M8 17h8M12 7v10"/></symbol>
+  <symbol id="i-companion" viewBox="0 0 24 24"><path d="M21 11.4a8.9 8.9 0 0 1-13 8L3 21l1.5-4.9A8.9 8.9 0 1 1 21 11.4Z"/><path stroke-width="1" fill="currentColor" d="M12 6.1c.7 3.4 1.7 4.5 4.9 5.3-3.2.7-4.2 1.8-4.9 5.2-.8-3.4-1.8-4.5-5-5.2 3.2-.8 4.2-1.9 5-5.3Z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.500 11.500a8 8 0 0 1-11.600 7.100L4 20l1.400-4.300A8 8 0 1 1 20.500 11.500z"/></symbol>
   <symbol id="i-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#3FAE5A" stroke="none"/><path d="m7.500 12.500 3 3 6-6.500" stroke="#fff" stroke-width="2.200"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M3.500 4.500 20.500 12l-17 7.500 3.500-7.500z" fill="currentColor" stroke="none"/></symbol>
@@ -4120,8 +4145,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
   function exerciseKey(name) { return nrm(exerciseLabel(name)).trim().replace(/\s+/g, ' '); }
   // One vote per workout. Follow a program slot even if it moved to another weekday.
-  function dayExercises() {
-    var date = ui.date, today = todayStr(), session = cur();
+  function dayExercises(onDate) {
+    var date = onDate || ui.date, today = todayStr(), session = state.sessions[date];
     if (dayType(date) !== 'train' || (session && (session.finished || session.dur))) return [];
     var have = new Set((session ? session.exercises : []).map(function (ex) { return exerciseKey(ex.name); }));
     var slot = session && session.prog, at = progAt(state.prog, date);
@@ -6672,7 +6697,6 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       '<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="' + hintOpen + '" aria-label="Нажми на образ ' + esc(name) + ', чтобы узнать, как поддержать бодрость"><span class="pet-avatar-frame" data-spirit="' + esc(state.pet.id) + '"><img src="' + s.file + '" alt="' + esc(name) + ', ' + esc(s.label) + '"></span><span class="pet-tap-label">Нажми на меня</span></button>' +
       (quote ? '<div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(quote.text) + '»</p></div>' : '') +
       '<div class="pet-rank">' + armorMark(journeyArmor()) + '<div><b class="pet-material">Доспех · ' + esc(material) + '</b>' + armorCaption() + '</div></div></div>' +
-      '<button class="sec wide spirit-open" data-act="spirit-open" aria-haspopup="dialog">Спросить Боевого духа'+ic('right')+'</button>' +
       (hintOpen ? '<div class="pet-hint" role="status"><b>Как поддержать бодрость</b><span>' + esc(petSupportHint(s, paused)) + '</span></div>' : '') + '</section>';
   }
   function petSettings() {
@@ -6963,31 +6987,33 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   /* ----- header (changes per screen) ----- */
   function topBar() {
     var t = ui.tab, h = '', cls = 'top';
+    var assistant='<button type="button" class="hb assistant-launch" data-act="spirit-open" aria-label="Помощник" aria-haspopup="dialog" aria-controls="spirit-panel">'+ic('companion')+(t==='today'?'Помощник':'')+'</button>';
     function back(to) { return '<button class="hb" data-act="goback" data-to="' + to + '" aria-label="Назад">' + ic('left') + '</button>'; }
     function title(x) { return '<h1 class="ht">' + x + '</h1>'; }
     function ib(attrs, icon, label) { return '<button class="hb" ' + attrs + ' aria-label="' + label + '">' + ic(icon) + '</button>'; }
     if (t === 'today') {
       cls += ' home';
-      h = '<div class="hlogo">' + logoMark() + '</div>' + '<button class="hb bell" data-act="bell" aria-label="Советы">' + ic('bell') + (insights().warn ? '<i class="bdot"></i>' : '') + '</button>';
+      h = '<div class="hlogo">' + logoMark() + '</div><div class="hr">' + assistant + '<button class="hb bell" data-act="bell" aria-label="Советы">' + ic('bell') + (insights().warn ? '<i class="bdot"></i>' : '') + '</button></div>';
     } else if (t === 'progress') {
       cls += ' left profile';
-      h = title('Прогресс') + ib('data-act="sub" data-t="profile" data-s="history"', 'calendar', 'История тренировок');
+      h = title('Прогресс') + '<div class="hr">' + assistant + ib('data-act="sub" data-t="profile" data-s="history"', 'calendar', 'История тренировок') + '</div>';
     } else if (t === 'muscle') {
       h = back('progress') + title('Мышцы') + '<span class="hb ghost"></span>';
     } else if (t === 'dyn') {
       h = back(ui.fromMuscle ? 'muscle' : 'progress') + title('Динамика') + '<span class="hb ghost"></span>';
     } else if (t === 'food') {
       cls += ' left profile';
-      h = title('Питание') + '<div class="hr">' + ib('data-act="pickdate"', 'calendar', 'Выбрать дату') + ib('data-act="goaledit"', 'sliders', 'Цели на день') + '</div>';
+      h = title('Питание') + '<div class="hr">' + assistant + ib('data-act="pickdate"', 'calendar', 'Выбрать дату') + ib('data-act="goaledit"', 'sliders', 'Цели на день') + '</div>';
     } else if (ui.sub) {
       var ttl = { programs: 'Программа тренировок', history: 'История тренировок', awards: 'Награды', plan: 'Расписание недели', cycles: 'Циклы', data: 'Резервная копия', settings: 'Настройки', about: 'О приложении', goals: 'Мои цели', foods: 'База продуктов', support: 'Поддержка' };
       h = '<button class="hb" data-act="sub" data-s="" aria-label="Назад в профиль">' + ic('left') + '</button>' + title(ttl[ui.sub] || 'Профиль') + '<span class="hb ghost"></span>';
     } else {
       cls += ' left';
-      h = title('Профиль') + ib('data-act="sub" data-t="profile" data-s="settings"', 'gear', 'Настройки');
+      h = title('Профиль') + '<div class="hr">' + assistant + ib('data-act="sub" data-t="profile" data-s="settings"', 'gear', 'Настройки') + '</div>';
     }
     var el = document.getElementById('top');
     el.className = cls; el.innerHTML = h;
+    updateQuiet();
   }
 
   /* ----- charts ----- */
@@ -7138,6 +7164,65 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       return '<div class="spirit-best"><span>'+date+'</span><i aria-hidden="true"><b style="width:'+Math.round(100*row.reps/c.now.reps)+'%"></b></i><strong>'+row.reps+' повт.</strong></div>';
     }).join('');
   }
+  function spiritWeek(today,previous) {
+    var end=previous?addDays(weekStart(today),-1):today;
+    var dates=weekDates(end), totals=[0,0], days=[0,0], changes=new Map();
+    var rows=dates.map(function(date) {
+      var row={date:date,sets:0,prev:0};
+      if(date>end) return row;
+      [date,addDays(date,-7)].forEach(function(d,i) {
+        var session=state.sessions[d], n=setCount(session);
+        if(!n) return;
+        row[i?'prev':'sets']=n;
+        totals[i]+=n;
+        days[i]++;
+        session.exercises.forEach(function(ex) {
+          if(!ex.sets.length) return;
+          var name=exerciseLabel(ex.name);
+          changes.set(name,(changes.get(name)||0)+(i?-1:1)*ex.sets.length);
+        });
+      });
+      return row;
+    });
+    var gap=totals[0]-totals[1], diff=Math.abs(gap);
+    var message=days[0]?days[0]+' '+pl(days[0],'тренировка','тренировки','тренировок')+' и '+totals[0]+' '+plural(totals[0])+'.':'Рабочих подходов за эти дни нет.';
+    if(!days[1] && days[0]) message+=' За те же дни прошлой недели записей нет.';
+    else if(days[0]) message+=diff?' На '+diff+' '+plural(diff)+(gap>0?' больше':' меньше')+', чем неделей ранее.':'Столько же подходов, сколько неделей ранее.';
+    var reasons=Array.from(changes).filter(function(a){return a[1];}).sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1]);});
+    return {start:dates[0],end:end,rows:rows,totals:totals,days:days,message:message,reasons:reasons};
+  }
+  function spiritWeekView(w) {
+    function range(a,b){return fmtShort(a)+(a!==b?' – '+fmtShort(b):'');}
+    var peak=w.rows.reduce(function(max,d){return Math.max(max,d.sets);},1);
+    var changes=w.days[0] && w.days[1] ? w.reasons.slice(0,3).map(function(r){
+      return '<div class="sw-change"><span>'+esc(r[0])+'</span><b>'+(r[1]>0?'+':'−')+Math.abs(r[1])+'</b></div>';
+    }).join(''):'';
+    return '<div class="spirit-week"><div class="sw-heading"><strong>Подходы</strong><span>'+range(w.start,w.end)+'</span></div>'+
+      '<div class="sw-days">'+w.rows.map(function(d,i) {
+        var active=d.sets>0, tag=active?'button':'span';
+        var label=fmtShort(d.date)+', '+d.sets+' '+plural(d.sets);
+        return '<'+tag+(active?' type="button" data-workout="'+d.date+'" aria-label="Открыть '+label+'"':'')+
+          '><b>'+(active?d.sets:'–')+'</b><i aria-hidden="true"><em style="height:'+Math.round(d.sets/peak*100)+'%"></em></i>'+WDM[i]+'</'+tag+'>';
+      }).join('')+'</div><details><summary>Что изменилось</summary>'+
+      '<p>'+range(addDays(w.start,-7),addDays(w.end,-7))+' · '+w.totals[1]+' '+plural(w.totals[1])+'</p>'+
+      (changes?'<p>Самые заметные изменения по упражнениям</p>'+changes:
+        w.days[0] && w.days[1]?'<p>Число подходов в каждом упражнении совпадает.</p>':'<p>Для сравнения нужны записи в обоих периодах.</p>')+
+      '<p>Сравниваю одни и те же дни недели. Разминка не входит в подсчёт. Дроп-сет считается одним подходом.</p></details></div>';
+  }
+  function spiritPose(topic) {
+    var portrait=spiritPanel.querySelector('.spirit-line img');
+    var quiet=dayType(todayStr())==='rest' && ['today','motivate'].includes(topic);
+    var pose=quiet?'perch':(/^(week|previousWeek|food|next|frequent|muscles|muscle:)/.test(topic)?'thought':'standing');
+    var src='./assets/avatars/'+state.pet.id+'-'+pose+'-v1.png';
+    if(portrait.getAttribute('src')===src) return;
+    var img=new Image();
+    img.onload=function(){
+      if(spiritPanel.open && spiritTopic===topic && portrait.isConnected) {
+        portrait.src=src; appear(portrait,4);
+      }
+    };
+    img.src=src;
+  }
   function spiritAnswer(topic) {
     var today=todayStr(), first=weekStart(today), current=state.sessions[today], count=setCount(current);
     var restDay=dayType(today)==='rest', done=current && (current.finished || current.dur);
@@ -7160,7 +7245,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (restDay) return 'Сегодня день отдыха. Следующее занятие можно посмотреть в расписании.';
       var planned=current && current.exercises.map(function(ex){return exerciseLabel(ex.name);});
       if(planned && planned.length) return 'В плане на сегодня · '+list(planned)+'. Рабочих подходов пока нет.';
-      var names=dayExercises().map(function(n){return exerciseLabel(n);});
+      var names=dayExercises(today).map(function(n){return exerciseLabel(n);});
       return names.length?'В похожие дни у тебя в журнале были '+list(names)+'. Найдёшь их в «Упражнениях дня».':'По расписанию сегодня тренировка. Выбери упражнение на главной, когда будешь готов.';
     }
     if (topic==='next') {
@@ -7169,10 +7254,6 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         if (dayType(next)==='train') return 'По расписанию следующее занятие '+(i===1?'завтра, ':'')+fmtShort(next)+' ('+WDM[wIdx(next)]+').';
       }
       return 'На ближайшие пять недель тренировок в расписании нет.';
-    }
-    if (topic==='week') {
-      var sets=days.reduce(function(total,d){return total+setCount(state.sessions[d]);},0);
-      return 'С '+fmtShort(first)+' в журнале '+days.length+' '+pl(days.length,'тренировка','тренировки','тренировок')+' и '+sets+' '+plural(sets)+'. Разминки считаются отдельно.';
     }
     if (topic==='last') {
       var last=dates.find(function(d){return d<today;});
@@ -7216,6 +7297,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var id=MM_IDS.find(function(item){return [mmShortName(item),mmName(item)].some(function(n){return key.includes(n.toLowerCase().replace(/ё/g,'е'));});});
     if (id) return 'muscle:'+id;
     if (/что (я )?ел|съел|калори|ккал|бжу|питани/.test(key)) return 'food';
+    if (/недел/.test(key) && !/мышц|нагрузк|рекорд|наград/.test(key)) {
+      return /(?:прошл|предыдущ)[а-я]+ недел/.test(key) && !/сравн|измен|разниц/.test(key)?'previousWeek':'week';
+    }
     if (/мой путь|стал сильнее|прогресс|прежн.*рекорд|сравни.*подход/.test(key)) return 'path';
     if (/любим.*упражнен|часто делаю|чаще всего|частые упражнен/.test(key)) return 'frequent';
     if (/наград|достижени|медал/.test(key)) return 'awards';
@@ -7230,8 +7314,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     spiritTopic=topic;
     var id=topic.startsWith('muscle:')?topic.slice(7):'', m=MOTION[id];
     spiritFocus=topic==='path' || topic==='frequent'?spiritMilestone(topic):null;
-    var answer=spiritFocus?spiritFocus.text:m?mmName(id)+'. '+m[1]+' Пример — '+m[2]+'.':spiritAnswer(topic);
-    spiritPanel.querySelector('.spirit-comparison').innerHTML=spiritComparison(spiritFocus && spiritFocus.compare);
+    spiritPose(topic);
+    var week=topic==='week' || topic==='previousWeek'?spiritWeek(todayStr(),topic==='previousWeek'):null;
+    var answer=week?week.message:spiritFocus?spiritFocus.text:m?mmName(id)+'. '+m[1]+' Пример — '+m[2]+'.':spiritAnswer(topic);
+    spiritPanel.querySelector('.spirit-comparison').innerHTML=week?spiritWeekView(week):spiritComparison(spiritFocus && spiritFocus.compare);
     var out=spiritPanel.querySelector('.spirit-answer');
     var intro=spiritFocus?'':spiritMode==='story'?'Из летописи. ':spiritMode==='bold'?'К делу! ':'';
     out.textContent=(topic && topic!=='motivate' && !m ? intro : '')+answer;
@@ -7243,7 +7329,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     pin.textContent=spiritMemory().pin===topic?(topic==='today'?'Стартовая тема':'Снять закрепление'):'Закрепить тему';
     pin.disabled=topic==='today' && spiritMemory().pin===topic;
     var link=spiritPanel.querySelector('[data-jump]');
-    link.hidden=!(spiritFocus && spiritFocus.date) && !m && !['food','muscles','today','next','week','last','records','yesterday','tomorrow','awards'].includes(topic);
+    link.hidden=!(spiritFocus && spiritFocus.date) && !m && !['food','muscles','today','next','week','last','records','yesterday','tomorrow','awards','previousWeek'].includes(topic);
     link.textContent=spiritFocus?(spiritFocus.compare?'Открыть '+fmtShort(spiritFocus.date):'К записи'):m?'В атлас':topic==='awards'?'К наградам':topic==='food'?'К питанию':topic==='muscles'?'К карте':'К журналу';
     spiritPanel.querySelector('input[type=search]').value='';
     spiritPanel.querySelector('.spirit-copy').hidden=true;
@@ -7273,6 +7359,60 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       } catch(e){if(turn===spiritTurn)box.textContent='Сервер недоступен. Все темы ниже работают без сети.';}
     };
   }
+  var quietKey='trainlog-spirit-quiet', quietTimer=0;
+  function quietSettings(){
+    try {
+      var pref=JSON.parse(localStorage.getItem(quietKey));
+      if(pref && /^([01]\d|2[0-3]):[0-5]\d$/.test(pref.at)) return pref;
+    } catch(e) { /* optional local setting */ }
+    return null;
+  }
+  function quietDue(pref,now) {
+    var date=dstr(now), session=state.sessions[date];
+    if(!pref || pref.skip===date || pref.until>now.getTime() || state.pet.pause>=date) return false;
+    if(dayType(date)!=='train' || setCount(session) || session && (session.finished || session.dur ||
+        session.exercises.some(function(x){return x.warm && x.warm.length;}))) return false;
+    return now.getHours()*60+now.getMinutes()>=Number(pref.at.slice(0,2))*60+Number(pref.at.slice(3));
+  }
+  function updateQuiet(){
+    clearTimeout(quietTimer);
+    var btn=document.querySelector('#top .assistant-launch');
+    if(!btn || document.hidden) return;
+    var pref=quietSettings(), now=new Date(), due=quietDue(pref,now);
+    btn.classList.toggle('has-note',due);
+    btn.setAttribute('aria-label',due?'Помощник, есть напоминание':'Помощник');
+    var note=spiritPanel.querySelector('.quiet-note');
+    if(note) note.hidden=!due;
+    if(pref) quietTimer=setTimeout(updateQuiet,60020-now.getSeconds()*1000-now.getMilliseconds());
+  }
+  function quietControls() {
+    var pref=quietSettings();
+    return '<div class="quiet-controls"><label for="quiet-at">Тихое напоминание</label>'+
+      '<p>Только в приложении. В дни тренировок у помощника появится отметка, если подходов ещё нет. В дни отдыха он промолчит.</p>'+
+      '<div><input id="quiet-at" type="time" value="'+(pref?pref.at:'19:00')+'"><button type="button" class="chip" data-quiet="save">'+(pref?'Сохранить':'Включить')+'</button></div>'+
+      '<button class="linkbtn" type="button" data-quiet="off"'+(pref?'':' hidden')+'>Выключить напоминание</button><p role="status" id="quiet-status">'+(pref?'Включено с '+pref.at:'')+'</p></div>';
+  }
+  function setQuiet(action){
+    var pref=quietSettings(), time=spiritPanel.querySelector('#quiet-at').value;
+    var info=spiritPanel.querySelector('#quiet-status');
+    if(action==='save' && !time){info.textContent='Выбери время.';return;}
+    if(action==='save') pref={at:time};
+    else if(action==='off') pref=null;
+    else if(pref && action==='later') pref.until=Date.now()+3600000;
+    else if(pref && action==='skip') pref.skip=todayStr();
+    try{
+      if(pref) localStorage.setItem(quietKey,JSON.stringify(pref));
+      else localStorage.removeItem(quietKey);
+    }catch(e){info.textContent='Устройство не сохранило настройку.';return;}
+    info.textContent=pref?'Включено с '+pref.at:'Напоминание выключено.';
+    spiritPanel.querySelector('[data-quiet=save]').textContent=pref?'Сохранить':'Включить';
+    spiritPanel.querySelector('[data-quiet=off]').hidden=!pref;
+    updateQuiet();
+    if(action==='later' || action==='skip') spiritPanel.querySelector('[data-dismiss]').focus({preventScroll:true});
+  }
+  document.addEventListener('visibilitychange',updateQuiet);
+  window.addEventListener('storage',function(e){if(e.key===quietKey)updateQuiet();});
+
   function reminderSettings() {
     if (!window.TappServices || !window.TappServices.publicKey || !('PushManager' in window) || !('Notification' in window) || !navigator.serviceWorker) return '';
     var hour='';
@@ -7317,6 +7457,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var pref=spiritMemory();
     spiritMode=pref.style;
     spiritPanel.innerHTML='<header><div><small>Помощник по журналу</small><h2 id="spirit-title">Боевой дух</h2></div><button class="ib ghost" data-dismiss aria-label="Закрыть" autofocus>'+ic('x')+'</button></header>'+
+      '<div class="quiet-note" hidden>На сегодня запланирована тренировка. В журнале пока нет подходов.'+
+      '<div><button data-quiet="later">Через час</button><button data-quiet="skip">Не сегодня</button></div></div>'+
       '<div class="spirit-line"><img src="'+esc(petState().file)+'" alt=""><p class="spirit-answer" role="status"></p></div>'+
       '<div class="spirit-comparison"></div><div class="spirit-tools"><button data-pin></button><button data-jump></button></div>'+
       '<form><input type="search" maxlength="160" placeholder="Когда в зал?" aria-label="Спросить о журнале"><button class="pri" aria-label="Спросить">'+ic('right')+'</button></form>'+
@@ -7325,8 +7467,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       }).join('')+'</div><details class="explain"><summary>Характер и память</summary>'+
       '<div class="chips">'+[['quiet','Спокойный'],['bold','Боевой'],['story','Сказитель']].map(function(pair){
         return '<button class="chip" data-style="'+pair[0]+'" aria-pressed="'+(pair[0]===spiritMode)+'">'+pair[1]+'</button>';
-      }).join('')+'</div><p>На устройстве сохраняются характер и стартовая тема. «Мой путь» сравнивает лучшие подходы с одинаковым весом в одном варианте упражнения. Спроси «Что я делаю чаще всего?» или «Какие у меня награды?». Вопросы не сохраняются.</p></details>';
+      }).join('')+'</div><p>На устройстве сохраняются характер и стартовая тема. «Мой путь» сравнивает лучшие подходы с одинаковым весом в одном варианте упражнения. Спроси «Что я делаю чаще всего?» или «Какие у меня награды?». Вопросы не сохраняются.</p>'+quietControls()+'</details>';
     showSpiritTopic(pref.pin);
+    updateQuiet();
     spiritPanel.showModal();
     appear(spiritPanel,10);
   }
@@ -7341,6 +7484,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   spiritPanel.addEventListener('click',function(e) {
     var b=e.target.closest('button');
     if(!b) return;
+    if(b.dataset.quiet){setQuiet(b.dataset.quiet);return;}
     if(b.hasAttribute('data-dismiss')) spiritPanel.close();
     if(b.dataset.topic) showSpiritTopic(b.dataset.topic);
     if(b.hasAttribute('data-pin')) {
@@ -7352,12 +7496,14 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       spiritPanel.querySelectorAll('[data-style]').forEach(function(el){el.setAttribute('aria-pressed',String(el===b));});
       showSpiritTopic(spiritTopic);
     }
-    if(b.hasAttribute('data-jump')) {
+    if(b.hasAttribute('data-jump') || b.dataset.workout) {
       spiritPanel.close();
       var atlas=spiritTopic.startsWith('muscle:');
       if(atlas) ui.mmSel=spiritTopic.slice(7);
       ui.tab=atlas?'muscle':spiritTopic==='muscles'?'progress':spiritTopic==='food'?'food':'today';
       ui.date=todayStr();
+      if(spiritTopic==='previousWeek') ui.date=addDays(weekStart(ui.date),-1);
+      if(b.dataset.workout && DATE_RE.test(b.dataset.workout)) ui.date=b.dataset.workout;
       if(spiritTopic==='awards'){ui.tab='profile';ui.sub='awards';}
       if(spiritFocus && spiritFocus.date) ui.date=spiritFocus.date;
       if(spiritTopic==='yesterday' || spiritTopic==='tomorrow') ui.date=addDays(ui.date,spiritTopic==='yesterday'?-1:1);
@@ -7372,7 +7518,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
           row.classList.add('origin-set');
           row.scrollIntoView({block:'center',behavior:'instant'});
         }
-      } else window.scrollTo(0,0);
+      } else if(b.dataset.workout && cur()) revealWorkoutEntry(cur().exercises.find(function(ex){return ex.sets.length;}));
+      else window.scrollTo(0,0);
     }
   });
   spiritPanel.addEventListener('close',function(){if(!spiritPanel.open){spiritTurn++;spiritFocus=null;spiritPanel.innerHTML='';}});
@@ -7421,7 +7568,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return '<section class="hero">' + title + content + '</section>';
   }
   function homeStrengthCard() {
-    var perch = petOn() && ui.date === todayStr() ? '<button class="pet-perch" data-act="spirit-open" aria-label="Спросить Боевого духа" aria-haspopup="dialog" data-spirit="' + esc(state.pet.id) + '"><img src="./assets/avatars/' + esc(state.pet.id) + '-perch-v1.png" alt=""></button>' : '';
+    var perch = petOn() && ui.date === todayStr() ? '<span class="pet-perch" aria-hidden="true" data-spirit="' + esc(state.pet.id) + '"><img src="./assets/avatars/' + esc(state.pet.id) + '-perch-v1.png" alt=""></span>' : '';
     var base = strengthInfo(), si = base.ok ? base : null, s = state.sessions[ui.date], pc = si ? Math.round(si.pct * 100) : null;
     var big = pc === null ? base.have + ' / ' + base.need : pctTxt(pc);
     var cap = si ? '<strong>Расчётный максимум</strong><span>медиана по ' + si.have + ' упр.<br>за ' + si.days + ' ' + pl(si.days, 'день', 'дня', 'дней') + '</span>' : '<strong>База для сравнения</strong><span>По 3 занятия на каждое упражнение за 30 дней</span>';
