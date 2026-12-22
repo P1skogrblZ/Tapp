@@ -680,10 +680,6 @@ input, select { border-radius: 14px; }
 .hpill button:active { filter: brightness(1.25); }
 .top .hidden-date { left: auto; right: 60px; top: 40px; }
 
-.dstrip { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid #26262A; margin: 0 -16px 2px; }
-.dstrip button { min-height: 52px; border: 0; background: transparent; border-radius: 0; color: var(--muted); font: 500 17px var(--text); font-variant-numeric: tabular-nums; }
-.dstrip button.cur { color: var(--ink); font-weight: 600; }
-.dstrip button.cur.off::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-left: 7px; }
 
 
 .hero { padding: 6px 2px 0; }
@@ -1096,7 +1092,6 @@ body { background: radial-gradient(760px 520px at 108% -6%, rgba(255, 106, 26, .
 .mmx b { font-weight: 600; } .mmx small { color: var(--muted); font-weight: 400; }
 .mmx .meter { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
 .mmx .meter span { display: block; height: 100%; background: linear-gradient(90deg, #FF6A1A, #FF9A57); border-radius: 99px; }
-.dstrip { border-radius: 999px; }
 .hero h2 { font-size: 30px; }
 
 .asearch { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 14px; border-radius: 16px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); }
@@ -1821,7 +1816,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .nutrition-scene {
   --hearth-shade:rgba(20,17,23,.25);
   position:relative; isolation:isolate; display:flex; justify-content:center; align-items:center;
-  gap:clamp(6px,2vw,16px); padding:10px 18px; min-height:148px; aspect-ratio:2.5; max-height:208px;
+  gap:clamp(6px,2vw,16px); padding:10px 18px; width:100%; min-height:126px; aspect-ratio:2.9; max-height:188px;
   background-color:var(--surface);
   background-image:linear-gradient(var(--hearth-shade),var(--hearth-shade)),url("./assets/nutrition-hearth.webp");
   background-size:cover; background-position:center 83%;
@@ -1832,12 +1827,13 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   margin-bottom:3px; filter:drop-shadow(0 2px 2px rgba(18,12,9,.5));
 }
 .nutrition-summary .fring {
-  width:clamp(112px,30vw,136px); height:auto; aspect-ratio:1; border-radius:50%; background:var(--surface);
+  width:clamp(104px,27vw,122px); height:auto; aspect-ratio:1; border-radius:50%; background:var(--surface);
   box-shadow:0 0 0 1px var(--line),0 3px 10px rgba(24,16,12,.28);
 }
 .nutrition-summary .fring .rp { stroke:var(--red); filter:none; }
-.nutrition-summary .frc b { font-size:clamp(25px,7.5vw,32px); }
-.nutrition-summary .frc span { font-size:14px; }
+.nutrition-summary .frc b { font-size:clamp(23px,6.6vw,29px); }
+.nutrition-summary .frc span { font-size:13px; }
+.nutrition-summary .frc small { font-size:10px; margin-top:1px; }
 .nutrition-summary .fmacs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:14px 16px; border-top:1px solid var(--line); }
 .nutrition-summary .fm { min-width:0; }
 .nutrition-summary .fm > span { color:var(--nutrient); font-size:12px; font-weight:650; }
@@ -1847,9 +1843,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .nutrition-summary .fgoal .fgedit { margin-left:auto; }
 .meal-card-icon { background:var(--red-soft); color:var(--red); }
 .meal-card.empty-meal { padding:0; }
-.empty-meal .meal-add { display:flex; width:100%; min-height:70px; padding:12px 14px; margin:0; justify-content:flex-start; text-align:left; border:0; border-radius:inherit; background:var(--surface); color:var(--ink); }
-.empty-meal .meal-card-title b { font:650 16px/1.2 var(--text); }
-.empty-meal .meal-card-title small { margin:3px 0 0; font:450 12px/1.3 var(--text); letter-spacing:normal; }
+.empty-meal .meal-add { display:flex; width:100%; min-height:60px; padding:8px 12px; margin:0; justify-content:flex-start; text-align:left; border:0; border-radius:inherit; background:var(--surface); color:var(--ink); }
+.meal-card-title b { font:650 16px/1.2 var(--text); overflow-wrap:anywhere; }
 .empty-meal .meal-card-icon .ic { width:22px; height:22px; }
 .meal-expand { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--raise); color:var(--red); }
 #food-picker { min-width:0; border-radius:16px; }
@@ -1923,7 +1918,7 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .mmpick em.l3, .mmrow.l3 b small { background:var(--muscle-high-level) !important; color:#fff !important; }
 .hero:has(+ .statcard.pet-with-perch):not(:has(.pet-home-quote)){padding-bottom:58px}
 .armor-mark {width:34px;height:38px;display:inline-grid;place-items:center;flex:none;color:#ffedce;background:#544338;clip-path:polygon(0 0,100% 0,95% 68%,50% 100%,5% 68%)}.armor-mark {position:relative}.armor-mark i {position:absolute;right:3px;top:0;font:12px/1.2 sans-serif;color:#ffe39a}.armor-mark.tier-3 {background:#98592e}.armor-mark.tier-8 {background:#5a6475}.armor-mark.tier-20 {background:#8c640e}
-.fin {justify-content:flex-start}.fin>* {flex-shrink:0}.fin details summary {cursor:pointer}.finish-knight {width:72px;height:84px;object-fit:contain}.card.ex,.card.day,.training-add {scroll-margin-top:60px}.nutrition-balance {margin:0;padding:8px 16px;color:var(--ink);font-weight:600}.lbl-macros small {font-size:12px;color:var(--ink)}
+.fin {justify-content:flex-start}.fin>* {flex-shrink:0}.fin details summary {cursor:pointer}.finish-knight {width:72px;height:84px;object-fit:contain}.card.ex,.card.day,.training-add {scroll-margin-top:60px}.lbl-macros small {font-size:12px;color:var(--ink)}
 /* Press depth varies with the size of the control. */
 button { --press-scale: .97; --release-ms: 145; }
 button:is(.wide, .arow, .fh, .ex-title, .mi) { --press-scale: .986; }
@@ -2415,11 +2410,6 @@ html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-
 #app .ptl b {font-size:21px}
 #app .ptl span,#app .ptl small {color:var(--muted);font-size:13px}
 #app .profile-start {border-radius:24px}
-#app .dstrip {margin:0;grid-template-columns:1fr 1.4fr 1fr;border:1px solid var(--line);background:var(--surface);padding:3px}
-#app .dstrip button {font-size:13px;min-height:39px;gap:2px;padding:0;line-height:1.2;font-weight:600}
-#app .dstrip .ic {width:15px}
-#app .dstrip .cur {border-radius:24px;color:var(--red);background:var(--red-soft)}
-#app .dstrip button.cur.off::after {display:none}
 .meal-food-icon img {width:100%;height:100%;object-fit:contain;overflow:hidden;border-radius:inherit}
 .tv-order[hidden] {display:none}
 .meal-food .portion-link {border-radius:24px;min-height:31px;padding:4px 9px;border:0;background:var(--red-soft);color:var(--red);font-size:12px;vertical-align:middle}
@@ -2431,10 +2421,9 @@ html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-
   .profile-identity {padding-left:14px;padding-right:42%}
   .profile-name>span {font-size:12px}
   .profile-links button {font-size:12px}
-  #app .dstrip button {font-size:12px}
 }
 
-.day .week,.dstrip {touch-action:pan-y pinch-zoom}
+.day .week {touch-action:pan-y pinch-zoom}
 .rhythm header,.log-row>span {display:flex;align-items:center;justify-content:space-between;gap:6px}
 .rhythm h2 {font:700 18px/1.2 var(--text);text-transform:none;letter-spacing:-.02em}
 .rhythm p {font-size:13px;color:var(--muted);margin:2px 0 7px}
@@ -2508,6 +2497,80 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 #app .catalog-panel .asearch {border-radius:28px;padding:0 12px;gap:6px;background:var(--raise)}
 #app .catalog-panel .asearch input {padding:0 3px;border:none;background:none;box-shadow:none}
 #app .catalog-panel .asearch .ic {color:var(--red)}
+/* Недельный дневник */
+.food-week {border-radius:24px;padding:0 10px;background:var(--surface);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.food-week button {min-width:0;padding:0;border:0}
+.nw-head {display:grid;grid-template-columns:42px 1fr 42px;align-items:center;text-align:center;font-size:14px}
+.nw-head button {font-size:13px;color:var(--red)}
+.nw-head .ic {width:17px}
+.nw-head button b {color:var(--ink)}
+.nw-head button span {background:var(--red-soft);border-radius:16px;padding:4px 8px;font-size:12px}
+.nw-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;touch-action:pan-y pinch-zoom}
+.nw-days button {position:relative;flex-direction:column;gap:3px;border-radius:18px;padding:8px 0;color:var(--muted);font:550 11px/1.15 var(--text)}
+.nw-days button.logged {background:var(--red-soft);color:var(--ink)}
+.nw-days span {text-transform:uppercase;font-size:10px;letter-spacing:.04em}
+.nw-days b {font-size:17px;font-weight:650}
+.nw-days small {font-size:11px}
+.nw-days .today-cell span {text-decoration:underline;text-underline-offset:2px}
+.nw-days button[aria-current] {background:var(--red);color:var(--on-red)}
+.nw-days .ic {position:absolute;right:0;top:-3px;width:14px;height:14px;background:var(--surface);color:var(--red);border-radius:50%;stroke-width:3}
+.food-week .nw-average {display:flex;width:100%;margin-top:8px;gap:6px;border-radius:0;border-top:1px solid var(--line);padding:0 6px}
+.nw-average span,.nw-detail,.nw-past small {color:var(--muted);font-size:13px;font-weight:500;line-height:1.35}
+.nw-average strong {margin-left:auto;font-size:16px}
+.nw-average .ic,.meal-fold>.ic {width:15px;height:15px;color:var(--red)}
+.nw-average[aria-expanded=true] .ic,.meal-fold[aria-expanded=true]>.ic {transform:rotate(90deg)}
+.nw-body {padding:2px 6px 14px;font-size:14px}
+.nw-modes {display:grid;grid-template-columns:1fr 1.2fr;gap:2px;border-radius:24px;background:var(--raise);padding:3px}
+.nw-modes button {font-size:13px;min-height:36px;border-radius:22px}
+.nw-modes [aria-pressed=true] {background:var(--red);color:var(--on-red)}
+.nw-filter {font-size:13px}
+.nw-filter i {display:grid;place-items:center;width:18px;height:18px;border:1px solid var(--muted);border-radius:6px}
+.nw-filter .ic {width:14px;height:14px}
+.nw-filter[aria-pressed=true] i {background:var(--red);color:var(--on-red);border-color:transparent}
+.nw-body .fmacs {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 14px}
+.nw-body .fm span {font-size:12px;color:var(--nutrient)}
+.nw-body .fm b {font-size:17px}
+.nw-detail {margin:4px 0 6px}
+.food-week .nw-past {display:grid;grid-template-columns:8.25em 1fr 46px 25px;gap:8px;width:100%;text-align:right;font-size:13px;font-weight:500;min-height:40px}
+.nw-past[aria-current] {color:var(--red)}
+.nw-past span:first-child {text-align:left}
+.nw-detail summary {cursor:pointer;padding:9px 0;color:var(--red)}
+.nw-body details {margin:0}
+.nw-bar {height:7px;background:var(--raise);border-radius:8px}
+.nw-bar i {display:block;border-radius:inherit;height:100%;background:var(--muted)}
+.nw-past[aria-current] i {background:var(--red)}
+#app .food-day-title {align-items:center;min-height:40px;gap:4px}
+.food-close {font-size:13px;min-height:40px;border-radius:22px;color:var(--red);padding:0 12px;background:var(--red-soft);gap:5px}
+.food-close .ic {width:16px}
+.food-close[aria-pressed=true] {background:var(--red);color:var(--on-red)}
+.meal-list {gap:8px}
+.meal-list .meal-log {padding:8px 12px}
+.meal-log .meal-card-head {gap:8px}
+.meal-fold {flex:1;min-width:0;padding:0;text-align:left;border:none}
+.meal-list .meal-card-icon {width:36px;height:36px}
+.meal-log .meal-add {flex:none;width:40px;height:40px;min-height:40px;border:none;border-radius:50%;padding:0;margin:0;background:var(--red-soft);color:var(--red)}
+.meal-log .meal-foods {margin-top:8px}
+.meal-log .meal-card-total b {font-size:17px}
+.meal-log .meal-card-macros {margin:2px 0;padding:6px 0}
+.meal-log .meal-card-title>span {margin-top:1px}
+@media (max-width:365px) {
+  .nw-days {gap:2px}
+  .nw-days small {font-size:10px}
+  .nw-head button,.nw-average span,.food-close,.nw-modes button,.food-week .nw-past {font-size:12px}
+  .nw-average strong {font-size:14px}
+  .food-close {padding:0 8px}
+  .food-day-title h2 {font-size:17px}
+  .meal-log .meal-card-total {flex-direction:column;align-items:flex-end;gap:2px}
+  .meal-fold {gap:5px}
+  .meal-log .meal-card-title b {font-size:14px}
+}
+.diary-knight {position:relative;padding:0;align-self:flex-end;max-width:27%;border:0}
+.diary-knight .nutrition-companion {max-width:100%}
+.diary-knight span {position:absolute;top:3%;left:-6px;background:var(--surface);color:var(--red);font:800 16px/17px var(--text);border-radius:10px 10px 2px 10px;padding:0 6px 2px;box-shadow:0 2px 6px #0003}
+.diary-knight[aria-expanded=true] span {color:var(--on-red);background:var(--red)}
+.diary-hint {padding:12px 16px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.diary-hint b {color:var(--red);font-size:13px}
+.diary-hint p {margin:3px 0 0}
 </style>
 </head>
 <body>
@@ -2837,8 +2900,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return out.join(' · ');
   }
 
-  var state = { sessions: {}, body: [], measurements: [], cal: {}, mealSlots: {}, mealFavorites: [], plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange', voice: 'short' } };
-  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, mealFavDraft: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, petHint: false };
+  var state = { sessions: {}, body: [], measurements: [], cal: {}, foodClosed: {}, mealSlots: {}, mealFavorites: [], plan: defaultPlan(), goals: { protein: 0, kcal: 0, fat: 0, carbs: 0 }, foods: [], recipes: [], programs: [], prog: null, mmap: {}, exset: {}, checkins: {}, cycle: null, cycles: [], prof: { h: 0, age: 0, sex: '', activity: 1.375, g: null, avatar: 'k-steel' }, pet: { hp: 100, last: '', pause: '', rev: '', off: false, id: 'k-orange', voice: 'short' } };
+  var ui = { addLimit: 40, info: '', wakeOn: false, measureDraft: {}, meal: null, mealCollapsed: {}, mealAdd: false, mealDraft: '', mealEntryMode: 'database', mealManual: { n: '', k: '', p: '', f: '', c: '', g: '' }, mealFavDraft: null, tab: 'today', date: todayStr(), metric: 'e1rm', exercise: null, swap: null, nfMore: false, nfDup: null, nfForce: false, nfEditId: null, impLog: null, lbl: null, insReply: null, qa: false, addG: '', addAll: false, drafts: {}, newEx: '', bwKg: '', kcalIn: '', protIn: '', goalEdit: false, fold: {}, importPending: null, loaded: false, onboard: '', progName: '', mmDays: 7, undo: null, cyPre: 'p6', cyNext: false, noteOpen: null, dlHide: false, ci: null, sm: {}, exCfg: null, restore: null, importNote: '', mmSel: null, foodOpen: false, foodQ: '', foodSel: null, foodG: '', foodNew: false, nf: newNf(''), nfNote: '', codeIn: '', fatIn: '', carbIn: '', gd: { k: '', p: '', f: '', c: '' }, nutRange: 14, nutMetric: 'k', recMode: '', rec: null, pend: null, sub: '', range: 'all', kmenu: null, pgT: undefined, pgDraft: null, ctxEdit: null, setEdit: null, postSet: null, muscleOpen: null, repHide: {}, petHint: false };
   var msgTimer = null;
   var DRIVE_ENABLED_KEY = 'trainlog-drive-enabled';
   var DRIVE_SYNC_TIME_KEY = 'trainlog-drive-sync-time';
@@ -2945,7 +3008,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     try {
       var v = JSON.parse(raw);
       if (!v || !v.sessions || typeof v.sessions !== 'object') throw new Error('shape');
-      state = { sessions: v.sessions, body: v.body || [], measurements: cleanMeasurements(v.measurements), cal: v.cal || {}, mealSlots: cleanMealSlots(v.mealSlots), mealFavorites: cleanMealFavorites(v.mealFavorites), plan: cleanPlan(v.plan), goals: cleanGoals(v.goals), foods: cleanFoods(v.foods), recipes: cleanRecipes(v.recipes), programs: cleanPrograms(v.programs), prog: cleanProg(v.prog), mmap: cleanMmap(v.mmap), exset: cleanExset(v.exset), checkins: cleanCheckins(v.checkins), cycle: cleanCycle(v.cycle), cycles: cleanCycles(v.cycles), prof: cleanProf(v.prof), pet: cleanPet(v.pet) };
+      state = { sessions: v.sessions, body: v.body || [], measurements: cleanMeasurements(v.measurements), cal: v.cal || {}, foodClosed: cleanFoodClosed(v.foodClosed,v.cal||{}), mealSlots: cleanMealSlots(v.mealSlots), mealFavorites: cleanMealFavorites(v.mealFavorites), plan: cleanPlan(v.plan), goals: cleanGoals(v.goals), foods: cleanFoods(v.foods), recipes: cleanRecipes(v.recipes), programs: cleanPrograms(v.programs), prog: cleanProg(v.prog), mmap: cleanMmap(v.mmap), exset: cleanExset(v.exset), checkins: cleanCheckins(v.checkins), cycle: cleanCycle(v.cycle), cycles: cleanCycles(v.cycles), prof: cleanProf(v.prof), pet: cleanPet(v.pet) };
     } catch (e) {
       loadProblem = 'corrupt'; noSave = true;
       try { localStorage.setItem('trainlog-corrupt', raw); } catch (e2) { /* no room */ }
@@ -4352,6 +4415,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     closeMealTray(slot, save ? rows.length : 0);
   }
   function closeMealTray(slot, savedCount) {
+    if (savedCount) delete ui.mealCollapsed[slot];
     trayList(); tray = null; ui.foodOpen = false; ui.meal = null; ui.foodQ = '';
     render();
     var trigger = document.querySelector('.meal-add[data-m="' + slot + '"]');
@@ -4652,12 +4716,98 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function mealById(d, id) { id = mealId(id); return id === null ? null : mealList(d).filter(function (m) { return m.id === id; })[0] || null; }
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function stripLabel(ds) { var x = pd(ds), w = WD[x.getDay()]; return w.charAt(0).toUpperCase() + w.slice(1) + ', ' + two(x.getDate()) + '.' + two(x.getMonth() + 1); }
-  function dayStrip() {
-    var isToday = ui.date === todayStr();
-    return '<div class="dstrip" role="group" aria-label="День">' +
-      '<button data-act="dayshift" data-n="-1" aria-label="Предыдущий день">' + ic('left') + fmtShort(addDays(ui.date,-1)) + '</button>' +
-      '<button class="cur' + (isToday ? '' : ' off') + '" data-act="today" aria-current="date" aria-label="' + (isToday ? 'Сегодня' : 'Вернуться к сегодняшнему дню') + '">' + (isToday ? 'Сегодня' : fmtShort(ui.date) + ' · К сегодня') + '</button>' +
-      '<button data-act="dayshift" data-n="1" aria-label="Следующий день">' + fmtShort(addDays(ui.date,1)) + ic('right') + '</button></div>';
+  function cleanFoodClosed(value, cal) {
+    var out = {};
+    Object.keys(value || {}).forEach(function (d) {
+      if (DATE_RE.test(d) && dstr(pd(d)) === d && value[d] === true && Array.isArray(cal[d]) && cal[d].length) out[d] = true;
+    });
+    return out;
+  }
+  function foodWeek(start, closedOnly) {
+    var days = [], today = todayStr(), total = {k:0,p:0,f:0,c:0}, count = 0, missingMacros = false;
+    for (var i = 0; i < 7; i++) {
+      var date = addDays(start, i), rows = state.cal[date] || [];
+      var closed = !!(rows.length && state.foodClosed[date]), has = rows.length > 0;
+      var include = has && date <= today && (!closedOnly || closed);
+      var k = 0;
+      rows.forEach(function (e) {
+        k += eK(e);
+        if (include) {
+          if (eK(e) && !eP(e) && !eF(e) && !eC(e)) missingMacros = true;
+          total.p += eP(e); total.f += eF(e); total.c += eC(e);
+        }
+      });
+      days.push({date:date, has:has, closed:closed, include:include, k:k});
+      if (!include) continue;
+      count++;
+      total.k += k;
+    }
+    var avg = {};
+    Object.keys(total).forEach(function (key) { avg[key] = count ? total[key] / count : null; });
+    return {days:days, count:count, avg:avg, missingMacros:missingMacros};
+  }
+  function foodWeekRange() {
+    if (!ui.foodRolling) return weekStart(ui.date);
+    if (!ui.foodEnd || ui.date > ui.foodEnd || ui.date < addDays(ui.foodEnd,-6)) ui.foodEnd = ui.date;
+    return addDays(ui.foodEnd,-6);
+  }
+  function foodWeekDetails(week) {
+    var start = week.days[0].date, history = [week], max = 1;
+    for (var i = 1; i < 4; i++) history.push(foodWeek(addDays(start,-7*i), ui.foodClosedOnly));
+    history.forEach(function (w) { max = Math.max(max, w.avg.k || 0); });
+    var prev = history[1], diff = Math.round(week.avg.k - prev.avg.k);
+    var comparison = week.count && prev.count ? (diff ? (diff > 0 ? '+' : '−') + fmtInt(Math.abs(diff)) + ' ккал в день' : 'Без изменений') + ' по сравнению с прошлой неделей' : '';
+    return '<div class="nw-body"><div class="nw-modes" role="group" aria-label="Период">' +
+      ['По неделям','Последние 7 дней'].map(function (t,i) {
+        return '<button data-act="food-period" data-i="' + i + '" aria-pressed="' + (i === +!!ui.foodRolling) + '">' + t + '</button>';
+      }).join('') + '</div>' +
+      '<button class="nw-filter" data-act="food-filter" aria-pressed="' + !!ui.foodClosedOnly + '"><i>' + (ui.foodClosedOnly ? ic('check') : '') + '</i>Только завершённые</button>' +
+      (week.count ? '<p class="nw-detail">Среднее за день' + (week.missingMacros ? ' · есть записи без БЖУ' : '') + '</p><div class="fmacs">' +
+        foodMac('p','Белки',week.avg.p,0) + foodMac('f','Жиры',week.avg.f,0) + foodMac('c','Углеводы',week.avg.c,0) + '</div>' :
+        '<p class="nw-detail">' + (ui.foodClosedOnly ? 'Нет завершённых дней. Отметь заполненный день у списка приёмов пищи.' : 'В этом периоде пока нет записей.') + '</p>') +
+      '<strong>За четыре недели</strong>' + (comparison ? '<p class="nw-detail">' + comparison + '</p>' : '') +
+      history.map(function (w,i) {
+        return '<button class="nw-past" data-act="food-date" data-d="' + addDays(ui.foodRolling ? ui.foodEnd : ui.date,-7*i) + '"' + (!i ? ' aria-current="true"' : '') + '><span>' +
+          fmtShort(w.days[0].date) + ' – ' + fmtShort(w.days[6].date) + '</span><span class="nw-bar"><i style="width:' +
+          (100*(w.avg.k || 0)/max).toFixed(2) + '%"></i></span><b>' + (w.count ? fmtInt(w.avg.k) : '—') + '</b><small>' + w.count + '/7</small></button>';
+      }).join('') +
+      '<details class="nw-detail"><summary>Как считается среднее?</summary>Сумму за период делим на число дней с записями. Пустые и будущие дни пропускаем. Галочка отмечает завершённый день. Справа от полосы показаны ккал в день и число учтённых дней.</details></div>';
+  }
+  function dayStrip(week) {
+    var days = week.days, today = todayStr();
+    var first = days[0].date, last = days[6].date;
+    var range = (first.slice(0,7) === last.slice(0,7) ? pd(first).getDate() : fmtShort(first)) + ' – ' + fmtShort(last);
+    if (last.slice(0,4) !== today.slice(0,4)) range += ' ' + last.slice(0,4);
+    function arrow(step) {
+      return '<button data-act="food-date" data-d="' + addDays(ui.foodRolling ? ui.foodEnd : ui.date,step) + '" aria-label="' + (step < 0 ? 'Предыдущая неделя' : 'Следующая неделя') + '">' + ic(step < 0 ? 'left' : 'right') + '</button>';
+    }
+    return '<section class="food-week" aria-label="Питание за неделю"><div class="nw-head">' + arrow(-7) +
+      (ui.date === today ? '<b>' + range + '</b>' : '<button data-act="food-date" aria-label="Вернуться к сегодняшнему дню" data-d="' + today + '"><b>' + range + '</b><span>Сегодня</span></button>') + arrow(7) + '</div>' +
+      '<div class="nw-days">' + days.map(function (d) {
+        var desc = fmtDMY(d.date) + (d.has ? ', ' + fmtInt(d.k) + ' ккал' + (d.closed ? ', день завершён' : '') : ', нет записей');
+        return '<button data-act="food-date" data-d="' + d.date + '" class="' + (d.has ? 'logged' : '') + (d.date === today ? ' today-cell' : '') + '" aria-label="' + esc(desc) + '"' +
+          (d.date === ui.date ? ' aria-current="date"' : '') + '><span>' + WDM[wIdx(d.date)] + '</span><b>' + pd(d.date).getDate() +
+          '</b><small>' + (d.has ? Math.round(d.k) : '—') + '</small>' + (d.closed ? ic('check') : '') + '</button>';
+      }).join('') + '</div>' +
+      '<button class="nw-average" data-act="food-report" aria-expanded="' + !!ui.foodReport + '"><span>' +
+      (ui.foodClosedOnly ? 'Завершено' : 'Среднее') + ' · ' + week.count + '/7</span><strong>' +
+      (week.count ? fmtInt(week.avg.k) + ' ккал/день' : 'Нет данных') + '</strong>' + ic('right') + '</button>' +
+      (ui.foodReport ? foodWeekDetails(week) : '') + '</section>';
+  }
+  function foodDate(date, keepRange) {
+    if (!DATE_RE.test(date) || dstr(pd(date)) !== date) return;
+    if (!keepRange) ui.foodEnd = date;
+    ui.date = date;
+    ui.kmenu = ui.portionEdit = ui.meal = ui.mealFavDraft = null;
+    ui.foodOpen = ui.mealAdd = false;
+    ui.mealCollapsed = {};
+    render();
+  }
+  function foodCloseButton() {
+    if (ui.date > todayStr() || !(state.cal[ui.date] || []).length) return '';
+    var done = !!state.foodClosed[ui.date];
+    return '<button class="food-close" data-act="food-close-day" aria-pressed="' + done + '" aria-label="' +
+      (done ? 'Снова открыть день' : 'Завершить день') + '">' + (done ? ic('check') + 'Завершён' : 'Завершить день') + '</button>';
   }
   function gauge(pct, big, icon, cap, tab) {
     var r = 40, c = 2 * Math.PI * r, sw = c * 0.75, p = Math.max(0, Math.min(1, pct || 0));
@@ -5115,6 +5265,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     ui.undo = { date: ui.date, label: label, foodOnly: !!foodOnly };
     if (foodOnly) {
       ui.undo.calJson = state.cal[ui.date] ? JSON.stringify(state.cal[ui.date]) : null;
+      ui.undo.foodClosed = !!(state.foodClosed && state.foodClosed[ui.date]);
     } else {
       ui.undo.json = s0 ? JSON.stringify(s0) : null;
       ui.undo.drafts = JSON.stringify(ui.drafts);
@@ -5346,10 +5497,6 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return '<div class="chips">' + [7, 14, 30].map(function (r) {
       return '<button class="chip' + (ui.nutRange === r ? ' on' : '') + '" data-act="nutrange" data-r="' + r + '" aria-pressed="' + (ui.nutRange === r) + '">' + r + ' дн.</button>';
     }).join('') + '</div>';
-  }
-  function nutAvgK() {
-    var ds = nutDates(ui.nutRange);
-    return ds.length ? ds.reduce(function (a, d) { return a + dayKcal(d); }, 0) / ds.length : 0;
   }
   function nutHistory() {
     var ds = nutDates(ui.nutRange), n = ds.length, goal = proteinGoal();
@@ -5910,6 +6057,13 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     function named(item, key) { return (item.n || item.name || 'Запись') + ' · ' + key; }
     map('sessions', 'Тренировки по датам', dateLabel);
     map('cal', 'Питание по датам', dateLabel);
+    var eligible = {};
+    Object.keys(cleanFoodClosed(incoming.foodClosed, incoming.cal || {})).forEach(function (d) {
+      if (sameRecord(result.cal[d],incoming.cal[d])) eligible[d] = true;
+    });
+    var closedDays = mergeMapRecords('Завершённые дни питания', cleanFoodClosed(current.foodClosed,current.cal || {}), eligible, dateLabel);
+    result.foodClosed = closedDays.value;
+    groups.push(closedDays);
     var mealSlots = Object.assign({}, current.mealSlots || {}), slotAdded = [], slotSame = [], slotConflict = [];
     Object.keys(incoming.mealSlots || {}).forEach(function (d) {
       var base = Array.isArray(mealSlots[d]) ? mealSlots[d].slice() : [];
@@ -6166,6 +6320,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       });
       if (a.length) out.cal[d] = a;
     });
+    out.foodClosed = cleanFoodClosed(o.foodClosed,out.cal);
     return out;
   }
   function readImport(inp) {
@@ -6424,6 +6579,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     if (!button || reducedMotion.matches || !button.animate) return;
     var action = button.dataset.act;
     var replacement = '';
+    if (['food-report','food-hint','food-filter','food-close-day'].indexOf(action) >= 0) replacement = '[data-act="'+action+'"]';
+    if (action === 'meal-fold') replacement = '[data-act="meal-fold"][data-m="'+CSS.escape(button.dataset.m)+'"]';
     if (action === 'tab') replacement = '.nav [data-act="tab"][data-t="' + CSS.escape(button.dataset.t) + '"]';
     if (action === 'addset') replacement = '[data-act="addset"][data-i="' + CSS.escape(button.dataset.i) + '"]';
     if (action === 'entrypad-key') replacement = '#entry-pad [data-k="' + CSS.escape(button.dataset.k) + '"]';
@@ -7033,12 +7190,45 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     return '<div class="fm" data-nutrient="' + key + '"><span>' + n + '</span><b>' + fmtInt(Math.round(v)) + (hasGoal ? ' / ' + fmtInt(g) : '') + ' г</b>' +
       (hasGoal ? '<div class="fbar" role="img" aria-label="' + n + ': ' + pc + '% от дневной нормы"><i style="width:' + pc + '%"></i></div>' : '') + '</div>';
   }
-  function foodHead() {
-    var goals = state.goals, left = goals.kcal - dayKcal(ui.date);
+  function diaryHint(week) {
+    if (!week.count) return ui.foodClosedOnly ? 'За этот период нет завершённых дней. Сними фильтр, чтобы увидеть все записи.' :
+      'Нажми плюс у нужного приёма пищи. Можно выбрать сразу несколько продуктов и записать их вместе.';
+    var products = new Map(), workouts = 0;
+    week.days.forEach(function (day) {
+      if (!day.include) return;
+      if (setCount(state.sessions[day.date])) workouts++;
+      var seen = new Set();
+      state.cal[day.date].forEach(function (row) {
+        if (!row || typeof row.n !== 'string') return;
+        var name = row.n.trim().replace(/\s+/g,' '), key = name.toLowerCase();
+        if (!key || key === 'вручную' || key === 'запись вручную' || seen.has(key)) return;
+        seen.add(key);
+        if (!products.has(key)) products.set(key, {name:name, count:0});
+        products.get(key).count++;
+      });
+    });
+    var frequent;
+    products.forEach(function (item) { if (!frequent || item.count > frequent.count) frequent = item; });
+    if (frequent && frequent.count > 1) {
+      var saved = state.mealFavorites.some(function (item) { return item.n.toLowerCase() === frequent.name.toLowerCase(); });
+      return 'Дней с записью «' + frequent.name + '» — ' + frequent.count + ' из ' + week.count + '. ' + (saved ? 'Быстрее всего найти этот продукт в избранном.' : 'Чтобы не искать заново, нажми «…» рядом с продуктом и выбери «В быстрые добавления».');
+    }
+    if (workouts) return 'За этот период в дневнике ' + week.count + ' ' + pl(week.count,'день','дня','дней') +
+      ' с записями о еде. Из них с тренировкой — ' + workouts + '.';
+    return 'Если за день записана только часть еды, это влияет на среднее. Полный день можно отметить кнопкой «Завершить день», а в сводке включить «Только завершённые».';
+  }
+  function foodHead(week) {
+    var goals = state.goals;
+    var speaks = petOn() && state.pet.voice !== 'off';
     var companion = petOn() ? '<img class="nutrition-companion" src="./assets/avatars/' + esc(state.pet.id) + '-thought-v1.png" alt="" draggable="false">' : '';
+    if (speaks) companion = '<button class="diary-knight" data-act="food-hint" aria-expanded="' + !!ui.foodHint + '" aria-label="Подсказка Боевого духа за неделю">' + companion + '<span aria-hidden="true">···</span></button>';
+    var hint = '';
+    if (speaks && ui.foodHint) {
+      hint = '<div class="diary-hint"><b>Боевой дух · ' + fmtShort(week.days[0].date) + ' – ' + fmtShort(week.days[6].date) +
+        '</b><p>' + esc(diaryHint(week)) + '</p></div>';
+    }
     return '<section class="nutrition-summary" aria-label="Питание за день">' +
-      '<div class="nutrition-scene">' + companion + foodRing() + '</div>' +
-      (goals.kcal ? '<p class="nutrition-balance">' + (left > 0 ? 'До дневной цели · ' + fmtInt(left) + ' ккал' : 'Дневная цель достигнута') + '</p>' : '') +
+      '<div class="nutrition-scene">' + companion + foodRing() + '</div>' + hint +
       '<div class="fmacs">' + foodMac('p', 'Белки', dayProtein(ui.date), proteinGoal()) +
       foodMac('f', 'Жиры', dayFat(ui.date), goals.fat) + foodMac('c', 'Углеводы', dayCarbs(ui.date), goals.carbs) + '</div>' +
       '<button class="fgoal set" data-act="goaledit">' + ic('target') + '<span>Цели на день</span><em class="fgedit">' +
@@ -7080,17 +7270,23 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     var arr = state.cal[ui.date] || [], meals = mealList(ui.date), out = '<div class="meal-list">';
     meals.forEach(function (m) {
       var rows = [], k = 0, p = 0, f = 0, c = 0;
-      arr.forEach(function (e, i) { if (mealId(e && e.m) === m.id) { rows.push(mealEntryRow(e, i)); k += eK(e); p += eP(e); f += eF(e); c += eC(e); } });
-      if (!rows.length && ui.meal !== m.id) {
-        out += '<section class="meal-card empty-meal"><button class="meal-add" data-act="mealsel" data-m="' + m.id + '" aria-expanded="false">' +
-          '<span class="meal-card-icon">' + ic(m.i) + '</span><span class="meal-card-title"><b>' + esc(m.n) + '</b><small>Добавить еду</small></span>' +
-          '<span class="meal-expand">' + ic('plus') + '</span></button></section>';
+      arr.forEach(function (e, i) { if (mealId(e && e.m) === m.id) { rows.push(i); k += eK(e); p += eP(e); f += eF(e); c += eC(e); } });
+      var active = ui.meal === m.id, expanded = active || !ui.mealCollapsed[m.id];
+      var add = '<button class="meal-add" data-act="mealsel" data-m="' + m.id + '" aria-expanded="' + active +
+        '" aria-label="' + (active ? 'Готово' : 'Добавить еду') + ' · ' + esc(m.n) + '">';
+      var title = '<span class="meal-card-icon">' + ic(m.i) + '</span><span class="meal-card-title"><b>' + esc(m.n) + '</b>';
+      if (!rows.length && !active) {
+        out += '<section class="meal-card empty-meal">' + add + title + '</span><span class="meal-expand">' + ic('plus') + '</span></button></section>';
         return;
       }
-      out += '<section class="meal-card' + (ui.meal === m.id ? ' active' : '') + '"><header class="meal-card-head"><span class="meal-card-icon">' + ic(m.i) + '</span><div class="meal-card-title"><h3>' + esc(m.n) + '</h3><span>' + (rows.length ? rows.length + ' ' + pl(rows.length, 'продукт', 'продукта', 'продуктов') : 'Пока нет еды') + '</span></div><div class="meal-card-total"><b>' + fmtInt(k) + '</b><span>ккал</span></div></header>' +
-        (rows.length ? '<div class="meal-foods">' + rows.join('') + '</div>' : '') +
-        (p || f || c ? '<p class="meal-card-macros">' + macroValues({ p: p, f: f, c: c }, 1) + '</p>' : '') +
-        '<button class="sec wide meal-add" data-act="mealsel" data-m="' + m.id + '" aria-expanded="' + (ui.meal === m.id) + '">' + ic(ui.meal === m.id ? 'check' : 'plus') + (ui.meal === m.id ? 'Готово' : 'Добавить еду') + '</button>' + (ui.meal === m.id ? foodPanel() : '') + '</section>';
+      out += '<section class="meal-card meal-log' + (active ? ' active' : '') + '"><header class="meal-card-head">' +
+        '<button class="meal-fold" data-act="meal-fold" data-m="' + m.id + '" aria-expanded="' + expanded + '"' + (active ? ' disabled' : '') + '>' +
+        title + '<span>' + (rows.length ? rows.length + ' ' + pl(rows.length, 'продукт', 'продукта', 'продуктов') : 'Пока нет еды') + '</span></span>' +
+        '<span class="meal-card-total"><b>' + fmtInt(k) + '</b><span>ккал</span></span>' + ic('right') + '</button>' +
+        add + ic(active ? 'check' : 'plus') + '</button></header>' +
+        (expanded && rows.length ? '<div class="meal-foods">' + rows.map(function(i) { return mealEntryRow(arr[i],i); }).join('') + '</div>' : '') +
+        (expanded && rows.length > 1 && (p || f || c) ? '<p class="meal-card-macros">' + macroValues({ p: p, f: f, c: c }, 1) + '</p>' : '') +
+        (active ? foodPanel() : '') + '</section>';
     });
     var other = [];
     arr.forEach(function (e, i) { if (mealId(e && e.m) === null) other.push(mealEntryRow(e, i)); });
@@ -7104,11 +7300,11 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   function viewFood() {
     var dest = ui.meal !== null && mealById(ui.date, ui.meal);
     if (dest && ui.foodOpen && !ui.mealFavDraft) return trayView(dest);
-    var ak = nutAvgK();
-    return dayStrip() + foodHead() + undoBar() + (ui.goalEdit ? goalEditor() : '') +
-      '<div class="sect7 food-day-title"><h2>Приёмы пищи</h2><span>' + fmtInt(dayKcal(ui.date)) + ' ккал за день</span></div>' + entryCards() + (ui.meal === null && ui.foodOpen ? foodPanel() : '') +
-      '<span id="nuth-anchor"></span>' + fold('nuth', false, 'clock', 'История питания', ak ? 'ср. ' + fmtInt(ak) : '', nutHistory()) +
-      fold('nutp', false, 'trend', 'Графики', '', kcalSection());
+    var week = foodWeek(foodWeekRange(),ui.foodClosedOnly);
+    return dayStrip(week) + foodHead(week) + undoBar() + (ui.goalEdit ? goalEditor() : '') +
+      '<div class="sect7 food-day-title"><h2>Приёмы пищи</h2>' + foodCloseButton() + '</div>' + entryCards() + (ui.meal === null && ui.foodOpen ? foodPanel() : '') +
+      '<span id="nuth-anchor"></span>' + fold('nuth', false, 'clock', 'История питания', '', isOpen('nuth', false) ? nutHistory() : '') +
+      fold('nutp', false, 'trend', 'Графики', '', isOpen('nutp', false) ? kcalSection() : '');
   }
 
   /* ----- Профиль ----- */
@@ -9734,8 +9930,8 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   window.addEventListener('blur',releaseAtlas);
   var dateDrag = null;
   document.addEventListener('pointerdown', function (e) {
-    var strip = e.target.closest && e.target.closest('.day .week, .dstrip');
-    dateDrag = strip && e.isPrimary ? { id:e.pointerId, x:e.clientX, y:e.clientY, step:strip.classList.contains('week') ? 7 : 1 } : null;
+    var strip = e.target.closest && e.target.closest('.day .week, .nw-days');
+    dateDrag = strip && e.isPrimary ? { id:e.pointerId, x:e.clientX, y:e.clientY, food:strip.classList.contains('nw-days') } : null;
   });
   document.addEventListener('pointercancel', function () { dateDrag = null; });
   document.addEventListener('pointerup', function (e) {
@@ -9743,7 +9939,9 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     if (!drag || drag.id !== e.pointerId) return;
     var dx = e.clientX - drag.x;
     if (Math.abs(dx) < 48 || Math.abs(dx) < 2 * Math.abs(e.clientY - drag.y)) return;
-    ui.date = addDays(ui.date, dx < 0 ? drag.step : -drag.step);
+    var offset = dx < 0 ? 7 : -7;
+    if (drag.food) { foodDate(addDays(ui.foodRolling ? ui.foodEnd : ui.date, offset)); return; }
+    ui.date = addDays(ui.date, offset);
     render();
   });
   function chartPick(svg, cx) {
@@ -10131,9 +10329,31 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       if (bad) { setMsg(bad); return; }
       state.goals = cleanGoals(out); ui.goalEdit = false; persistGoals(); render();
     }
+    else if (a === 'food-date') foodDate(b.dataset.d, !!b.closest('.nw-days'));
+    else if (a === 'food-report') { ui.foodReport = !ui.foodReport; render(); if (ui.foodReport) appear(app.querySelector('.nw-body'), 5); }
+    else if (a === 'food-hint') { ui.foodHint = !ui.foodHint; render(); if (ui.foodHint) appear(app.querySelector('.diary-hint'), 5); }
+    else if (a === 'food-period') { ui.foodRolling = b.dataset.i === '1'; ui.foodEnd = ui.date; render(); }
+    else if (a === 'food-filter') { ui.foodClosedOnly = !ui.foodClosedOnly; render(); }
+    else if (a === 'food-close-day') {
+      if (ui.date > todayStr() || !(state.cal[ui.date] || []).length) return;
+      if (noSave) { setMsg('Запись приостановлена. Проверь данные дневника.'); return; }
+      var wasClosed = !!state.foodClosed[ui.date];
+      if (wasClosed) delete state.foodClosed[ui.date]; else state.foodClosed[ui.date] = true;
+      persistCal();
+      if (!saveInfo.ok) {
+        if (wasClosed) state.foodClosed[ui.date] = true; else delete state.foodClosed[ui.date];
+      }
+      render();
+    }
+    else if (a === 'meal-fold') {
+      var mealKey = b.dataset.m;
+      ui.mealCollapsed[mealKey] = !ui.mealCollapsed[mealKey];
+      ui.kmenu = ui.portionEdit = null;
+      render();
+    }
     else if (a === 'nutrange') { ui.nutRange = [7, 14, 30].indexOf(+b.dataset.r) >= 0 ? +b.dataset.r : 14; render(); }
     else if (a === 'nutmetric') { ui.nutMetric = b.dataset.m; render(); }
-    else if (a === 'nutopen') { ui.date = b.dataset.d; render(); window.scrollTo(0, 0); }
+    else if (a === 'nutopen') { foodDate(b.dataset.d); window.scrollTo(0, 0); }
     else if (a === 'reclist') { ui.recMode = 'list'; ui.rec = null; render(); }
     else if (a === 'recback') { ui.recMode = ''; ui.rec = null; render(); }
     else if (a === 'recnew') { ui.recMode = 'edit'; ui.rec = { id: '', n: '', por: '1', w: '', ing: [], q: '', sel: null, g: '' }; render(); }
@@ -10180,7 +10400,10 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
       var u = ui.undo;
       if (u && u.date === ui.date) {
         if (u.foodOnly) {
+          var restoringEmpty = !state.cal[u.date];
           if (u.calJson) state.cal[u.date] = JSON.parse(u.calJson); else delete state.cal[u.date];
+          if (!u.calJson) delete state.foodClosed[u.date];
+          else if (u.foodClosed && restoringEmpty) state.foodClosed[u.date] = true;
           ui.kmenu = ui.portionEdit = ui.undo = null; persistCal(); render(); setMsg('Действие отменено.'); return;
         }
         if (u.json) state.sessions[u.date] = JSON.parse(u.json); else delete state.sessions[u.date];
@@ -10472,7 +10695,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
     else if (a === 'codefind') handleCode(ui.codeIn);
     else if (a === 'kdel') {
       var ka = state.cal[ui.date];
-      ui.kmenu = null; if (ka && ka[+b.dataset.k]) { undoSnap('удаление еды',true); ka.splice(+b.dataset.k, 1); if (!ka.length) delete state.cal[ui.date]; }
+      ui.kmenu = null; if (ka && ka[+b.dataset.k]) { undoSnap('удаление еды',true); ka.splice(+b.dataset.k, 1); if (!ka.length) { delete state.cal[ui.date]; delete state.foodClosed[ui.date]; } }
       persistCal();
       render();
     }
