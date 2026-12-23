@@ -2634,6 +2634,38 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 #app .statcard .pet-perch {pointer-events:none}
 html:has(#spirit-panel[open]) {overflow:hidden}
 #spirit-panel {margin:auto;padding:20px;max-height:88dvh;overscroll-behavior:contain;width:min(94vw,440px);border:1px solid var(--line);border-radius:29px;background:var(--surface);color:var(--ink);box-shadow:0 16px 70px #0005}
+.sp-build,.sp-options button,.sp-days button,.sp-back button {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:46px;color:var(--ink);font:inherit;font-weight:600;
+  background:var(--raise);border:1px solid transparent;border-radius:17px
+}
+.sp-build {width:100%;margin:12px 0;padding:10px 14px;font-size:15px;background:var(--red-soft);color:var(--red);text-align:left}
+.sp-build .ic:last-child {margin-left:auto}
+#spirit-panel.planning header {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sp-plan .sp-action {position:sticky;bottom:-20px;background:var(--surface);padding:10px 0 16px;margin-bottom:-16px}
+.sp-back {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sp-back button {padding:0;background:none;color:var(--red);font-size:14px}
+.sp-plan h3 {margin:8px 0;font-size:21px;line-height:1.18;outline:none}
+.sp-plan p,.sp-session {font-size:14px;line-height:1.4}
+.sp-plan p {margin:10px 0 16px}
+.sp-plan .sp-error {color:var(--red);font-weight:600}
+.sp-error:empty {display:none}
+.sp-options {display:grid;gap:7px}
+.sp-options button {padding:10px 14px;font-size:15px;text-align:left}
+.sp-options .ic {color:var(--red);flex:none}
+.sp-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0 18px}
+.sp-days button {padding:0;justify-content:center;text-transform:uppercase;font-size:13px;border-radius:18px}
+.sp-options [aria-pressed=true],.sp-days [aria-pressed=true] {border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.sp-days [aria-pressed=true] {background:var(--red);color:var(--on-red,#fff)}
+.sp-plan .pri:disabled {opacity:.55}
+.sp-plan .sec {margin-top:8px}
+.sp-session {background:var(--raise);border-radius:18px;margin:7px 0;padding:0 12px}
+.sp-session summary {cursor:pointer;padding:14px 0}
+.sp-session summary b {text-transform:capitalize;margin-right:8px}
+.sp-session div {display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.sp-session div b {font-weight:600;white-space:nowrap;font-size:13px;color:var(--red)}
+.sp-session div span {overflow-wrap:anywhere}
+
 #spirit-panel::backdrop {background:#100d12a1;backdrop-filter:blur(4px)}
 #spirit-panel header,.spirit-tools,#spirit-panel form,.spirit-line {display:flex;justify-content:space-between;align-items:center;gap:8px}
 #spirit-panel small {color:var(--muted)}
@@ -5265,7 +5297,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function hasData() { return typeof dataCard === 'function'; }
   function programsPage() {
     var list = allPrograms();
-    return '<section class="card">' + progBody() + '</section><section class="card"><h3 class="sub">Простые шаблоны</h3><div class="fl">' + list.map(function (q) {
+    return '<section class="card">' + progBody() + '<button class="sp-build" data-act="spirit-program" aria-haspopup="dialog">'+ic('dumbbell')+'Подобрать программу'+ic('right')+'</button></section><section class="card"><h3 class="sub">Простые шаблоны</h3><div class="fl">' + list.map(function (q) {
       return '<div class="progrow"><button class="progbtn" data-act="startprog" data-id="' + esc(q.id) + '">' + esc(q.n) + (q.own ? ' · моя' : '') +
         '<span>' + q.ex.length + ' упр.: ' + esc(q.ex.slice(0, 3).join(', ')) + (q.ex.length > 3 ? '…' : '') + '</span></button>' +
         (q.own ? '<button class="ib ghost" aria-haspopup="dialog" data-act="progdel" data-id="' + esc(q.id) + '" aria-label="Удалить программу ' + esc(q.n) + '">' + ic('trash') + '</button>' : '') + '</div>';
@@ -6554,7 +6586,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return ds.map(function (d) {
       var s = state.sessions[d], dt = pd(d), count = setCount(s);
       var exercises = s.exercises.filter(function (ex) { return ex.sets.length; }).length;
-      var program = s.prog && PD[s.prog.id];
+      var program = s.prog && knownProgram(s.prog.id);
       return '<article class="card history-row"><button class="history-open" data-act="opendate" data-d="' + d + '">' + ic('dumbbell') +
         '<span><b>' + (program ? esc(program.display_name) : 'Тренировка') + '</b><small>' +
         exercises + ' ' + pl(exercises, 'упражнение', 'упражнения', 'упражнений') + ' · ' +
@@ -7405,6 +7437,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function identifyTopic(text) {
     var key=text.toLowerCase().replace(/ё/g,'е').trim();
     if (/болит|болят|боль|травм|похуд|лекарств|диет|норм[ау] калор/.test(key)) return '';
+    if(/программ|план трениров|составь.*трениров|подбер[иу].*трениров/.test(key) && !/питани|ккал/.test(key)) return 'program';
     var id=MM_IDS.find(function(item){return [mmShortName(item),mmName(item)].some(function(n){return key.includes(n.toLowerCase().replace(/ё/g,'е'));});});
     if (id) return 'muscle:'+id;
     if (/что (я )?ел|съел|калори|ккал|бжу|питани/.test(key)) return 'food';
@@ -7654,22 +7687,168 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     } finally {controls.forEach(function(el){el.disabled=false;});}
   }
 
+  var spiritDraft=null;
+  function startSpiritPlan(question) {
+    var days=[];
+    state.plan.week.forEach(function(type,i){if(type==='train') days.push(i);});
+    var topics=[/вс[её] тело|фулб[оа]ди/,/плеч|дельт|рук[иаую]|бицепс|трицепс/,/спин[аыуе]|широчайш/,/груд/,/ног[иау]|ягодиц/,/пресс|мышц[ыа] кора/];
+    var matches=topics.map(function(rule,i){return rule.test((question||'').toLowerCase())?i:-1;}).filter(function(i){return i>=0;});
+    var picks=matches.length===1?matches:[];
+    spiritDraft={step:picks.length,picks:picks,days:spacedDays(days)?days:[],later:false};
+    spiritTurn++;
+    spiritPanel.querySelector('.spirit-chat').hidden=true;
+    spiritPose('week',{});
+    spiritPanel.querySelector('[data-location]').textContent='Программа';
+    drawSpiritPlan();
+  }
+  function spiritSlotFree(start,p) {
+    for(var j=0;j<p.duration_weeks*7;j++){
+      if(!p.offsets.includes(j%7)) continue;
+      var date=addDays(start,j), s=state.sessions[date];
+      if(state.plan.days[date]==='rest' || s && (s.exercises.length || s.finished || s.dur || s.prog)) return false;
+    }
+    return true;
+  }
+  function spiritSchedule(draft) {
+    var today=todayStr(), base=draft.later?addDays(weekStart(today),7):today;
+    for(var i=0;i<14;i++){
+      var start=addDays(base,i), weekday=wIdx(start);
+      if(!draft.days.includes(weekday)) continue;
+      var offsets=draft.days.map(function(d){return (d-weekday+7)%7;}).sort();
+      var id='sp1-'+draft.picks.join('')+'-'+offsets.join('');
+      var p=spiritProgram(id);
+      if(!p) return null;
+      if(spiritSlotFree(start,p)) return {start:start,p:p};
+    }
+    return null;
+  }
+  function spiritSessionView(date,items,open) {
+    return '<details class="sp-session"'+(open?' open':'')+'><summary><b>'+WDM[wIdx(date)]+' · '+fmtShort(date)+'</b> '+items.length+' упр.</summary>'+
+      items.map(function(ex){
+        return '<div><span>'+esc(ex.name)+'</span><b>'+ex.plan.n+' × '+esc(ex.plan.r)+'</b></div>';
+      }).join('')+'</details>';
+  }
+  function spiritPlanPreview(p,start) {
+    return p.workouts.map(function(w,i){
+      return spiritSessionView(addDays(start,p.offsets[i]),progExList({subs:{}},p,i,1),!i);
+    }).join('');
+  }
+  function drawSpiritPlan(focusKey) {
+    var d=spiritDraft, step=d.step, box=spiritPanel.querySelector('.sp-plan');
+    spiritPanel.classList.add('planning');
+    var questions=['На чём сделать акцент?','Что есть под рукой?','Какой у тебя опыт?','В какие дни удобно?','План на 4 недели','Сменить программу?'];
+    var labels=[spiritFocusNames,spiritGear,spiritExperience];
+    var html='<div class="sp-back"><button data-build="back">'+ic('left')+(step?'Назад':'К помощнику')+'</button><small>'+(step<4?'Шаг '+(step+1)+' из 4':'Подбор завершён')+'</small></div>'+
+      '<h3 tabindex="-1">'+questions[step]+'</h3>';
+    if(step<3) {
+      html+='<p>'+['Соберу план на всё тело. Выбранная группа получит больше внимания.','Акцент · '+spiritFocusNames[d.picks[0]]+'. Учту инвентарь во всех тренировках.','Начнём с одного подхода на упражнение или с двух, если уже есть опыт.'][step]+'</p>';
+      html+='<div class="sp-options">'+labels[step].map(function(label,i){
+        return '<button data-build="pick" data-value="'+i+'" aria-pressed="'+(d.picks[step]===i)+'">'+label+ic(d.picks[step]===i?'check':'right')+'</button>';
+      }).join('')+'</div>';
+    } else if(step===3) {
+      html+='<p>Выбери от одного до трёх дней в неделю. Оставь между занятиями хотя бы день отдыха.</p>'+
+        '<div class="sp-days">'+WDM.map(function(day,i){
+          return '<button data-build="day" data-value="'+i+'" aria-pressed="'+d.days.includes(i)+'">'+day+'</button>';
+        }).join('')+'</div>'+
+        '<div class="sp-options">'+['В ближайший свободный день','Со следующей недели'].map(function(label,i){
+          return '<button data-build="start" data-value="'+i+'" aria-pressed="'+(d.later===!!i)+'">'+label+(d.later===!!i?ic('check'):'')+'</button>';
+        }).join('')+'</div>';
+      var valid=spacedDays(d.days), preview=valid && spiritSchedule(d);
+      var hint=!d.days.length?'Отметь день занятия.':d.days.length>3?'Оставь до трёх дней.':!valid?'Выбраны дни подряд. Проверь и границу между воскресеньем и понедельником.':
+        !preview?'В эти дни уже есть записи или отмечен отдых. Измени дни или отложи старт.':'Первая тренировка · '+fmtShort(preview.start);
+      html+='<p role="status">'+hint+'</p><button class="pri wide" data-build="preview"'+(!preview?' disabled':'')+'>Показать программу</button>';
+    } else if(step===4) {
+      var p=d.preview.p;
+      html+='<p><b>'+esc(p.display_name)+'</b><br>'+fmtShort(d.preview.start)+' — '+fmtShort(addDays(d.preview.start,27))+' · '+p.days_per_week+' '+pluralWork(p.days_per_week)+' в неделю</p>'+
+        spiritPlanPreview(p,d.preview.start)+
+        '<p>Неделя повторится 4 раза. Начни с разминки. Новые движения разбери с тренером. В односторонних упражнениях повторы указаны на каждую сторону.</p>'+
+        '<div class="sp-action"><button class="pri wide" data-build="accept">'+(state.prog?'Перейти к замене':'Добавить в календарь')+'</button></div>';
+    } else {
+      html+='<p>«'+esc(PD[state.prog.id].display_name)+'» уступит место программе «'+esc(d.preview.p.display_name)+'». Настройки и замены прежнего плана будут сброшены. Записанные тренировки останутся.</p>'+
+        '<button class="pri wide" data-build="replace">Заменить программу</button><button class="sec wide" data-build="cancel">Оставить текущую</button>';
+    }
+    box.hidden=false;
+    box.innerHTML=html+'<p class="sp-error" role="alert"></p>';
+    var focus=focusKey && box.querySelector(focusKey);
+    if(!focus) spiritPanel.scrollTop=0;
+    (focus || box.querySelector('h3')).focus({preventScroll:true});
+  }
+
+  function handleSpiritPlan(b) {
+    var action=b.dataset.build, v=+b.dataset.value;
+    if(action==='new') {startSpiritPlan();return;}
+    var d=spiritDraft, focus='';
+    if(!d) return;
+    if(action==='cancel' || (action==='back' && !d.step)) {
+      spiritDraft=null;
+      spiritPanel.classList.remove('planning');
+      spiritPanel.querySelector('.spirit-chat').hidden=false;
+      spiritPanel.querySelector('.sp-plan').hidden=true;
+      showSpiritTopic(spiritTopic);
+      spiritPanel.querySelector('[data-build="new"]').focus({preventScroll:true});
+      return;
+    }
+    if(action==='back') d.step--;
+    else if(action==='pick' && d.step<3) d.picks[d.step++]=v;
+    else if(action==='day' || action==='start') {
+      if(action==='day') d.days=d.days.includes(v)?d.days.filter(function(x){return x!==v;}):d.days.concat(v).sort();
+      else d.later=!!v;
+      focus='[data-build="'+action+'"][data-value="'+v+'"]';
+    } else if(action==='preview') {
+      d.preview=spiritSchedule(d);
+      if(d.preview) d.step=4;
+    } else if(action==='accept' && state.prog) {
+      d.previous=state.prog;
+      d.step=5;
+    } else if(action==='accept' || action==='replace') {
+      var schedule=spiritSchedule(d), previous=state.prog;
+      if(!schedule || schedule.start!==d.preview.start || schedule.p.id!==d.preview.p.id ||
+         (action==='replace' && previous!==d.previous)) {
+        d.step=3;
+        drawSpiritPlan();
+        spiritPanel.querySelector('.sp-error').textContent='Расписание изменилось. Проверь дни ещё раз.';
+        return;
+      }
+      var program=knownProgram(schedule.p.id);
+      if(!noSave) {
+        state.prog={id:program.id,start:schedule.start,subs:{},work:{},dl:{},tm:{}};
+        saveLocal();
+      }
+      if(noSave || !saveInfo.ok) {
+        state.prog=previous;
+        spiritPanel.querySelector('.sp-error').textContent='Не удалось сохранить программу на устройстве. Проверь свободное место и доступ к хранилищу.';
+        spiritPanel.scrollTop=spiritPanel.scrollHeight;
+        return;
+      }
+      spiritDraft=null;
+      spiritPanel.close();
+      ui.progSel=null;ui.progPick=false;ui.progOpen=null;ui.progDate='';ui.fold.prog=true;
+      ui.tab='profile';ui.sub='programs';ui.tmEdit=false;
+      render(); window.scrollTo(0,0);
+      setMsg('Программа в календаре. Старт · '+fmtShort(schedule.start)+'.');
+      return;
+    }
+    drawSpiritPlan(focus);
+  }
+
   function openSpirit() {
+    spiritPanel.classList.remove('planning');
     var pref=spiritMemory();
     spiritMode=pref.style;
     spiritPanel.innerHTML='<div class="spirit-scene spirit-line"><img alt=""><button class="ib ghost" data-dismiss aria-label="Закрыть" autofocus>'+ic('x')+'</button></div>'+
       '<header><h2 id="spirit-title">Боевой дух</h2><small data-location></small></header>'+
-      '<div class="quiet-note" hidden>На сегодня запланирована тренировка. В журнале пока нет подходов.'+
+      '<div class="sp-plan" hidden></div><div class="spirit-chat"><div class="quiet-note" hidden>На сегодня запланирована тренировка. В журнале пока нет подходов.'+
       '<div><button data-quiet="later">Через час</button><button data-quiet="skip">Не сегодня</button></div></div>'+
       '<p class="spirit-answer" role="status"></p>'+
       '<div class="spirit-comparison"></div><div class="spirit-tools"><button data-pin></button><button data-jump></button></div>'+
       '<form><input type="search" maxlength="160" placeholder="Когда в зал?" aria-label="Спросить о журнале"><button class="pri" aria-label="Спросить">'+ic('right')+'</button></form>'+
+      '<button class="sp-build" data-build="new">'+ic('dumbbell')+'Подобрать программу'+ic('right')+'</button>'+
       '<div class="spirit-copy" hidden></div><div class="spirit-topics">'+Object.keys(spiritTopics).map(function(k){
         return '<button data-topic="'+k+'">'+spiritTopics[k]+'</button>';
       }).join('')+'</div><details class="explain"><summary>Характер и память</summary>'+
       '<div class="chips">'+[['quiet','Спокойный'],['bold','Боевой'],['story','Сказитель']].map(function(pair){
         return '<button class="chip" data-style="'+pair[0]+'" aria-pressed="'+(pair[0]===spiritMode)+'">'+pair[1]+'</button>';
-      }).join('')+'</div><p>На устройстве сохраняются характер и стартовая тема. «Мой путь» сравнивает лучшие подходы с одинаковым весом в одном варианте упражнения. Спроси «Что я делаю чаще всего?» или «Какие у меня награды?». Вопросы не сохраняются.</p>'+quietControls()+(pushAvailable()?'<button class="linkbtn" type="button" data-push-settings>Уведомления на телефоне</button>':'')+'</details>';
+      }).join('')+'</div><p>На устройстве сохраняются характер и стартовая тема. «Мой путь» сравнивает лучшие подходы с одинаковым весом в одном варианте упражнения. Спроси «Что я делаю чаще всего?» или «Какие у меня награды?». Вопросы не сохраняются.</p>'+quietControls()+(pushAvailable()?'<button class="linkbtn" type="button" data-push-settings>Уведомления на телефоне</button>':'')+'</details></div>';
     showSpiritTopic(pref.pin);
     updateQuiet();
     spiritPanel.showModal();
@@ -7680,12 +7859,14 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var question=spiritPanel.querySelector('input[type=search]').value.trim();
     if (!question) return;
     var intent=identifyTopic(question);
+    if(intent==='program'){startSpiritPlan(question);return;}
     showSpiritTopic(intent);
     if (!intent && window.TappServices && window.TappServices.ai) offerOnline(question);
   });
   spiritPanel.addEventListener('click',function(e) {
     var b=e.target.closest('button');
     if(!b) return;
+    if(b.dataset.build){handleSpiritPlan(b);return;}
     if(b.hasAttribute('data-push-settings')){
       spiritPanel.close();ui.tab='profile';ui.sub='settings';render();
       var panel=document.getElementById('push-setup');
@@ -7731,7 +7912,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       else window.scrollTo(0,0);
     }
   });
-  spiritPanel.addEventListener('close',function(){if(!spiritPanel.open){spiritTurn++;spiritFocus=null;spiritPanel.innerHTML='';}});
+  spiritPanel.addEventListener('close',function(){if(!spiritPanel.open){spiritTurn++;spiritFocus=null;spiritDraft=null;spiritPanel.innerHTML='';}});
 
   function petHomeQuote(next) {
     if (state.pet.voice === 'off') return null;
@@ -8464,6 +8645,56 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   var PROG_DB = { programs: [] };
   try { PROG_DB = JSON.parse(document.getElementById('prog-db').textContent); } catch (e) { /* каталог недоступен */ }
   var PD = {};
+  /* Формат sp1 хранит вариант и смещения дней от старта. При изменении шаблонов нужна новая версия. */
+  var spiritFocusNames=['Всё тело','Плечи и руки','Спина','Грудь','Ноги и ягодицы','Мышцы кора'];
+  var spiritGear=['Тренажёрный зал','Только гантели','Без инвентаря'];
+  var spiritExperience=['Только начинаю','Тренируюсь регулярно'];
+  function spacedDays(days) {
+    return days.length>0 && days.length<=3 && days.every(function(d,i){
+      return Number.isInteger(d) && d>=0 && d<7 && (i?d-days[i-1]:7+d-days[days.length-1])>=2;
+    });
+  }
+  function spiritProgram(id) {
+    var m=/^sp1-([0-5])([0-2])([01])-(0[2-5]{0,2})$/.exec(id);
+    if(!m) return null;
+    var focus=+m[1], gear=+m[2], trained=+m[3], offsets=m[4].split('').map(Number);
+    if(!spacedDays(offsets)) return null;
+    var pool=[
+      [['Жим ногами','Выпады назад'],['Тяга горизонтального блока','Тяга верхнего блока'],['Жим от груди в тренажёре','Сведение рук в тренажёре'],['Ягодичный мост','Сгибание ног в тренажёре'],['Махи гантелями в стороны','Сгибание рук с гантелями','Разгибание рук на блоке']],
+      [['Приседания с гантелью','Выпады назад с гантелями'],['Тяга гантелей в наклоне','Разведение гантелей в наклоне'],['Жим гантелей лёжа на полу','Отжимания с колен'],['Ягодичный мост','Румынская тяга с гантелями'],['Махи гантелями в стороны','Сгибание рук с гантелями','Молотковые сгибания']],
+      [['Приседания','Выпады назад'],['Сведение лопаток лёжа на животе','Подъёмы рук буквой W лёжа на животе'],['Отжимания от стены','Отжимания с колен'],['Ягодичный мост','Разгибание бедра на четвереньках'],['Касания плеч в планке с колен','Отжимания узким хватом от стены','Подъёмы рук буквой Y лёжа на животе']]
+    ][gear];
+    pool.push(['Скручивания','Мёртвый жук']);
+    var titles=['А','Б','В'];
+    var workouts=offsets.map(function(offset,i){
+      var v=i%2, legs=pool[0][v], pull=pool[1][v], push=pool[2][v], hip=pool[3][v], core=pool[5][v];
+      var names=[
+        [legs,pull,push,hip,core],
+        [pool[4][i],pull,legs,push,pool[4][(i+1)%3],core],
+        [pull,legs,push,pool[1][1-v],hip,core],
+        [push,pull,legs,pool[2][1-v],hip,core],
+        [legs,hip,pull,push,pool[0][1-v],core],
+        [core,pull,legs,push,hip,pool[5][1-v]]
+      ][focus];
+      if(i===2 && focus!==1) names.push(pool[4][0]);
+      return {day:i+1,name:spiritFocusNames[focus]+' · '+titles[i],exercises:names.map(function(name){
+        return {name:name,sets:trained?2:1,reps:'8–12'};
+      })};
+    });
+    return {id:id,display_name:spiritFocusNames[focus]+' · '+spiritGear[gear].toLowerCase(),
+      source_name:'Подбор по ответам',source_creator:'Боевой дух',available_to_start:true,
+      duration_weeks:4,days_per_week:offsets.length,difficulty:{rank:trained+1,label:spiritExperience[trained]},
+      goal:[spiritFocusNames[focus]],notes:[spiritGear[gear]+'. '+spiritExperience[trained]+'. В односторонних движениях повторы указаны для каждой стороны.'],
+      offsets:offsets,workouts:workouts};
+  }
+  function knownProgram(id) {
+    if(typeof id!=='string') return null;
+    if(Object.hasOwn(PD,id)) return PD[id];
+    var p=spiritProgram(id);
+    if(p) PD[id]=p;
+    return p;
+  }
+
   PROG_DB.programs.forEach(function (p) {
     var dash = function (t) { return typeof t === 'string' ? t.replace(/\s—\s/g, ' · ') : t; };
     p.subtitle = dash(p.subtitle); p.split = (p.split || []).map(dash);
@@ -8491,7 +8722,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function progPattern(p) {
     var ws = p.workouts, pat = [-1, -1, -1, -1, -1, -1, -1], i, offs;
     if (ws.some(progIsRest)) { for (i = 0; i < ws.length && i < 7; i++) pat[i] = progIsRest(ws[i]) ? -1 : i; return pat; }
-    offs = PROG_PAT[Math.min(ws.length, 7)] || PROG_PAT[7];
+    offs = p.offsets || PROG_PAT[Math.min(ws.length, 7)] || PROG_PAT[7];
     for (i = 0; i < ws.length && i < 7; i++) pat[offs[i]] = i;
     return pat;
   }
@@ -8605,7 +8836,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
   function progTarget(ex) {
     var act = state.prog, pl = ex.plan, p = act && PD[act.id];
-    if (!p || !pl) return null;
+    if (!p || !pl || !currentProgramSession()) return null;
     var tp = progType(p), n = ex.sets.length, man = act.work && act.work[pl.k], day = parseInt(pl.k, 10), tm, wk4, ps, kg, i;
     if (pl.t === 'm' || pl.t === 'b') {
       tm = act.tm && act.tm['d' + day];
@@ -8619,6 +8850,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (man && man.n === ex.name && man.d >= (progFacts(act, pl.k, ex.name) || { date: '' }).date) return { kg: man.kg, reps: man.reps, src: 'manual', why: 'Твоя правка.' };
       kg = rmRound(tm * RM_BBB[wk4] / 100);
       return { kg: kg, reps: 10, src: 'auto', why: RM_BBB[wk4] + '% от тренировочный максимум (в программе допустимо 50–60%).' };
+    }
+    if(p.offsets) {
+      if(man && man.n===ex.name) return {kg:man.kg,reps:man.reps,src:'manual',why:'Твоя правка.'};
+      return {kg:null,reps:pl.lo,src:'none',why:'Вес выбираешь сам. Для упражнений без отягощения оставь 0 кг.'};
     }
     var fact = progFacts(act, pl.k, ex.name);
     if (man && man.n === ex.name && (!fact || man.d > fact.date)) return { kg: man.kg, reps: man.reps, ps: perSets(pl, man.kg), src: 'manual', why: 'Твоя правка, шаблон программы не менялся.' };
@@ -8721,7 +8956,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     setMsg('«' + p.workouts[wi].name + '»: ' + (n ? 'добавлено упражнений ' + n + '. ' : '') + 'Тренировка засчитается после записанных подходов.');
   }
   function progWorkSave(i) {
-    var s = cur(), ex = s && s.exercises[i], act = state.prog; if (!ex || !ex.plan || !act) return;
+    var s = cur(), ex = s && s.exercises[i], act = state.prog; if (!ex || !ex.plan || !currentProgramSession()) return;
     var kgEl = document.getElementById('pw-kg'), rpEl = document.getElementById('pw-rp');
     var kg = kgEl && kgEl.value.trim() !== '' ? num(kgEl.value) : 0, rp = rpEl && rpEl.value.trim() !== '' ? parseInt(rpEl.value, 10) : 0;
     if (isNaN(kg) || kg < 0 || kg > 1000) { setMsg('Проверь вес: число от 0 до 1000.'); return; }
@@ -8729,18 +8964,30 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     act.work[ex.plan.k] = { n: ex.name, kg: Math.round(kg * 100) / 100, reps: rp, d: ui.date };
     delete ui.drafts[ex.name]; ui.pw = null; saveLocal(); persistUi(); render(); setMsg('Рабочий вес сохранён. Шаблон программы не изменён.');
   }
+  function currentProgramSession() {
+    var tag=cur() && cur().prog;
+    return !!(state.prog && tag && tag.id===state.prog.id && tag.s===state.prog.start);
+  }
   function progSwapScope(ex) {
-    if (!ex.plan) return '';
+    if (!ex.plan || !currentProgramSession()) return '';
     return '<div class="chips"><button class="chip" data-act="swapall" aria-pressed="' + (ui.swapAll !== false) + '"' + (ui.swapAll !== false ? ' data-on="1"' : '') + '>Запомнить замену для всей программы</button></div>';
   }
   function progRestart() {
     var act = state.prog, p = act && PD[act.id]; if (!p) return;
     var tm = {}; Object.keys(act.tm || {}).forEach(function (k) { var d = +k.slice(1); tm[k] = progType(p) === '531' ? act.tm[k] + (d === 2 || d === 4 ? 5 : 2.5) : act.tm[k]; });
-    state.prog = { id: act.id, start: todayStr(), subs: act.subs || {}, work: {}, dl: {}, tm: tm };
-    saveLocal(); render(); setMsg('Новый цикл начат с сегодняшнего дня.');
+    var start=todayStr();
+    if(p.offsets) {
+      start=addDays(start,(wIdx(act.start)-wIdx(start)+7)%7);
+      if(!spiritSlotFree(start,p)) start=addDays(start,7);
+      if(!spiritSlotFree(start,p)) { setMsg('На эти дни уже есть планы. Открой подбор и выбери другие дни.');return; }
+    }
+    if(noSave) return;
+    state.prog = { id: act.id, start: start, subs: act.subs || {}, work: {}, dl: {}, tm: tm };
+    saveLocal(); if(!saveInfo.ok){state.prog=act;return;}
+    render(); setMsg('Старт нового цикла · '+fmtShort(start)+'.');
   }
   function cleanProg(a) {
-    if (!a || typeof a !== 'object' || typeof a.id !== 'string' || !PD[a.id] || typeof a.start !== 'string' || !DATE_RE.test(a.start)) return null;
+    if (!a || typeof a !== 'object' || !knownProgram(a.id) || typeof a.start !== 'string' || !DATE_RE.test(a.start)) return null;
     var o = { id: a.id, start: a.start, subs: {}, work: {}, dl: {}, tm: {} };
     if (a.moves && typeof a.moves === 'object') { o.moves = {}; Object.keys(a.moves).forEach(function (d) { if (DATE_RE.test(d) && DATE_RE.test(a.moves[d])) o.moves[d] = a.moves[d]; }); }
     if (a.subs && typeof a.subs === 'object') Object.keys(a.subs).slice(0, 300).forEach(function (k) { var v = a.subs[k]; if (typeof v === 'string' && v.trim()) o.subs[k.slice(0, 20)] = v.trim().slice(0, 120); });
@@ -8752,7 +8999,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return o;
   }
   function cleanSessTag(t) {
-    if (!t || typeof t.id !== 'string' || !PD[t.id] || !isFinite(t.w) || !isFinite(t.d) || typeof t.s !== 'string' || !DATE_RE.test(t.s)) return null;
+    if (!t || !knownProgram(t.id) || !isFinite(t.w) || !isFinite(t.d) || typeof t.s !== 'string' || !DATE_RE.test(t.s)) return null;
     return { id: t.id, w: Math.round(+t.w), d: Math.round(+t.d), s: t.s };
   }
   function cleanExPlan(pl) {
@@ -8768,7 +9015,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return o;
   }
   function progTag(s) {
-    var t = s && s.prog, p = t && PD[t.id];
+    var t = s && s.prog, p = t && knownProgram(t.id);
     return p ? ' <small class="ptag">' + esc(p.display_name) + ' · нед. ' + t.w + '</small>' : '';
   }
   /* ---------- оформление программ ---------- */
@@ -8872,6 +9119,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return h + '</section>';
   }
   function pgRow(x, st, p, dd) {
+    if(p.offsets && st==='next') return spiritSessionView(x.date,progExList(state.prog,p,x.wi,x.w),false);
     var wk = p.workouts[x.wi], dt = pd(x.date);
     return '<div class="pgr ' + st + '">' + pgStatusIcon(st) + '<div class="pgr-t"><b>' + esc(wk.name) + '</b><small>' + WD[dt.getDay()] + ' ' + dt.getDate() + ' ' + MON[dt.getMonth()] + ' · ' + (dd ? dd.n + ' подх. записано' : PG_ST[st][2]) + '</small></div>' +
       (dd ? '<button class="ib ghost" data-act="opendate" data-d="' + dd.date + '" aria-label="Открыть тренировку">' + ic('right') + '</button>' :
@@ -8889,6 +9137,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (!pre) h += pgWeek(act, p, done, today);
     var from = act.start > addDays(today, -14) ? act.start : addDays(today, -14), to = addDays(today, 7);
     if (end && end < to) to = end;
+    if(p.offsets && pre) to=addDays(act.start,6);
     var list = progInst(act, from, to);
     var missed = list.filter(function (x) { return !done[x.w + '|' + x.wi] && x.date < today; });
     if (compact) list = missed.concat(list.filter(function (x) { return !done[x.w + '|' + x.wi] && x.date >= today; })).slice(0, 4);
@@ -8909,7 +9158,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (ui.tmEdit) h += '<div class="pgset col">' + tmInputs('tm-', act.tm) + '<div class="acts"><button class="pri" data-act="tmsave">Сохранить</button><button class="sec" data-act="tmedit" data-v="0">Отмена</button></div></div>';
       else h += pgSet('tm', 'target', 'тренировочный максимум', [1, 2, 3, 4].map(function (d) { return ['жим', 'присед', 'жим стоя', 'тяга'][d - 1] + ' ' + fmtNum(act.tm['d' + d] || 0); }).join(' · ') + ' кг', '<button class="sec pgr-b" data-act="tmedit" data-v="1">Изменить</button>');
     }
-    if (fin) h += pgSet('cycle', 'repeat', 'Новый цикл', tp === '531' ? 'тренировочный максимум вырастет на 2,5 и 5 кг' : 'Начнётся с сегодняшнего дня', '<button class="pri pgr-b" data-act="progrestart">Повторить</button>');
+    if (fin) h += pgSet('cycle', 'repeat', 'Новый цикл', p.offsets?'В те же дни недели':tp === '531' ? 'тренировочный максимум вырастет на 2,5 и 5 кг' : 'Начнётся с сегодняшнего дня', '<button class="pri pgr-b" data-act="progrestart">Повторить</button>');
     h += pgSet('switch', 'list', 'Другая программа', 'Каталог из ' + PROG_DB.programs.length + ' программ', '<button class="sec pgr-b" data-act="progpick" data-v="1">Выбрать</button>');
     h += pgSet('stop', 'x', 'Остановить программу', '', '<button class="sec pgr-b" data-act="progstop" aria-haspopup="dialog">Остановить</button>');
     h += '</div>';
@@ -8978,7 +9227,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return h + '</div>';
   }
   function progBanner(s) {
-    var t = s && s.prog, p = t && PD[t.id];
+    var t = s && s.prog, p = t && knownProgram(t.id);
     if (!p) return '';
     var wk = p.workouts[t.d]; if (!wk) return '';
     var planned = 0; s.exercises.forEach(function (x) { if (x.plan) planned += x.plan.n; });
@@ -8987,7 +9236,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       '<div class="meter"><span style="width:' + pct + '%"></span></div><p class="pgm">Записано ' + fact + ' из ' + planned + ' запланированных подходов. На карту мышц идут только записанные.</p></div></section>';
   }
   function progAfterSwap(ex, name) {
-    var act = state.prog; if (!ex.plan || !act || ui.swapAll === false) return;
+    var act = state.prog; if (!ex.plan || !currentProgramSession() || ui.swapAll === false) return;
     if (name === ex.plan.orig) delete act.subs[ex.plan.k]; else act.subs[ex.plan.k] = name;
   }
   function progRestFor(name, rs) {
@@ -9171,6 +9420,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function mmName(id) { return MM.filter(function (m) { return m.id === id; })[0].n; }
   function mmShortName(id) { return MM.find(function (m) { return m.id === id; }).s; }
   var MM_RULES = [
+    [/сведение лопаток|подъемы рук буквой [wy]/, ['midback','delt_rear'], ['traps']],
+    [/мертвый жук|касания плеч в планке/, ['abs_up','abs_low'], ['obliques']],
+    [/разгибание бедра на четвереньках/, ['glutes'], ['hamstrings']],
     [/сведени[а-я]*\s+ног|приводящ|adductor/, ['adductors'], []],
     [/разведени[а-я]*\s+ног|отведени[а-я]*\s+ног|abduct/, ['glutes'], []],
     [/сгибани[а-я]*\s+ног|^сгибание$|leg curl/, ['hamstrings'], []],
@@ -11417,6 +11669,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'remind-plan') document.querySelectorAll('[data-act=remind-day]').forEach(function(day){day.setAttribute('aria-pressed',String(state.plan.week[+day.dataset.d]==='train'));});
     else if (a === 'remind-on' || a === 'remind-off' || a === 'remind-skip') changeReminder(a,b);
     else if (a === 'spirit-open') openSpirit();
+    else if (a === 'spirit-program') {openSpirit();startSpiritPlan();}
     else if (a === 'petpick') { if (AVATARS.some(function (x) { return x.id === b.dataset.id; })) { state.pet.id = b.dataset.id; saveLocal(); render(); } }
     else if (a === 'quote-next') {
       var nextQuote = petHomeQuote(true);
