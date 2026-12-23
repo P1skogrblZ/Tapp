@@ -1,0 +1,8 @@
+# The optional Node service is deployed separately from the static app.
+exclude:
+  - services/
+  - scripts/
+  - tools/
+  - "Tapp-*.md"
+  - package.json
+  - node_modules/
