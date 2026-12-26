@@ -1,10 +1,12 @@
 /* Офлайн-режим для T/app.
    Страница: сначала сеть (чтобы обновления приходили сами), при отсутствии связи берётся копия из памяти.
    Остальные файлы приложения кэшируются при первом запросе; большие изображения не скачиваются при установке. */
-const SHELL_CACHE = 'trainlog-shell-v136';
+const SHELL_CACHE = 'trainlog-shell-v139';
 const FONT_CACHE = 'trainlog-fonts-v1';
 const CATALOG_CACHE = 'trainlog-exercise-catalog-v1';
 const SHELL = [
+  // Один полный каталог для поиска и штрихкодов. Части по префиксу нужны только для сетевого резерва.
+  'data/foods/index.json', 'data/foods/products.json.gz',
   'assets/companion-places.webp', 'assets/journey-horizon.jpg',
   'assets/atlas-knights/k-crimson_q-crimson.png',
   'assets/atlas-knights/k-ember_q-blood.png',
@@ -66,21 +68,8 @@ self.addEventListener('message', function (e) {
 });
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(SHELL_CACHE).then(function (c) {
-    return c.addAll(SHELL).then(function () {
-      /* локальная база продуктов: качаем индекс и все файлы, чтобы штрихкоды искались без сети; если базы нет, пропускаем */
-      return fetch('data/foods/index.json', { cache: 'no-store' }).then(function (r) {
-        if (!r.ok) return;
-        var copy = r.clone();
-        return r.json().then(function (ix) {
-          return c.put('data/foods/index.json', copy).then(function () {
-            var jobs = (ix.files || []).map(function (f) { return c.add('data/foods/' + f).catch(function () {}); });
-            if (ix.search) jobs.push(c.add('data/foods/' + ix.search).catch(function () {}));
-            return Promise.all(jobs);
-          });
-        });
-      }).catch(function () {});
-    });
+  e.waitUntil(caches.open(SHELL_CACHE).then(function (cache) {
+    return cache.addAll(SHELL);
   }).then(function () { return self.skipWaiting(); }));
 });
 

@@ -24,6 +24,7 @@ const ctx = {
   render() {}, lblCanvas: null
 };
 runInNewContext([
+  ...['pad','dstr','pd','addDays'].map(fn=>section('  function '+fn+'(', '\n')),
   section('  function eK(e)', '  function proteinGoal()'),
   section('  function recentMeals(', '  function mealQuickHtml()'),
   section('  function mealId(v)', '  function cleanMealSlots('),
@@ -38,9 +39,12 @@ runInNewContext([
 assert.equal(ctx.portionKcal({k:57.12},330),188.5);
 assert.equal(ctx.mealEntry(ctx.trayValue({n:'Напиток',k:57.12},330)).k,189);
 ctx.startTray({id:'0'});
-assert.equal(ctx.tray.recent.length, 1);
+assert.equal(ctx.tray.recent.length, 0);
+assert.equal(ctx.tray.history.yesterday.length, 2);
+assert.equal(ctx.tray.history.frequent[0], ctx.tray.history.yesterday[1]);
+assert.equal(ctx.tray.history.others.length, 0);
 assert.deepEqual(ctx.previousMeal('0').rows.map(e => e.n), ['Напиток']);
-const drink = ctx.tray.recent[0];
+const drink = ctx.tray.history.yesterday[0];
 const button = {dataset:{id:drink.id}};
 ctx.trayAction('tv-portion',button);
 assert.equal(ui.foodG,'200');
@@ -118,3 +122,27 @@ for (grams of ['42,5','42.75']) {
   assert.equal(state.cal[today][0].m,'0');
 }
 console.log('Portion editing passed: validation, scaling, units, slot and failed save.');
+
+ui.date='2027-01-01';
+const small={...milk,m:'3',g:100,k:52,p:2.8,f:2.5,c:4.7};
+state.cal={
+  '2026-12-31':[milk,small,...Array.from({length:32},(_,i)=>({...lunch,n:'Продукт '+i})),lunch,lunch],
+  '2026-12-03':[small,{...lunch,n:'Тост'}],
+  '2026-12-04':[{...lunch,n:'Тост'}],
+  '2026-12-05':[{...milk,bs:'g'},{...milk,p:10}],
+  '2026-12-02':[lunch],
+  '2027-01-02':[lunch]
+};
+ctx.startTray({id:'0'});
+const h=ctx.tray.history;
+assert.equal(h.yesterday.length,34);
+assert.equal(h.yesterday[0].ug,200);
+assert.equal(h.frequent.length,2);
+assert.equal(h.frequent[0].days,2);
+assert.equal(h.frequent[0],h.yesterday[0]);
+assert.equal(h.others[0].n,'Тост');
+assert.equal(h.list.size,35);
+assert.equal(ctx.tray.recent.length,2);
+assert.equal(ctx.mealHistory('3',ui.date).yesterday[0].ug,100);
+assert.equal(ctx.mealHistory('0','2026-12-01').list.size,0);
+console.log('Meal history passed: all slots, distinct dates, units, portion matching and calendar boundaries.');
