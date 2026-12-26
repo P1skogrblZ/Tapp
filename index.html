@@ -2737,7 +2737,6 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 .spirit-scene img {position:absolute;left:5%;width:30%;height:100%;bottom:1%;object-fit:contain;filter:drop-shadow(0 3px 4px #0009)}
 .spirit-scene[data-place="rest"] img {bottom:-2.5%}
 .spirit-scene[data-mood="proud"]::after {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 10% 27%,#fff5ce 1px,transparent 2px),radial-gradient(circle at 29% 42%,#ffd486 1.5px,transparent 2px),radial-gradient(circle at 32% 23%,#fff4cf 1px,transparent 2px)}
-.spirit-scene .ib {position:absolute;top:8px;right:9px;color:#fff;background:#100e14b8;border:1px solid #fff4;border-radius:50%;width:44px;height:44px}
 #spirit-panel header {margin-bottom:10px}
 #spirit-panel header small {text-align:right}
 .spirit-answer {margin:0;background:var(--raise);padding:14px 15px;flex:1;line-height:1.45;font-size:15px;overflow-wrap:anywhere;border-radius:20px 20px 20px 5px}
@@ -2777,9 +2776,63 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 #spirit-panel form {margin:8px 0 14px}
 #spirit-panel input {min-width:0;font-size:16px;flex:1;padding:10px 14px;border-radius:24px}
 #spirit-panel form .pri {width:46px;height:46px;min-height:46px;border-radius:50%;padding:0}
-.spirit-topics {display:flex;flex-wrap:wrap;gap:6px}
-.spirit-topics button {font-size:13px;border:1px solid var(--line);min-height:39px;border-radius:23px;padding:0 12px}
-.spirit-topics [aria-pressed=true],#spirit-panel .chip[aria-pressed=true] {background:var(--red-soft);border-color:var(--red);color:var(--red)}
+#spirit-panel .chip[aria-pressed=true] {background:var(--red-soft);border-color:var(--red);color:var(--red)}
+/* Companion. Keep the question field visible while long reports scroll. */
+#spirit-panel[open]:not(.planning) {display:flex;flex-direction:column;padding:0;max-height:min(90dvh,800px);overflow:hidden;isolation:isolate}
+.spirit-chat,.sp-page {display:flex;flex-direction:column;min-height:0}
+.sp-scroll {position:relative;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 17px 10px}
+#spirit-panel:not(.planning) .spirit-scene {flex:none;margin:0}
+.sp-controls {position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
+.sp-controls button.ib,.sp-backline button {border-radius:50%;width:41px;height:41px;padding:0;min-height:41px;border:1px solid var(--line);background:var(--raise);color:var(--ink)}
+.sp-controls .ic {width:20px;height:20px}
+#spirit-panel.planning .sp-controls [data-prefs] {display:none}
+#spirit-panel.planning .sp-controls .ib,#spirit-panel[data-look=camp][data-pane=""] .sp-controls .ib {color:#fff;border-color:#fff4;background:#1513159c;backdrop-filter:blur(8px)}
+#spirit-panel:not(.planning) header {display:block;margin:0;padding:14px 18px 11px}
+#spirit-panel:not(.planning) h2 {font:700 26px/1.1 Georgia,serif;letter-spacing:-.7px}
+.sp-sub {font-size:12px;line-height:1.3;color:var(--muted);margin-top:4px}
+.sp-sub small {font-size:inherit}
+.sp-character::before {content:" · "}
+.sp-current {margin:3px 0}
+#spirit-panel .spirit-tools button {display:flex;align-items:center;min-height:37px;font-size:12px;font-weight:600;background:none}
+.spirit-tools [data-pin]:disabled {opacity:.85}
+.spirit-tools [data-jump]::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 3px}
+.sp-ask,.sp-reply {margin:0 0 10px;font-size:14px;width:fit-content;max-width:90%;overflow-wrap:anywhere;padding:10px 15px}
+.sp-ask {margin-left:auto;background:var(--red);color:var(--on-red);border-radius:20px 20px 4px 20px}
+.sp-reply {background:var(--raise);border-radius:20px 20px 20px 4px}
+.sp-log,.sp-voice-center {display:none}
+.sp-links,.sp-backline {display:flex;align-items:center;justify-content:space-between}
+.sp-links {margin:2px 0 5px}
+.sp-links b {font-weight:690;font-size:16px}
+.sp-links button {min-height:40px;padding:0;border:0;color:var(--red);font-size:13px;font-weight:600;gap:5px}
+.sp-links .ic,.sp-build .ic:last-child {width:15px;height:15px}
+.sp-quick,.sp-group,.sp-looks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.sp-quick button,.sp-group button,.sp-looks button {display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:47px;font:580 13px/1.25 var(--text);color:var(--ink);border:1px solid var(--line);padding:8px 10px;text-align:left;background:transparent;border-radius:16px;overflow-wrap:anywhere}
+.sp-quick button .ic,.sp-group .ic,.sp-looks .ic,.sp-build .ic:first-child {color:var(--red);width:19px;height:19px;flex-shrink:0}
+.sp-quick button[aria-pressed=true],.sp-group button[aria-pressed=true],.sp-picker button[aria-pressed=true] {border-color:var(--red);background:var(--red-soft);color:var(--red)}
+#spirit-panel .sp-build {margin:9px 0 3px;font-size:14px;min-height:50px}
+.sp-bottom {border-top:1px solid var(--line);padding:10px 12px 12px;background:var(--surface);flex:none}
+#spirit-panel form {margin:0;padding:4px 4px 4px 0;gap:2px;border-radius:30px;background:var(--field);border:1px solid var(--line)}
+#spirit-panel form:focus-within {border-color:var(--red)}
+#spirit-panel form input {border:none;background:none;box-shadow:none;padding-inline:16px 3px;color:var(--ink);min-height:42px}
+#spirit-panel form input:focus {outline:0}
+#spirit-panel [data-mic],#spirit-panel form .pri {width:44px;height:44px;min-height:44px;flex:none;border-radius:50%;padding:0}
+#spirit-panel [data-mic] {border:0;color:var(--ink);background:transparent}
+#spirit-panel [data-mic] .ic {width:23px;height:23px}
+#spirit-panel.listening [data-mic] {background:var(--red-soft);color:var(--red)}
+.listening [data-mic] .ic {display:none}
+.listening [data-mic]::before {content:'';width:14px;height:14px;border-radius:4px;background:currentColor}
+.sp-consent,.sp-listen {padding:0 6px 9px;color:var(--ink);font-size:13px;line-height:1.4;overflow:auto;max-height:30dvh}
+.sp-consent div {display:flex;gap:7px;margin-top:8px}
+.sp-consent button {border:0;font-size:13px;border-radius:24px;padding:0 12px;min-height:42px;color:var(--red);background:var(--red-soft)}
+.sp-listen {color:var(--muted)}
+.sp-backline {flex:none;justify-content:flex-start;font-weight:680;gap:10px;font-size:17px;padding:10px 12px 10px;border-bottom:1px solid var(--line)}
+#spirit-panel[data-pane]:not([data-pane=""]) .spirit-scene,#spirit-panel[data-pane]:not([data-pane=""]) .sp-controls [data-prefs] {display:none}
+#spirit-panel[data-pane]:not([data-pane=""]) header {position:absolute;clip-path:inset(50%);pointer-events:none}
+.sp-page h3 {font-size:16px;margin:17px 0 10px}
+.sp-note {color:var(--muted);font-size:13px;line-height:1.5}
+.sp-picker [data-style] {display:flex;width:100%;border:1px solid transparent;justify-content:space-between;text-align:left;font-size:15px;padding:10px 13px;min-height:56px;border-radius:18px}
+.sp-picker [data-style] small {display:block;font-size:12px;margin-top:2px;font-weight:450}
+.sp-picker [data-style][aria-pressed=false] .ic {visibility:hidden}
 #spirit-panel details {margin-top:10px;border-top:1px solid var(--line)}
 #spirit-panel details p,.spirit-copy {font-size:13px;color:var(--muted)}
 .assistant-launch.has-note::after {content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--surface)}
@@ -2788,6 +2841,160 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 .quiet-controls > div,.quiet-note div {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .quiet-note {background:var(--red-soft);border-radius:16px;padding:12px 12px 0;margin-top:12px;font-size:14px}
 .quiet-note button {flex:1;background:none;color:var(--red);font-weight:600;border:0;padding:0;min-height:44px;font-size:13px}
+/* Scenic, conversation, dashboard and voice-first layouts */
+#spirit-panel[data-look=camp]:not(.planning) header {display:flex;align-items:flex-start;justify-content:space-between}
+#spirit-panel[data-look=camp] .sp-sub {max-width:48%;text-align:right}
+#spirit-panel[data-look=camp] .sp-character {display:block}
+#spirit-panel[data-look=camp] .sp-character::before {content:none}
+#spirit-panel[data-look=camp] .sp-quick button:nth-child(n+5) {display:none}
+#spirit-panel[data-look=camp] .sp-quick button {border:none;background:var(--raise)}
+#spirit-panel:not(.planning):is([data-look=tiles],[data-look=voice]) header {padding:15px 95px 14px 74px;border-bottom:1px solid var(--line);min-height:77px}
+#spirit-panel:not(.planning):is([data-look=tiles],[data-look=voice]) h2 {font:720 19px/1.2 var(--text)}
+#spirit-panel:not(.planning):is([data-look=tiles],[data-look=voice]) .spirit-scene {position:absolute;width:49px;aspect-ratio:1;top:12px;left:15px;border-radius:50%;background-size:cover;background-position:center;background-color:var(--raise);background-image:none}
+#spirit-panel:not(.planning):is([data-look=tiles],[data-look=voice]) .spirit-scene::before,#spirit-panel:not(.planning):is([data-look=tiles],[data-look=voice]) .spirit-scene::after {display:none}
+#spirit-panel:not(.planning):is([data-look=tiles],[data-look=voice]) .spirit-scene img {left:0;bottom:-37%;height:130%;width:100%;object-fit:cover;object-position:center top}
+#spirit-panel:not([data-look=camp]) .sp-feed {padding-top:12px}
+#spirit-panel[data-look=tiles]:not(.planning) .spirit-scene {border-radius:16px}
+#spirit-panel[data-look=tiles] .spirit-answer {padding:4px 10px 4px 13px;background:transparent;border-radius:0;border-left:3px solid var(--red)}
+#spirit-panel[data-look=tiles] .sp-quick button {border-radius:20px;align-items:flex-start;justify-content:space-between;flex-direction:column;min-height:91px;font-size:14px;padding:12px 14px;background:var(--raise);border-color:transparent}
+#spirit-panel[data-look=tiles] .sp-quick .ic {height:24px;width:24px}
+#spirit-panel[data-look=tiles] .sp-quick button:first-child {background:#282328 url(assets/journey-horizon.jpg) center/cover;color:#fff4db;box-shadow:inset 100px -65px 72px #120f15aa}
+#spirit-panel[data-look=tiles] .sp-quick button:first-child .ic {color:inherit}
+#spirit-panel[data-look=tiles] .sp-quick button:nth-child(4) {background:var(--red);color:var(--on-red)}
+#spirit-panel[data-look=tiles] .sp-quick button:nth-child(4) .ic {color:inherit}
+#spirit-panel[data-look=voice] .sp-voice-center {display:flex;flex-direction:column;align-items:center;gap:20px;padding:33px 0 16px;font-size:14px;font-weight:650;color:var(--red)}
+#spirit-panel[data-look=voice] .sp-voice-center button {width:86px;height:86px;background:var(--red);color:var(--on-red);box-shadow:0 0 0 10px var(--red-soft),0 0 0 21px color-mix(in srgb,var(--red) 6%,transparent)}
+#spirit-panel[data-look=voice] .sp-voice-center .ic {height:35px;width:35px}
+#spirit-panel[data-look=voice] .spirit-answer {background:transparent;text-align:center;padding:11px 6px;font:600 19px/1.35 Georgia,serif;text-wrap:pretty}
+#spirit-panel[data-look=voice] .sp-quick {display:flex;flex-direction:column;gap:0}
+#spirit-panel[data-look=voice] .sp-quick button {border-width:0 0 1px;border-radius:0;min-height:43px;padding-left:0}
+#spirit-panel[data-look=voice] .sp-quick button:nth-child(n+3),#spirit-panel[data-look=voice]:not(.listening) form [data-mic] {display:none}
+#spirit-panel[data-look=voice] .sp-links b {font-size:0}
+#spirit-panel[data-look=voice] .sp-links b::after {content:"Можно спросить";font-size:14px}
+@media (prefers-reduced-motion:no-preference) {
+  #spirit-panel[data-look=voice].listening .sp-voice-center button {animation:sp-pulse 1.15s ease-in-out infinite alternate}
+  @keyframes sp-pulse {to {box-shadow:0 0 0 15px var(--red-soft),0 0 0 31px color-mix(in srgb,var(--red) 5%,transparent)}}
+}
+@media (max-width:360px) {
+  .sp-scroll {padding-inline:12px}
+  #spirit-panel:not(.planning) h2 {font-size:21px}
+  #spirit-panel:not(.planning):is([data-look=tiles],[data-look=voice]) h2 {font-size:16px}
+  .sp-backline {font-size:15px}
+  .sp-controls {gap:3px;right:6px}
+}
+@media (max-height:570px) {
+  #spirit-panel:not(.planning)[data-look=camp] .spirit-scene {display:none}
+  #spirit-panel:not(.planning)[data-look=camp] header {padding-right:100px}
+  #spirit-panel:not(.planning) .sp-sub {display:none}
+}
+.sp-timeline {position:relative;margin:0 2px}
+.sp-timeline::before {content:"";position:absolute;top:24px;bottom:32px;left:18px;border-left:1px dashed var(--red);opacity:.5}
+.sp-timeline button {display:flex;position:relative;align-items:center;text-align:left;width:100%;background:none;color:var(--ink);gap:10px;padding:8px 0;border:none;font-size:13px;font-weight:450}
+.sp-timeline span {flex:1;overflow-wrap:anywhere;line-height:1.45}
+.sp-timeline b {display:block;font-size:15px;font-weight:680}
+.sp-timeline i {background:var(--raise);color:var(--red);border-radius:50%;width:37px;height:37px;display:grid;place-items:center}
+.sp-timeline i .ic {width:18px}
+.sp-timeline button>.ic {width:16px;color:var(--muted)}
+.sp-suggest {display:none}
+#spirit-panel[data-look=voice] .sp-voice-center {position:relative;isolation:isolate;overflow:hidden;border-radius:24px;margin:12px 0 5px;background:#282328 url(assets/journey-horizon.jpg) 70% 50% / cover;color:#fff4db}
+#spirit-panel[data-look=voice] .sp-voice-center::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#16101433,#1610145c 55%,#161014eb)}
+#spirit-panel[data-look=voice] .sp-voice-center button {background:#fff5e3;color:#421f19;box-shadow:0 0 0 10px #fff3,0 0 0 20px #fff2}
+#spirit-panel[data-look=voice].listening .sp-voice-center button {background:var(--red);color:var(--on-red)}
+#spirit-panel.sp-keyboard:not(.planning) {inset:var(--sp-top) 0 auto;margin:0 auto;max-height:var(--sp-h);border-radius:22px}
+#spirit-panel.sp-keyboard .spirit-scene,#spirit-panel.sp-keyboard .sp-sub {display:none}
+#spirit-panel.sp-keyboard:not(.planning) header {padding:18px 95px 14px 18px;min-height:62px}
+/* Companion conversation */
+.sp-date,.sp-starter,.sp-lift-slot,.spirit-tools [data-pin] .ic {display:none}
+#spirit-panel[data-look=chat]:not(.planning) {width:min(calc(100vw - 20px),464px);max-width:100%;border-radius:29px;max-height:min(92dvh,850px)}
+@media(max-width:600px) {
+  #spirit-panel[data-look=chat]:not(.planning):not(.sp-keyboard) {margin-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+#spirit-panel[data-look=chat]:not(.planning) .spirit-scene {aspect-ratio:4;position:relative}
+#spirit-panel[data-look=chat]:not(.planning) .spirit-scene::before {background:linear-gradient(90deg,transparent 4%,#120c0880 24%,#120c08db 40%,#180f09aa 72%,#100d0b40),linear-gradient(0deg,#120d0b66,transparent 50%)}
+#spirit-panel[data-look=chat]:not(.planning) .spirit-scene img {left:0;width:25%}
+#spirit-panel[data-look=chat]:not(.planning) .spirit-scene[data-place="rest"]::after {left:3%;width:19%}
+#spirit-panel[data-look=chat]:not(.planning) header {position:absolute;inset:0 auto auto 24%;height:auto;min-height:0;padding:0;top:min(calc((100vw - 20px)/8),58px);transform:translateY(-50%);width:calc(76% - 104px);color:#fff7e8}
+#spirit-panel[data-look=chat]:not(.planning) header h2 {font:700 clamp(18px,5.6vw,24px)/1.15 Georgia,serif;letter-spacing:-.4px}
+#spirit-panel[data-look=chat] .sp-sub,#spirit-panel[data-look=chat] .sp-sub small {font-size:12px;color:#fae3c2}
+#spirit-panel[data-look=chat][data-pane=""] .sp-controls .ib {background:#15131299;color:#fff4e1;backdrop-filter:blur(8px);border-color:#ffe8c844}
+#spirit-panel[data-look=chat][data-pane=""]:not(.planning) .sp-controls {top:min(calc((100vw - 20px)/8),58px);transform:translateY(-50%)}
+#spirit-panel[data-look=chat] .sp-feed {padding:8px 14px 12px;scrollbar-width:none;overflow-anchor:none}
+#spirit-panel[data-look=chat] .sp-log {display:block}
+#spirit-panel[data-look=chat] .sp-date {display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;font-weight:580;color:var(--muted);margin:7px 0 15px}
+.sp-date::before,.sp-date::after {content:"";width:12%;height:1px;background:var(--line)}
+#spirit-panel[data-look=chat] .sp-current {margin:0}
+#spirit-panel[data-look=chat] :is(.sp-reply,.sp-ask,.spirit-answer) {white-space:pre-line;font-size:15px;font-weight:450;line-height:1.41;overflow-wrap:anywhere;max-width:90%;width:fit-content;padding:11px 15px;border-radius:20px 20px 20px 5px}
+#spirit-panel[data-look=chat] .sp-reply {margin:0 0 18px}
+#spirit-panel[data-look=chat] .sp-ask {border-radius:20px 20px 5px 20px;margin:0 0 10px auto;font-weight:550;max-width:85%}
+.sp-reply [data-resume] {display:flex;justify-content:flex-start;gap:6px;border:none;border-top:1px solid var(--line);border-radius:0;color:var(--red);background:none;width:100%;margin:9px 0 -7px;padding:4px 0 0;font-size:13px;font-weight:600;min-height:38px}
+.sp-reply [data-resume] .ic {width:15px;height:15px}
+#spirit-panel[data-look=chat] .spirit-tools {justify-content:flex-start;gap:2px}
+#spirit-panel[data-look=chat] .spirit-tools button {border:none;padding-inline:8px;min-height:39px;font-size:13px}
+#spirit-panel[data-look=chat] .spirit-tools [data-pin] {order:2;width:40px;padding:0}
+#spirit-panel[data-look=chat] .spirit-tools [data-pin] span,#spirit-panel[data-look=chat] .spirit-tools [data-pin]:disabled {display:none}
+#spirit-panel[data-look=chat] .spirit-tools [data-pin] .ic {display:block;width:17px;height:17px;color:var(--muted)}
+#spirit-panel[data-look=chat] .spirit-tools [data-pin][aria-pressed=true] .ic {fill:var(--red);color:var(--red)}
+#spirit-panel[data-look=chat] .spirit-tools [data-jump] {gap:4px}
+#spirit-panel[data-look=chat] .sp-starter:not(:empty) {display:block;margin:10px 0 0}
+.sp-last-label,.sp-starter button {display:flex;align-items:center;width:100%;justify-content:space-between}
+.sp-last-label {padding:0 3px 8px;font-size:15px;font-weight:650}
+.sp-last-label span {font-weight:500;color:var(--muted);font-size:13px}
+.sp-starter button {background:none;border:none;padding:6px 0;text-align:left;gap:9px;font-weight:600;min-height:57px;font-size:14px}
+.sp-starter button+button {border-top:1px solid var(--line);border-radius:0}
+.sp-starter button span:nth-child(2) {flex:1;overflow-wrap:anywhere}
+.sp-starter summary {font-size:14px;min-height:44px;line-height:44px;font-weight:600;color:var(--red)}
+.sp-starter .sp-first .ic:first-child {background:var(--red-soft);border-radius:16px;padding:10px;width:42px;height:42px}
+.sp-starter button small {font-weight:500;font-size:12px}
+.sp-starter button>.ic {width:16px;color:var(--red)}
+.sp-lift-icon {width:44px;height:44px;flex-shrink:0;border-radius:14px;background:var(--raise)}
+.sp-lift-icon img {object-fit:contain}
+#spirit-panel[data-look=chat] .sp-lift-slot {display:block}
+#spirit-panel[data-look=chat] .sp-current:has(.sp-lift) .spirit-answer {position:absolute;clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+.sp-lift {padding:12px 14px 10px;border:1px solid var(--line);border-radius:20px 20px 20px 5px;max-width:95%;background:var(--raise)}
+.sp-lift-title {display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.sp-lift-title strong {display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.sp-lift-title small {font-size:12px}
+.sp-lift-title .sp-lift-icon {background:var(--surface);width:51px;height:51px}
+.sp-lift-sets>div,.sp-lift-sets details div {border-top:1px solid var(--line);display:flex;align-items:center;padding:7px 0;gap:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.sp-lift-sets span {color:var(--muted);text-align:center;min-width:24px}
+.sp-lift-sets summary {color:var(--red);font-size:13px;line-height:40px}
+.sp-pair {margin-top:5px;border-radius:14px;background:var(--surface);padding:10px 13px;color:var(--muted);font-size:12px}
+.sp-pair strong {color:var(--red);font-size:13px;font-weight:650}
+.sp-pair div {display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:6px}
+.sp-pair b {display:block;color:var(--ink);font-size:15px}
+.sp-pair .ic {transform:rotate(45deg);width:18px}
+.sp-reply .sp-revisit {border:none;color:var(--ink);text-align:left;justify-content:flex-start;display:flex;padding:5px 0;margin:-5px 0;width:100%;font-size:14px;line-height:1.45;gap:12px}
+.sp-revisit .ic {flex:none;width:15px;height:15px;color:var(--red)}
+#spirit-panel[data-look=chat] .sp-shortcuts {display:flex;scroll-padding-inline:13px;align-items:center;gap:7px;flex:none;padding:9px 13px 0;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+#spirit-panel[data-look=chat] .sp-shortcuts .sp-quick,#spirit-panel[data-look=chat] .sp-links b {display:none}
+#spirit-panel[data-look=chat] :is(.sp-suggest,.sp-links) {display:contents}
+#spirit-panel[data-look=chat] .sp-shortcuts button {flex:none;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:570;background:var(--surface);border-radius:24px;scroll-snap-align:start}
+#spirit-panel[data-look=chat] .sp-shortcuts .ic {color:var(--red);width:16px;height:16px}
+#spirit-panel[data-look=chat] .sp-shortcuts .sp-build {width:auto;margin:0}
+#spirit-panel[data-look=chat] .sp-shortcuts .sp-build .ic:last-child {display:none}
+#spirit-panel[data-look=chat] .sp-shortcuts [data-more] {background:var(--red-soft);color:var(--red);border:none;order:-1}
+#spirit-panel[data-look=chat] .sp-bottom {border-top:none;padding:10px 12px 13px}
+#spirit-panel[data-look=chat] form {align-items:flex-end;border-radius:26px;padding:4px 5px}
+#spirit-panel[data-look=chat] textarea {display:block;flex:1;min-width:0;min-height:44px;max-height:100px;border:0;border-radius:20px;resize:none;box-shadow:none;background:none;outline:none;font:400 16px/22px var(--text);color:var(--ink);padding:11px 0 11px 10px}
+#spirit-panel[data-look=chat] textarea::placeholder {color:var(--muted)}
+#spirit-panel[data-look=chat] form .pri .ic {transform:rotate(-45deg)}
+#spirit-panel[data-look=chat] form [data-send]:disabled {display:none}
+#spirit-panel[data-look=chat] form [data-mic] {color:var(--red);background:var(--red-soft)}
+#spirit-panel[data-look=chat] form:has([data-send]:enabled) [data-mic] {background:none;color:var(--muted)}
+@media(max-width:360px) {
+  #spirit-panel[data-look=chat]:not(.planning) header {width:calc(76% - 93px)}
+  #spirit-panel[data-look=chat] .sp-sub [data-location],#spirit-panel[data-look=chat] .sp-character::before {display:none}
+}
+@media(max-height:570px) {
+  #spirit-panel[data-look=chat]:not(.planning) .spirit-scene {display:block;max-height:66px;background-size:100% 408%}
+  #spirit-panel[data-look=chat][data-pane=""]:not(.planning) .sp-controls,#spirit-panel[data-look=chat]:not(.planning) header {top:33px}
+  #spirit-panel[data-look=chat] .sp-shortcuts {padding-top:4px}
+}
+#spirit-panel[data-look=chat].sp-keyboard:not(.planning) {max-height:var(--sp-h)}
+#spirit-panel.sp-keyboard[data-look=chat]:not(.planning) .spirit-scene {display:block;max-height:64px;background-size:100% 408%}
+#spirit-panel.sp-keyboard[data-look=chat]:not(.planning) header,#spirit-panel.sp-keyboard[data-look=chat][data-pane=""]:not(.planning) .sp-controls {top:32px}
+#spirit-panel.sp-keyboard[data-look=chat] .sp-shortcuts {display:none}
+#spirit-panel[data-look=chat][data-pane]:not([data-pane=""]) .spirit-scene{display:none}
 #spirit-panel [hidden],#push-setup [hidden] {display:none}
 #push-setup {margin:14px 0}
 #push-setup fieldset {margin:0;padding:0;border:0;min-width:0}
@@ -2879,6 +3086,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   <symbol id="i-steak" viewBox="0 0 24 24"><path d="M4.7 8.1c1.8-3 5.5-5 9.2-5 3.7 0 6.4 2.1 6.4 5.3 0 2.8-1.3 6-4.1 8.6-2.7 2.6-6.3 4.1-9.1 2.8-2.7-1.3-3.5-4.2-2.2-6.7.8-1.6.1-3.2-.2-5z"/><path d="M9 8.3c1.6-1.1 4.2-1.7 5.7-.6 1.7 1.2 1.1 3.9-.8 5.5-1.6 1.4-4.1 2.1-5.4 1-1.2-.9-.6-2.3.2-3.4.6-.8.4-1.8.3-2.5z"/></symbol>
   <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7c2.7 4 6.5 7.4 6.5 11.6a6.5 6.5 0 1 1-13 0C5.5 10.1 9.3 6.7 12 2.7z"/><path d="M9 15.2c.4 1.4 1.4 2.2 2.8 2.4"/></symbol>
   <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3C8.5 3 5.5 8.5 5.5 13a6.5 6.5 0 0 0 13 0C18.5 8.5 15.5 3 12 3z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></symbol>
   <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 8.5c-3-2-7 0-7 5 0 4 3 8 5 8 1 0 1-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-5-4-7-7-5zM12 8.5c0-2 1-3.5 3-4.5"/></symbol>
   <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8h8M8 12.5h.01M12 12.5h.01M16 12.5h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -7458,16 +7666,24 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
   var spiritPanel=document.getElementById('spirit-panel');
   var spiritFocus=null;
-  var spiritTopics={today:'Сегодня',next:'Когда в зал?',week:'За неделю',path:'Мой путь',last:'Прошлая тренировка',records:'Рекорды',awards:'Награды',muscles:'Карта мышц',food:'Питание',motivate:'Подбодри'};
+  var spiritTopics={
+    today:'Сегодня',next:'Когда в зал?',tomorrow:'Завтра',yesterday:'Вчера',last:'Прошлая тренировка',
+    week:'За неделю',previousWeek:'Прошлая неделя',month:'За 30 дней',stats:'Мои подходы',volume:'Тоннаж',time:'Время в зале',
+    path:'Мой путь',chronicle:'Хроника',frequent:'Частые упражнения',records:'Рекорды',awards:'Награды',muscles:'Карта мышц',
+    food:'Питание за неделю',meals:'Еда сегодня',mealsBefore:'Еда вчера',usual:'Частые продукты',motivate:'Подбодри',help:'Как спросить?'
+  };
+  var spiritLayouts={camp:'Привал',chat:'Диалог',tiles:'Арсенал',voice:'Голос'};
+  var spiritStyles={quiet:'Спокойный',bold:'Боевой',story:'Сказитель',fierce:'Агрессивный мотиватор'};
   var spiritPref='trainlog-spirit-pref-1', spiritMode='', spiritTopic='today', spiritTurn=0;
+  var spiritLayout='chat', spiritTurns=[], spiritVoice=null;
   function spiritMemory() {
-    try {
-      var pref=JSON.parse(localStorage.getItem(spiritPref)||'{}');
-      return {style:['quiet','bold','story'].includes(pref.style)?pref.style:'quiet',pin:Object.hasOwn(spiritTopics,pref.pin)?pref.pin:'today'};
-    } catch (e) {return {style:'quiet',pin:'today'};}
+    var pref={};
+    try {pref=JSON.parse(localStorage.getItem(spiritPref))||{};} catch(e){ /* Use defaults. */ }
+    function known(options,k,fallback){return typeof k==='string' && Object.hasOwn(options,k)?k:fallback;}
+    return {style:known(spiritStyles,pref.style,'quiet'),pin:known(spiritTopics,pref.pin,'today'),layout:known(spiritLayouts,pref.layout,'chat')};
   }
   function spiritRemember(pin) {
-    try {localStorage.setItem(spiritPref,JSON.stringify({style:spiritMode,pin:pin}));}
+    try {localStorage.setItem(spiritPref,JSON.stringify({style:spiritMode,pin:pin,layout:spiritLayout}));}
     catch(e){setMsg('Не удалось запомнить настройку на устройстве.');}
   }
   // Rebuild on demand from the diary. Editing or removing a set changes the story immediately.
@@ -7649,7 +7865,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (topic==='today' || topic==='motivate') place=reaction.rest?'rest':'forge';
     else if (topic==='food') place='kitchen';
     else if (topic==='next' || topic==='tomorrow') place='horizon';
-    else if (/^(week|previousWeek|muscles|muscle:|last|yesterday)/.test(topic)) place='library';
+    else if (/^(week|previousWeek|muscles|muscle:|last|yesterday|chronicle|stats|volume|month|exercise:)/.test(topic)) place='library';
     var mood=reaction.proud?'proud':place==='rest'?'rest':place==='forge'?'ready':'think';
     var pose=mood==='rest'?'perch':mood==='think'?'thought':'standing';
     if(place==='rest') scene.style.setProperty('--rest-place','url("assets/rest/'+currentTheme()+'.webp")');
@@ -7662,6 +7878,81 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if(spiritPanel.open) appear(portrait,4);
     }
   }
+  // Each response bank advances independently, including while offline.
+  var spiritPhrases={
+    quiet:[
+      'Можно начать с разминки и решить, как самочувствие.',
+      'Выбери одно знакомое движение. Спешить сегодня некуда.',
+      'Прислушайся к себе на разминке. План можно поменять.',
+      'Заходи в зал со своей задачей. Пусть сегодня это будет ровное движение.',
+      'Один спокойный выдох. Сначала посмотри, что у тебя в плане.',
+      'Напомню про прошлую запись, если нужно. Спроси меня о ней.'
+    ],
+    bold:[
+      'Доспехи готовы. Открой план и начни с разминки.',
+      'Сегодня работаем чисто. Сначала разминка, потом решай по ощущениям.',
+      'Выбирай первое упражнение. Счёт подходам доверяй журналу.',
+      'Собрались! Сегодня в фокусе техника.',
+      'Твой зал, твой ритм. Берём план и сверяемся с самочувствием.',
+      'К бою готов. Осталось выбрать, с чего начнём.'
+    ],
+    story:[
+      'У ворот крепости не требуют рекордов. Для начала хватит разминки.',
+      'На полях летописи осталось место для маленькой победы. Какую запишем?',
+      'Шлем застёгнут, вода во фляге. Заглянем в карту пути?',
+      'Старый оружейник говорил, что спешка портит даже лучшую сталь.',
+      'Я сегодня оруженосец. С тебя решение, с меня память о прошлых подходах.',
+      'Пусть первым звуком в зале будет тихий скрип доспехов на разминке.'
+    ],
+    fierce:[
+      'Соберись. Открой план. Первым делом — разминка.',
+      'Эго оставь у двери. В зале решает контроль.',
+      'К чёрту чужие цифры. У тебя своя работа и свой темп.',
+      'Отставить гонку за рекордом! Покажи, как точно умеешь двигаться.',
+      'Меньше шума. Выбери одно дело и сосредоточься на нём.',
+      'Дисциплина начинается с разминки. Вот с неё и начни.',
+      'Шлем на место. Внимание на технику. Поехали!',
+      'Стоп суете. Проверь план, оцени силы и решай сам.'
+    ],
+    rest:[
+      'Броня тоже чинится во сне. Отдых — часть пути.',
+      'Сегодня у нас привал. Я посторожу доспехи.',
+      'День отдыха уже вписан в план. Всё идёт как надо.',
+      'Оставим железо в кузнице. Сегодня можно выдохнуть.',
+      'Костёр горит, шлем на лавке. Пора передохнуть.'
+    ],
+    active:[
+      'Подходы в журнале. Выдохни, я слежу за записями.',
+      'Последний подход записан. Можно спокойно отдохнуть.',
+      'Отмечай и то, что далось легко. Потом будет с чем сравнить.',
+      'Когда будешь готов, сверимся с прошлой тренировкой.'
+    ],
+    finished:[
+      'Работа за сегодня записана. Теперь можно выдохнуть.',
+      'Поставили точку в журнале. Отдыхай спокойно.',
+      'Тренировка позади. Доспехи на стойку!',
+      'Запись готова. Хочешь, покажу итоги недели?'
+    ],
+    fierceRest:[
+      'Отбой. Отдых в плане — значит, отдыхаем.',
+      'Броню долой. Сегодня дисциплина — вовремя остановиться.',
+      'Команда одна — выдохни. Железо подождёт.',
+      'На сегодня всё. Привал тоже по расписанию.'
+    ],
+    fierceActive:[
+      'Держи фокус. Чистое движение важнее красивой цифры.',
+      'Подход записан. Не кради у себя отдых.',
+      'Работай головой. Техника поплыла — остановись.',
+      'Сосредоточься на своём движении. Чужой вес тебя не касается.'
+    ]
+  };
+  var spiritPhraseIndex={};
+  function spiritPhrase(bank) {
+    var choices=spiritPhrases[bank], pos=spiritPhraseIndex[bank]||0;
+    spiritPhraseIndex[bank]=(pos+1)%choices.length;
+    return choices[pos];
+  }
+
   function spiritAnswer(topic, reaction) {
     var today=todayStr(), first=weekStart(today), current=state.sessions[today], count=setCount(current);
     var restDay=dayType(today)==='rest', done=current && (current.finished || current.dur);
@@ -7671,6 +7962,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       return session.exercises.filter(function(ex){return ex.sets.length;}).map(function(ex){return exerciseLabel(ex.name)+' × '+ex.sets.length;});
     }
     function list(a){return a.slice(0,3).join(', ')+(a.length>3?' и ещё '+(a.length-3):'');}
+    if (topic==='endOfExercise') return 'Других записей для этого варианта упражнения в журнале нет.';
     if (topic==='yesterday' || topic==='tomorrow') {
       var isYesterday=topic==='yesterday', date=addDays(today,isYesterday?-1:1), session=state.sessions[date];
       var tag=(isYesterday?'Вчера, ':'Завтра, ')+fmtShort(date);
@@ -7685,7 +7977,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
     if (topic==='today') {
       if (count) return (done?'Тренировка завершена. ':'Уже в журнале · ')+count+' '+plural(count)+'. '+list(moves(current))+'.';
-      if (restDay) return 'Сегодня день отдыха. Следующее занятие можно посмотреть в расписании.';
+      if (restDay) {
+        for(var offset=1;offset<=35;offset++){
+          var day=addDays(today,offset);
+          if(dayType(day)==='train') return 'Сегодня день отдыха. Следующая тренировка '+(offset===1?'завтра, ':'')+fmtShort(day)+' ('+WDM[wIdx(day)]+').';
+        }
+        return 'Сегодня день отдыха. На ближайшие пять недель занятий в расписании нет.';
+      }
       var planned=current && current.exercises.map(function(ex){return exerciseLabel(ex.name);});
       if(planned && planned.length) return 'В плане на сегодня · '+list(planned)+'. Рабочих подходов пока нет.';
       var names=dayExercises(today).map(function(n){return exerciseLabel(n);});
@@ -7730,66 +8028,301 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var pain=current && current.exercises.some(function(x){return x.sets.concat(x.warm||[]).some(function(st){return st.pain;});});
       if (pain) reaction.rest=true;
       if (pain) return 'В журнале есть отметка о дискомфорте. Остановись, если движение причиняет боль. Записи никуда не денутся.';
-      if (count && !paused) {
+      if (paused || done || (restDay && !count)) return spiritPhrase(spiritMode==='fierce'?'fierceRest':done?'finished':'rest');
+      if (count && !reaction.again) {
+        var strong=spiritMode==='fierce';
         var milestone=spiritMilestone('path');
         if (milestone.compare && milestone.compare.now.date===today) {
           reaction.proud=true;
-          return milestone.text;
+          return (strong?'Вот это работа! ':'')+milestone.text;
         }
         if (dates.length===1) return 'Первая тренировка в журнале! В летописи уже есть «'+exerciseLabel(current.exercises.find(function(ex){return ex.sets.length;}).name)+'».';
         if (dates[1]<=addDays(today,-7)) return 'С возвращением! Прошлая запись была '+fmtShort(dates[1])+'. А сегодня в журнале уже '+count+' '+plural(count)+'.';
       }
-      if (reaction.rest) return 'Броня тоже чинится во сне. Отдых — часть пути.';
-      if (count) return 'Уже записано · '+count+' '+plural(count)+'. Сегодня важнее аккуратное движение, чем цифра на штанге.';
-      return {quiet:'Можно начать с разминки и решить, как самочувствие.',bold:'Доспехи готовы. Открой план, выбери первое упражнение и начни с разминки.',story:'У ворот крепости не требуют рекордов. Для начала хватит разминки.'}[spiritMode];
+      if (count) return 'Уже записано · '+count+' '+plural(count)+'. '+spiritPhrase(spiritMode==='fierce'?'fierceActive':'active');
+      return spiritPhrase(spiritMode);
     }
     return 'Я могу разобрать неделю, найти прошлую тренировку или объяснить движение. Попробуй спросить «Когда в зал?» или напиши «Бицепс».';
   }
-  function identifyTopic(text) {
-    var key=text.toLowerCase().replace(/ё/g,'е').trim();
-    if (/болит|болят|боль|травм|похуд|лекарств|диет|норм[ау] калор/.test(key)) return '';
-    if(/программ|план трениров|составь.*трениров|подбер[иу].*трениров/.test(key) && !/питани|ккал/.test(key)) return 'program';
-    var id=MM_IDS.find(function(item){return [mmShortName(item),mmName(item)].some(function(n){return key.includes(n.toLowerCase().replace(/ё/g,'е'));});});
-    if (id) return 'muscle:'+id;
-    if (/что (я )?ел|съел|калори|ккал|бжу|питани/.test(key)) return 'food';
-    if (/недел/.test(key) && !/мышц|нагрузк|рекорд|наград/.test(key)) {
-      return /(?:прошл|предыдущ)[а-я]+ недел/.test(key) && !/сравн|измен|разниц/.test(key)?'previousWeek':'week';
+  function spiritChronicle(today) {
+    var dates=sortedDates().filter(function(d){return d<=today && setCount(state.sessions[d]);});
+    if(!dates.length) return {text:'Здесь начнётся твоя хроника, когда в журнале появится первый рабочий подход.',rows:[]};
+    var events=new Map(), latest=dates[dates.length-1];
+    function mark(date,title,icon,note) {
+      var row=events.get(date);
+      if(!row) {
+        row={date:date,title:title,icon:icon,notes:[]};
+        events.set(date,row);
+      }
+      if(note) row.notes.push(note);
     }
-    if (/мой путь|стал сильнее|прогресс|прежн.*рекорд|сравни.*подход/.test(key)) return 'path';
+    function firstName(d) {return exerciseLabel(state.sessions[d].exercises.find(function(x){return x.sets.length;}).name);}
+    mark(dates[0],'Начало пути','knight',firstName(dates[0]));
+    var levels=[10,25,50,100];
+    for(var n=200;n<=dates.length;n+=100) levels.push(n);
+    levels.filter(function(level){return level<=dates.length;}).slice(-3).forEach(function(level){
+      var date=dates[level-1];
+      mark(date,level+' тренировок','trophy',firstName(date));
+    });
+    var h=spiritHistory(today), c=h.comparison;
+    if(c) {
+      var load=c.now.kg?' · '+fmtNum(c.now.kg)+' кг':'';
+      mark(c.now.date,'Больше повторов','trend',exerciseLabel(c.now.ex.name)+load+' · '+c.before.reps+' → '+c.now.reps+' повт.');
+    }
+    if(!events.has(latest)) {
+      var count=setCount(state.sessions[latest]);
+      mark(latest,'Последняя запись','bookmark',firstName(latest)+' · всего '+count+' '+plural(count));
+    }
+    return {text:dates.length===1?'Первая тренировка уже в летописи.': 'В твоей хронике '+dates.length+' '+pl(dates.length,'тренировка','тренировки','тренировок')+'. Открой дату, чтобы вернуться в тот день.',
+      rows:Array.from(events.values()).sort(function(a,b){return b.date.localeCompare(a.date);})};
+  }
+  function spiritChronicleHtml(history) {
+    if(!history.rows.length) return '';
+    return '<div class="sp-timeline">'+history.rows.map(function(event){
+      return '<button data-workout="'+event.date+'"><i>'+ic(event.icon)+'</i><span><small>'+fmtShort(event.date)+' '+event.date.slice(0,4)+
+        '</small><b>'+event.title+'</b>'+esc(event.notes.join(' · '))+'</span>'+ic('right')+'</button>';
+    }).join('')+'</div>';
+  }
+  function spiritDaily(topic) {
+    var prev=topic==='mealsBefore' || topic.endsWith(':yesterday'), date=addDays(todayStr(),prev?-1:0);
+    var key=topic.split(':')[0], session=state.sessions[date], count=setCount(session);
+    var tag=prev?'Вчера':'Сегодня', meals=state.cal[date]||[];
+    if(key==='month') {
+      var dates=sortedDates().filter(function(d){return d<=date && d>=addDays(date,-29) && setCount(state.sessions[d]);});
+      var n=dates.reduce(function(sum,d){return sum+setCount(state.sessions[d]);},0);
+      return n?'За последние 30 дней — '+dates.length+' '+pl(dates.length,'тренировка','тренировки','тренировок')+' и '+n+' '+plural(n)+'. Последняя запись — '+fmtShort(dates.at(-1))+'.':'За последние 30 дней рабочих подходов в журнале нет.';
+    }
+    if(key==='usual') {
+      var common=mealHistory(null,date).frequent;
+      return common.length?'Вот что чаще встречается за 30 дней. '+common.slice(0,5).map(function(f){return f.n+' — '+f.days+' '+pl(f.days,'день','дня','дней');}).join(', ')+'.':'Здесь появятся продукты, записанные хотя бы в два разных дня за месяц.';
+    }
+    if(key==='meal') {
+      var slot=topic.split(':')[1], name=MEALS[+slot].n;
+      var rows=meals.filter(function(e){return mealId(e.m)===slot;});
+      var names=rows.map(function(e){return (e.n||'Запись вручную')+(e.g?' · '+fmtNum(e.g)+(e.bs==='ml'?' мл':' г'):'');});
+      var total=rows.reduce(function(sum,e){return sum+eK(e);},0);
+      return name+', '+fmtShort(date)+'. '+(rows.length?names.join(', ')+'. Всего '+fmtInt(total)+' ккал.':'Записей нет.');
+    }
+    if(key==='meals' || key==='mealsBefore') {
+      if(!meals.length) return tag+' записей в дневнике питания нет.';
+      var foods=Array.from(new Set(meals.map(function(e){return e.n;}).filter(Boolean)));
+      return tag+' в дневнике '+fmtInt(dayKcal(date))+' ккал. Белки — '+fmtNum(dayProtein(date))+' г, жиры — '+fmtNum(dayFat(date))+' г, углеводы — '+fmtNum(dayCarbs(date))+' г.'+
+        (foods.length?' '+foods.slice(0,5).join(', ')+(foods.length>5?' и ещё '+(foods.length-5):'')+'.':'');
+    }
+    if(key==='help') return 'Спроси «Сколько повторов сегодня?» или «Что я ел вчера?». Напиши название упражнения из журнала, например «Жим лёжа», и я найду последнюю запись. Можно спросить и про конкретную мышцу.';
+    if(key==='time') {
+      if(session && session.dur) return tag+' тренировка заняла '+session.dur+' мин.';
+      if(session && sessRun(session,date)) return 'Тренировка ещё идёт. Старт в '+clk(session.t0)+'. Итоговое время будет после финиша.';
+      return tag+' длительность тренировки не записана.';
+    }
+    if(!count) return tag+' рабочих подходов в журнале нет.';
+    if(key==='volume') return tag+' в журнале '+fmtInt(sessionVolume(session))+' кг суммарного объёма. Считаю записанный вес и повторения в рабочих подходах.';
+    return tag+' в журнале '+count+' '+plural(count)+', '+repCount(session)+' '+pl(repCount(session),'повтор','повтора','повторов')+'. Разминка отдельно.';
+  }
+  function spiritKey(name) {
+    return exerciseKey(name).replace(/[?!.,;:«»"—–]+/g,' ').replace(/\s+/g,' ').trim();
+  }
+  function spiritExercise(key, date, index) {
+    var found=null;
+    sortedDates().reverse().some(function(d){
+      if(d>todayStr() || (date && d!==date)) return false;
+      var ex=state.sessions[d].exercises.find(function(x,i){return (index===undefined || i===+index) && x.sets.length && spiritKey(x.name)===key;});
+      if(!ex) return false;
+      var sets=ex.sets.slice(0,6).map(function(st){return (st.kg?fmtNum(st.kg)+' кг × ':'')+st.reps+(st.kg?'':' повт.');});
+      found={ex:ex,date:d,text:exerciseLabel(ex.name)+' · '+fmtShort(d)+'. '+sets.join(', ')+(ex.sets.length>6?' и ещё '+(ex.sets.length-6):'')+'.'};
+      return true;
+    });
+    return found || {text:'В этот день подходов с таким названием нет.'};
+  }
+  // Keep the day and exercise variant in scope when paging through older entries.
+  function spiritAdjacent(focus,step) {
+    if(!focus || !focus.ex || !focus.date) return '';
+    var dates=sortedDates(), key=spiritKey(focus.ex.name);
+    for(var i=dates.indexOf(focus.date)+step;i>=0 && i<dates.length;i+=step) {
+      var date=dates[i];
+      if(date>todayStr()) break;
+      var match=state.sessions[date].exercises.find(function(ex){
+        return ex.sets.length && ex.name===focus.ex.name && ctxOf(ex)===ctxOf(focus.ex);
+      });
+      if(match) return 'exercise:'+key+':'+date+':'+state.sessions[date].exercises.indexOf(match);
+    }
+    return '';
+  }
+  function spiritCompareSets(focus) {
+    var previous=spiritAdjacent(focus,-1);
+    if(!previous) return null;
+    var parts=previous.split(':'), date=parts[2], old=state.sessions[date].exercises[+parts[3]];
+    var config=state.exset[focus.ex.name], today=todayStr();
+    if(!workoutClosed(focus.date,today) || !workoutClosed(date,today) ||
+       lightExercise(focus.date,focus.ex) || lightExercise(date,old) ||
+       (config && config.from && date<config.from)) return null;
+    var before=bestSetsByLoad(date,function(ex){return ex===old;},2);
+    var now=bestSetsByLoad(focus.date,function(ex){return ex===focus.ex;},2);
+    var common=Array.from(now.keys()).filter(function(k){return before.has(k);});
+    if(!common.length) return null;
+    var key=common.sort(function(a,b){return now.get(b).kg-now.get(a).kg;})[0];
+    return {before:before.get(key),now:now.get(key)};
+  }
+  function spiritComparisonLine(c) {
+    return 'Лучший подход · '+pathLoad(c.now)+' · '+fmtShort(c.before.date)+' → '+fmtShort(c.now.date)+'. '+c.before.reps+' → '+c.now.reps+' повт.';
+  }
+  function spiritExerciseCard(focus) {
+    var ex=focus.ex;
+    var lines=ex.sets.map(function(st,i){
+      var load=pathLoad({ex:ex,kg:st.kg});
+      var drop=st.d && st.dr?' → '+fmtNum(st.dk)+' кг × '+st.dr:'';
+      return '<div><span>'+(i+1)+'</span><b>'+load+' × '+st.reps+drop+'</b></div>';
+    });
+    var c=focus.pair;
+    var detail=c?'<div class="sp-pair"><strong>Лучший подход · '+pathLoad(c.now)+'</strong><div><span>'+fmtShort(c.before.date)+'<b>'+c.before.reps+' повт.</b></span>'+ic('arrowup')+'<span>'+fmtShort(c.now.date)+'<b>'+c.now.reps+' повт.</b></span></div></div>':'';
+    var extra=lines.length>4?'<details><summary>Ещё '+(lines.length-4)+' '+plural(lines.length-4)+'</summary>'+lines.slice(4).join('')+'</details>':'';
+    return '<div class="sp-lift"><div class="sp-lift-title">'+exIconMarkup(ex.name,'sp-lift-icon')+
+      '<span><small>'+fmtShort(focus.date)+' '+focus.date.slice(0,4)+'</small><strong>'+esc(exerciseLabel(ex.name))+'</strong></span></div>'+
+      '<div class="sp-lift-sets">'+lines.slice(0,4).join('')+extra+'</div>'+detail+'</div>';
+  }
+  function spiritPrompts(base) {
+    var choices={help:['stats','mealsBefore','muscles','next'],today:['next','week','last','motivate'],next:['tomorrow','week','motivate'],tomorrow:['next','last','motivate'],last:['path','frequent','week'],
+      week:['previousWeek','records','chronicle'],previousWeek:['week','month'],path:['chronicle','records'],motivate:['path','chronicle'],
+      stats:['volume','time'],volume:['stats','time'],time:['volume','last'],meals:['mealsBefore','usual'],mealsBefore:['meals','food'],
+      food:['meals','usual'],muscles:['frequent','week'],chronicle:['awards','path'],records:['path','awards','chronicle'],
+      awards:['records','chronicle'],month:['week','chronicle'],meal:['meals','usual'],frequent:['last','path'],exercise:['last','path']};
+    var more='';
+    if(base==='exercise' && spiritFocus && spiritFocus.ex) {
+      [-1,1].forEach(function(step){
+        var topic=spiritAdjacent(spiritFocus,step);
+        if(topic) more+='<button data-topic="'+esc(topic)+'">'+ic(step<0?'left':'right')+'<span>'+(step<0?'А до этого?':'А потом?')+'</span></button>';
+      });
+    }
+    var labels={week:'За неделю',last:'Прошлая тренировка',previousWeek:'А неделей раньше?',mealsBefore:base==='meals'?'А вчера?':'Что я ел вчера?',meals:'Еда сегодня',time:'Сколько времени?'};
+    var bar=spiritPanel.querySelector('.sp-suggest');
+    bar.innerHTML=more+(choices[base]||['today','help']).map(function(t){return spiritButton(t,labels[t]);}).join('');
+    bar.scrollLeft=0;
+  }
+  function findSpiritExercise(key) {
+    var matches=new Set();
+    sortedDates().forEach(function(d){
+      if(d>todayStr()) return;
+      state.sessions[d].exercises.forEach(function(ex) {
+        if(!ex.sets.length) return;
+        var name=spiritKey(ex.name);
+        if(name.length>=3 && (' '+key+' ').includes(' '+name+' ')) matches.add(name);
+      });
+    });
+    var names=Array.from(matches).sort(function(a,b){return b.length-a.length;});
+    return names.length?'exercise:'+names[0]:'';
+  }
+  function identifyTopic(text) {
+    var key=text.toLowerCase().replace(/ё/g,'е').replace(/[?!.,;:«»"—–]+/g,' ').replace(/\s+/g,' ').trim();
+    if (/болит|болят|боль(?!ш)|травм|похуд|лекарств|диет|норм[ау] калор/.test(key)) return '';
+    if(spiritTopic.startsWith('exercise:') && /^(а )?(сравни|сравни с прошлым разом|что изменилось|какая разница)$/.test(key))
+      return spiritTopic.replace(/:compare$/,'')+':compare';
+    if(spiritTopic.startsWith('exercise:') && /^(а )?(до этого|раньше|потом|позже|предыдущая запись|следующая запись)$/.test(key)) {
+      return spiritAdjacent(spiritFocus,/потом|позже|следующая/.test(key)?1:-1) || 'endOfExercise';
+    }
+    if (/^а? ?(вчера|сегодня)$/.test(key) && spiritTurns.length>1) {
+      var last=spiritTopic.split(':')[0], prev=key.includes('вчера');
+      if(last==='exercise' || last==='meal') return last+':'+spiritTopic.split(':')[1]+(prev?':yesterday':':today');
+      if(['meals','mealsBefore','food'].includes(last)) return prev?'mealsBefore':'meals';
+      if(['stats','volume','time'].includes(last)) return last+(prev?':yesterday':'');
+    }
+    if (/хроник|летопис|начало пути|перв[а-я]* тренировк|моя история/.test(key)) return 'chronicle';
+    if (/как спросить|что (ты )?(можешь|умеешь)|справка|помощь/.test(key)) return 'help';
+    if (/част|чаще/.test(key) && /продукт| ед[ау]| ем( |$)| ел[аи]?( |$)/.test(key)) return 'usual';
+    var slot=['завтрак','обед','ужин','перекус'].findIndex(function(name){return key.includes(name);});
+    if(slot>=0 && !/недел|завтра(?!к)/.test(key)) return 'meal:'+slot+(/вчера/.test(key)?':yesterday':'');
+    if (/что (я )?(съ)?ел|съел|калори|ккал|бжу|питани|по еде|белка|рацион|(^| )еда( |$)/.test(key))
+      return /вчера/.test(key)?'mealsBefore':/недел|средн/.test(key)?'food':'meals';
+    if (/программ|план трениров|составь.*трениров|подбер[иу].*трениров/.test(key)) return 'program';
+    if (/за месяц|30 дней|тридцать дней/.test(key)) return 'month';
+    if (/подбодри|мотивир|мотиваци|вдохнови|пинка|боевой клич/.test(key)) return 'motivate';
     if (/любим.*упражнен|часто делаю|чаще всего|частые упражнен/.test(key)) return 'frequent';
     if (/наград|достижени|медал/.test(key)) return 'awards';
+    if (/недел/.test(key) && !/мышц|нагрузк|рекорд/.test(key))
+      return /(?:прошл(?:ая|ой|ую)|предыдущ(?:ая|ей|ую)) недел/.test(key) && !/сравн|измен|разниц/.test(key)?'previousWeek':'week';
+    if (/мой путь|стал сильнее|прогресс|прежн.*рекорд|сравни.*подход/.test(key)) return 'path';
     if (/рекорд/.test(key)) return 'records';
+    if (/прошл.*раз|последн.*(занят|трен)|прошл.*трен/.test(key) && !/вчера/.test(key)) {
+      var move=findSpiritExercise(key);
+      if(!move) return 'last';
+    }
+    if (/когда.*(зал|трен|занят)|следующ.*(трен|занят)/.test(key)) return 'next';
+    if (/завтра/.test(key)) return 'tomorrow';
+    var exercise=move || findSpiritExercise(key);
+    if(exercise) return exercise+(/вчера/.test(key)?':yesterday':/сегодня/.test(key)?':today':'');
+    var suffix=/вчера/.test(key)?':yesterday':'';
+    if (/тоннаж|объем|сколько килограмм/.test(key)) return 'volume'+suffix;
+    if (/длил|сколько (по )?времени|долго|сколько минут|время в зале/.test(key)) return 'time'+suffix;
+    if (/сколько.*(повтор|подход)|мои подходы/.test(key)) return 'stats'+suffix;
+    var id=MM_IDS.find(function(item){return [mmShortName(item),mmName(item)].some(function(n){return key.includes(n.toLowerCase().replace(/ё/g,'е'));});});
+    if (id) return 'muscle:'+id;
     if (/мышц|нагрузк/.test(key)) return 'muscles';
     if (/(^|\s)вчера(?![а-я])/.test(key)) return 'yesterday';
-    if (/(^|\s)завтра(?![а-я])/.test(key)) return 'tomorrow';
+    if (/сегодня/.test(key)) return 'today';
     return typeof window.spiritIntent==='function'?window.spiritIntent(key):'';
   }
-  function showSpiritTopic(topic) {
+  function spiritViewport(){
+    var vp=window.visualViewport;
+    var active=spiritPanel.open && vp && vp.scale===1 && vp.height<window.innerHeight-100;
+    spiritPanel.classList.toggle('sp-keyboard',!!active);
+    if(active) {
+      spiritPanel.style.setProperty('--sp-h',Math.floor(vp.height-8)+'px');
+      spiritPanel.style.setProperty('--sp-top',Math.floor(vp.offsetTop+4)+'px');
+    }
+  }
+  if(window.visualViewport) {
+    window.visualViewport.addEventListener('resize',spiritViewport);
+    window.visualViewport.addEventListener('scroll',spiritViewport);
+  }
+  function scrollSpirit() {
+    var feed=spiritPanel.querySelector('.sp-feed');
+    var current=spiritPanel.querySelector('.sp-current');
+    feed.scrollTop=spiritLayout==='chat' && spiritTurns.length>1 ? current.offsetTop-8 : 0;
+    spiritPanel.querySelector('.sp-shortcuts').scrollLeft=0;
+  }
+  function showSpiritTopic(topic,question,replace) {
+    stopSpiritVoice(true);
+    voiceStatus('');
+    spiritPanel.querySelector('.sp-consent').hidden=true;
     spiritTurn++;
     spiritTopic=topic;
-    var id=topic.startsWith('muscle:')?topic.slice(7):'', m=MOTION[id];
+    var parts=topic.split(':'), base=parts[0], id=base==='muscle'?parts[1]:'', m=MOTION[id];
+    var daily=['month','stats','time','volume','usual','meal','meals','mealsBefore','help'].includes(base);
     spiritFocus=topic==='path' || topic==='frequent'?spiritMilestone(topic):null;
-    var reaction={proud:!!(spiritFocus && spiritFocus.compare)};
+    if(base==='exercise') {
+      var compareOnly=parts[parts.length-1]==='compare';
+      if(compareOnly) parts.pop();
+      var targetDay=parts[2];
+      if(targetDay==='today' || targetDay==='yesterday') targetDay=addDays(todayStr(),targetDay==='yesterday'?-1:0);
+      spiritFocus=spiritExercise(parts[1],targetDay,parts[3]);
+      if(spiritFocus.ex) {
+        spiritFocus.pair=spiritCompareSets(spiritFocus);
+        if(compareOnly) spiritFocus.text=spiritFocus.pair?spiritComparisonLine(spiritFocus.pair):
+          'Для сравнения нужны два завершённых занятия с одинаковым рабочим весом и вариантом упражнения. Лёгкие дни, одиночные повторы и подходы с дискомфортом пропускаю.';
+      }
+    }
+    var reaction={proud:!!(spiritFocus && spiritFocus.compare),again:topic==='motivate' && !!question && spiritTurns.some(function(t){return t.topic==='motivate';})};
     var week=topic==='week' || topic==='previousWeek'?spiritWeek(todayStr(),topic==='previousWeek'):null;
-    var answer=week?week.message:spiritFocus?spiritFocus.text:m?mmName(id)+'. '+m[1]+' Пример — '+m[2]+'.':spiritAnswer(topic,reaction);
-    spiritPose(topic,reaction);
-    spiritPanel.querySelector('.spirit-comparison').innerHTML=week?spiritWeekView(week):spiritComparison(spiritFocus && spiritFocus.compare);
+    var history=topic==='chronicle'?spiritChronicle(todayStr()):null;
+    var answer=history?history.text:week?week.message:daily?spiritDaily(topic):spiritFocus?spiritFocus.text:m?mmName(id)+'. '+m[1]+' Пример — '+m[2]+'.':spiritAnswer(topic,reaction);
+    var nutrition=['food','meals','mealsBefore','usual','meal'].includes(base);
+    spiritPose(nutrition?'food':topic,reaction);
+    spiritPanel.querySelector('.spirit-comparison').innerHTML=history?spiritChronicleHtml(history):week?spiritWeekView(week):spiritComparison(spiritFocus && spiritFocus.compare);
+    var lift=spiritPanel.querySelector('.sp-lift-slot');
+    lift.innerHTML=base==='exercise' && spiritFocus.ex && !compareOnly?spiritExerciseCard(spiritFocus):'';
     var out=spiritPanel.querySelector('.spirit-answer');
-    var intro=spiritFocus?'':spiritMode==='story'?'Из летописи. ':spiritMode==='bold'?'К делу! ':'';
+    var intro=spiritFocus || history?'':spiritMode==='story'?'Из летописи. ':spiritMode==='bold'?'К делу! ':spiritMode==='fierce'?'Слушай сюда. ':'';
     out.textContent=(topic && topic!=='motivate' && !m ? intro : '')+answer;
-    appear(out,4);
+    spiritLog(question,out.textContent,replace);
+    spiritPrompts(base);
+    if(spiritLayout==='chat') appear(spiritPanel.querySelector('.sp-current'),6);
+    else appear(out,4);
     spiritPanel.querySelectorAll('[data-topic]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.topic===topic));});
-    var pin=spiritPanel.querySelector('[data-pin]');
-    pin.hidden=!Object.hasOwn(spiritTopics,topic);
-    pin.setAttribute('aria-pressed',String(spiritMemory().pin===topic));
-    pin.textContent=spiritMemory().pin===topic?(topic==='today'?'Стартовая тема':'Снять закрепление'):'Закрепить тему';
-    pin.disabled=topic==='today' && spiritMemory().pin===topic;
+    spiritPinState();
     var link=spiritPanel.querySelector('[data-jump]');
-    link.hidden=!(spiritFocus && spiritFocus.date) && !m && !['food','muscles','today','next','week','last','records','yesterday','tomorrow','awards','previousWeek'].includes(topic);
-    link.textContent=spiritFocus?(spiritFocus.compare?'Открыть '+fmtShort(spiritFocus.date):'К записи'):m?'В атлас':topic==='awards'?'К наградам':topic==='food'?'К питанию':topic==='muscles'?'К карте':'К журналу';
-    spiritPanel.querySelector('input[type=search]').value='';
+    link.hidden=!(spiritFocus && spiritFocus.date) && !m && !nutrition && !['muscles','today','next','week','last','records','yesterday','tomorrow','awards','previousWeek','stats','time','volume'].includes(base);
+    link.textContent=spiritFocus?(spiritFocus.compare?'Открыть '+fmtShort(spiritFocus.date):'К записи'):m?'В атлас':topic==='awards'?'К наградам':nutrition?'К питанию':topic==='muscles'?'К карте':'К журналу';
     spiritPanel.querySelector('.spirit-copy').hidden=true;
-    spiritPanel.scrollTop=0;
+    scrollSpirit();
   }
   async function spiritRequest(route,body) {
     var control=new AbortController(), timer=setTimeout(function(){control.abort();},11000);
@@ -7810,7 +8343,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       try {
         var result=await spiritRequest('ask',{text:question});
         if(turn!==spiritTurn || !spiritPanel.open)return;
-        if(Object.hasOwn(spiritTopics,result.intent))showSpiritTopic(result.intent);
+        if(Object.hasOwn(spiritTopics,result.intent))showSpiritTopic(result.intent,question,true);
         else box.textContent='Не нашёл подходящую тему. Выбери вопрос ниже.';
       } catch(e){if(turn===spiritTurn)box.textContent='Сервер недоступен. Все темы ниже работают без сети.';}
     };
@@ -8095,7 +8628,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       spiritPanel.classList.remove('planning');
       spiritPanel.querySelector('.spirit-chat').hidden=false;
       spiritPanel.querySelector('.sp-plan').hidden=true;
-      showSpiritTopic(spiritTopic);
+      showSpiritTopic(spiritTopic,'',true);
       spiritPanel.querySelector('[data-build="new"]').focus({preventScroll:true});
       return;
     }
@@ -8142,42 +8675,304 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     drawSpiritPlan(focus);
   }
 
+  function spiritField() {return spiritPanel.querySelector('form input,form textarea');}
+  function voiceStatus(message) {
+    var status=spiritPanel.querySelector('.sp-listen');
+    if(!status) return;
+    status.textContent=message;
+    status.hidden=!message;
+    var active=!!spiritVoice;
+    spiritPanel.classList.toggle('listening',active);
+    spiritPanel.querySelectorAll('[data-mic]').forEach(function(b){
+      b.setAttribute('aria-pressed',String(active));
+      b.setAttribute('aria-label',active?'Остановить диктовку':'Продиктовать вопрос');
+    });
+    spiritPanel.querySelector('[data-send]').disabled=active;
+    spiritField().readOnly=active;
+    sizeSpiritField();
+    spiritPanel.querySelector('.sp-voice-label').textContent=active?'Остановить':'Продиктовать вопрос';
+  }
+  function stopSpiritVoice(restore) {
+    var session=spiritVoice;
+    if(!session) return;
+    spiritVoice=null;
+    clearTimeout(session.timer);
+    if(restore && spiritField()) spiritField().value=session.before;
+    session.rec.onresult=session.rec.onerror=session.rec.onend=session.rec.onstart=null;
+    try {session.rec.abort();} catch(e) { /* Already ended. */ }
+    voiceStatus('');
+  }
+  var speechExplained=false;
+  function dictateSpirit() {
+    var field=spiritField(), api=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(spiritVoice) {
+      var pending=spiritVoice;
+      if(pending.stopping) return;
+      pending.stopping=true;
+      clearTimeout(pending.timer);
+      pending.timer=setTimeout(pending.finish,2200);
+      voiceStatus('Заканчиваю диктовку…');
+      try {pending.rec.stop();} catch(e){pending.finish();}
+      return;
+    }
+    var manual='Включи микрофон на клавиатуре телефона или напиши вопрос.';
+    if(!api || !window.isSecureContext) {
+      voiceStatus('В этом браузере нет встроенной диктовки. '+manual);
+      field.focus();return;
+    }
+    if(!speechExplained) {
+      var note=spiritPanel.querySelector('.sp-consent');
+      note.hidden=false;note.querySelector('button').focus({preventScroll:true});return;
+    }
+    var rec;
+    try {rec=new api();} catch(e){voiceStatus(manual);return;}
+    var s={rec:rec,before:field.value,transcript:''};
+    spiritVoice=s;
+    function valid(){return spiritVoice===s && spiritPanel.open && !document.hidden;}
+    s.finish=function(){
+      if(!valid()) return;
+      var text=s.transcript;
+      stopSpiritVoice(!text);
+      voiceStatus(text?'Проверь текст и нажми стрелку.':'Не расслышал. Попробуй ещё раз.');
+    };
+    rec.lang='ru-RU';
+    rec.interimResults=true;
+    rec.continuous=false;
+    rec.onstart=function(){if(valid()&&!s.stopping) voiceStatus('Слушаю…');};
+    rec.onresult=function(e){
+      if(!valid()) return;
+      var words=[];
+      for(var i=0;i<e.results.length;i++) words.push(e.results[i][0].transcript.trim());
+      s.transcript=words.join(' ').trim();
+      field.value=(s.before.trim()+' '+s.transcript).trim().slice(0,field.maxLength);
+      sizeSpiritField();
+      field.scrollTop=field.scrollHeight;
+      field.scrollLeft=field.scrollWidth;
+      if(e.results.length && e.results[e.results.length-1].isFinal) s.finish();
+    };
+    rec.onerror=function(e){
+      if(!valid()) return;
+      var reason={'not-allowed':'Доступ к микрофону закрыт.','service-not-allowed':'Браузер запретил распознавание речи.',
+        'no-speech':'Не расслышал вопрос.','audio-capture':'Микрофон недоступен.','network':'Распознавание речи недоступно без связи.',
+        'language-not-supported':'Диктовка на русском недоступна.'};
+      stopSpiritVoice(!s.transcript);
+      voiceStatus((reason[e.error]||'Диктовка прервалась.')+' '+manual);
+    };
+    rec.onend=s.finish;
+    s.timer=setTimeout(s.finish,30000);
+    voiceStatus('Включаю микрофон…');
+    try {rec.start();} catch(e){stopSpiritVoice(true);voiceStatus('Не удалось начать диктовку. '+manual);}
+  }
+  document.addEventListener('visibilitychange',function(){if(document.hidden) stopSpiritVoice(true);});
+  window.addEventListener('pagehide',function(){stopSpiritVoice(true);});
+  spiritPanel.addEventListener('input',function(e){
+    if(e.target===spiritField() && !spiritVoice) voiceStatus('');
+  });
+  var spiritGroups=[
+    ['Расписание',['today','tomorrow','next','yesterday','last']],
+    ['Тренировки',['week','previousWeek','month','stats','time','volume']],
+    ['Прогресс',['path','chronicle','frequent','records','muscles','awards']],
+    ['Питание',['meals','mealsBefore','usual','food']],
+    ['Боевой дух',['motivate','help']]
+  ];
+  var spiritIcons={today:'calendar',tomorrow:'calendar',next:'clock',week:'bars',previousWeek:'bars',month:'calendar',
+    time:'timer',stats:'list',volume:'dumbbell',motivate:'flame',records:'trophy',awards:'star',path:'trend',chronicle:'knight',muscles:'body',
+    food:'fork',last:'repeat',yesterday:'calendar',frequent:'dumbbell',meals:'bowl',mealsBefore:'bowl',usual:'basket',help:'help'};
+  function spiritButton(topic,label) {
+    return '<button data-topic="'+topic+'">'+ic(spiritIcons[topic])+'<span>'+(label||spiritTopics[topic])+'</span></button>';
+  }
+  function spiritSettingsView() {
+    var modes={quiet:'Коротко и спокойно',bold:'С энергией, по делу',story:'Истории о рыцарях',fierce:'Жёстко, с уважением к отдыху'};
+    return '<div class="sp-picker"><h3>Оформление</h3><div class="sp-looks">'+Object.keys(spiritLayouts).map(function(k,i){
+      return '<button data-look="'+k+'" aria-pressed="'+(k===spiritLayout)+'">'+ic(['moon','chat','bars','mic'][i])+spiritLayouts[k]+'</button>';
+    }).join('')+'</div><h3>Характер</h3>'+Object.keys(spiritStyles).map(function(k){
+      return '<button data-style="'+k+'" aria-pressed="'+(k===spiritMode)+'"><span>'+spiritStyles[k]+'<small>'+modes[k]+'</small></span>'+ic('check')+'</button>';
+    }).join('')+'</div><p class="sp-note">Оформление, характер и стартовая тема сохраняются на устройстве. После закрытия помощника переписка исчезнет.</p>'+
+      quietControls()+(pushAvailable()?'<button class="linkbtn" type="button" data-push-settings>Уведомления на телефоне</button>':'');
+  }
+  function spiritMoreView() {
+    return '<button class="sp-build" data-build="new">'+ic('dumbbell')+'Подобрать программу'+ic('right')+'</button>'+spiritGroups.map(function(group){
+      return '<h3>'+group[0]+'</h3><div class="sp-group">'+group[1].map(function(k){return spiritButton(k);}).join('')+'</div>';
+    }).join('')+'<h3>Мышцы</h3><div class="sp-group">'+MM_IDS.map(function(id){
+      return '<button data-topic="muscle:'+id+'">'+mmShortName(id)+'</button>';
+    }).join('')+'</div>';
+  }
+  function spiritPane(which) {
+    stopSpiritVoice(true);
+    spiritPanel.querySelector('.sp-consent').hidden=true;
+    spiritPanel.querySelector('.spirit-chat').hidden=!!which;
+    spiritPanel.querySelectorAll('.sp-page').forEach(function(page){page.hidden=page.dataset.page!==which;});
+    if(which) {
+      var page=spiritPanel.querySelector('.sp-page:not([hidden])');
+      page.querySelector('.sp-scroll').scrollTop=0;
+      page.querySelector('button').focus({preventScroll:true});
+    }
+    spiritPanel.dataset.pane=which;
+    if(!which) sizeSpiritField();
+  }
+  function spiritPage(key,name,html) {
+    return '<div class="sp-page" data-page="'+key+'" hidden><div class="sp-backline"><button data-return aria-label="Назад">'+ic('left')+'</button>'+name+'</div><div class="sp-scroll">'+html+'</div></div>';
+  }
+  function sizeSpiritField(){
+    var field=spiritField();
+    if(!field || field.tagName!=='TEXTAREA') return;
+    field.style.height='auto';
+    field.style.height=Math.min(100,field.scrollHeight)+'px';
+    spiritPanel.querySelector('[data-send]').disabled=!!spiritVoice || !field.value.trim();
+  }
+  function spiritLayoutApply() {
+    var chat=spiritLayout==='chat';
+    spiritPanel.dataset.look=spiritLayout;
+    spiritPanel.querySelector('.sp-character').textContent=spiritStyles[spiritMode];
+    spiritPanel.querySelectorAll('[data-look]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.look===spiritLayout));});
+    var field=spiritField(), next=document.createElement(chat?'textarea':'input');
+    if(chat) next.rows=1;
+    else next.type='search';
+    next.setAttribute('enterkeyhint','send');
+    next.setAttribute('aria-label','Спросить о журнале');
+    next.autocomplete='off';
+    next.maxLength=160;
+    next.placeholder=chat?'Спроси меня…':'Задать вопрос…';
+    next.value=field.value;
+    field.replaceWith(next);
+    var shortcuts=spiritPanel.querySelector('.sp-shortcuts'), bottom=spiritPanel.querySelector('.sp-bottom');
+    if(chat) bottom.before(shortcuts);
+    else spiritPanel.querySelector('.sp-feed').appendChild(shortcuts);
+    spiritPanel.querySelector('[data-send]').disabled=false;
+    sizeSpiritField();
+  }
+  function spiritPinState(){
+    var button=spiritPanel.querySelector('[data-pin]'), active=spiritMemory().pin===spiritTopic;
+    var label=active?(spiritTopic==='today'?'Стартовая тема':'Снять закрепление'):'Закрепить тему';
+    button.hidden=!Object.hasOwn(spiritTopics,spiritTopic);
+    button.disabled=active && spiritTopic==='today';
+    button.setAttribute('aria-pressed',String(active));
+    button.setAttribute('aria-label',label);
+    button.title=label;
+    button.innerHTML=ic('bookmark')+'<span>'+label+'</span>';
+  }
+  function spiritLog(question, answer, replace) {
+    if(replace && spiritTurns.length) question=spiritTurns.pop().ask;
+    var rich=spiritPanel.querySelector('.spirit-comparison').childElementCount>0 ||
+      spiritPanel.querySelector('.sp-lift-slot').childElementCount>0;
+    spiritTurns.push({ask:question||'',answer:answer,topic:spiritTopic,rich:rich});
+    if(spiritTurns.length>24) spiritTurns.shift();
+    var ask=spiritPanel.querySelector('.sp-current .sp-ask');
+    ask.textContent=question||'';
+    ask.hidden=!question;
+    var log=spiritPanel.querySelector('.sp-log');
+    log.innerHTML=spiritTurns.slice(0,-1).map(function(t,i){
+      if(t.topic.startsWith('exercise:') && t.rich) return (t.ask?'<p class="sp-ask">'+esc(t.ask)+'</p>':'')+
+        '<div class="sp-reply"><button class="sp-revisit" data-resume="'+i+'"><span>'+esc(t.answer)+'</span>'+ic('right')+'</button></div>';
+      var reopen=t.rich?'<button data-resume="'+i+'">'+ic('repeat')+'Открыть разбор</button>':'';
+      return (t.ask?'<p class="sp-ask">'+esc(t.ask)+'</p>':'')+'<div class="sp-reply">'+esc(t.answer)+reopen+'</div>';
+    }).join('');
+    var start=spiritPanel.querySelector('.sp-starter');
+    start.innerHTML='';
+    if(!question && spiritTopic==='today' && spiritTurns.length===1) {
+      var day=sortedDates().reverse().find(function(d){return d<=todayStr() && setCount(state.sessions[d]);});
+      if(day) {
+        var exercises=state.sessions[day].exercises.filter(function(x){return x.sets.length;});
+        var rows=exercises.map(function(ex){
+          var i=state.sessions[day].exercises.indexOf(ex), n=ex.sets.length;
+          return '<button data-topic="exercise:'+esc(spiritKey(ex.name))+':'+day+':'+i+'">'+exIconMarkup(ex.name,'sp-lift-icon')+'<span>'+esc(exerciseLabel(ex.name))+'</span><small>'+n+' '+plural(n)+'</small>'+ic('right')+'</button>';
+        });
+        var rest=rows.length-3;
+        start.innerHTML='<div class="sp-last-label">'+(day===todayStr()?'Сегодня в журнале':'Последняя тренировка')+'<span>'+fmtShort(day)+'</span></div>'+
+          rows.slice(0,3).join('')+(rest>0?'<details><summary>Ещё '+rest+' '+pl(rest,'упражнение','упражнения','упражнений')+'</summary>'+rows.slice(3).join('')+'</details>':'');
+      } else {
+        start.innerHTML='<div class="sp-first"><button data-build="new">'+ic('dumbbell')+'<span>Подобрать программу</span>'+ic('right')+'</button>'+
+          '<button data-topic="help">'+ic('help')+'<span>Что можно спросить?</span>'+ic('right')+'</button></div>';
+      }
+    }
+  }
   function openSpirit() {
     spiritPanel.classList.remove('planning');
     var pref=spiritMemory();
     spiritMode=pref.style;
-    spiritPanel.innerHTML='<div class="spirit-scene spirit-line"><img alt=""><button class="ib ghost" data-dismiss aria-label="Закрыть" autofocus>'+ic('x')+'</button></div>'+
-      '<header><h2 id="spirit-title">Боевой дух</h2><small data-location></small></header>'+
-      '<div class="sp-plan" hidden></div><div class="spirit-chat"><div class="quiet-note" hidden>На сегодня запланирована тренировка. В журнале пока нет подходов.'+
+    spiritLayout=pref.layout;
+    spiritTurns=[];
+    var mic='<button type="button" data-mic aria-label="Продиктовать вопрос" aria-pressed="false">'+ic('mic')+'</button>';
+    var bar='<div class="sp-controls"><button class="ib" data-prefs aria-label="Настроить помощника">'+ic('sliders')+'</button>'+
+      '<button class="ib ghost" data-dismiss aria-label="Закрыть" autofocus>'+ic('x')+'</button></div>';
+    spiritPanel.innerHTML='<div class="spirit-scene spirit-line"><img alt=""></div>'+
+      '<header><h2 id="spirit-title">Боевой дух</h2><div class="sp-sub"><small data-location></small><span class="sp-character"></span></div></header>'+bar+
+      '<div class="sp-plan" hidden></div><div class="spirit-chat"><div class="sp-scroll sp-feed">'+
+      '<div class="quiet-note" hidden>На сегодня запланирована тренировка. В журнале пока нет подходов.'+
       '<div><button data-quiet="later">Через час</button><button data-quiet="skip">Не сегодня</button></div></div>'+
-      '<p class="spirit-answer" role="status"></p>'+
-      '<div class="spirit-comparison"></div><div class="spirit-tools"><button data-pin></button><button data-jump></button></div>'+
-      '<form><input type="search" maxlength="160" placeholder="Когда в зал?" aria-label="Спросить о журнале"><button class="pri" aria-label="Спросить">'+ic('right')+'</button></form>'+
-      '<button class="sp-build" data-build="new">'+ic('dumbbell')+'Подобрать программу'+ic('right')+'</button>'+
-      '<div class="spirit-copy" hidden></div><div class="spirit-topics">'+Object.keys(spiritTopics).map(function(k){
-        return '<button data-topic="'+k+'">'+spiritTopics[k]+'</button>';
-      }).join('')+'</div><details class="explain"><summary>Характер и память</summary>'+
-      '<div class="chips">'+[['quiet','Спокойный'],['bold','Боевой'],['story','Сказитель']].map(function(pair){
-        return '<button class="chip" data-style="'+pair[0]+'" aria-pressed="'+(pair[0]===spiritMode)+'">'+pair[1]+'</button>';
-      }).join('')+'</div><p>На устройстве сохраняются характер и стартовая тема. «Мой путь» сравнивает лучшие подходы с одинаковым весом в одном варианте упражнения. Спроси «Что я делаю чаще всего?» или «Какие у меня награды?». Вопросы не сохраняются.</p>'+quietControls()+(pushAvailable()?'<button class="linkbtn" type="button" data-push-settings>Уведомления на телефоне</button>':'')+'</details></div>';
+      '<div class="sp-date">Сегодня · '+fmtShort(todayStr())+'</div><div class="sp-log"></div><div class="sp-current"><p class="sp-ask" hidden></p>'+
+      '<p class="spirit-answer" role="status"></p><div class="sp-lift-slot"></div><div class="spirit-comparison"></div>'+
+      '<div class="spirit-tools"><button data-pin></button><button data-jump></button></div><div class="spirit-copy" hidden></div></div>'+
+      '<div class="sp-starter"></div><div class="sp-voice-center">'+mic+'<span class="sp-voice-label">Продиктовать вопрос</span></div>'+
+      '<div class="sp-shortcuts"><div class="sp-suggest"></div><div class="sp-links"><b>Спросить</b><button data-more>Все вопросы '+ic('right')+'</button></div>'+
+      '<div class="sp-quick">'+[['next'],['week','Моя неделя'],['last','Прошлая тренировка'],['motivate'],['muscles'],['meals','Питание']].map(function(t){return spiritButton(t[0],t[1]);}).join('')+'</div>'+
+      '<button class="sp-build" data-build="new">'+ic('dumbbell')+'Подобрать программу'+ic('right')+'</button></div></div>'+
+      '<div class="sp-bottom"><div class="sp-consent" hidden>Браузер может отправить звук в службу распознавания речи. Перед отправкой вопроса можно исправить текст.'+
+      '<div><button data-audio="yes">Начать диктовку</button><button data-audio="no">Отмена</button></div></div>'+
+      '<div class="sp-listen" role="status" hidden></div><form><input type="search">'+mic+
+      '<button class="pri" data-send aria-label="Отправить вопрос">'+ic('arrowup')+'</button></form></div></div>'+
+      spiritPage('prefs','Настройки помощника',spiritSettingsView())+spiritPage('more','Все вопросы',spiritMoreView());
+    spiritPane('');
+    spiritLayoutApply();
     showSpiritTopic(pref.pin);
     updateQuiet();
     spiritPanel.showModal();
+    sizeSpiritField();
+    scrollSpirit();
+    spiritViewport();
     appear(spiritPanel,10);
   }
+  spiritPanel.addEventListener('keydown',function(e){
+    if(e.target.tagName==='TEXTAREA' && !e.isComposing && e.key==='Enter' && !e.shiftKey){
+      e.preventDefault();
+      if(!e.repeat && !spiritVoice) e.target.form.requestSubmit();
+    }
+  });
   spiritPanel.addEventListener('submit',function(e) {
     e.preventDefault();
-    var question=spiritPanel.querySelector('input[type=search]').value.trim();
-    if (!question) return;
+    var question=spiritField().value.trim();
+    if (!question || spiritVoice) return;
+    spiritField().blur();
+    spiritField().value='';
+    sizeSpiritField();
     var intent=identifyTopic(question);
     if(intent==='program'){startSpiritPlan(question);return;}
-    showSpiritTopic(intent);
+    showSpiritTopic(intent,question);
     if (!intent && window.TappServices && window.TappServices.ai) offerOnline(question);
   });
   spiritPanel.addEventListener('click',function(e) {
     var b=e.target.closest('button');
     if(!b) return;
-    if(b.dataset.build){handleSpiritPlan(b);return;}
+    if(b.hasAttribute('data-resume')) {
+      var turn=spiritTurns[+b.dataset.resume];
+      if(turn) showSpiritTopic(turn.topic,turn.ask || spiritTopics[turn.topic]);
+      return;
+    }
+    if(b.hasAttribute('data-prefs')){spiritPane('prefs');return;}
+    if(b.hasAttribute('data-more')){spiritPane('more');return;}
+    if(b.hasAttribute('data-return')){
+      var target=spiritPanel.dataset.pane==='more'?'[data-more]':'[data-prefs]';
+      spiritPane('');
+      spiritPanel.querySelector(target).focus({preventScroll:true});
+      return;
+    }
+    if(b.dataset.look) {
+      spiritLayout=b.dataset.look;
+      spiritRemember(spiritMemory().pin);
+      spiritLayoutApply();
+      spiritPane('');
+      spiritPanel.querySelector('[data-prefs]').focus({preventScroll:true});
+      scrollSpirit();
+      return;
+    }
+    if(b.hasAttribute('data-mic')){dictateSpirit();return;}
+    if(b.dataset.audio){
+      spiritPanel.querySelector('.sp-consent').hidden=true;
+      if(b.dataset.audio==='yes'){speechExplained=true;dictateSpirit();}
+      return;
+    }
+    if(b.dataset.build && spiritPanel.dataset.pane==='more') spiritPane('');
+    if(b.dataset.build){stopSpiritVoice(true);spiritPanel.querySelector('.sp-consent').hidden=true;handleSpiritPlan(b);return;}
     if(b.hasAttribute('data-push-settings')){
       spiritPanel.close();ui.tab='profile';ui.sub='settings';render();
       var panel=document.getElementById('push-setup');
@@ -8187,22 +8982,31 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if(b.dataset.weekFocus){highlightWeek(b);return;}
     if(b.dataset.quiet){setQuiet(b.dataset.quiet);return;}
     if(b.hasAttribute('data-dismiss')) spiritPanel.close();
-    if(b.dataset.topic) showSpiritTopic(b.dataset.topic);
+    if(b.dataset.topic) {
+      var fromMore=spiritPanel.dataset.pane==='more';
+      spiritPane('');
+      showSpiritTopic(b.dataset.topic,b.querySelector('span:not(.sp-lift-icon)')?.textContent || b.textContent);
+      if(fromMore) spiritPanel.querySelector('[data-more]').focus({preventScroll:true});
+    }
     if(b.hasAttribute('data-pin')) {
       spiritRemember(spiritMemory().pin===spiritTopic?'today':spiritTopic);
-      showSpiritTopic(spiritTopic);
+      spiritPinState();
     }
     if(b.dataset.style) {
       spiritMode=b.dataset.style; spiritRemember(spiritMemory().pin);
       spiritPanel.querySelectorAll('[data-style]').forEach(function(el){el.setAttribute('aria-pressed',String(el===b));});
-      showSpiritTopic(spiritTopic);
+      spiritLayoutApply();
+      spiritPane('');
+      showSpiritTopic('motivate','Подбодри');
+      spiritPanel.querySelector('[data-prefs]').focus({preventScroll:true});
     }
     if(b.hasAttribute('data-jump') || b.dataset.workout) {
       spiritPanel.close();
       var atlas=spiritTopic.startsWith('muscle:');
       if(atlas) ui.mmSel=spiritTopic.slice(7);
-      ui.tab=atlas?'muscle':spiritTopic==='muscles'?'progress':spiritTopic==='food'?'food':'today';
+      ui.tab=atlas?'muscle':spiritTopic==='muscles'?'progress':['food','meals','mealsBefore','usual','meal'].includes(spiritTopic.split(':')[0])?'food':'today';
       ui.date=todayStr();
+      if(spiritTopic==='mealsBefore' || spiritTopic.endsWith(':yesterday')) ui.date=addDays(ui.date,-1);
       if(spiritTopic==='previousWeek') ui.date=addDays(weekStart(ui.date),-1);
       if(b.dataset.workout && DATE_RE.test(b.dataset.workout)) ui.date=b.dataset.workout;
       if(spiritTopic==='awards'){ui.tab='profile';ui.sub='awards';}
@@ -8210,7 +9014,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if(spiritTopic==='yesterday' || spiritTopic==='tomorrow') ui.date=addDays(ui.date,spiritTopic==='yesterday'?-1:1);
       if(spiritTopic==='last') ui.date=sortedDates().reverse().find(function(d){return d<todayStr() && setCount(state.sessions[d]);})||todayStr();
       if(spiritTopic==='next') for(var i=1;i<=35;i++){var next=addDays(todayStr(),i);if(dayType(next)==='train'){ui.date=next;break;}}
-      if(ui.tab==='food'){ui.foodReport=true;ui.foodRolling=ui.foodClosedOnly=false;foodDate(ui.date);}
+      if(ui.tab==='food'){ui.foodReport=spiritTopic==='food';ui.foodRolling=ui.foodClosedOnly=false;foodDate(ui.date);}
       else render();
       if(spiritFocus && spiritFocus.ex) {
         revealWorkoutEntry(spiritFocus.ex,spiritFocus.set);
@@ -8223,7 +9027,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       else window.scrollTo(0,0);
     }
   });
-  spiritPanel.addEventListener('close',function(){if(!spiritPanel.open){spiritTurn++;spiritFocus=null;spiritDraft=null;spiritPanel.innerHTML='';}});
+  spiritPanel.addEventListener('close',function(){if(!spiritPanel.open){stopSpiritVoice(true);spiritTurns=[];spiritTurn++;spiritFocus=null;spiritDraft=null;spiritPanel.innerHTML='';}});
 
   function petHomeQuote(next) {
     if (state.pet.voice === 'off') return null;

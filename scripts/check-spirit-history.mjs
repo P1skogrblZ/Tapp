@@ -41,7 +41,7 @@ assert.equal(env.spiritMilestone('path').date,90);
 assert.equal(env.spiritHistory(100).top.count,2);
 console.log('PASS diary memory, same load and context, distinct dates, best set, exclusions and edits');
 
-const answer=html.indexOf('  function spiritAnswer(');
+const answer=html.indexOf('  var spiritPhrases=');
 const stop=html.indexOf('  function identifyTopic(',answer);
 assert.ok(answer>0&&stop>answer);
 runInNewContext(html.slice(answer,stop),env);
