@@ -8,6 +8,8 @@ const env={state:{sessions:{}},sortedDates:()=>Object.keys(env.state.sessions).s
   spiritMode:'quiet',bwOn:()=>true,fmtShort:String,pl:(n,a,b,c)=>n===1?a:n<5?b:c};
 const start=html.indexOf('  function spiritHistory('),end=html.indexOf('  function spiritComparison(',start);
 assert.ok(start>0&&end>start);
+env.renderMemo=null;
+runInNewContext(html.slice(html.indexOf('  function techniqueCutoffs('),html.indexOf('  function lineCtx(')),env);
 runInNewContext(html.slice(start,end),env);
 const add=(date,sets,ctx='')=>{
   const session=env.state.sessions[date]??={exercises:[]};
@@ -32,6 +34,10 @@ assert.equal(h.comparison.before.date,1);
 assert.equal(h.comparison.before.reps,8);
 assert.equal(h.comparison.now.reps,11);
 assert.equal(h.comparison.now.ex,now);
+const record=env.spiritMilestone('path');
+assert.equal(record.date,100);
+assert.equal(record.ex,now);
+assert.equal(record.set,now.sets[1]);
 assert.match(env.spiritMilestone('path').text,/\+10 кг.*на 3 повтора/);
 now.sets=[{kg:10,reps:8}];
 assert.equal(env.spiritHistory(100).comparison,null);

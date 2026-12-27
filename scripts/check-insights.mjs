@@ -18,6 +18,7 @@ runInNewContext([
   section('  function pct(', '  function eK('),
   section('  function cleanExset(', '  function cleanCheckins('),
   section('  function sortedDates(', '  function tonCard('),
+  section('  function recentSessions(', '  function progBadge('),
   section('  function ctxOf(', '  function goalLine('),
   section('  function dayDiff(', '  var MM_NEED'),
   section('  function exEmpty(', '  /* ---------- техника выполнения'),
@@ -35,6 +36,25 @@ function seed(items) {
   }
   return state.sessions[today];
 }
+
+// A dated change starts a baseline for this variant only, even when added later.
+const techDay=seed([[80,10],[80,10],[65,8],[60,8]]);
+const changed=state.sessions[ctx.addDays(today,-7)].exercises[0];
+changed.techChanged=true;
+assert.equal(history().length,2);
+assert.equal(ctx.lastBefore(name,ctx.addDays(today,-7)),null);
+assert.equal(ctx.recentSessions(name,today,10).length,1);
+assert.equal(ctx.targetBase(name,ctx.addDays(today,-7)),null);
+assert.equal(ctx.exProgress(changed,ctx.addDays(today,-7)).title,'Новая техника');
+assert.notEqual(finding()?.type,'regress');
+changed.ctx='Смит';
+assert.equal(history().length,3);
+changed.ctx='';
+techDay.exercises[0].techChanged=true;
+assert.equal(history().length,1);
+delete techDay.exercises[0].techChanged;
+delete changed.techChanged;
+assert.equal(history().length,4);
 
 // Higher volume with 14 reps, where no Epley estimate is available.
 seed([[45,10],[45,10],[42,10],[35,14]]);
@@ -78,8 +98,14 @@ assert.match(row,/690 кг/);
 assert.doesNotMatch(row,/−|%|ton-delta|class="tdl dn"/);
 assert.equal(history().length,3);
 assert.equal(target().kg,79);
+const bench={name,sets:[{kg:20,reps:12},{kg:22,reps:10},{kg:22,reps:10}]};
+const baseline={date:prev.date,sets:[{kg:58,reps:10}]};
+assert.match(ctx.tonLine(bench,baseline),/tdl up.*↑ \+100 кг \(\+17%\)/);
+assert.doesNotMatch(ctx.tonLine(bench,null),/↑|↓/);
+assert.doesNotMatch(ctx.tonLine(bench,{...baseline,sets:bench.sets}),/↑|↓/);
+assert.match(ctx.tonLine({name,sets:[{kg:50,reps:10,d:true,dk:20,dr:5}]},baseline),/↑ \+20 кг/);
 s.finished=true;
-assert.match(ctx.tonLine(ex,prev),/−76%/);
+assert.match(ctx.tonLine(ex,prev),/↓ −.*−76%/);
 assert.equal(history().length,4);
 assert.notEqual(finding()?.type,'regress');
 s.light=true;
@@ -120,3 +146,109 @@ assert.equal(target().kg,13.6);
 seed([[0,15],[0,15],[0,12],[0,10,1]]);
 assert.notEqual(finding()?.type,'regress');
 console.log('Exercise insights passed: volume, reps, high reps, comparable declines, active workouts, light sessions, progression settings.');
+
+runInNewContext([
+  line('pl'),line('esc'),line('repCount'),line('fmtSet'),
+  section('  function fmtSets(', '\n  }')+'\n  }',
+  section('  function tonCard(', '  function setCount('),
+  section('  function homeStats(', '  /* ----- Прогресс: карта мышц'),
+  section('  function series(', '  function bestEst('),
+  section('  var RANGES =', '  function hasData(')
+].join('\n'),ctx);
+ctx.exerciseLabel=String;
+const pull='Подтягивания с весом';
+state.body=[{date:'2026-01-01',kg:82.1}];
+const last=seed(Array(12).fill([10,8,1]));
+for(const day of Object.values(state.sessions))day.exercises[0].name=pull;
+last.exercises[0].sets=[{kg:5,reps:8},{kg:10,reps:11},{kg:10,reps:8},{kg:5,reps:10}];
+last.exercises[0].warm=[{kg:5,reps:10}];
+const point=ctx.series(pull).at(-1);
+assert.deepEqual([point.reps,point.extra,Math.round(point.vol)],[37,280,3318]);
+ctx.ui.range='all';
+last.exercises[0].techChanged=true;
+assert.equal(ctx.series(pull).length,12);
+assert.equal(ctx.series(pull).at(-1).technique,today);
+assert.match(ctx.tonCard(pull),/Новая техника/);
+assert.doesNotMatch(ctx.tonCard(pull),/tdl up/);
+delete last.exercises[0].techChanged;
+const total=ctx.tonCard(pull);
+assert.equal(total.match(/<li>/g).length,12);
+assert.match(total,/Ещё 4 занятия/);
+assert.match(total,/За всё время · 12 занятий/);
+ctx.ui.range='1m';
+const month=ctx.tonCard(pull);
+assert.match(month,/За 30 дней · 5 занятий/);
+assert.doesNotMatch(month,/<details>/);
+assert.equal(month.match(/<li>/g).length,5);
+assert.ok(month.includes(ctx.fmtInt(3317.7+4*92.1*8)+' кг'));
+Object.assign(ctx, {dayKcal:()=>0, dayLine:()=>'', sessRun:()=>true, hms:()=> '1:06:34', ic:()=>''});
+state.goals={};ctx.ui.info='vol';
+assert.equal(ctx.sessionVolume(last),point.vol);
+assert.ok(ctx.homeStats(last).includes(ctx.fmtInt(3318)+' кг'));
+assert.match(ctx.homeStats(last),/82,1 кг × 37 повт/);
+state.exset[pull]={bw:0};
+assert.equal(ctx.series(pull).at(-1).vol,280);
+assert.equal(ctx.sessionVolume(last),280);
+assert.doesNotMatch(ctx.homeStats(last),/82,1 кг × 37 повт/);
+delete state.exset[pull];
+
+// Recreate an active workout whose external load is 6,458 kg. This is synthetic data.
+delete last.finished;
+last.exercises.push({name:'Жим',sets:[...Array.from({length:10},()=>({kg:46.9,reps:12})),{kg:50,reps:11}]});
+assert.equal(ctx.repCount(last),168);
+assert.equal(ctx.setCount(last),15);
+assert.equal(ctx.sessionVolume(last,today),9495.7);
+assert.ok(ctx.homeStats(last).includes(ctx.fmtInt(9496)+' кг'));
+assert.equal(ctx.homeStats(last).match(/data-act="exercise-jump"/g).length,2);
+assert.equal(ctx.sessionVolume(null,today),0);
+state.body=[{date:today,kg:82.1},{date:'2026-01-03',kg:80}];
+assert.equal(ctx.sessionVolume(last,'2026-01-02'),6458);
+assert.equal(ctx.sessionVolume(last,'2026-01-03'),9418);
+assert.equal(ctx.sessionVolume(last,today),9495.7);
+Object.assign(last.exercises[0].sets[0],{d:true,dk:2,dr:5});
+assert.equal(ctx.sessionVolume(last,today),9916.2);
+assert.equal(ctx.repCount(last),173);
+last.exercises[0].sets.pop();
+assert.equal(ctx.sessionVolume(last,today),9045.2);
+const machine='Брусья в тренажере';
+assert.equal(ctx.exTon(machine,[{kg:49.5,reps:12}],today),594);
+state.exset[machine]={bw:1};
+assert.equal(ctx.exTon(machine,[{kg:49.5,reps:12}],today),1579.2);
+assert.equal(ctx.exTon(pull,[{kg:0,reps:10}],today),821);
+assert.equal(ctx.sessionVolume({exercises:[{name,sets:[{kg:0.15,reps:3}]},{name,sets:[{kg:0.05,reps:1}]}]},today),0.5);
+state.body=[];
+assert.match(ctx.homeStats(last),/нет замера веса тела/);
+assert.equal(ctx.sessionVolume(last),6418);
+// The custom keypad assigns .value and emits input. It cannot rely on a native change on blur.
+let saved=0;
+function field(id,value,kind) {
+  return {id,value,dataset:{i:'0',j:'0',entryPad:kind},selectionStart:0,selectionEnd:value.length,
+    focus(){},closest:()=>null,setSelectionRange(i){this.selectionStart=this.selectionEnd=i;},
+    dispatchEvent(e){if(e.type==='change') ctx.savePostDrop();}};
+}
+const fields={'post-dk':field('post-dk','2','decimal'),'post-dr':field('post-dr','5','integer')};
+const summary={};
+Object.assign(ctx,{Event,entryPadInputId:'post-dk',cur:()=>last,app:{querySelector:()=>summary},
+  document:{getElementById:id=>fields[id]},persistSession:()=>saved++,persistUi(){}});
+runInNewContext([
+  section('  function entryPadKey(', '  // A tap uses'),
+  section('  function commitPadField(', "  document.addEventListener('visibilitychange'"),
+  section('  function savePostDrop(', '  /* ---------- каталог программ')
+].join('\n'),ctx);
+for (const key of '3,5') ctx.entryPadKey(key);
+assert.equal(saved,0);
+ctx.commitPadField();
+ctx.commitPadField();
+assert.equal(saved,1);
+ctx.entryPadInputId='post-dr';
+ctx.entryPadKey('6');
+ctx.commitPadField();
+assert.equal(saved,2);
+assert.equal(ctx.sessionVolume(last),6429);
+assert.ok(summary.outerHTML.includes(ctx.fmtInt(6429)+' кг'));
+assert.equal(last.exercises[0].sets[0].dk,3.5);
+for (const key of '99') ctx.entryPadKey(key);
+ctx.commitPadField();
+assert.equal(saved,2);
+assert.equal(fields['post-dr'].value,'6');
+console.log('Tonnage passed: actual load, date range, complete history, warmup and body weight setting.');

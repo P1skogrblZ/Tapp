@@ -18,7 +18,7 @@ function line(fn) {
 }
 runInNewContext([
   ...['pad','dstr','pd','addDays','cur','setCount','ctxOf','weightText','pl','plural','esc'].map(line),
-  section('sortedDates','exVolume'),section('workoutClosed','lightSwitch'),
+  section('techniqueCutoffs','lineCtx'),section('sortedDates','exVolume'),section('workoutClosed','lightSwitch'),
   section('bestSetsByLoad','spiritMilestone'),section('pathSummary','homeStats')
 ].join('\n'),ctx);
 
@@ -31,6 +31,7 @@ function add(offset,reps,kg=13.6,variant='') {
 }
 const read=()=>ctx.pathSummary(today);
 assert.equal(read().days,0);
+assert.match(ctx.spiritProgress(today).text,/нет завершённых/);
 assert.doesNotMatch(ctx.homePathCard(),/NaN|%|максимум/);
 add(-30,[2]);
 add(-29,[13]);
@@ -46,6 +47,9 @@ state.sessions[ctx.addDays(today,-20)].light=true;
 add(1,[50]);
 add(0,[42]);
 assert.equal(read().gains.length,0);
+assert.equal(read().comparable,0);
+assert.match(ctx.spiritProgress(today).text,/Пока нечего сравнить/);
+assert.match(ctx.spiritProgress(today).text,/после финиша/);
 const improved=add(-18,[16]);
 add(-18,[14]);
 add(-12,[12]);
@@ -53,6 +57,16 @@ let h=read();
 assert.equal(h.gains[0].count,1);
 assert.equal(h.gains[0].delta,3);
 assert.equal(h.gains[0].peak.ex,improved);
+let progress=ctx.spiritProgress(today);
+assert.match(progress.text,/Махи · 13,6 кг · лучший подход — с 13 до 16 повт/);
+assert.equal(progress.ex,improved);
+assert.equal(progress.date,ctx.addDays(today,-18));
+assert.equal(progress.compare.before.date,ctx.addDays(today,-29));
+assert.doesNotMatch(progress.text,/рекорд|90 дней|42 повт/i);
+add(-5,[10],60).name='Жим';
+add(-2,[10],60).name='Жим';
+assert.equal(read().comparable,2);
+assert.match(ctx.spiritProgress(today).text,/1 из 2/);
 assert.equal(h.gains[0].first.date,ctx.addDays(today,-29));
 assert.match(ctx.homePathCard(),/13,6 кг · 13 → 16/);
 assert.equal(ctx.pathSummary(ctx.addDays(today,-19)).gains[0].peak.date,ctx.addDays(today,-29));
@@ -66,11 +80,21 @@ assert.equal(read().gains.length,0);
 const increased=add(-8,[10,9,9]);
 assert.equal(read().gains[0].count,3);
 assert.match(ctx.homePathCard(),/25 → 28<br>за 3 подхода/);
+progress=ctx.spiritProgress(today);
+assert.match(progress.text,/сумма за 3 подхода — с 25 до 28/);
+assert.equal(progress.compare.before.set,null);
+assert.equal(progress.compare.now.set,null);
 increased.sets.pop();
+assert.match(ctx.spiritProgress(today).text,/нет прибавки в повторах/);
 assert.equal(read().gains.length,0);
 add(0,[11,8,7]);
 assert.equal(read().gains.length,0);
 state.sessions[today].finished=true;
+assert.equal(read().gains[0].delta,1);
+state.sessions[today].exercises[0].techChanged=true;
+assert.equal(read().gains.length,0);
+assert.equal(read().days,4);
+delete state.sessions[today].exercises[0].techChanged;
 assert.equal(read().gains[0].delta,1);
 state.sessions[today].light=true;
 assert.equal(read().gains.length,0);

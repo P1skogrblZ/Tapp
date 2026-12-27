@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const env={state:{sessions:{},pet:{},cal:{},exset:{}},window:{},dayType:()=> 'train',
+const env={renderMemo:null,state:{body:[],sessions:{},pet:{},cal:{},exset:{}},window:{},dayType:()=> 'train',
   localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
   exerciseLabel:name=>name,MM_IDS:[],fmtInt:String,fmtNum:String,fmtShort:String,
   sortedDates:()=>Object.keys(env.state.sessions).sort(),todayStr:()=> '2026-01-02',
@@ -13,9 +13,12 @@ function load(a,b){
   assert.ok(pos>0 && end>pos,a);
   runInNewContext(html.slice(pos,end),env);
 }
-for (const name of ['pad','pd','dstr','addDays','weekStart','setCount','repCount','exVolume','sessionVolume','ctxOf','nrm','exerciseKey','pl','plural','eK']) {
+for (const name of ['pad','pd','dstr','addDays','weekStart','setCount','repCount','weightText','ctxOf','nrm','exerciseKey','pl','plural','eK']) {
   load('  function '+name+'(','\n');
 }
+load('  function techniqueCutoffs(', '  function lineCtx(');
+load('  function exVolume(', '  function tonDelta(');
+load('  function sessionVolume(', '  function setCount(');
 load('  function mealId(v)','  function cleanMealSlots');
 load('  var spiritTopics=', '  function spiritComparison(');
 load('  var spiritPhrases=', '  function spiritViewport(');
@@ -53,6 +56,8 @@ for (const [q,label] of Object.entries({
   'Сколько повторов сегодня?':'stats','Что я ел на ужин вчера?':'meal:2:yesterday',
   'Моя хроника':'chronicle','Подбери программу на спину':'program','Жим лежа':'exercise:жим лежа',
   'Какой был объём вчера?':'volume:yesterday','Когда была последняя тренировка?':'last',
+  'Оцени мой прогресс':'path','Оцени прогресс за месяц':'path','Прогресс жим лёжа':'exercise:жим лежа:compare',
+  'Тоннаж за неделю':'volume:week','Объём за прошлую неделю':'volume:previousWeek','Объём за 30 дней':'volume:month',
   'Как прошла неделя?':'week','Итоги прошлой недели':'previousWeek','А на предыдущей неделе?':'previousWeek',
   'Моя прошлая неделя':'previousWeek','Что я ел вчера?':'mealsBefore','Что завтра?':'tomorrow',
   'Что по еде за неделю?':'food','Дай мотивацию':'motivate','Какие продукты я ем чаще всего?':'usual',
@@ -68,6 +73,17 @@ for(const topic of ['meals','exercise:жим лежа','volume','time','stats','
   env.spiritTopic=topic;
   assert.equal(env.identifyTopic('А вчера?'),topic==='meals'?'mealsBefore':topic+':yesterday');
 }
+env.spiritTopic='volume:week';
+assert.equal(env.identifyTopic('А неделей раньше?'),'volume:previousWeek');
+assert.equal(env.identifyTopic('А за месяц?'),'volume:month');
+let report=env.spiritVolumePeriod('week',today);
+assert.equal(report.rows.length,5);
+assert.equal(report.rows[0].kg,400);
+assert.match(report.text,/1\s680 кг.*текущей тренировки/);
+assert.match(env.spiritVolumePeriod('previousWeek',today).text,/1\s920 кг/);
+assert.match(env.spiritVolumePeriod('month',today).text,/3\s600 кг/);
+assert.match(env.spiritVolumePeriod('month','2025-11-02').text,/нет рабочих/);
+assert.equal(env.spiritExercise('жим лежа').volume.label,'400 кг');
 env.spiritTopic='exercise:жим лежа';
 env.spiritFocus=env.spiritExercise('жим лежа');
 assert.equal(env.identifyTopic('А до этого?'),'exercise:жим лежа:'+yesterday+':0');
