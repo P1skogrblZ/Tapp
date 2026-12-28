@@ -51,6 +51,7 @@ const answer=html.indexOf('  var spiritPhrases=');
 const stop=html.indexOf('  function identifyTopic(',answer);
 assert.ok(answer>0&&stop>answer);
 runInNewContext(html.slice(answer,stop),env);
+runInNewContext(html.slice(html.indexOf('  function cycleLight('),html.indexOf('  function lightExercise(')),env);
 env.state.pet={};
 Object.assign(env,{weekStart:()=>99,dayType:()=>'train',plural:()=>'подхода',
   setCount:s=>s?.exercises.reduce((n,x)=>n+x.sets.length,0)||0});
@@ -67,7 +68,7 @@ assert.match(env.spiritAnswer('motivate',careful),/дискомфорте/);
 assert.ok(careful.rest&&!careful.proud);
 now.sets.pop();
 env.state.pet.pause=101;
-assert.match(env.spiritAnswer('motivate',{}),/Броня тоже чинится во сне/);
+assert.match(env.spiritAnswer('motivate',{}),/Пауза включена/);
 delete env.state.pet.pause;
 now.sets[0].reps=6;
 assert.match(env.spiritAnswer('motivate',{}),/С возвращением/);

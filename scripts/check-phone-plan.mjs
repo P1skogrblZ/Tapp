@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8').replaceAll('\r\n','\n');
+const snippet=(from,to)=>{
+  const start=html.indexOf('  function '+from+'(');
+  const end=html.indexOf('\n  function '+to+'(',start);
+  assert.ok(start>=0 && end>start,from);
+  return html.slice(start,end);
+};
+const single=name=>html.split('\n').find(line=>line.startsWith('  function '+name+'('));
+
+test('calendar respects moved dates, programs, local time, warm-ups and selection',()=>{
+  const state={sessions:{},plan:{week:['train','rest','train','rest','train','rest','rest'],days:{}}};
+  const ctx={state,progDayType:d=>d==='2026-12-29'?'train':null};
+  runInNewContext([...['pad','pd','dstr','addDays','setCount','wIdx'].map(single),
+    snippet('dayType','weekDates'),snippet('upcomingSessions','calPreview')].join('\n'),ctx);
+  const now=new Date(2026,11,28,17,59);
+  const days=()=>Array.from(ctx.upcomingSessions(now,7,'18:00'));
+  assert.deepEqual(days(),['2026-12-28','2026-12-29','2026-12-30','2027-01-01']);
+  state.plan.days={'2026-12-29':'rest','2027-01-01':'rest','2027-01-02':'train'};
+  assert.deepEqual(days(),['2026-12-28','2026-12-30','2027-01-02']);
+  ctx.calDraft={days:7,time:'18:00',excluded:new Set(['2027-01-02'])};
+  now.setHours(18,0);
+  assert.deepEqual(Array.from(ctx.calSelection(now)),['2026-12-30']);
+  state.sessions['2026-12-30']={exercises:[{sets:[],warm:[{kg:10,reps:5}]}]};
+  state.sessions['2027-01-02']={exercises:[],finished:true};
+  assert.deepEqual(days(),[]);
+  assert.deepEqual(Array.from(ctx.upcomingSessions(now,7,'')),[]);
+});
+
+test('preview names the retained record, even when a backup has different values',()=>{
+  const ctx={};
+  runInNewContext(snippet('sameRecord','mergeSingleRecord'),ctx);
+  const local={date:'2026-12-27',kg:75.5},incoming={date:local.date,kg:74.5};
+  const array=ctx.mergeArrayRecords('Вес',[local],[incoming],x=>x.date,x=>String(x.kg));
+  assert.equal(array.value[0],local);
+  assert.deepEqual(Array.from(array.conflict),['75.5']);
+  const map=ctx.mergeMapRecords('Настройки',{x:'current'},{x:'backup'},(key,value)=>value);
+  assert.deepEqual(Array.from(map.conflict),['current']);
+  assert.equal(map.value.x,'current');
+});
+
+test('revoked notification permission is visible instead of saved time',()=>{
+  const ctx={Notification:{permission:'denied'}};
+  runInNewContext(snippet('notifyTitle','showOfflineState'),ctx);
+  assert.match(ctx.notifyTitle({at:'09:00'}),/нет разрешения/);
+  ctx.Notification.permission='granted';
+  assert.match(ctx.notifyTitle({at:'09:00'}),/09:00/);
+});

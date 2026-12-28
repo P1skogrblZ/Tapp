@@ -23,11 +23,12 @@ export function localMinute(time,zone) {
   const values=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(time).map(x=>[x.type,x.value]));
   return [values.year+'-'+values.month+'-'+values.day,values.hour+':'+values.minute];
 }
-export function makeService(env, send=webpush.sendNotification.bind(webpush)) {
+export function makeService(env, send=webpush.sendNotification.bind(webpush), recognize=null) {
   const origin=new URL(env.TAPP_ORIGIN||'http://127.0.0.1:8787').origin;
   const push=!!(env.PUSH_PUBLIC && env.PUSH_PRIVATE && env.PUSH_CONTACT);
   const ai=!!(env.CHAT_URL && env.CHAT_MODEL);
   const cfg={ai,publicKey:push?env.PUSH_PUBLIC:''};
+  if(recognize)cfg.semantic=true;
   const db=new DatabaseSync(push?(env.TAPP_DB||fileURLToPath(new URL('reminders.sqlite',import.meta.url))):':memory:');
   db.exec('CREATE TABLE IF NOT EXISTS reminders(endpoint TEXT PRIMARY KEY, subscription TEXT, zone TEXT, at TEXT, sent TEXT)');
   // Preserve subscriptions from the single-reminder schema.
@@ -36,8 +37,15 @@ export function makeService(env, send=webpush.sendNotification.bind(webpush)) {
     if(!columns.includes(name)) db.exec('ALTER TABLE reminders ADD COLUMN '+name+' TEXT');
   }
   const drop=db.prepare('DELETE FROM reminders WHERE endpoint=?');
+  const expire=db.prepare('DELETE FROM reminders WHERE endpoint=? AND subscription=?');
   const save=db.prepare(`INSERT INTO reminders(endpoint,subscription,zone,at,schedule) VALUES(?,?,?,?,?)
     ON CONFLICT(endpoint) DO UPDATE SET subscription=excluded.subscription,zone=excluded.zone,at=excluded.at,schedule=excluded.schedule`);
+  const pinged=new Map();
+  function deliver(sub,message) {
+    return send(sub,message,{TTL:0,timeout:10000,vapidDetails:{
+      subject:env.PUSH_CONTACT,publicKey:env.PUSH_PUBLIC,privateKey:env.PUSH_PRIVATE
+    }});
+  }
   async function tick(now=new Date()){
     if(!push)return;
     for(const row of db.prepare('SELECT * FROM reminders').all()){
@@ -47,11 +55,11 @@ export function makeService(env, send=webpush.sendNotification.bind(webpush)) {
       if(row.skip===date || !schedule.days[weekday] || calendar.inQuiet(minute,schedule.quiet)) continue;
       const slot=minute===schedule.at?'sent':minute===schedule.second?'sent2':null;
       if(!slot || row[slot]===date) continue;
-      const claim=db.prepare('UPDATE reminders SET '+slot+'=? WHERE endpoint=? AND '+slot+' IS NOT ? AND skip IS NOT ? AND schedule IS ?');
-      if(!claim.run(date,row.endpoint,date,date,row.schedule).changes)continue;
+      const claim=db.prepare('UPDATE reminders SET '+slot+'=? WHERE endpoint=? AND '+slot+' IS NOT ? AND skip IS NOT ? AND schedule IS ? AND zone IS ? AND subscription IS ?');
+      if(!claim.run(date,row.endpoint,date,date,row.schedule,row.zone,row.subscription).changes)continue;
       try {
-        await send(JSON.parse(row.subscription),'diary',{TTL:0,timeout:10000,vapidDetails:{subject:env.PUSH_CONTACT,publicKey:env.PUSH_PUBLIC,privateKey:env.PUSH_PRIVATE}});
-      } catch(e) {if([404,410].includes(e.statusCode))drop.run(row.endpoint);else console.warn('Reminder not delivered',e.statusCode||'network');}
+        await deliver(JSON.parse(row.subscription),'diary');
+      } catch(e) {if([404,410].includes(e.statusCode))expire.run(row.endpoint,row.subscription);else console.warn('Reminder not delivered',e.statusCode||'network');}
     }
   }
   async function complete(instructions,input,maxTokens) {
@@ -81,8 +89,9 @@ export function makeService(env, send=webpush.sendNotification.bind(webpush)) {
         for await(const part of req.setEncoding('utf8')){raw+=part;if(raw.length>4096)return reply(413);}
         let body;
         try{body=JSON.parse(raw);}catch{return reply(400);}
-        if(path==='/api/spirit/ask' && ai){
+        if(path==='/api/spirit/ask' && (ai||recognize)){
           if(!body || typeof body.text!=='string'||!body.text.trim()||body.text.length>160)return reply(400);
+          if(recognize)return reply(200,await recognize(body.text));
           return reply(200,{intent:await classify(body.text)});
         }
         if(path==='/api/spirit/week' && ai) {
@@ -97,6 +106,26 @@ export function makeService(env, send=webpush.sendNotification.bind(webpush)) {
         if(!push||path!=='/api/spirit/reminder')return reply(404);
         if(!validSubscription(body?.sub))return reply(400);
         const {sub,zone,at}=body;
+        if(body.action==='test'){
+          if(typeof body.id!=='string'|| !/^[a-f0-9-]{36}$/.test(body.id))return reply(400);
+          const row=db.prepare('SELECT subscription FROM reminders WHERE endpoint=?').get(sub.endpoint);
+          const saved=row && JSON.parse(row.subscription);
+          if(!saved || saved.keys.auth!==sub.keys.auth || saved.keys.p256dh!==sub.keys.p256dh)
+            return reply(200,{test:'missing'});
+          const now=Date.now();
+          for(const [key,until] of pinged) if(until<=now)pinged.delete(key);
+          if(pinged.has(sub.endpoint))return reply(200,{test:'wait'});
+          pinged.set(sub.endpoint,now+60000);
+          try {
+            await deliver(saved,'test:'+body.id);
+            return reply(200,{test:'sent'});
+          } catch(e) {
+            if(![404,410].includes(e.statusCode))throw e;
+            expire.run(sub.endpoint,row.subscription);
+            return reply(200,{test:'expired'});
+          }
+        }
+        if(body.action && body.action!=='skip')return reply(400);
         if(at===null){drop.run(sub.endpoint);return reply(200);}
         if(body.action==='skip'){
           const row=db.prepare('SELECT zone FROM reminders WHERE endpoint=?').get(sub.endpoint);
@@ -124,7 +153,10 @@ export function makeService(env, send=webpush.sendNotification.bind(webpush)) {
   return {server,tick,origin};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const {server,tick,origin}=makeService(process.env);
+  const recognize=process.argv.includes('--semantic')
+    ? await (await import('./semantic/recognizer.mjs')).makeRecognizer(process.env.TAPP_MODEL_DIR)
+    : null;
+  const {server,tick,origin}=makeService(process.env,undefined,recognize);
   server.listen(Number(process.env.PORT||8787),'127.0.0.1',()=>console.log(origin));
   setInterval(()=>tick().catch(()=>console.warn('Reminder scheduler unavailable')),30000).unref();
 }

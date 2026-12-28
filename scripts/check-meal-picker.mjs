@@ -13,7 +13,7 @@ function section(start, end) {
 const today = '2026-12-13', yesterday = '2026-12-12';
 const lunch = { m: '1', n: 'Суп', g: 250, k: 180 };
 const milk = { m: '0', n: 'Напиток', g: 200, bs: 'ml', k: 104, p: 5.6, f: 5, c: 9.4 };
-const state = { cal: { [today]: [lunch], [yesterday]: [milk, lunch] } };
+const state = { foodClosed:{}, cal: { [today]: [lunch], [yesterday]: [milk, lunch] } };
 const ui = { date: today, meal: '0', mealCollapsed: {0:true, 1:true} };
 let saves = 0, undo = 0;
 const ctx = {

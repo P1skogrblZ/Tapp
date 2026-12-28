@@ -7,7 +7,12 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test check.mjs"
+    "setup:push": "node setup-push.mjs",
+    "setup:semantic": "npm ci --prefix semantic --ignore-scripts && node semantic/files.mjs",
+    "start:semantic": "node server.mjs --semantic",
+    "test:semantic": "node --test semantic/check.mjs",
+    "test:proxy": "node --test check-proxy.mjs",
+    "test": "node --test check.mjs check-setup.mjs check-phone.mjs"
   },
   "dependencies": {
     "web-push": "3.6.7"

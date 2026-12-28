@@ -37,6 +37,16 @@ for(const [key,bank] of Object.entries(env.spiritPhrases)){
   assert.equal(new Set(phrases).size,bank.length);
   assert.equal(env.spiritPhrase(key),phrases[0]);
 }
+const lines=Object.values(env.spiritPhrases).flat();
+assert.equal(lines.length,new Set(lines).size);
+assert.ok(lines.length>=300);
+env.spiritPhraseIndex={};
+assert.equal(env.spiritPhrase('quiet'),env.spiritPhrases.quiet[1]);
+storage.set('trainlog-voice-active','NaN');
+assert.equal(env.spiritPhrase('active'),env.spiritPhrases.active[0]);
+for(const mode of Object.keys(env.spiritStyles)) {
+  for(const phase of ['rest','active','finished']) assert.ok(env.spiritPhrases[env.spiritTone(mode,phase)].length>=10);
+}
 const today=env.todayStr(), yesterday=env.addDays(today,-1), journal=env.state.sessions;
 assert.equal(env.spiritChronicle(today).rows.length,0);
 function session(reps){return {exercises:[{name:'Жим лёжа',sets:[{kg:40,reps}],warm:[{kg:20,reps:15}]}]};}
@@ -56,6 +66,9 @@ for (const [q,label] of Object.entries({
   'Сколько повторов сегодня?':'stats','Что я ел на ужин вчера?':'meal:2:yesterday',
   'Моя хроника':'chronicle','Подбери программу на спину':'program','Жим лежа':'exercise:жим лежа',
   'Какой был объём вчера?':'volume:yesterday','Когда была последняя тренировка?':'last',
+  'Когда я последний раз ходил в зал?':'last','Когда я последний раз был в зале?':'last',
+  'Когда я была в зале?':'last','Когда я тренировалась?':'last','Когда мне в зал?':'next',
+  'Я был в зале вчера?':'yesterday',
   'Оцени мой прогресс':'path','Оцени прогресс за месяц':'path','Прогресс жим лёжа':'exercise:жим лежа:compare',
   'Тоннаж за неделю':'volume:week','Объём за прошлую неделю':'volume:previousWeek','Объём за 30 дней':'volume:month',
   'Как прошла неделя?':'week','Итоги прошлой недели':'previousWeek','А на предыдущей неделе?':'previousWeek',
@@ -102,8 +115,22 @@ assert.equal(env.spiritCompareSets(env.spiritFocus),null);
 journal[yesterday].exercises[0].sets[0].kg=40;
 journal[today].exercises[0].sets[0].pain=1;
 assert.equal(env.spiritCompareSets(env.spiritFocus),null);
-assert.match(env.spiritAnswer('motivate',{}),/дискомфорте/);
+assert.match(env.spiritAnswer('motivate',{}),/дискомфорт/i);
 assert.doesNotMatch(env.spiritChronicle(today).rows[0].notes.join(''),/8 → 10/);
+const movement=journal[today].exercises[0];
+movement.techChanged=true;
+assert.equal(env.dayVoice(journal[today],today),'discomfort');
+delete movement.sets[0].pain;
+delete journal[today].finished;
+assert.equal(env.dayVoice(journal[today],today),'technique');
+delete movement.techChanged;
+journal[today].light=true;
+assert.equal(env.dayVoice(journal[today],today),'light');
+journal[today].finished=true;
+assert.equal(env.dayVoice(journal[today],today),'finished');
+assert.equal(env.dayVoice({exercises:[{sets:[],warm:[{}]}]},today),'warm');
+env.spiritTopic='motivate';
+assert.equal(env.identifyTopic('Ещё фразу'),'motivate');
 delete journal[today];
 env.dayType=()=> 'rest';
 assert.ok(env.spiritPhrases.fierceRest.includes(env.spiritAnswer('motivate',{})));

@@ -141,6 +141,40 @@ test('legacy subscriptions retain their time and sent date across migration',asy
   } finally {unlinkSync(file);rmdirSync(dir);}
 });
 
+test('explicit delivery test requires a saved subscription and leaves scheduled reminders intact',async t=>{
+  const sent=[];
+  const {server,tick,origin}=makeService({TAPP_DB:':memory:',PUSH_PUBLIC:'test',PUSH_PRIVATE:'test',PUSH_CONTACT:'mailto:test@example.org'},
+    async(sub,body,options)=>{
+      if(sub.endpoint.endsWith('/gone')) throw Object.assign(Error(),{statusCode:410});
+      sent.push({body,options});
+    });
+  const root=await listen(t,server);
+  const sub={endpoint:'https://fcm.googleapis.com/fcm/send/testing',
+    keys:{auth:Buffer.alloc(16).toString('base64url'),p256dh:Buffer.alloc(65).toString('base64url')}};
+  const post=body=>fetch(root+'/api/spirit/reminder',{method:'POST',
+    headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({sub,...body})});
+  const probe={action:'test',id:crypto.randomUUID()};
+  const run=async(body={})=>(await (await post({...probe,...body})).json()).test;
+  const rule={zone:'UTC',at:'09:00'};
+  assert.equal(await run(),'missing');
+  assert.equal((await post(rule)).status,200);
+  assert.equal((await post({...probe,id:null})).status,400);
+  assert.equal(await run({sub:{...sub,keys:{...sub.keys,auth:Buffer.alloc(16,3).toString('base64url')}}}),'missing');
+  assert.equal(sent.length,0);
+  assert.equal(await run(),'sent');
+  assert.equal(sent[0].body,'test:'+probe.id);
+  assert.equal(sent[0].options.TTL,0);
+  assert.equal(await run(),'wait');
+  await tick(new Date('2026-03-16T09:00:00Z'));
+  assert.deepEqual(sent.map(s=>s.body),['test:'+probe.id,'diary']);
+  const gone={...sub,endpoint:sub.endpoint+'/gone'};
+  await post({...rule,sub:gone});
+  assert.equal(await run({sub:gone}),'expired');
+  assert.equal(await run({sub:gone}),'missing');
+  await post({at:null});
+  assert.equal(await run(),'missing');
+});
+
 test('static mode has no provider or push',async t=>{
   const {server,origin}=makeService({});
   const root=await listen(t,server);

@@ -47,9 +47,11 @@ assert.equal(dialog.open,false);
 assert.deepEqual(effects,[]);
 assert.equal(session.finished,undefined);
 ctx.askFinish(date);
+ctx.ui.undo={date,label:'смену техники'};
 const click=dialog.onclick;
 click({target:ok});
 click({target:ok}); // duplicate tap
+assert.equal(ctx.ui.undo,null);
 assert.deepEqual(effects,[[date,76,true],'stop','render','summary']);
 
 for (const day of ['2026-12-17', date]) {

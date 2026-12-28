@@ -30,6 +30,21 @@ runInNewContext([
   section('  function cleanMeasurements(', '  function cleanProf(')
 ].join('\n'),ctx);
 
+// The render index and the live lookup must agree for out-of-order measurements.
+const initialBody=state.body;
+state.body=[{date:'2026-03-03',kg:82},{date:'2026-02-25',kg:80},{date:'2026-03-01',kg:81}];
+for (const memo of [null,{}]) {
+  ctx.renderMemo=memo;
+  assert.equal(ctx.bodyAt('2026-02-24'),0);
+  assert.equal(ctx.bodyAt('2026-02-25'),80);
+  assert.equal(ctx.bodyAt('2026-03-02'),81);
+  assert.equal(ctx.bodyAt('2026-03-04'),82);
+}
+state.body[2].kg=81.5;
+ctx.renderMemo={};
+assert.equal(ctx.bodyAt('2026-03-02'),81.5);
+ctx.renderMemo=null;
+state.body=initialBody;
 assert.equal(ctx.validBodyDay('2026-02-29'),false);
 assert.equal(ctx.validBodyDay('2024-02-29'),true);
 assert.equal(ctx.validBodyDay('2026-03-05'),false);

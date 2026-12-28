@@ -1,0 +1,9 @@
+{
+  "name": "tapp-intent-engine",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@huggingface/tokenizers": "0.3.0",
+    "onnxruntime-node": "1.22.0"
+  }
+}

@@ -229,10 +229,12 @@ function field(id,value,kind) {
 const fields={'post-dk':field('post-dk','2','decimal'),'post-dr':field('post-dr','5','integer')};
 const summary={};
 Object.assign(ctx,{Event,entryPadInputId:'post-dk',cur:()=>last,app:{querySelector:()=>summary},
-  document:{getElementById:id=>fields[id]},persistSession:()=>saved++,persistUi(){}});
+  document:{getElementById:id=>fields[id]},persistSession:()=>{saved++;return true},persistUi(){}});
 runInNewContext([
   section('  function entryPadKey(', '  // A tap uses'),
   section('  function commitPadField(', "  document.addEventListener('visibilitychange'"),
+  section('  function undoSnap(', '  function ssPending('),
+  section('  function beginSetChange(', '  function postSetType('),
   section('  function savePostDrop(', '  /* ---------- каталог программ')
 ].join('\n'),ctx);
 for (const key of '3,5') ctx.entryPadKey(key);
@@ -247,6 +249,14 @@ assert.equal(saved,2);
 assert.equal(ctx.sessionVolume(last),6429);
 assert.ok(summary.outerHTML.includes(ctx.fmtInt(6429)+' кг'));
 assert.equal(last.exercises[0].sets[0].dk,3.5);
+assert.equal(ctx.ui.undo.label,'правку дроп-сета');
+assert.equal(JSON.parse(ctx.ui.undo.json).exercises[0].sets[0].dr,5);
+for (const invalid of ['10','30','2.001','-1','']) {
+  fields['post-dk'].value=invalid;
+  ctx.savePostDrop();
+  assert.equal(last.exercises[0].sets[0].dk,3.5);
+  assert.equal(saved,2);
+}
 for (const key of '99') ctx.entryPadKey(key);
 ctx.commitPadField();
 assert.equal(saved,2);
