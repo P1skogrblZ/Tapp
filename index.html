@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="tapp-build" content="152">
+<meta name="tapp-build" content="155">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Дневник тренировок</title>
 <meta name="theme-color" content="#0A0A0B">
@@ -17,6 +17,7 @@
 <script src="drive-sync.js"></script>
 <script defer src="data/calendar.js"></script>
 <script defer src="data/workout-calendar.js"></script>
+<script defer src="data/label-badges.js"></script>
 <script defer src="data/spirit.js"></script>
 <script src="data/exercise-names-ru.js"></script>
 
@@ -678,7 +679,7 @@ div.daybtn { display: flex; align-items: center; justify-content: center; }
 .mi > .ic:first-child { color: var(--red-hi); width: 22px; height: 22px; }
 .mi .s { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .mi .chev { width: 16px; height: 16px; color: var(--dim); }
-.mi:active { background: #1F1F22; }
+.mi:active { background: var(--red-soft); }
 .recs { list-style: none; margin: 0; padding: 0; }
 .recs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 48px; border-top: 1px solid #26262A; }
 .recs li:first-child { border-top: 0; }
@@ -894,8 +895,8 @@ textarea.note, #fin-note { width: 100%; box-sizing: border-box; background: var(
 .pf li span { color: var(--muted); font-size: 13px; }
 .pf li.ok b { color: #6fcf8e; }
 .rpe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
-.rpe button { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--raise); color: var(--ink); font: 600 16px var(--text); }
-.rpe button[aria-pressed="true"] { background: var(--red); color: #1a0d04; border-color: var(--red); }
+.rpe button { min-width:0; min-height:44px; padding:0; border-radius:999px; border: 1px solid var(--line); background: var(--raise); color: var(--ink); font: 600 16px var(--text); }
+.rpe button[aria-pressed="true"] { background: var(--red); color: var(--on-red); border-color: var(--red); }
 .fin::before, .fin::after { content: ''; flex: 1 0 0; }
 
 /* v4.0 cycles */
@@ -946,8 +947,8 @@ textarea.note, #fin-note { width: 100%; box-sizing: border-box; background: var(
 .pgl { display: inline-flex; gap: 2px; color: var(--line); }
 .pgl .ic { width: 16px; height: 16px; }
 .pgl .ic.on { color: var(--red-hi); fill: currentColor; }
-.pgc-acts { display: flex; gap: 8px; margin-left: auto; }
-.pgc-acts button { min-height: 40px; padding: 0 14px; font-size: 14px; }
+.pgc-acts { display: flex; width:100%; flex-wrap:wrap; gap:8px; }
+.pgc-acts button { flex:1 1 98px; padding:8px 6px; font-size:14px; }
 .pgtop { display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .pgtop-t { min-width: 0; display: grid; gap: 4px; }
 .pgtop-t h3 { font-size: 20px; margin: 0; overflow-wrap: anywhere; }
@@ -1083,21 +1084,57 @@ body { background: radial-gradient(760px 520px at 108% -6%, rgba(255, 106, 26, .
 .nav button[aria-current="page"] span { color: var(--red-hi); }
 .qasheet { position: fixed; inset: 0; z-index: 9; }
 .qabg { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(5, 5, 6, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.onb-layer { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 16px 12px calc(92px + env(safe-area-inset-bottom, 0px)); background: rgba(5, 5, 6, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.onb-card { box-sizing: border-box; width: 100%; max-width: 620px; max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); overflow: auto; padding: 22px; }
-.onb-kicker { margin: 0 0 8px; color: var(--red-hi); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.onb-back { margin: 0 0 14px; padding: 6px 0; border: 0; background: transparent; color: var(--muted); font: inherit; }
-.onb-card h2 { margin: 0 0 10px; font-size: clamp(24px, 7vw, 32px); line-height: 1.12; }
-.onb-card > p { line-height: 1.5; }
-.onb-points { display: grid; gap: 10px; margin: 18px 0; padding: 0; list-style: none; }
-.onb-points li { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 16px; background: rgba(255,255,255,.045); color: var(--muted); line-height: 1.4; }
-.onb-points .ic { flex: 0 0 20px; color: var(--red-hi); }
-.onb-card .onb-field { margin: 12px 0; }
-.onb-card .onb-programs { display: grid; gap: 10px; margin: 16px 0; }
-.onb-card .pgc { margin: 0; }
-.onb-actions { display: grid; gap: 8px; margin-top: 18px; }
-.onb-actions .sec { color: var(--muted); }
-@media (min-width: 520px) { .onb-actions { grid-template-columns: 1fr 1fr; } }
+.onb-layer {
+  position:fixed;inset:0;z-index:20;display:flex;justify-content:center;overflow:hidden;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px))
+    max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+  background:rgba(5,5,6,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.onb-card {
+  --inset:clamp(14px,4.7vw,24px);width:100%;max-width:560px;height:fit-content;max-height:100%;
+  margin:auto 0;overflow:auto;overscroll-behavior:contain;padding:var(--inset);scroll-padding:14px;
+}
+.onb-card .onb-top {display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.onb-kicker {display:flex;align-items:center;gap:8px;color:var(--red-hi);font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.onb-kicker i {display:block;width:45px;height:4px;border-radius:4px;background:var(--red-soft);overflow:hidden}
+.onb-kicker i::before {content:"";display:block;width:var(--done);height:100%;background:currentColor;border-radius:inherit}
+.onb-card .onb-back {padding:0 12px 0 6px;gap:4px;color:var(--ink);background:var(--raise);font-size:14px}
+.onb-card h2 {margin:0 0 10px;font-size:clamp(24px,6.6vw,32px);line-height:1.13}
+.onb-card > p {line-height:1.45}
+.onb-points {display:grid;gap:14px;margin:18px 0;padding:16px 0;list-style:none;border-block:1px solid var(--line)}
+.onb-points li {display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:14px;line-height:1.45}
+.onb-points .ic {flex:0 0 20px;margin-top:1px;color:var(--red-hi)}
+.onb-card .onb-field {margin:12px 0;justify-content:flex-end}
+.onb-card .entry {grid-template-columns:repeat(2,minmax(0,1fr))}
+.onb-card .onb-programs,.onb-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:16px 0 0}
+.onb-card .pgc {margin:0}
+.onb-card button,.pgc :is(.pri,.sec) {border-radius:999px;min-width:0;min-height:44px}
+.onb-actions button,.pgstart .acts button {min-height:48px;line-height:1.25;padding:10px 16px;white-space:normal}
+.onb-card .onb-field input {border-radius:24px;padding-inline:14px}
+.onb-actions .sec {color:var(--ink);background:var(--raise);border-color:var(--line)}
+@media (min-width:520px) {
+  .onb-actions {grid-template-columns:1fr 1fr}
+  .onb-actions > :only-child {grid-column:1/-1}
+}
+@media (max-width:380px) {
+  .onb-card .entry {grid-template-columns:minmax(0,1fr);gap:0}
+  .onb-card .entry .onb-field {margin:3px 0}
+}
+/* Safari can size a date input by its formatted value inside an implicit grid track. */
+.pgc,.pgstart {grid-template-columns:minmax(0,1fr);min-width:0}
+.pgc > *,.pgstart > * {min-width:0}
+.pgc .pgc-acts:empty {display:none}
+.pgc-foot:has(.pgc-acts:empty) {display:none}
+.pgstart .acts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+.pgstart .pg-date-box {display:flex;align-items:center;gap:8px;position:relative;min-width:0;
+  background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+  min-height:48px;padding:8px 15px;font-size:16px;font-weight:600;letter-spacing:normal}
+.pg-date-box .ic {color:var(--red-hi)}
+.pg-date-box .ic:last-of-type {margin-left:auto;transform:rotate(90deg);width:16px}
+.pg-date-box:focus-within {outline:2px solid var(--red-hi);outline-offset:2px}
+#pg-date {position:absolute;inset:0;opacity:0;min-width:0;max-width:100%;width:100%;height:100%;
+  min-height:0;box-sizing:border-box;padding:0;margin:0;cursor:pointer;border-radius:inherit}
+#pg-date::-webkit-calendar-picker-indicator {position:absolute;inset:0;width:100%;height:100%;cursor:pointer;padding:0;margin:0}
 .qapanel { position: absolute; left: 12px; right: 12px; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); max-width: 616px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 10px 6px; border-radius: 30px; background: rgba(27, 27, 30, .96); border: 1px solid rgba(255, 255, 255, .09); box-shadow: 0 20px 50px rgba(0, 0, 0, .65); animation: qain .18s ease-out; }
 .qapanel button { flex-direction: column; gap: 8px; min-height: 84px; padding: 8px 2px; border-radius: 22px; color: var(--ink); font: 500 12px/1.15 var(--text); text-align: center; background: transparent; }
 .qapanel button .ic { width: 28px; height: 28px; color: var(--red-hi); }
@@ -1185,10 +1222,6 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .hero h2 { font: 700 30px/1.1 var(--text); letter-spacing: -.01em; }
 .hero p { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 16px; color: #babac0; }
 .hero p .ic { width: 22px; height: 22px; color: #FF6A1A; stroke-width: 2.2; }
-.pet-home-quote { position:relative; z-index:4; display:block; width:min(236px, calc(100% - 90px)); margin:7px 0 0 clamp(70px,22vw,90px); padding:8px 12px 9px; border:2px solid #342a2d; border-radius:18px 18px 6px 18px; background:#fff5e9; box-shadow:3px 4px 0 rgba(0,0,0,.24); }
-.pet-home-quote::before, .pet-home-quote::after { position:absolute; z-index:0; content:""; clip-path:polygon(0 0,100% 0,100% 100%); }
-.pet-home-quote::before { left:-34px; bottom:10px; width:40px; height:26px; background:#342a2d; clip-path:polygon(100% 0,100% 100%,0 100%); }
-.pet-home-quote::after { left:-28px; bottom:14px; width:34px; height:22px; background:#fff5e9; clip-path:polygon(100% 0,100% 100%,0 100%); }
 .pet-home-quote .quote-next { position:absolute; inset:0; z-index:2; width:100%; height:100%; background:transparent; color:#80513f; padding:0; border:0; border-radius:inherit; }
 .pet-home-quote .quote-next .ic { position:absolute; top:7px; right:11px; width:14px; height:14px; }
 .pet-home-quote p, .pet-dialog p { overflow-wrap:anywhere; }
@@ -1349,7 +1382,10 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .gprog i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #FF8A3D, #FF6A1A); }
 .menu .mi { min-height: 64px; gap: 18px; font: 500 17px var(--text); }
 .menu .mi > .ic:first-child { width: 26px; height: 26px; color: #fff; stroke-width: 1.7; }
-.menu .mi .chev { width: 20px; height: 20px; color: #fff; }
+.menu .mi .chev { width: 20px; height: 20px; color: var(--dim);flex:none; }
+.menu .mi > span:not(.s) {margin-right:auto;overflow-wrap:anywhere}
+.menu .mi > .s {margin-left:0;max-width:38%}
+@media (max-width:380px){.menu .mi {gap:10px;padding-inline:10px;font-size:16px}}
 :root[data-theme] .menu .mi > .ic:first-child { color: var(--red); }
 :root[data-theme] .menu .mi .chev { color: var(--dim); }
 
@@ -1696,36 +1732,10 @@ button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow
 .ppick img { width: 100%; height: 100%; padding:2px; box-sizing:border-box; object-fit: contain; display: block; }
 .ppick[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08); }
 
-.petcard { position:relative; overflow:hidden; padding:16px; margin-top:14px; background:radial-gradient(120% 90% at 100% 0,rgba(255,106,26,.14),transparent 72%),var(--surface); }
-.pethead { align-items:flex-start; margin-bottom:14px; }
-.pethead h2 { font-size:19px; }
-.pet-kicker { margin:3px 0 0; color:var(--muted); font-size:12px; }
-.pet-scene { display:grid; grid-template-columns:clamp(103px,32vw,130px) minmax(0,1fr); align-items:start; gap:12px 20px; }
-.pet-scene .pet-health { grid-column:1/-1; }
-.pet-rank { grid-column:1/-1; display:flex; gap:10px; align-items:center; padding-top:10px; border-top:1px solid var(--line); }
-.pet-rank div { display:grid; gap:2px; color:var(--muted); font-size:14px; }
-.pet-health { display:grid; width:100%; gap:5px; }
-.pet-healthline { display:flex; justify-content:space-between; align-items:baseline; gap:4px; color:var(--muted); font-size:11px; }
-.pet-healthline b { color:var(--ink); font-size:12px; font-variant-numeric:tabular-nums; }
-.pet-health .hpbar { height:7px; background:rgba(127,127,127,.22); }
-.pet-avatar { display:grid; grid-template-columns:100%; width:100%; justify-items:center; gap:5px; padding:0; border:0; background:transparent; color:inherit; cursor:pointer; }
-.pet-avatar-frame { position:relative; display:grid; place-items:center; width:100px; height:146px; }
-.pet-avatar-frame::before { content:""; position:absolute; inset:12px 10% 1px; border:1px solid var(--spirit-edge, var(--line)); border-radius:54px 54px 24px 24px; background:radial-gradient(ellipse at 50% 40%,var(--spirit-glow, var(--red-soft)),transparent 75%),var(--spirit-surface, var(--raise)); }
-.pet-avatar-frame img { position:absolute; width:146px; max-width:none; height:146px; object-fit:contain; filter:drop-shadow(0 5px 6px rgba(0,0,0,.24)); }
-.pet-avatar-frame[data-spirit="k-iron"] img { filter:grayscale(1) contrast(1.08) drop-shadow(0 5px 8px rgba(0,0,0,.28)); }
-.pet-tap-label { color:var(--muted); font-size:10px; }
-.pet-avatar:focus-visible { outline:2px solid var(--red); outline-offset:3px; border-radius:16px; }
-.pet-material { color:var(--ink); font-size:13px; font-weight:600; }
-.pet-dialog { position:relative; min-width:0; margin-top:9px; padding:13px 14px; border:2px solid #302c31; border-radius:20px; background:#fff; color:#27232a; box-shadow:2px 4px 0 rgba(0,0,0,.17); }
-.pet-dialog::before,.pet-dialog::after { position:absolute; content:""; clip-path:polygon(100% 0,100% 100%,0 46%); }
-.pet-dialog::before { top:29px; left:clamp(-45px,calc(60px - 26vw),-29px); right:100%; height:25px; background:#302c31; }
-.pet-dialog::after { top:32px; left:clamp(-36px,calc(69px - 26vw),-20px); right:calc(100% - 2px); height:19px; background:#fff; }
-.pet-dialog > span { display:block; margin-bottom:6px; color:#765548; font-size:9px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
-.pet-dialog p { margin:0; font-size:14px; font-weight:600; line-height:1.42; }
 .pet-hint { display:grid; gap:4px; margin-top:12px; padding:12px 14px; border-left:3px solid var(--red); border-radius:8px 14px 14px 8px; background:var(--raise); color:var(--ink); font-size:13px; line-height:1.45; animation:qain .18s ease-out; }
 .pet-hint b { font-size:12px; }
 .avatar-material { display:block; margin-top:3px; color:var(--muted); font-size:10px; font-weight:500; }
-@media (max-width:380px) { .petcard { padding:13px; } .pet-scene { column-gap:15px; } .pet-dialog { padding:11px; } .pet-dialog p { font-size:13px; } }
+
 
 /* нижнее меню: без квадратной подложки за скруглённой плашкой */
 .nav > div, :root[data-theme] .nav > div, :root:not([data-theme]) .nav > div { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: inherit; }
@@ -1971,7 +1981,6 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .mmpick em.l2, .mmrow.l2 b small { background:var(--muscle-mid-level) !important; color:#fff !important; }
 .mmpick em.l3, .mmrow.l3 b small { background:var(--muscle-high-level) !important; color:#fff !important; }
 .hero:has(+ .statcard.pet-with-perch):not(:has(.pet-home-quote)){padding-bottom:58px}
-.armor-mark {width:34px;height:38px;display:inline-grid;place-items:center;flex:none;color:#ffedce;background:#544338;clip-path:polygon(0 0,100% 0,95% 68%,50% 100%,5% 68%)}.armor-mark {position:relative}.armor-mark i {position:absolute;right:3px;top:0;font:12px/1.2 sans-serif;color:#ffe39a}.armor-mark.tier-3 {background:#98592e}.armor-mark.tier-8 {background:#5a6475}.armor-mark.tier-20 {background:#8c640e}
 .fin {justify-content:flex-start}.fin>* {flex-shrink:0}.fin details summary {cursor:pointer}.finish-knight {width:72px;height:84px;object-fit:contain}.card.ex,.card.day,.training-add {scroll-margin-top:60px}.lbl-macros small {font-size:12px;color:var(--ink)}
 .nav .tab-strip { position:relative; isolation:isolate; }
 .nav .tab-strip::before {
@@ -2030,6 +2039,25 @@ body.picking-food { overflow:hidden; }
 .portion-title,.portion-input {display:flex;align-items:center;justify-content:space-between;gap:12px}
 .portion-title .chip {flex:none;width:42px;height:42px;min-height:42px;border-radius:50%;padding:0}
 .portion-title [aria-pressed=true] .ic {fill:currentColor}
+.portion-title .chip .ic {width:21px;height:21px}
+@media (prefers-reduced-motion:no-preference) {
+  .portion-title .just-starred {position:relative}
+  .portion-title .just-starred .ic {animation:portionStar 370ms cubic-bezier(.24,.76,.32,1)}
+  .portion-title .just-starred::after {
+    content:"";position:absolute;inset:2px;pointer-events:none;border:2px solid var(--red-hi);border-radius:50%;
+    opacity:0;animation:portionHalo 345ms 38ms ease-out;
+  }
+  @keyframes portionStar {
+    from {transform:scale(.62) rotate(-23deg)}
+    47% {transform:scale(1.3) rotate(9deg)}
+    74% {transform:scale(.96) rotate(-3deg)}
+    to {transform:none}
+  }
+  @keyframes portionHalo {
+    from {transform:scale(.61);opacity:.76}
+    to {transform:scale(1.38);opacity:0}
+  }
+}
 .portion-input {padding:8px 10px 8px 15px;border-radius:20px;background:var(--tv-trim,var(--raise))}
 .portion-input label {font:600 15px/1.26 var(--text)}
 .portion-input #food-g {width:47%;min-width:0;padding:7px 8px;min-height:46px;font:650 22px/1.15 var(--display);text-align:center;letter-spacing:-.3px;border-radius:14px}
@@ -2172,7 +2200,16 @@ body.picking-food.pad-open .entry-pad {box-shadow:0 -4px 14px #0001}
 #scan #scan-light[hidden],#scan.offline .scan-actions,#scan.offline .frame {display:none}
 #scan .frame:before,.label-photo:before { content:"";position:absolute;inset:-1px;border:3px solid white;border-radius:inherit;pointer-events:none;mask:linear-gradient(to right,#000 32px,transparent 32px calc(100% - 32px),#000 0),linear-gradient(#000 32px,transparent 32px calc(100% - 32px),#000 0);mask-composite:intersect; }
 #scan .frame i,.label-photo.busy:after {content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:var(--beam,#ffbb73);box-shadow:0 0 10px var(--beam,#ffbb73); }
-@media(prefers-reduced-motion:no-preference){#scan .frame i,.label-photo.busy:after{animation:readerLine 1.8s ease-in-out infinite alternate}}
+@media(prefers-reduced-motion:no-preference){#scan .frame.camera-ready i,.label-photo.busy:after{animation:readerLine 1.8s ease-in-out infinite alternate}}
+@media (prefers-reduced-motion:no-preference) {
+  /* Only the corner guides move. The frame bounds define the camera crop. */
+  #scan .frame.camera-ready:before {animation:scanGuides 440ms cubic-bezier(.18,.76,.23,1)}
+  @keyframes scanGuides {
+    from {transform:scale(1.055);opacity:.45}
+    64% {transform:scale(.989);opacity:1}
+    to {transform:none}
+  }
+}
 @keyframes readerLine { from{top:14%} to{top:86%} }
 #scan .cap {position:static;padding:15px 20px;line-height:1.35;font-size:14px;}
 #scan footer {background:var(--surface);border-radius:26px 26px 0 0;padding:16px; }
@@ -2188,6 +2225,15 @@ body.picking-food.pad-open .entry-pad {box-shadow:0 -4px 14px #0001}
 .label-photo[aria-expanded=true] canvas {height:auto}
 .label-photo span {position:absolute;bottom:10px;right:10px;display:grid;place-items:center;background:#090a0dba;color:white;border-radius:50%;height:36px;width:36px}
 .label-photo.busy canvas {opacity:.68;height:38dvh}
+#food-picker .label-photo.label-evidence {background:var(--red-soft);color:var(--ink);padding:10px;display:grid;grid-template-columns:38% minmax(0,1fr);gap:14px}
+.label-evidence:before {display:none}
+.label-evidence canvas {display:block;border-radius:12px;width:100%;height:auto}
+.label-evidence b {font-weight:650;font-size:14px;display:grid;gap:8px;align-self:start;margin-top:8px;text-align:left;width:100%}
+.label-evidence #label-net {border-radius:8px}
+#food-picker .label-evidence[aria-expanded=true] {grid-template-columns:100%}
+.label-evidence[aria-expanded=true] b {padding-bottom:32px;margin-top:0}
+.label-evidence span {height:29px;width:29px;background:var(--surface);color:var(--red)}
+.label-evidence .ic {width:16px;height:16px}
 #lbl-prog {text-align:center; font-weight:600; color:var(--red);padding:10px}
 #food-picker .lbl-values {padding:0;background:none;margin:0;border:none}
 .lbl-values p,.lbl-values .lbl-unit-title {font-size:13px;margin:6px 0;color:var(--muted);line-height:1.35}
@@ -2411,7 +2457,7 @@ body:has(#scan) {overflow:hidden}
 .rest-landscape span {font:550 clamp(12px,3.35vw,15px)/1.35 var(--text);color:var(--subtitle)}
 #app .day.resting .training-add {background:transparent;color:var(--red);font-size:14px;min-height:44px;border:0;margin:0}
 #app .day .training-add[aria-expanded=true] {background:none;border-color:transparent;color:var(--muted);margin:0}
-#app .hero .pet-home-quote {border-radius:20px 20px 20px 8px;box-shadow:0 3px 0 #0002}
+
 #app .ex.highlight {animation:journal-focus .62s ease-out}
 @keyframes journal-focus {from{box-shadow:0 0 0 2px var(--red),0 0 22px var(--red-soft)}}
 @media(prefers-reduced-motion:reduce){#app .ex.highlight {animation:none}}
@@ -2481,8 +2527,7 @@ html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-
 @media(max-width:380px) {
   #app .ex .ex-title {gap:6px}
   .ex-title b {font-size:16px}
-  .pet-home-quote::before {left:-23px;width:27px}
-  .pet-home-quote::after {left:-17px;width:22px}
+
 }
 .ex-caption small {color:var(--muted);font:500 12px/1.3 var(--text)}
 #app .ex-header {margin:0 0 8px;gap:4px}
@@ -2560,6 +2605,8 @@ html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-
 .meal-food .portion-link {border-radius:24px;min-height:31px;padding:4px 9px;border:0;background:var(--red-soft);color:var(--red);font-size:12px;vertical-align:middle}
 .portion-editor {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:7px;align-items:end;background:var(--raise);padding:10px;border-radius:16px}
 .portion-editor label {font-size:12px;min-width:0}
+.portion-editor .portion-meal {grid-column:1/-1}
+.portion-meal select {display:block;width:100%;min-width:0;min-height:44px;margin-top:4px;padding:6px 10px;text-overflow:ellipsis}
 .portion-editor input {margin-top:5px;min-height:44px;text-align:center;padding:0 6px;font-size:18px;width:100%}
 .portion-editor button {min-height:44px;padding:0 10px;font-size:14px}
 .portion-editor .ib {width:44px;min-width:0;padding:0}
@@ -2709,6 +2756,16 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 .meal-log .meal-card-total b {font-size:17px}
 .meal-log .meal-card-macros {margin:2px 0;padding:6px 0}
 .meal-log .meal-card-title>span {margin-top:1px}
+@media (max-width:440px) {
+  .meal-fold.named-meal {display:grid;grid-template-columns:36px minmax(0,1fr) auto 15px;gap:3px 6px}
+  .named-meal .meal-card-icon {grid-row:1/3}
+  .named-meal .meal-card-title {display:contents}
+  .named-meal .meal-card-title b {grid-column:2/4}
+  .named-meal .meal-card-title>span {grid-row:2;grid-column:2;overflow-wrap:anywhere}
+  .meal-log .named-meal .meal-card-total {grid-column:3;grid-row:2;flex-direction:row;align-items:baseline;color:var(--muted)}
+  .meal-log .named-meal .meal-card-total b {font-size:13px}
+  .named-meal>.ic {grid-column:4;grid-row:1/3}
+}
 @media (max-width:365px) {
   .nw-days {gap:2px}
   .nw-days small {font-size:10px}
@@ -2944,6 +3001,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 .sp-sub small {font-size:inherit}
 .sp-character::before {content:" · "}
 .sp-current {margin:3px 0}
+#spirit-panel .sp-calendar:not([hidden]) {display:flex;align-items:center;width:100%;text-align:left;gap:10px;padding:12px 14px;min-height:48px;margin-top:8px;border:0;border-radius:16px;background:var(--red-soft);color:var(--red);font-weight:650;font-size:14px}
+#spirit-panel .sp-calendar span {flex:1}
+#spirit-panel .sp-calendar .ic {flex:none;width:18px;height:18px}
 #spirit-panel .spirit-tools button {display:flex;align-items:center;min-height:37px;font-size:12px;font-weight:600;background:none}
 .spirit-tools [data-pin]:disabled {opacity:.85}
 .spirit-tools [data-jump]::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 3px}
@@ -2976,6 +3036,22 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 .sp-consent div {display:flex;gap:7px;margin-top:8px}
 .sp-consent button {border:0;font-size:13px;border-radius:24px;padding:0 12px;min-height:42px;color:var(--red);background:var(--red-soft)}
 .sp-listen {color:var(--muted)}
+#spirit-panel.mic-ready .sp-listen {color:var(--ink)}
+#spirit-panel.mic-ready .sp-listen::before {
+  display:inline-block;content:'';vertical-align:-1px;width:3px;height:12px;border-radius:4px;
+  margin:0 12px 0 7px;background:var(--red);color:var(--red);
+  box-shadow:-5px 0,5px 0;transform:scaleY(.28);
+}
+#spirit-panel.mic-speech .sp-listen::before {
+  transform:scaleY(1);height:12px;box-shadow:-5px 0 0 -0.5px,5px 0 0 -0.5px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #spirit-panel.mic-speech .sp-listen::before {animation:phrase-pulse .62s ease-in-out infinite alternate}
+  @keyframes phrase-pulse {
+    from{transform:scaleY(.57);box-shadow:-5px 4px,5px -3px}
+    to{transform:scaleY(1);box-shadow:-5px -2px,5px 1px}
+  }
+}
 .sp-backline {flex:none;justify-content:flex-start;font-weight:680;gap:10px;font-size:17px;padding:10px 12px 10px;border-bottom:1px solid var(--line)}
 #spirit-panel[data-pane]:not([data-pane=""]) .spirit-scene,#spirit-panel[data-pane]:not([data-pane=""]) .sp-controls [data-prefs] {display:none}
 #spirit-panel[data-pane]:not([data-pane=""]) header {position:absolute;clip-path:inset(50%);pointer-events:none}
@@ -3026,7 +3102,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 #spirit-panel[data-look=voice] .sp-links b {font-size:0}
 #spirit-panel[data-look=voice] .sp-links b::after {content:"Можно спросить";font-size:14px}
 @media (prefers-reduced-motion:no-preference) {
-  #spirit-panel[data-look=voice].listening .sp-voice-center button {animation:sp-pulse 1.15s ease-in-out infinite alternate}
+  #spirit-panel[data-look=voice].mic-ready .sp-voice-center button {animation:sp-pulse 1.15s ease-in-out infinite alternate}
   @keyframes sp-pulse {to {box-shadow:0 0 0 15px var(--red-soft),0 0 0 31px color-mix(in srgb,var(--red) 5%,transparent)}}
 }
 @media (max-width:360px) {
@@ -3171,12 +3247,23 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 .cal-fields {display:grid;grid-template-columns:1fr 1.15fr;gap:9px;margin:14px 0 8px}
 .cal-fields label {min-width:0;font:600 14px/1.3 var(--text)}
 .cal-fields :is(input,select) {display:block;width:100%;margin-top:5px;min-width:0;min-height:48px;color:var(--ink);background:var(--raise);padding:7px 8px;border:1px solid var(--line);border-radius:16px}
+.cal-fields select,.portion-meal select {
+  appearance:none;-webkit-appearance:none;font:500 16px/1.2 var(--text);color:var(--ink);
+  padding:6px 26px 6px 8px;border:1px solid var(--line);border-radius:14px;
+  background-color:var(--raise);
+  background-image:linear-gradient(45deg,transparent 48%,currentColor 50% 68%,transparent 70%),linear-gradient(-45deg,transparent 48%,currentColor 50% 68%,transparent 70%);
+  background-repeat:no-repeat;background-size:6px 6px;background-position:right 15px center,right 10px center
+}
+.portion-meal select {background-color:var(--surface)}
 .cal-picks {display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:6px}
 .cal-picks.cal-thirds {grid-template-columns:repeat(3,minmax(0,1fr))}
 .cal-picks button {display:grid;position:relative;justify-items:start;gap:2px;min-height:56px;padding:7px 10px;border-radius:16px;background:var(--raise);border:1px solid var(--line);color:var(--muted);font-size:14px}
 .cal-picks button[aria-pressed=true] {background:var(--red-soft);color:var(--red);border-color:transparent}
 .cal-picks button small {text-transform:uppercase;font-size:11px}
 .cal-picks button .ic {position:absolute;right:9px;top:7px;width:15px;height:15px}
+.cal-export .cal-spans {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cal-export .cal-spans button {font-size:13px;white-space:normal;line-height:1.16}
+.cal-export .cal-send {margin-top:8px}
 .cal-export summary {min-height:40px;cursor:pointer;font-size:14px;padding-top:10px}
 #cal-result {scroll-margin-bottom:calc(120px + env(safe-area-inset-bottom))}
 #cal-result:empty {display:none}
@@ -3193,6 +3280,323 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 #push-setup .chips {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;scroll-margin-bottom:calc(110px + env(safe-area-inset-bottom))}
 #push-setup .chip {justify-content:center;text-align:center;max-width:100%;min-height:44px;padding:5px 7px;line-height:1.25;white-space:normal}
 #push-setup #notify-status:not(:empty) {padding:10px 12px;border-radius:14px;background:var(--raise);color:var(--ink)}
+/* Dialogue bubbles use a nine-slice pixel border. The tail stays at visor height
+   as the speech grows up on Today and down on the profile. */
+#app .pixel-talk {
+  position:relative;min-width:0;color:#242124;background:none;
+  border:12px solid transparent;
+  border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath fill='%23201e22' d='M4 0H20V1H22V2H23V4H24V20H23V22H22V23H20V24H4V23H2V22H1V20H0V4H1V2H2V1H4Z'/%3E%3Cpath fill='%23fffdfa' d='M4 1H20V2H22V4H23V20H22V22H20V23H4V22H2V20H1V4H2V2H4Z'/%3E%3Cpath fill='%23ccc5bf' d='M19 21h1v1h-1zm1-1h1v1h-1zm1-1h1v1h-1z'/%3E%3C/svg%3E") 5 fill / 12px / 0 stretch;
+  filter:drop-shadow(2px 3px 0 #18111b33);
+  padding:0 4px;box-shadow:none;border-radius:0;
+}
+#app .pixel-talk::before {
+  content:"";position:absolute;display:block;width:var(--tail);height:21px;right:calc(100% + 8px);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 21' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='%23201e22' d='M30 0H22V3H15V6H8V9H0V12H8V15H15V18H22V21H30Z'/%3E%3Cpath fill='%23fffdfa' d='M30 3H24V6H17V9H10V12H17V15H24V18H30Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+#app .hero .pet-home-quote {
+  --tail:30px;position:relative;z-index:4;display:block;margin:10px 0 0 90px;
+  width:min(340px,calc(100% - 90px));min-height:58px;
+}
+#app .hero .pet-home-quote::before {bottom:-12px;height:24px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='%23201e22' d='M30 0H24V3H20V6H16V9H12V12H8V15H4V18H0V24H8V21H16V18H24V15H30Z'/%3E%3Cpath fill='%23fffdfa' d='M30 3H26V6H22V9H18V12H14V15H10V18H16V15H24V12H30Z'/%3E%3C/svg%3E")}
+#app .hero .pet-home-quote[data-spirit="k-iron"]::before {bottom:-6px}
+#app .hero .pet-home-quote[data-spirit="k-steel"]::before {bottom:-13px}
+#app .hero .pet-home-quote .quote-next {inset:-9px;width:calc(100% + 18px);height:calc(100% + 18px)}
+#app .hero .pet-home-quote .quote-next .ic {top:7px;right:10px}
+@media (max-width:380px) {
+  #app .hero .pet-home-quote {margin-left:78px;width:calc(100% - 78px);--tail:24px}
+}
+#app .petcard {--pad:16px; padding:var(--pad);background:var(--surface);margin-top:14px;overflow:hidden}
+.petcard .pethead {gap:8px;margin-bottom:12px;align-items:center}
+.petcard .pethead h2 {font-size:19px;flex:1}
+.petcard .petlv {display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:550;background:none;padding:0 3px;font-size:12px}
+.petcard .petlv:before {content:"";width:8px;height:8px;border-radius:50%;background:#da806b}
+.petcard .petlv.ok:before {background:#42af77}
+.petcard .petlv.tired:before {background:#e5a331}
+#app .pet-settings-shortcut {display:grid;place-items:center;width:42px;height:42px;min-height:42px;border-radius:50%;background:var(--red-soft);border:none;padding:0}
+.pet-scene {display:grid;grid-template-columns:94px minmax(0,1fr);align-items:start;gap:10px;isolation:isolate;
+  position:relative; padding:12px var(--pad) 4px;margin:0 calc(-1 * var(--pad));overflow:hidden}
+.pet-scene:before {content:"";position:absolute;z-index:-1;inset:0;
+  background:radial-gradient(ellipse 104px 116px at 15% 50%,#ffdfa19c,transparent),linear-gradient(to top,#180e1c61,transparent 58%),url("assets/companion-places.webp") center .25% / max(100%,660px) 408% no-repeat;
+  background-color:var(--spirit-surface,var(--raise))}
+.pet-scene.quiet {grid-template-columns:94px;justify-content:center}
+.pet-avatar {position:relative;display:grid;place-items:center;padding:0;width:100%;border:0;background:transparent}
+.pet-avatar-frame {display:grid;position:relative;place-items:center;width:100%;height:145px}
+.pet-avatar-frame::before {content:"";position:absolute;bottom:2px;left:8%;width:84%;height:13px;border-radius:50%;background:#140e0b99;filter:blur(4px)}
+.pet-avatar-frame img {position:absolute;width:145px;max-width:none;height:145px;object-fit:contain;filter:drop-shadow(0 3px 4px #0e101955)}
+.pet-avatar:focus-visible {outline:2px solid white;outline-offset:1px;border-radius:16px}
+.pet-dialog {--tail:39px;margin:8px 0 16px;min-height:75px;display:grid;align-content:center}
+.pet-dialog:before {top:16px}
+.pet-dialog p {margin:0;color:#242124;font-size:14px;font-weight:600;line-height:1.42}
+
+/* Keep the profile menu and weekly schedule legible on light surfaces. */
+:root:is([data-theme="beige"],[data-theme="stone"]) .menu .mi {
+  border-top-color: var(--stroke7);
+}
+:root:is([data-theme="beige"],[data-theme="stone"]) :is(.menu .mi,.fold .fh):focus-visible {
+  outline-offset: -4px;
+}
+@media (hover: hover) {
+  :root:is([data-theme="beige"],[data-theme="stone"]) :is(.menu .mi,.fold .fh):enabled:hover {
+    background-color: color-mix(in srgb, var(--red-soft) 55%, transparent);
+  }
+  :root:is([data-theme="beige"],[data-theme="stone"]) .plan .cell:enabled:hover {
+    border-color: var(--red);
+  }
+}
+:root:is([data-theme="beige"],[data-theme="stone"]) :is(.menu .mi,.fold .fh,.plan .cell):enabled:active {
+  background-color: var(--red-soft);
+  color: var(--ink);
+}
+.petcard .pet-health {padding:13px 0 15px;display:grid;grid-template-columns:100%;gap:8px;width:100%;border:0;background:none;color:var(--ink)}
+.pet-healthline {display:flex;justify-content:space-between;font-size:13px;letter-spacing:0;font-weight:550}
+.pet-healthline>span {display:flex;align-items:center;gap:6px}
+.pet-healthline .ic {color:var(--red);width:16px;height:16px}
+.pet-healthline b {font-variant-numeric:tabular-nums}
+.pet-health .hpbar {height:8px;background:var(--stroke7);mask:repeating-linear-gradient(90deg,black 0 calc(10% - 2px),transparent calc(10% - 2px) 10%)}
+.pet-health .hpbar.ok i {background:linear-gradient(90deg,#309769,#6eca8a)}
+.petcard .pet-rank {width:100%;display:flex;justify-content:flex-start;gap:12px;align-items:center;padding:12px 0 0;text-align:left;background:none;border:0;border-top:1px solid var(--stroke7);border-radius:0;color:var(--ink)}
+.pet-cuirass {width:45px;height:45px;background:var(--red-soft);padding:7px;flex-shrink:0;border-radius:15px;color:var(--red)}
+.pet-rank>span {flex:1;display:grid;gap:3px;white-space:normal}
+.pet-rank small {font-size:12px;font-weight:500;line-height:1.35;color:var(--muted)}
+.pet-rank .pet-material {font-size:15px;font-weight:650}
+.pet-rank .ic {color:var(--red);width:19px;height:19px}
+.pet-rank[aria-expanded=true] .ic {transform:rotate(90deg)}
+.petcard .pet-hint {margin:0 0 12px}
+.petcard .pet-wardrobe {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:12px 0 0}
+.pet-wardrobe .ppick {width:100%;height:auto;aspect-ratio:4/5}
+@media (max-width:380px) {
+  #app .petcard {--pad:12px}
+  .petcard .pethead h2 {font-size:17px}
+  .pet-scene {grid-template-columns:78px minmax(0,1fr);gap:8px}
+  .pet-dialog {--tail:27px}
+  .pet-dialog p {font-size:13px}
+  #app .pet-dialog.pixel-talk {padding-inline:1px}
+}
+.onb-forge {
+  position:relative;isolation:isolate;overflow:hidden;padding:18px var(--inset);
+  margin:calc(-1 * var(--inset)) calc(-1 * var(--inset)) 16px;
+  min-height:138px;display:grid;align-content:center;gap:12px;
+  background:linear-gradient(90deg,#181211f5 0%,#1d1413cc 39%,#1c131115 83%),url("assets/companion-places.webp") center .25% / max(100%,560px) 408% no-repeat #291b14;
+}
+.onb-forge .onb-kicker {color:#ffd69d;--red-soft:#ffffff38}
+.onb-forge h2 {margin:0;color:#fff8ed;font-size:clamp(21px,6.1vw,31px);letter-spacing:-.02em;text-shadow:0 2px 6px #160c08ad}
+.onb-forge img {position:absolute;height:97%;width:40%;object-fit:contain;right:-1%;bottom:2%;filter:drop-shadow(0 3px 4px #0e10197a)}
+.forge-light {position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.onb-forge .forge-light {left:60%}
+.pet-scene .forge-light {right:58%}
+.forge-light::before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,#ffb25a99,transparent 71%);opacity:.28}
+.forge-light i {position:absolute;bottom:2%;left:18%;width:3px;height:3px;border-radius:100%;opacity:0;background:#ffeac4;box-shadow:0 0 4px 1px #ff8c35;--drift:-12px;--delay:.15s}
+.forge-light i:nth-child(2) {left:74%;--drift:18px;--delay:.04s}
+.forge-light i:nth-child(3) {left:31%;--drift:-28px;--delay:.43s}
+.forge-light i:nth-child(4) {left:81%;--drift:-9px;--delay:.82s}
+.forge-light i:nth-child(5) {left:15%;--drift:18px;--delay:1.04s}
+.forge-light i:nth-child(6) {left:61%;--drift:31px;--delay:1.25s}
+@media (prefers-reduced-motion:no-preference) {
+  .onb-enter {animation:setup-enter .32s cubic-bezier(.16,.84,.34,1) both}
+  .onb-enter .onb-kicker i::before {animation:setup-fill .55s cubic-bezier(.14,.74,.34,1);transform-origin:left}
+  .onb-enter .onb-points li {animation:setup-enter .38s .06s ease-out backwards}
+  .onb-enter .onb-points li:nth-child(2) {animation-delay:.11s}
+  .onb-enter .onb-points li:nth-child(3) {animation-delay:.16s}
+  .onb-enter .forge-light::before,.pet-lit .forge-light::before {animation:forge-warmth 2.6s ease-out}
+  .onb-enter .forge-light i,.pet-lit .forge-light i {animation:forge-rise 1.65s var(--delay) cubic-bezier(.19,.57,.53,.97)}
+}
+@keyframes setup-enter {from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes setup-fill {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes forge-warmth {0%,100%{opacity:.28}23%{opacity:1}52%{opacity:.57}64%{opacity:.72}}
+@keyframes forge-rise {
+  0% {transform:translate(0,0);opacity:0}
+  15% {opacity:.92}
+  50% {transform:translate(calc(.25 * var(--drift)),-61px);opacity:.7}
+  100% {transform:translate(var(--drift),-126px);opacity:0}
+}
+@media (hover:hover) and (pointer:fine) {
+  #pg-date:focus {opacity:1;padding:0 12px}
+  #pg-date:focus::-webkit-calendar-picker-indicator {position:static;width:20px;height:20px}
+}
+/* Two gilded branches draw themselves around the selected armour. */
+.fin .finish-hall {position:relative;isolation:isolate;width:100%;max-width:420px;height:118px;
+  overflow:hidden;display:grid;place-items:center;border-radius:24px;
+  background:linear-gradient(90deg,#140d0cc2,#311e0b75,#140d0cc2),url("assets/companion-places.webp") center 99.65% / max(100%,480px) 408% no-repeat #291b14}
+.finish-hall .finish-knight {position:relative;width:106px;height:108px;filter:drop-shadow(0 3px 4px #180900a1)}
+.finish-hall::before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85px 65px at center,#ffe7aab8,transparent)}
+.finish-hall svg {position:absolute;width:212px;height:112px;fill:#ffd487;filter:drop-shadow(0 1px 3px #371903)}
+.finish-hall .bough {fill:none;stroke:#ffe0a6;stroke-linecap:round;stroke-width:1.75;stroke-dasharray:1;stroke-dashoffset:0}
+.finish-hall .sprig {transform-box:fill-box;transform-origin:50% 80%}
+.finish-hall .shine {transform-box:fill-box;transform-origin:center;fill:#ffedc5}
+.fin > p,.fin > h2 {max-width:420px}
+.fin .st b {font-size:clamp(18px,5.6vw,25px)}
+.fin > h2 {font-size:clamp(24px,6.6vw,30px);line-height:1.15}
+#fin-cancel {border-radius:999px}
+@media (prefers-reduced-motion:no-preference) {
+  .celebrate .finish-hall .bough {animation:branch-line .85s cubic-bezier(.44,.1,.33,1) both}
+  .celebrate .finish-hall .sprig {animation:branch-leaf .49s var(--at) cubic-bezier(.14,.72,.25,1.14) backwards}
+  .celebrate .finish-hall .shine {animation:hall-light .87s .9s ease-in-out both}
+  .celebrate .finish-hall::before {animation:forge-warmth 2.45s ease-out}
+  .fin.celebrate .lvbox .bar > span {transform-origin:left;animation:setup-fill .77s .18s cubic-bezier(.2,.8,.25,1) backwards}
+}
+@keyframes branch-line {from{stroke-dashoffset:1}}
+@keyframes branch-leaf {from{opacity:0;transform:scale(.18)}to{opacity:1;transform:scale(1)}}
+@keyframes hall-light {0%,100%{opacity:0;transform:scale(.45)}44%{opacity:1;transform:scale(1.1)}}
+@media (max-height:620px) {
+  .onb-forge {min-height:110px;padding-block:12px;margin-bottom:12px}
+  .onb-card > p {font-size:14px;margin:10px 0}
+  .onb-points {margin:12px 0;padding:12px 0;gap:10px}
+  .onb-actions {margin-top:12px}
+}
+/* The illustration is right-aligned, 3:1 and cropped on the left.
+   Keep both light and detail in the original, uncropped coordinates. */
+@media (prefers-reduced-motion:no-preference) {
+  .rest-landscape.is-lit::after,
+  .rest-landscape.is-lit > strong::after {
+    content:"";
+    position:absolute;
+    right:0;
+    top:0;
+    height:100%;
+    width:auto;
+    aspect-ratio:3;
+    pointer-events:none;
+    z-index:-1;
+    opacity:0;
+  }
+
+  /* The dark theme has no data-theme attribute. */
+  .rest-landscape.is-lit::after {
+    background:
+      radial-gradient(ellipse 4% 19% at 57.6% 71%,#ffea8ab3,transparent),
+      radial-gradient(ellipse 12% 38% at 58% 69%,#ff740054,transparent),
+      radial-gradient(ellipse 5% 13% at 73% 54%,#ffa5394d,transparent);
+    animation:restFlicker 2.45s ease-in-out;
+  }
+  .rest-landscape.is-lit > strong::after {
+    background:
+      radial-gradient(ellipse .34% 1.65% at 58% 63%,#fff5b3 22%,#ffb339 52%,transparent),
+      radial-gradient(ellipse .27% 1.1% at 60.2% 68%,#ffcc6d 35%,transparent),
+      radial-gradient(ellipse .34% 1% at 56.6% 56%,#ffb840 30%,transparent),
+      radial-gradient(ellipse .24% 1.35% at 58.2% 47%,#ff964a 26%,transparent);
+    animation:restEmbers 1.96s linear .18s;
+  }
+  @keyframes restFlicker {
+    0%,100% {opacity:0}
+    21% {opacity:.78}
+    35% {opacity:.48}
+    47% {opacity:.82}
+    69% {opacity:.36}
+    76% {opacity:.5}
+  }
+  @keyframes restEmbers {
+    0% {transform:translate(0,6%);opacity:0}
+    19% {opacity:.92}
+    39% {transform:translate(1.3%,-12%)}
+    60% {opacity:.75}
+    74% {transform:translate(.7%,-29%)}
+    100% {transform:translate(2.4%,-42%);opacity:0}
+  }
+
+  :root[data-theme="blue"] .rest-landscape.is-lit::after {
+    background:
+      radial-gradient(ellipse 7% 21% at 65.6% 24%,#fff8dd8a,transparent),
+      radial-gradient(ellipse 4% 18% at 66% 70%,#ffe8c48a,transparent);
+    animation:restLight 2.7s ease-in-out;
+  }
+  :root[data-theme="blue"] .rest-landscape.is-lit > strong::after {
+    background:
+      radial-gradient(ellipse 2.9% .68% at 65% 62%,#fffff2 16%,transparent),
+      radial-gradient(ellipse 2.1% .81% at 67% 67%,#fff9e0 18%,transparent),
+      radial-gradient(ellipse 3.8% .66% at 65.2% 72%,#ffffff 12%,transparent),
+      radial-gradient(ellipse 1.8% .75% at 66.3% 77%,#ffefcc 15%,transparent);
+    transform-origin:66% 69%;
+    animation:restRipple 2.1s ease-out .24s;
+  }
+  @keyframes restRipple {
+    0% {opacity:0;transform:translateY(-2.5%) scaleX(.55)}
+    34% {opacity:.94}
+    100% {opacity:0;transform:translateY(4%) scaleX(1.44)}
+  }
+
+  :root[data-theme="graphite"] .rest-landscape.is-lit::after {
+    background:
+      radial-gradient(ellipse 1.75% 8% at 93% 67%,#fffbd9,transparent),
+      radial-gradient(ellipse 6% 19% at 93% 68%,#ffac336b,transparent),
+      radial-gradient(ellipse 4% 20% at 87% 63%,#ffb13259,transparent);
+  }
+  :root[data-theme="graphite"] .rest-landscape.is-lit > strong::after {
+    background:radial-gradient(ellipse 1.3% 10% at 80% 47%,#fff1c4,transparent);
+    transform-origin:80% 47%;
+    animation:restGlint 1.66s ease-in-out .2s;
+  }
+  @keyframes restGlint {
+    0% {opacity:0;transform:translateX(-1.6%) rotate(18deg)}
+    42% {opacity:.7}
+    100% {opacity:0;transform:translateX(1.9%) rotate(18deg)}
+  }
+
+  :root[data-theme="stone"] .rest-landscape.is-lit::after {
+    background:radial-gradient(ellipse 10% 27% at 65% 28%,#fffbe6bd,transparent);
+    animation:restLight 3s ease-in-out;
+  }
+  :root[data-theme="stone"] .rest-landscape.is-lit > strong::after {
+    background:
+      radial-gradient(ellipse 11% 6% at 60% 56%,#fff7e8d4,transparent),
+      radial-gradient(ellipse 9% 5% at 66% 64%,#fffdf3b8,transparent);
+    animation:restMist 3.4s ease-in-out;
+  }
+  @keyframes restMist {
+    0% {opacity:0;transform:translate(-3%,1%)}
+    46% {opacity:.76}
+    100% {opacity:0;transform:translate(6%,-3%)}
+  }
+
+  :root[data-theme="greyred"] .rest-landscape.is-lit::after {
+    background:radial-gradient(ellipse 10% 18% at 63% 46%,#ffc56782,transparent);
+    animation:restLight 2.6s ease-in-out;
+  }
+  :root[data-theme="beige"] .rest-landscape.is-lit::after {
+    background:radial-gradient(ellipse 18% 29% at 66% 17%,#fff6bbc4,transparent);
+    animation:restLight 2.6s ease-in-out;
+  }
+  @keyframes restLight {
+    0%,100% {opacity:0}
+    43% {opacity:.78}
+  }
+  :root:is([data-theme="greyred"],[data-theme="beige"]) .rest-landscape.is-lit > strong::after {
+    transform-origin:69% 19%;
+    background:linear-gradient(114deg,#7f1122 66%,#ce3c2a 66%);
+    clip-path:polygon(69% 15%,69.3% 17.8%,70.3% 16.9%,69.9% 19.2%,70.5% 19.6%,
+      69.25% 21%,69% 23.2%,68.93% 21%,67.56% 19.6%,68.25% 19.3%,67.8% 17%,68.7% 18%);
+    animation:restLeaf 2.94s linear .08s;
+  }
+  :root[data-theme="beige"] .rest-landscape.is-lit > strong::after {
+    clip-path:ellipse(1.2% 1.65% at 69% 19%);
+    background:linear-gradient(0deg,#a76316 81%,#dda12e 81%);
+  }
+  @keyframes restLeaf {
+    0% {opacity:0;transform:translate(2%,-8%) rotate(35deg)}
+    18% {opacity:.84}
+    29% {transform:translate(-2%,8%) rotate(-24deg) scaleY(.55)}
+    47% {transform:translate(-2.6%,17%) rotate(-12deg)}
+    71% {opacity:.76;transform:translate(.2%,30%) rotate(46deg) scaleY(.65)}
+    100% {opacity:0;transform:translate(-4%,48%) rotate(-28deg)}
+  }
+}
+.atlas-detail .atlas-track i {transform-origin:left center}
+.ex .tonrow [data-ton-now], .ex .tonrow .tdl b {display:block}
+@media (prefers-reduced-motion:no-preference) {
+  .ex .prog-beast.new-best {position:relative;overflow:hidden;isolation:isolate}
+  .ex .prog-beast.new-best::after {
+    content:"";position:absolute;inset:-10% 0;pointer-events:none;
+    background:linear-gradient(112deg,transparent 35%,rgba(255,215,145,.24) 48%,rgba(255,249,230,.32) 50%,transparent 64%);
+    animation:record-glint 720ms cubic-bezier(.15,.55,.42,1) both;
+  }
+  .ex .prog-beast.new-best::before {
+    content:"";position:absolute;top:10%;left:44px;width:14px;height:18px;pointer-events:none;
+    background:var(--red-hi);clip-path:polygon(50% 0,61% 40%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 40%);
+    animation:record-spark 520ms 80ms ease-out both;
+  }
+  @keyframes record-glint {from{transform:translateX(-80%)}to{transform:translateX(80%)}}
+  @keyframes record-spark {0%,100%{opacity:0;transform:scale(.3)}38%{opacity:1;transform:scale(1)}}
+}
 </style>
 </head>
 <body>
@@ -3312,6 +3716,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2 12 3.6l8.5 7.6V19a1.6 1.6 0 0 1-1.6 1.6H15v-5.4H9v5.4H5.1A1.6 1.6 0 0 1 3.5 19z"/></symbol>
   <symbol id="i-prog" viewBox="0 0 24 24"><path d="M5 20v-6.5M12 20V9.5M19 20v-8.5"/><circle cx="5" cy="10.6" r="1.5"/><circle cx="12" cy="6.2" r="1.5"/><circle cx="19" cy="7.8" r="1.5"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.500l1.600 2H4.400zM10 21a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12.220 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.730l-.43.250a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.730.730l-.22.380a2 2 0 0 0 .730 2.730l.15.100a2 2 0 0 1 1 1.720v.51a2 2 0 0 1-1 1.740l-.15.090a2 2 0 0 0-.73 2.730l.22.380a2 2 0 0 0 2.730.730l.15-.08a2 2 0 0 1 2 0l.43.250a2 2 0 0 1 1 1.730V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.730l.43-.25a2 2 0 0 1 2 0l.15.080a2 2 0 0 0 2.730-.73l.22-.39a2 2 0 0 0-.73-2.730l-.15-.08a2 2 0 0 1-1-1.740v-.5a2 2 0 0 1 1-1.740l.15-.09a2 2 0 0 0 .73-2.730l-.22-.38a2 2 0 0 0-2.730-.73l-.15.080a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.730V4a2 2 0 0 0-2-2z"/></symbol>
   <symbol id="i-target" viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.200"/><circle cx="11" cy="13" r="1" fill="currentColor"/><path d="m12.500 11.500 7-7M15.500 4.500h4v4"/></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4M6 7v10M9 4v16M12 8v8M15 5v14M18 8v8M21 10v4"/></symbol>
@@ -3506,6 +3911,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
     if (search && searchUpper && key !== 'back') { searchUpper = false; paintSearchKeys(); }
     input.value = value;
+    if(!heldKey || heldKey.count<=1) touchSignal(6);
     if(input.id==='post-dk' || input.id==='post-dr') input.dataset.pendingChange='1';
     try { input.setSelectionRange(start, start); } catch (e2) { /* input may not support selection */ }
     input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -3742,20 +4148,15 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     saveLocal();
     return !noSave && saveInfo.ok;
   }
-  function persistBody(key, rows) {
+  // Replace a complete field with a new value. Never mutate the saved value in place.
+  function saveJournalField(key, next) {
     var before=state[key];
-    state[key]=rows;
+    state[key]=next;
     saveLocal();
     if(noSave || !saveInfo.ok) { state[key]=before; return false; }
     return true;
   }
   function persistCal() { saveLocal(); }
-  function persistPlan() { saveLocal(); }
-  function persistGoals() { saveLocal(); }
-  function persistFoods() { saveLocal(); }
-  function persistRecipes() { saveLocal(); }
-  function persistPrograms() { saveLocal(); }
-  function persistMmap() { saveLocal(); }
   function defaultPlan() { return { week: ['rest', 'train', 'rest', 'train', 'rest', 'train', 'rest'], days: {} }; }
   function cleanPlan(p) {
     var d = defaultPlan();
@@ -3884,7 +4285,6 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 
   /* ---------- derived data ---------- */
   function cur() { return state.sessions[ui.date]; }
-  function ensure(date) { if (!state.sessions[date]) state.sessions[date] = { date: date, exercises: [] }; return state.sessions[date]; }
   // One frame may request the same history hundreds of times. Never cache across edits.
   var renderMemo = null;
   function sortedDates() {
@@ -4395,15 +4795,25 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var sk = [3, 7, 14, 30].indexOf(st.n) >= 0 ? motivStreakKey(st.n) : '';
     return motivPick(sk || 'done', d + 'fin');
   }
-  function finishView() {
+  function finishHall(pose) {
+    var branch='<path class="bough" pathLength="1" d="M75 100 Q20 84 39 21"/>';
+    [[60,94,-44],[46,83,-25],[37,69,-10],[34,53,4],[35,37,18]].forEach(function(point,i) {
+      branch+='<g transform="translate('+point[0]+' '+point[1]+') rotate('+point[2]+')">' +
+        '<path class="sprig" style="--at:'+(200+i*97)+'ms" d="M0 0Q-1-11-14-15Q-11-3 0 0M3 0Q10-2 12-15Q3-11 3 0"/></g>';
+    });
+    branch+='<path class="shine" d="M41 6Q42 15 50 16Q42 17 41 26Q40 17 32 16Q40 15 41 6"/>';
+    return '<div class="finish-hall" aria-hidden="true"><svg viewBox="0 0 212 112">'+branch+
+      '<g transform="translate(212 0) scale(-1 1)">'+branch+'</g></svg><img class="finish-knight" alt="" src="'+esc(spiritPortrait(pose))+'"></div>';
+  }
+  function finishView(celebrate) {
     if (screenWakeLock) { screenWakeLock.release().catch(function(){}); screenWakeLock = null; ui.wakeOn = false; }
     var s = cur(); if (!s || !setCount(s)) return;
     var st = streakInfo(), lv = lvInfo(totalXP()), records = [];
     s.exercises.forEach(function (ex) { var p = exProgress(ex, ui.date); if (p && p.lvl === 'beast') records.push('<li><b>' + esc(exerciseLabel(ex.name)) + '</b><span>' + esc(p.sub) + '</span></li>'); });
     var recs = records.length, n = setCount(s), title = recs ? 'Рекорды! Это было сильно' : n >= 12 ? 'Мощная тренировка!' : 'Тренировка завершена!';
     var o = document.getElementById('fin'); if (o) o.remove();
-    o = document.createElement('div'); o.id = 'fin'; o.className = 'fin'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Итоги тренировки');
-    o.innerHTML = (petOn() ? '<img class="finish-knight" alt="" src="' + esc(spiritPortrait(recs?'victory':'standing')) + '">' : ic('trophy', 'lg')) + '<h2>' + title + '</h2><p>' + fmtShort(ui.date) + (petOn() && state.pet.voice !== 'off' ? ' · ' + esc(finMotiv(st, recs, s)) : '') + '</p>' +
+    o = document.createElement('div'); o.id = 'fin'; o.className = celebrate ? 'fin celebrate' : 'fin'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Итоги тренировки');
+    o.innerHTML = (petOn() ? finishHall(recs?'victory':'standing') : ic('trophy', 'lg')) + '<h2>' + title + '</h2><p>' + fmtShort(ui.date) + (petOn() && state.pet.voice !== 'off' ? ' · ' + esc(finMotiv(st, recs, s)) : '') + '</p>' +
       '<div class="st"><div class="hot"><b>+' + dayXP(ui.date) + '</b><span>XP</span></div><div><b>' + n + '</b><span>' + plural(n) + '</span></div><div><b>' + fmtInt(sessionVolume(s,ui.date)) + '</b><span>кг объём</span></div></div>' +
       '<div class="st"><div><b>' + st.n + '</b><span>серия</span></div><div><b>' + recs + '</b><span>рекордов</span></div><div><b>' + lv.l + '</b><span>уровень</span></div></div>' +
       '<div class="lvbox"><b>' + lv.rank + '<span>' + lv.into + ' / ' + lv.span + ' XP</span></b><div class="bar"><span style="width:' + lv.pct + '%"></span></div></div>' +
@@ -4413,16 +4823,37 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       '<div class="pfbox"><p class="sub">Длительность, мин</p><input id="fin-min" inputmode="numeric" maxlength="3" aria-label="Длительность тренировки в минутах" value="' + (s.dur || (s.t0 && Date.now() - s.t0 < 18000000 ? Math.max(1, Math.round((Date.now() - s.t0) / 60000)) : '')) + '"><p class="fnote">Считается от первого подхода. Поправь, если нужно.</p></div>' +
       '<div class="pfbox"><p class="sub">Насколько тяжёлой была тренировка?</p><div class="rpe" role="group" aria-label="Оценка 1–10">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (v) { return '<button data-v="' + v + '" aria-pressed="' + (s.rpe === v) + '">' + v + '</button>'; }).join('') + '</div>' +
       '<textarea id="fin-note" rows="2" maxlength="300" placeholder="Короткая заметка (необязательно)">' + esc(s.note || '') + '</textarea></div>' +
-      '<button class="pri" id="fin-x">Готово</button>';
+      '<p id="fin-error" role="alert" hidden></p><button class="pri" id="fin-x">Готово</button>' +
+      '<button class="sec" id="fin-cancel" hidden>Закрыть без сохранения изменений</button>';
     setMsg('');
     document.body.appendChild(o);
+    if(celebrate) touchSignal([13,58,18]);
+    var errorLine=o.querySelector('#fin-error'), discard=o.querySelector('#fin-cancel');
+    discard.onclick=function(){o.remove();render();};
+    function saveSummary(before, warning) {
+      if(!persistSession(ui.date)){
+        Object.keys(s).forEach(function(k){if(!(k in before))delete s[k];});
+        Object.assign(s,before);
+        errorLine.textContent=warning;
+        errorLine.hidden=discard.hidden=false;
+        return false;
+      }
+      errorLine.hidden=discard.hidden=true;
+      clearWorkoutUndo(ui.date);
+      return true;
+    }
     Array.prototype.forEach.call(o.querySelectorAll('.rpe button'), function (bt) {
-      bt.onclick = function () { clearWorkoutUndo(ui.date); s.rpe = s.rpe === +bt.dataset.v ? undefined : +bt.dataset.v; if (s.rpe === undefined) delete s.rpe; Array.prototype.forEach.call(o.querySelectorAll('.rpe button'), function (x) { x.setAttribute('aria-pressed', String(s.rpe === +x.dataset.v)); }); persistSession(ui.date); };
+      bt.onclick = function () {
+        var before=Object.assign({},s);
+        if(s.rpe===+bt.dataset.v)delete s.rpe;else s.rpe=+bt.dataset.v;
+        if(!saveSummary(before,'Оценка не сохранена. Проверь свободное место и выбери оценку ещё раз.'))return;
+        Array.prototype.forEach.call(o.querySelectorAll('.rpe button'), function (x) { x.setAttribute('aria-pressed', String(s.rpe === +x.dataset.v)); });
+      };
     });
-    document.getElementById('fin-x').onclick = function () { var mn = parseInt(document.getElementById('fin-min').value, 10); if (isFinite(mn) && mn >= 1 && mn <= 600) s.dur = mn; else delete s.dur;
+    document.getElementById('fin-x').onclick = function () { var before=Object.assign({},s), mn = parseInt(document.getElementById('fin-min').value, 10); if (isFinite(mn) && mn >= 1 && mn <= 600) s.dur = mn; else delete s.dur;
       s.finished = true; var nv = document.getElementById('fin-note').value.trim().slice(0, 300); if (nv) s.note = nv; else delete s.note;
-      if(!persistSession(ui.date))return;
-      clearWorkoutUndo(ui.date); o.remove(); render(); };
+      if(!saveSummary(before,'Изменения не сохранены. Проверь свободное место и нажми «Готово» ещё раз.'))return;
+      o.remove(); render(); };
     document.getElementById('fin-x').focus({ preventScroll: true }); o.scrollTop = 0;
   }
   function weekStart(s) { var d = pd(s), k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); return dstr(d); }
@@ -5421,7 +5852,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (savedCount && !reducedMotion.matches) {
       var card = trigger.closest('.meal-card');
       appear(card.querySelector('.meal-card-total'), 6);
-      Array.from(card.querySelectorAll('.meal-food')).slice(-savedCount).forEach(function(row){ appear(row, 9); });
+      Array.from(card.querySelectorAll('.meal-food')).slice(-savedCount).forEach(function(row, i){
+        if (row.animate) row.animate([{opacity:.48,translate:'0 9px'},{opacity:1,translate:'0 0'}], {
+          duration:255, delay:Math.min(i, 4)*24, fill:'backwards', easing:'cubic-bezier(.2,.8,.25,1)'
+        });
+      });
     }
   }
   function trayQuick(dest) {
@@ -5617,7 +6052,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     });
     return (tray ? '' : '<div><button class="chip" data-act="foodback">'+ic('left')+'К списку</button></div>') +
       '<div class="portion-title"><h3>'+esc(f.n)+'</h3>' +
-      (f.portion ? '' : '<button class="chip" data-act="food-favorite" aria-label="В избранное" aria-pressed="'+favorite+'">'+ic('bookmark')+'</button>')+'</div>' +
+      (f.portion ? '' : '<button class="chip" data-act="food-favorite" aria-label="В избранное" aria-pressed="'+favorite+'">'+ic('star')+'</button>')+'</div>' +
       '<div class="portion-input"><label for="food-g">'+title+'</label><input id="food-g" inputmode="decimal" aria-label="'+title+'" autocomplete="off" value="'+esc(ui.foodG)+'"></div>' +
       '<div class="portion-options">'+buttons+'</div>' +
       '<p class="foodres" id="food-res">'+foodRes(f)+'</p>' +
@@ -5992,7 +6427,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       clearWorkoutUndo(date);
       if (date === todayStr()) restStop();
       render();
-      finishView();
+      finishView(true);
     });
   }
   function dayLine(s) {
@@ -6012,44 +6447,68 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       '<button data-act="settype" data-t="rest" aria-pressed="' + (t === 'rest') + '">' + ic('moon') + 'Отдых</button></div>';
   }
   var calDraft=null;
+  // A journal day has no fixed start. Only calendar exports have a time cutoff.
   function upcomingSessions(now,days,time) {
     var dates=[], today=dstr(now), current=pad(now.getHours())+':'+pad(now.getMinutes());
-    if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return [];
+    if(time!=null && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return [];
     for(var i=0;i<days;i++){
       var date=addDays(today,i), session=state.sessions[date];
-      if(!i && current>=time)continue;
+      if(!i && time!=null && current>=time)continue;
       if(session && (session.finished || session.t0 || session.dur || setCount(session) ||
         session.exercises.some(function(ex){return ex.warm && ex.warm.length;})))continue;
       if(dayType(date)==='train')dates.push(date);
     }
     return dates;
   }
+  function calDates(now){
+    var dates=upcomingSessions(now,calDraft.days||36,calDraft.time);
+    return calDraft.days?dates:dates.filter(function(d){return d===calDraft.single;});
+  }
   function calSelection(now){
-    return upcomingSessions(now,calDraft.days,calDraft.time).filter(function(d){return !calDraft.excluded.has(d);});
+    return calDates(now).filter(function(d){return !calDraft.excluded.has(d);});
+  }
+  function newCalendarDraft(date,now){
+    var quiet=quietSettings(), time=quiet?quiet.at:'19:00';
+    if(date===dstr(now) && time<=pad(now.getHours())+':'+pad(now.getMinutes())){
+      var minutes=Math.min(1439,Math.ceil((now.getHours()*60+now.getMinutes()+35)/5)*5);
+      time=pad(Math.floor(minutes/60))+':'+pad(minutes%60);
+    }
+    return {days:date?0:14,single:date||null,time:time,alarm:30,excluded:new Set()};
+  }
+  function canSendCalendar(){
+    try {
+      return !!(navigator.share && navigator.canShare && navigator.canShare({files:[new File([''], 'Tapp.ics',{type:'text/calendar'})]}));
+    } catch(e) {return false;}
   }
   function calPreview(now){
-    var dates=upcomingSessions(now,calDraft.days,calDraft.time);
+    var dates=calDates(now), single=!calDraft.days;
     var count=dates.filter(function(d){return !calDraft.excluded.has(d);}).length;
     var list=dates.map(function(d){
       var on=!calDraft.excluded.has(d);
       return '<button data-act="cal-pick" data-d="'+d+'" aria-pressed="'+on+'" aria-label="'+WDM[wIdx(d)]+', '+fmtDMY(d)+'">'+
         '<small>'+WDM[wIdx(d)]+'</small><b>'+fmtShort(d)+'</b>'+(on?ic('check'):'')+'</button>';
     }).join('');
-    var message=!calDraft.time?'Укажи время начала.':!dates.length?'На этот период нет предстоящих тренировок. Измени дни выше или выбери другой период.':
-      !count?'Выбери хотя бы одну дату.':'В файле '+count+' '+pluralWork(count)+'. На каждую отведён час.';
-    return (dates.length?'<p class="fnote">Нажми на дату, чтобы исключить её из файла.</p><div class="cal-picks'+(dates.length%3===0?' cal-thirds':'')+'">'+list+'</div>':'')+
-      '<p class="fnote" role="status">'+message+'</p>'+
+    var expired=single && calDraft.single===dstr(now) && calDraft.time<=pad(now.getHours())+':'+pad(now.getMinutes());
+    var message=!calDraft.time?'Укажи время начала.':expired?'Для сегодняшней тренировки укажи время позже текущего.':
+      single && !dates.length?'Этой тренировки уже нет среди предстоящих. Выбери другой период.':!dates.length?'На этот период нет предстоящих тренировок. Измени дни выше или выбери другой период.':
+      !count?'Выбери хотя бы одну дату.':single?WDM[wIdx(dates[0])]+', '+fmtDMY(dates[0])+' · 1 час':'В файле '+count+' '+pluralWork(count)+'. На каждую отведён час.';
+    if(dates[0]===dstr(now) && !calDraft.excluded.has(dates[0]) && calDraft.alarm>0 &&
+      +calDraft.time.slice(0,2)*60 + +calDraft.time.slice(3) - calDraft.alarm<=now.getHours()*60+now.getMinutes())
+      message+=' Время напоминания на сегодня уже прошло. Выбери меньший интервал.';
+    return (!single && dates.length?'<p class="fnote">Нажми на дату, чтобы исключить её из файла.</p><div class="cal-picks'+(dates.length%3===0?' cal-thirds':'')+'">'+list+'</div>':'')+
+      '<p class="fnote" role="status" data-cal-single="'+(single&&count?dates[0]:'')+'">'+message+'</p>'+
       '<button class="pri wide" data-act="cal-save"'+(count?'':' disabled')+'>'+ic('download')+'Скачать календарь</button>'+
+      (count && canSendCalendar()?'<button class="sec wide cal-send" data-act="cal-share">'+ic('upload')+'Поделиться файлом</button>':'')+
       '<p class="fnote" id="cal-result" role="status"></p>';
   }
   function calendarCard(){
     if(!window.TappWorkoutCalendar)return '';
-    var quiet=quietSettings();
-    if(!calDraft)calDraft={days:14,time:quiet?quiet.at:'19:00',alarm:30,excluded:new Set()};
+    if(!calDraft)calDraft=newCalendarDraft(null,new Date());
+    var spans=calDraft.single?[0,7,14,28]:[7,14,28];
     return '<section class="card cal-export" id="cal-export"><h2>'+ic('calendar')+'Календарь телефона</h2>'+
       '<p class="fnote">Ближайшие тренировки с учётом программы и переносов. Время местное.</p>'+
-      '<div class="seg" role="group" aria-label="Период с сегодняшнего дня">'+[7,14,28].map(function(n){
-        return '<button data-act="cal-span" data-n="'+n+'" aria-pressed="'+(n===calDraft.days)+'">'+n+' дней</button>';
+      '<div class="seg'+(calDraft.single?' cal-spans':'')+'" role="group" aria-label="Период с сегодняшнего дня">'+spans.map(function(n){
+        return '<button data-act="cal-span" data-n="'+n+'" aria-pressed="'+(n===calDraft.days)+'">'+(n?n+' дней':fmtShort(calDraft.single))+'</button>';
       }).join('')+'</div><div class="cal-fields">'+
       '<label>Начало<input type="time" id="cal-time" value="'+esc(calDraft.time)+'"></label>'+
       '<label>Напомнить<select id="cal-alarm">'+[[null,'Не нужно'],[0,'В начале'],[10,'За 10 мин'],[30,'За 30 мин'],[60,'За час']].map(function(o){
@@ -6065,9 +6524,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var button=date && node.querySelector('[data-d="'+date+'"]');
     if(button)button.focus({preventScroll:true});
   }
-  function saveCalendar(){
+  async function saveCalendar(share){
     var now=new Date(), dates=calSelection(now);
     var visible=Array.from(document.querySelectorAll('.cal-picks [aria-pressed=true]'),function(b){return b.dataset.d;});
+    var single=document.querySelector('#cal-preview [data-cal-single]').dataset.calSingle;
+    if(single)visible.push(single);
     if(!dates.length || dates.join()!==visible.join()){
       refreshCalendar();
       document.getElementById('cal-result').textContent='Расписание изменилось. Проверь даты перед скачиванием.';
@@ -6076,10 +6537,17 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var line=document.getElementById('cal-result');
     try{
       var text=window.TappWorkoutCalendar.build(dates,calDraft.time,calDraft.alarm,now);
-      dlText('Tapp-'+dates[0]+'.ics',text,'text/calendar;charset=utf-8');
+      var name='Tapp-'+dates[0]+'.ics';
+      if(share){
+        var file=new File([text],name,{type:'text/calendar'});
+        await navigator.share({files:[file]});
+      }else dlText(name,text,'text/calendar;charset=utf-8');
       line.textContent='Открой файл .ics в календаре и подтверди импорт. Расписание в Tapp не изменится.';
-    }catch(e){line.textContent='Не удалось создать файл. Проверь время и даты.';}
-    line.scrollIntoView({block:'nearest'});
+    }catch(e){
+      if(share && e && e.name==='AbortError'){line.textContent='';return;}
+      line.textContent=share?'Не удалось передать файл. Нажми «Скачать календарь».':'Не удалось создать файл. Проверь время и даты.';
+    }
+    if(line.isConnected)line.scrollIntoView({block:'nearest'});
   }
   function calendarFieldChanged(e){
     if(!calDraft)return;
@@ -6087,8 +6555,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       calDraft.time=e.target.value;
       refreshCalendar();
     }else if(e.target.id==='cal-alarm'){
-      calDraft.alarm=e.target.value==='null'?null:Number(e.target.value);
-      document.getElementById('cal-result').textContent='';
+      var alarm=e.target.value==='null'?null:Number(e.target.value);
+      if(alarm!==calDraft.alarm){calDraft.alarm=alarm;refreshCalendar();}
     }
   }
   // WebKit can fire change on blur between pointerup and click. Keep the tapped date in the DOM.
@@ -6117,32 +6585,42 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function setUserName(v) { try { localStorage.setItem(NAME_KEY, v); } catch (e) { /* not saved */ } }
   function onboardingDone() {
     ui.onboard = '';
+    ui.progSel = ui.progOpen = ui.progDay = null;
+    ui.progDate = '';
     try { localStorage.setItem(ONBOARD_KEY, 'done'); } catch (e) { /* optional marker */ }
   }
   function onboardingStep(step) {
     ui.onboard = ['welcome', 'profile', 'program'].indexOf(step) >= 0 ? step : 'welcome';
     try { localStorage.setItem(ONBOARD_KEY, ui.onboard); } catch (e) { /* optional marker */ }
   }
+  function forgeLight() {
+    return '<span class="forge-light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+  }
   function onboardingHtml() {
     var step = ui.onboard || 'welcome', h = '<div class="onb-layer"><section class="card onb-card" role="dialog" aria-modal="true" aria-labelledby="onb-title">';
     function actions(primary, secondary) { return '<div class="onb-actions">' + primary + (secondary || '') + '</div>'; }
-    if (step !== 'welcome') h += '<button class="onb-back" data-act="onboard-back" data-to="' + (step === 'program' ? 'profile' : 'welcome') + '">← Назад</button>';
+    var n=step==='welcome'?1:step==='profile'?2:3;
+    var kicker='<span class="onb-kicker">Tapp · '+n+' из 3<i aria-hidden="true" style="--done:'+n*100/3+'%"></i></span>';
+    if (step !== 'welcome') h += '<div class="onb-top"><button class="onb-back" data-act="onboard-back" data-to="' + (step === 'program' ? 'profile' : 'welcome') + '">' + ic('left') + 'Назад</button>'+kicker+'</div>';
     if (step === 'welcome') {
-      h += '<p class="onb-kicker">TrainLog · 1 из 3</p><h2 id="onb-title">Тренируйся в своём темпе</h2>' +
-        '<p>Тренировки, питание и профиль сохраняются на этом устройстве. Аккаунт не нужен.</p>' +
-        '<ul class="onb-points"><li>' + ic('shield') + '<span>При поиске штрихкода нужен интернет; журнал тренировок и питания в Open Food Facts не отправляется.</span></li><li>' + ic('dumbbell') + '<span>Можно выбрать готовую программу или начать с одного упражнения.</span></li><li>' + ic('target') + '<span>Имя и профиль необязательны, а цели питания пока выключены. Резервная копия в Профиле поможет перенести или восстановить записи.</span></li></ul>' +
+      h += '<div class="onb-forge">' + forgeLight() + '<img alt="" src="assets/avatars/k-iron-standing-v1.png">' + kicker +
+        '<h2 id="onb-title">Тренируйся<br>в своём темпе</h2></div>' +
+        '<p>Журнал хранится на этом устройстве. Аккаунт не нужен.</p>' +
+        '<ul class="onb-points"><li>' + ic('dumbbell') + '<span>Выбери программу или начни с одного упражнения.</span></li>' +
+        '<li>' + ic('shield') + '<span>Для поиска штрихкода нужен интернет. Журнал в Open Food Facts не отправляется.</span></li>' +
+        '<li>' + ic('target') + '<span>Профиль можно заполнить позже. Там же можно сохранить резервную копию журнала.</span></li></ul>' +
         actions('<button class="pri" data-act="onboard-next">Настроить приложение</button>', '<button class="sec" data-act="onboard-finish">Начать без настройки</button>');
     } else if (step === 'profile') {
-      h += '<p class="onb-kicker">TrainLog · 2 из 3</p><h2 id="onb-title">Профиль — по желанию</h2>' +
+      h += '<h2 id="onb-title">Профиль — по желанию</h2>' +
         '<p>Можно оставить поля пустыми и заполнить позже в Профиле. Они нужны только для отдельных расчётов.</p>' +
         '<label class="f onb-field"><span>Имя (необязательно)</span><input id="ob-name" autocomplete="off" maxlength="24" placeholder="Можно оставить пустым" value="' + esc(userName()) + '"></label>' +
         '<div class="entry" style="margin:0"><label class="f onb-field"><span>Рост, см (необязательно)</span><input id="ob-height" inputmode="numeric" autocomplete="off" placeholder="Например, 170" value="' + (state.prof.h || '') + '"></label>' +
-        '<label class="f onb-field"><span>Возраст (необязательно)</span><input id="ob-age" inputmode="numeric" autocomplete="off" placeholder="Можно пропустить" value="' + (state.prof.age || '') + '"></label></div>' +
+        '<label class="f onb-field"><span>Возраст (необязательно)</span><input id="ob-age" inputmode="numeric" autocomplete="off" placeholder="Возраст" value="' + (state.prof.age || '') + '"></label></div>' +
         '<p class="fnote">Цели питания выключены. Ты сможешь включить их позже сам.</p>' +
         actions('<button class="pri" data-act="onboard-profile-save">Сохранить и выбрать программу</button>', '<button class="sec" data-act="onboard-profile-skip">Оставить пустым</button>');
     } else {
       var choices = progSorted().filter(function (p) { return progCanStart(p) && progType(p) !== '531'; }).slice(0, 4);
-      h += '<p class="onb-kicker">TrainLog · 3 из 3</p><h2 id="onb-title">Выбери программу</h2><p>Это можно сделать сейчас или позже. Начать можно и без плана.</p>' +
+      h += '<h2 id="onb-title">Выбери программу</h2><p>Можно начать без плана и выбрать программу позже.</p>' +
         '<div class="onb-programs">' + choices.map(function (p) { return pgCard(p); }).join('') + '</div>' +
         '<p class="fnote">Все программы и их расписание доступны в Профиле. Выбирай нагрузку по самочувствию; начать можно с лёгкого варианта.</p>' +
         actions('<button class="sec" data-act="onboard-finish">Выбрать позже и перейти к тренировке</button>');
@@ -6287,10 +6765,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       }).join('') + '</div></div>' +
       reminderSettings() +
       '<div class="setg"><p class="sub">Доступ без интернета</p><p id="offline-state" role="status"></p><button class="linkbtn" data-act="sub" data-s="device">Проверить версию и файлы</button></div>' +
-      '<div class="setg"><p class="sub">При записи подхода или еды</p><div class="chips">'+
+      '<div class="setg"><p class="sub">Отклик при нажатии и записи</p><div class="chips">'+
         (navigator.vibrate ? chipBtn('fxset','data-k="h"','Короткая вибрация',fxOn('h')) : '') +
-        chipBtn('fxset','data-k="a"','Звук записи',fxOn('a'))+'</div></div>' +
-      '<div class="setg"><p class="sub">Сигнал после отдыха</p><div class="chips">' + chipBtn('fxset', 'data-k="v"', 'Вибрация', fxOn('v')) + chipBtn('fxset', 'data-k="s"', 'Звук', fxOn('s')) + '</div><p class="fnote">Браузер может не подавать сигнал, если приложение свёрнуто или экран выключен. Таймер при возвращении сам пересчитает остаток.</p></div>' +
+        chipBtn('fxset','data-k="a"','Звук записи',fxOn('a'))+'</div>'+
+        (navigator.vibrate ? '' : '<p class="fnote">Здесь доступен визуальный отклик. Браузер не поддерживает вибрацию.</p>')+'</div>' +
+      '<div class="setg"><p class="sub">Сигнал после отдыха</p><div class="chips">' + (navigator.vibrate ? chipBtn('fxset', 'data-k="v"', 'Вибрация', fxOn('v')) : '') + chipBtn('fxset', 'data-k="s"', 'Звук', fxOn('s')) + '</div><p class="fnote">Браузер может не подавать сигнал, если приложение свёрнуто или экран выключен. Таймер при возвращении сам пересчитает остаток.</p></div>' +
       '<div class="setg"><p class="sub">Ввод подхода</p><div class="chips">' + chipBtn('advset', 'data-v="1"', 'Тип подхода и запас повторов', advOn()) + chipBtn('advset', 'data-v="0"', 'Только вес и повторы', !advOn()) + '</div><p class="fnote">Расширенный ввод добавляет разминку, дроп-сет, запас повторов и отметку дискомфорта. Всё необязательно.</p></div>' +
       '<div class="setg"><p class="sub">Питание</p><p class="fnote">' + ((g.kcal || g.fat || g.carbs || g.protein) ? 'Цели заданы.' : 'Цель по белку считается сама, остальные не заданы.') + '</p>' +
       '<div class="acts"><button class="sec" data-act="goaledit" data-t="food">' + ic('edit') + 'Цели на день</button></div></div>' + petSettings() + '</section>';
@@ -6548,10 +7027,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
   function armorCaption() {
     var a = journeyArmor();
-    return '<small>' + a.tier.name + (a.clasp ? ' · звезда за план' : '') + '</small>' + (a.next ? '<small>' + a.next.name + ' · дней с тренировкой ' + a.days + ' / ' + a.next.at + '</small>' : '');
-  }
-  function armorMark(armor) {
-    return '<span class="armor-mark tier-' + armor.tier.at + '" title="' + armor.tier.name + '" aria-label="' + armor.tier.name + '">' + ic(armor.tier.icon) + (armor.clasp ? '<i aria-label="Звезда за выполнение плана">★</i>' : '') + '</span>';
+    return '<small>' + a.tier.name + (a.clasp ? ' · звезда за план' : '') + '</small>' + (ui.petArmor && a.next ? '<small>' + a.next.name + ' · ' + a.days + ' из ' + a.next.at + ' тренировок</small>' : '');
   }
   function journeySlot(date) {
     var at = progAt(state.prog, date);
@@ -6570,18 +7046,27 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var input = document.getElementById('journey-date'), dest = input && input.value, src = todayStr(), session = state.sessions[src];
     if (!dest || !DATE_RE.test(dest) || dest <= src || !journeyCanMove(session)) { setMsg('Выбери будущую дату.'); return; }
     if (dayType(dest) !== 'rest' || state.sessions[dest] && state.sessions[dest].exercises.length) { setMsg('Этот день уже занят. Выбери свободный день.'); return; }
-    var act = state.prog, at = journeySlot(src);
+    var act = state.prog, at = journeySlot(src), moves=act && act.moves;
+    var oldDest=state.sessions[dest], plan=cleanPlan(state.plan);
     if (at) {
       var targetSlot = progAt(act, dest);
       if (targetSlot && targetSlot.wi >= 0) { setMsg('На эту дату стоит занятие программы. Выбери другой день.'); return; }
       if (progEnd(act) && dest > progEnd(act)) { setMsg('Выбери день до конца программы.'); return; }
-      act.moves = act.moves || {};
+      act.moves=Object.assign({},moves);
       var orig = act.moves[src] || src;
       act.moves[src] = act.moves[dest] || dest;
       act.moves[dest] = orig;
     }
-    if (session) { session.date = dest; state.sessions[dest] = session; delete state.sessions[src]; }
-    state.plan.days[src] = 'rest'; state.plan.days[dest] = 'train'; ui.moveQuest = ''; persistPlan(); render();
+    if(session){state.sessions[dest]=Object.assign({},session,{date:dest});delete state.sessions[src];}
+    plan.days[src]='rest';plan.days[dest]='train';
+    if(!saveJournalField('plan',plan)){
+      if(at){if(moves)act.moves=moves;else delete act.moves;}
+      if(session)state.sessions[src]=session;
+      if(oldDest)state.sessions[dest]=oldDest;else delete state.sessions[dest];
+      return;
+    }
+    clearWorkoutUndo(src);clearWorkoutUndo(dest);
+    ui.moveQuest='';render();
     setMsg('Тренировка перенесена на ' + fmtShort(dest));
   }
   function exerciseRail(exs) {
@@ -7251,7 +7736,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var rows=state[key].filter(function(row){return row.date!==date;});
     rows.push(Object.assign({date:date},result.row));
     rows.sort(function(a,b){return a.date.localeCompare(b.date);});
-    if(!persistBody(key,rows)) return;
+    if(!saveJournalField(key,rows)) return;
     hideEntryPad(true);
     log.saved=true;
     log.draft={};
@@ -7267,7 +7752,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       icon:'trash',label:'Удалить',danger:true,body:fmtDMY(date)+' · '+bodyReading(entry,key).join(' · ')},
       function(){
         if(ui.bodyLog!==log || !state[key].includes(entry)) return;
-        if(!persistBody(key,state[key].filter(function(row){return row.date!==date;}))) return;
+        if(!saveJournalField(key,state[key].filter(function(row){return row.date!==date;}))) return;
         log.drafts.delete(key+':'+date);
         if(log.date===date) selectBodyDay(date,key);
         else render();
@@ -7921,23 +8406,33 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
   function petCard() {
     if (!petOn()) return '';
-    var s = petState(), paused = state.pet.pause && state.pet.pause >= todayStr(), cur = AVATARS.filter(function (x) { return x.id === state.pet.id; })[0], quote = petHomeQuote();
-    var name = cur ? cur.name : 'Стальной', material = cur ? cur.material : 'Сталь', hintOpen = !!ui.petHint;
-    return '<section class="card petcard" aria-label="Боевой дух"><div class="pethead"><div><h2>Боевой дух</h2><p class="pet-kicker">Твой спутник тренировок</p></div><div class="pet-head-tools"><span class="petlv ' + s.st + '">' + s.label + '</span><button type="button" class="pet-settings-shortcut sec" data-act="sub" data-t="profile" data-s="settings" aria-label="Настроить боевой дух" title="Настроить боевой дух">' + ic('gear') + '</button></div></div>' +
-      '<div class="pet-scene"><div class="pet-health"><div class="pet-healthline"><span>Здоровье</span><b>' + s.hp + ' / 100</b></div><div class="hpbar ' + s.st + '" role="img" aria-label="Здоровье ' + s.hp + ' из 100"><i style="width:' + s.hp + '%"></i></div></div>' +
-      '<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="' + hintOpen + '" aria-label="Нажми на образ ' + esc(name) + ', чтобы узнать, как поддержать бодрость"><span class="pet-avatar-frame" data-spirit="' + esc(state.pet.id) + '"><img src="' + s.file + '" alt="' + esc(name) + ', ' + esc(s.label) + '"></span><span class="pet-tap-label">Нажми на меня</span></button>' +
-      (quote ? '<div class="pet-dialog" aria-live="polite"><span>Говорит боевой дух</span><p>«' + esc(quote.text) + '»</p></div>' : '') +
-      '<div class="pet-rank">' + armorMark(journeyArmor()) + '<div><b class="pet-material">Доспех · ' + esc(material) + '</b>' + armorCaption() + '</div></div></div>' +
-      (hintOpen ? '<div class="pet-hint" role="status"><b>Как поддержать бодрость</b><span>' + esc(petSupportHint(s, paused)) + '</span></div>' : '') + '</section>';
+    var s=petState(), paused=state.pet.pause && state.pet.pause>=todayStr();
+    var cur=AVATARS.find(function(x){return x.id===state.pet.id;}), quote=petHomeQuote();
+    var name=cur?cur.name:'Стальной', material=cur?cur.material:'Сталь', hintOpen=!!ui.petHint;
+    var cuirass='<svg class="pet-cuirass" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">' +
+      '<path fill="currentColor" fill-opacity=".12" d="M11 4 5 7 3 14l5 2 2 12 8 4 8-4 2-12 5-2-2-7-6-3-3 2h-8Z"/>' +
+      '<path d="m11 4 2 5 5 3 5-3 2-5M8 16l2-5m18 5-2-5M9 18l9 4 9-4m-9-6v10m-8 2 8 3 8-3M4 10l5-2m23 2-5-2"/></svg>';
+    return '<section class="card petcard" aria-label="Боевой дух"><div class="pethead"><h2>Боевой дух</h2>' +
+      '<span class="petlv '+s.st+'">'+esc(paused?'Пауза':s.label)+'</span>' +
+      '<button type="button" class="pet-settings-shortcut sec" data-act="sub" data-t="profile" data-s="settings" data-focus="spirit-options" aria-label="Настроить боевой дух">'+ic('gear')+'</button></div>' +
+      '<div class="pet-scene'+(quote?'':' quiet')+'">'+forgeLight()+'<button type="button" class="pet-avatar" data-act="pet-tap" aria-expanded="'+hintOpen+'" aria-label="Как поддержать бодрость · '+esc(name)+'"><span class="pet-avatar-frame" data-spirit="'+esc(state.pet.id)+'"><img src="'+s.file+'" alt="'+esc(name)+', '+esc(s.label)+'"></span></button>' +
+      (quote?'<div class="pet-dialog pixel-talk" aria-live="polite"><p>«'+esc(quote.text)+'»</p></div>':'')+'</div>' +
+      '<button type="button" class="pet-health" data-act="pet-tap" aria-expanded="'+hintOpen+'"><span class="pet-healthline"><span>'+ic('heart')+' Здоровье</span><b>'+s.hp+' / 100</b></span><span class="hpbar '+s.st+'"><i style="width:'+s.hp+'%"></i></span></button>' +
+      (hintOpen?'<div class="pet-hint" role="status"><b>Как поддержать бодрость</b><span>'+esc(petSupportHint(s,paused))+'</span></div>':'') +
+      '<button class="pet-rank" data-act="pet-armor" aria-expanded="'+!!ui.petArmor+'">'+cuirass+'<span><b class="pet-material">Доспех · '+esc(material)+'</b>'+armorCaption()+'</span>'+ic('right')+'</button>' +
+      (ui.petArmor?'<div class="ppicks pet-wardrobe" role="group" aria-label="Выбор доспеха">'+petChoices(state.pet)+'</div>':'')+'</section>';
   }
-  function petSettings() {
-    var p = state.pet, paused = p.pause && p.pause >= todayStr();
-    var pick = AVATARS.map(function (x) {
+  function petChoices(p) {
+    return AVATARS.map(function (x) {
       var on = x.id === p.id;
       return '<button class="ppick' + (on ? ' on' : '') + '" data-spirit="' + esc(x.id) + '" data-act="petpick" data-id="' + x.id + '" aria-pressed="' + on + '" aria-label="' + esc(x.name + ', материал ' + x.material) + '" title="' + esc(x.material) + '"><img src="./assets/avatars/' + x.id + '-standing-v1.png" alt="" loading="lazy"></button>';
     }).join('');
+  }
+  function petSettings() {
+    var p = state.pet, paused = p.pause && p.pause >= todayStr();
+    var pick = petChoices(p);
     var voices = [['short', 'Короткие'], ['auto', 'Автоматические'], ['off', 'Без реплик']].map(function (x) { return '<button class="chip' + (p.voice === x[0] ? ' on' : '') + '" data-act="petvoice" data-v="' + x[0] + '" aria-pressed="' + (p.voice === x[0]) + '">' + x[1] + '</button>'; }).join('');
-    return '<div class="setg"><p class="sub">Боевой дух</p><p class="fnote">Выбери образ и материал доспеха. Боевой дух меняется отдельно от аватара профиля.</p><div class="ppicks" role="group" aria-label="Выбор образа боевого духа">' + pick + '</div><div class="chips">' + chipBtn('petset', 'data-v="1"', 'Показывать боевой дух', !p.off) + chipBtn('petset', 'data-v="0"', 'Скрыть', p.off) + '</div>' +
+    return '<div class="setg" id="spirit-options"><p class="sub">Боевой дух</p><p class="fnote">Выбери образ и материал доспеха. Боевой дух меняется отдельно от аватара профиля.</p><div class="ppicks" role="group" aria-label="Выбор образа боевого духа">' + pick + '</div><div class="chips">' + chipBtn('petset', 'data-v="1"', 'Показывать боевой дух', !p.off) + chipBtn('petset', 'data-v="0"', 'Скрыть', p.off) + '</div>' +
       '<p class="fnote">Реплики</p><div class="chips" role="group" aria-label="Настройка реплик боевого духа">' + voices + '</div>' +
       '<p class="fnote">Запись тренировки добавляет 15 здоровья, день отдыха — 3. Пропуск сохраняет заработанное.</p>' +
       (paused ? '<p class="fnote">Пауза до ' + fmtDMY(p.pause) + '. Боевой дух не теряет здоровье.</p><div class="acts"><button class="sec" data-act="petresume">Снять паузу</button></div>'
@@ -7980,14 +8475,21 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     el.animate([{opacity:.55,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}],
       {duration:185,easing:'cubic-bezier(.2,.8,.25,1)'});
   }
-  function animatePickerChange(oldPage, oldOrder) {
+  function animatePickerChange(oldPage, oldOrder, wasChoosingPortion) {
     var panel = document.querySelector('.tavern');
     if (!panel || reducedMotion.matches) return;
     if (!oldPage) appear(panel, 22);
-    else if (oldPage !== panel.dataset.page) appear(panel.querySelector('#food-picker'), 10);
+    else if (!wasChoosingPortion && panel.querySelector('#food-g')) {
+      panel.querySelectorAll('.portion-title,.portion-input,.portion-options,#food-res,[data-act="foodadd"]').forEach(function(part,i) {
+        if (part.animate) part.animate([{opacity:.48,translate:'0 10px'},{opacity:1,translate:'0 0'}], {
+          duration:230, delay:i*18, fill:'backwards', easing:'cubic-bezier(.18,.8,.23,1)'
+        });
+      });
+    } else if (oldPage !== panel.dataset.page) appear(panel.querySelector('#food-picker'), 10);
     var order = panel.querySelector('.tv-order:not([hidden])');
     if (order && order.textContent !== oldOrder) appear(oldOrder ? order.querySelector('span') : order, 7);
   }
+  var lastRestScene = '';
   function render() {
     try { petRevive(); } catch (e) { /* не страшно */ }
     insCache = null;
@@ -8004,6 +8506,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var a = document.activeElement, fid = a && a.id, ss = null, se = null;
     try { ss = a.selectionStart; se = a.selectionEnd; } catch (e) { /* not a text input */ }
     var views = { today: viewToday, body: viewBodyLog, progress: viewOverview, muscle: viewMuscle, dyn: viewProgress, food: viewFood, profile: viewProfile };
+    var previousSetup=app.querySelector('.onb-card'), setupScroll=previousSetup ? previousSetup.scrollTop : 0;
     var wasChoosingPortion = !!document.getElementById('food-g');
     var previousPanel = document.querySelector('.tavern');
     var oldPage = previousPanel && previousPanel.dataset.page;
@@ -8019,6 +8522,16 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       renderMemo={muscles:new Map()};
       try {
         app.innerHTML = ui.onboard ? onboardingHtml() : saveBanner() + (views[ui.tab] || viewToday)();
+        var restScene=ui.tab==='today' && app.querySelector('.rest-landscape');
+        var restSceneKey=restScene ? ui.date+'|'+currentTheme() : '';
+        if(restSceneKey && restSceneKey!==lastRestScene && !reducedMotion.matches) restScene.classList.add('is-lit');
+        lastRestScene=restSceneKey;
+        if (ui.onboard) {
+          var setup=app.querySelector('.onb-card');
+          setup.dataset.step=ui.onboard;
+          if (!previousSetup || previousSetup.dataset.step!==ui.onboard) setup.classList.add('onb-enter');
+          else setup.scrollTop=setupScroll;
+        }
         topBar();
       }
       finally { renderMemo=null; }
@@ -8031,7 +8544,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     nav.className = 'nav' + (ui.qa ? ' qa' : '');
     setupFoodPads();
     trayRestore();
-    if (tray) animatePickerChange(oldPage,oldOrder && oldOrder.textContent);
+    if (tray) animatePickerChange(oldPage,oldOrder && oldOrder.textContent,wasChoosingPortion);
     nav.hidden = !!ui.onboard || !!tray;
     if(ui.qa) nav.innerHTML='<div>'+qaBar()+'</div>';
     else {
@@ -8067,6 +8580,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
     if (ui.lbl && ui.lbl.stage === 'crop') lblCropDraw();
     var preview=document.getElementById('label-preview'), source=ui.lbl && (ui.lbl.preview || lblTable || lblCanvas);
+    var proof=document.getElementById('label-net'), weight=ui.lbl && ui.lbl.weightProof;
+    if(proof && weight){
+      proof.width=weight.width;proof.height=weight.height;
+      proof.getContext('2d').drawImage(weight,0,0);
+    }
     if(preview && source){
       var topY=ui.lbl.res && ui.lbl.res.header ? ui.lbl.res.header*source.height : 0;
       var bottomY=source.rules && topY ? Math.min(source.height,source.rules[source.rules.length-1]+source.width*.31) : source.height;
@@ -8347,7 +8865,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   var spiritPanel=document.getElementById('spirit-panel');
   var spiritFocus=null;
   var spiritTopics={
-    today:'Сегодня',next:'Когда в зал?',tomorrow:'Завтра',yesterday:'Вчера',last:'Прошлая тренировка',
+    today:'Сегодня',next:'Когда в зал?',reminder:'Напоминания',tomorrow:'Завтра',yesterday:'Вчера',last:'Прошлая тренировка',
     week:'За неделю',previousWeek:'Прошлая неделя',month:'За 30 дней',stats:'Мои подходы',volume:'Тоннаж',time:'Время в зале',
     path:'Мой путь',chronicle:'Хроника',frequent:'Частые упражнения',records:'Рекорды',awards:'Награды',muscles:'Карта мышц',
     food:'Питание за неделю',meals:'Еда сегодня',mealsBefore:'Еда вчера',usual:'Частые продукты',motivate:'Подбодри',help:'Как спросить?'
@@ -8578,7 +9096,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (reaction.proud || topic==='records' || topic==='awards') place='honors';
     else if (topic==='today' || topic==='motivate') place=reaction.rest?'rest':'forge';
     else if (topic==='food') place='kitchen';
-    else if (topic==='next' || topic==='tomorrow') place='horizon';
+    else if (topic==='next' || topic==='tomorrow' || topic==='reminder') place='horizon';
     else if (/^(week|previousWeek|muscles|muscle|last|yesterday|chronicle|stats|volume|month|exercise|frequent|path|time)(:|$)/.test(topic)) place='library';
     var mood=reaction.proud?'proud':place==='rest'?'rest':place==='forge'?'ready':'think';
     var pose=spiritStance(place,mood);
@@ -8985,7 +9503,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return '';
   }
 
-  function spiritAnswer(topic, reaction) {
+  function spiritAnswer(topic, reaction, question) {
     var today=todayStr(), first=weekStart(today), current=state.sessions[today], count=setCount(current);
     var restDay=dayType(today)==='rest', done=current && (current.finished || current.dur);
     var dates=sortedDates().reverse().filter(function(d){return d<=today && setCount(state.sessions[d]);});
@@ -9010,10 +9528,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (topic==='today') {
       if (count) return (done?'Тренировка завершена. ':'Уже в журнале · ')+count+' '+plural(count)+'. '+list(moves(current))+'.';
       if (restDay) {
-        for(var offset=1;offset<=35;offset++){
-          var day=addDays(today,offset);
-          if(dayType(day)==='train') return 'Сегодня день отдыха. Следующая тренировка '+(offset===1?'завтра, ':'')+fmtShort(day)+' ('+WDM[wIdx(day)]+').';
-        }
+        var day=upcomingSessions(pd(today),36,null)[0];
+        if(day) return 'Сегодня день отдыха. Следующая тренировка '+(day===addDays(today,1)?'завтра, ':'')+fmtShort(day)+' ('+WDM[wIdx(day)]+').';
         return 'Сегодня день отдыха. На ближайшие пять недель занятий в расписании нет.';
       }
       var planned=current && current.exercises.map(function(ex){return exerciseLabel(ex.name);});
@@ -9022,11 +9538,23 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       return names.length?'В похожие дни у тебя в журнале были '+list(names)+'. Найдёшь их в «Упражнениях дня».':'По расписанию сегодня тренировка. Выбери упражнение на главной, когда будешь готов.';
     }
     if (topic==='next') {
-      for (var i=1;i<=35;i++) {
-        var next=addDays(today,i);
-        if (dayType(next)==='train') return 'По расписанию следующее занятие '+(i===1?'завтра, ':'')+fmtShort(next)+' ('+WDM[wIdx(next)]+').';
+      var next=upcomingSessions(pd(today),36,null)[0];
+      reaction.date=next;
+      if(!next)return 'На ближайшие пять недель тренировок в расписании нет.';
+      var when=next===today?'сегодня, ':next===addDays(today,1)?'завтра, ':'';
+      return 'Ближайшая тренировка '+when+fmtShort(next)+' ('+WDM[wIdx(next)]+').';
+    }
+    if (topic==='reminder') {
+      var request=(question||'').toLowerCase();
+      var dayWord=request.match(/(?:^|[^а-яё])(сегодня|завтра|послезавтра)(?![а-яё])/);
+      if(dayWord && !/недел|кажд|повторять/.test(request)){
+        var wanted=addDays(today,['сегодня','завтра','послезавтра'].indexOf(dayWord[1]));
+        if(!upcomingSessions(pd(today),3,null).includes(wanted))
+          return 'На '+fmtShort(wanted)+' нет предстоящей тренировки. Проверь расписание или выбери другие дни для напоминаний.';
+        reaction.date=wanted;
+        return 'Тренировка '+fmtShort(wanted)+'. Проверь время начала и выбери, за сколько напомнить. Открой файл в календаре телефона и подтверди импорт.';
       }
-      return 'На ближайшие пять недель тренировок в расписании нет.';
+      return 'Выбери дни и время, затем открой файл в календаре телефона. Напоминания появятся после импорта. Если перенесёшь тренировку в Tapp, обнови событие в календаре.';
     }
     if (topic==='last') {
       var last=dates.find(function(d){return d<today;});
@@ -9260,7 +9788,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       '<div class="vol-total">Объём<b>'+focus.volume.label+'</b><small>'+focus.volume.detail+'</small></div>'+detail+'</div>';
   }
   function spiritPrompts(base) {
-    var choices={help:['stats','mealsBefore','muscles','next'],today:['next','week','last','motivate'],next:['tomorrow','week','motivate'],tomorrow:['next','last','motivate'],last:['path','frequent','week'],
+    var choices={help:['stats','mealsBefore','muscles','next'],today:['next','week','last','motivate'],next:['tomorrow','week','motivate'],reminder:['next','tomorrow','today'],tomorrow:['next','last','motivate'],last:['path','frequent','week'],
       week:['previousWeek','records','chronicle'],previousWeek:['week','month'],path:['chronicle','records'],motivate:['motivate','path','chronicle'],
       stats:['volume','time'],volume:['stats','time'],time:['volume','last'],meals:['mealsBefore','usual'],mealsBefore:['meals','food'],
       food:['meals','usual'],muscles:['frequent','week'],chronicle:['awards','path'],records:['path','awards','chronicle'],
@@ -9331,6 +9859,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if(slot>=0 && !/недел|завтра(?!к)/.test(key)) return 'meal:'+slot+(/вчера/.test(key)?':yesterday':'');
     if (/что (я )?(съ)?ел|съел|калори|ккал|бжу|питани|по еде|белка|рацион|(^| )еда( |$)/.test(key))
       return /вчера/.test(key)?'mealsBefore':/недел|средн/.test(key)?'food':'meals';
+    if (/^(?:поставь |настрой |включи )?(?:напоминани|уведомлени)|(?:добавь|запиши|внеси).*в календар|напомни (?:мне )?(?:о |об |про |сходить |пойти |(?:после)?завтра |сегодня |в \d).*?(?:тренировк|зал|заняти)/.test(key))
+      return 'reminder';
     if (/программ|план трениров|составь.*трениров|подбер[иу].*трениров/.test(key)) return 'program';
     if (/тоннаж|объем|сколько килограмм/.test(key) ||
         (spiritTopic.split(':')[0]==='volume' && /^(а )?((за )?((эту |прошлую )?неделю|месяц|30 дней)|неделей раньше)$/.test(key))) {
@@ -9354,8 +9884,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var move=findSpiritExercise(key);
       return move || 'last';
     }
-    if (/когда.*(зал|трен|занят)|следующ.*(трен|занят)/.test(key) && !/вчера/.test(key)) return 'next';
-    if (/завтра/.test(key)) return 'tomorrow';
+    if (/(^| )завтра( |$)/.test(key)) return 'tomorrow';
+    if (/когда.*(зал|трен|занят)|следующ.*(трен|занят)|ближайш.*(трен|занят)/.test(key) && !/вчера/.test(key)) return 'next';
     var exercise=findSpiritExercise(key);
     if(exercise) return exercise+(/вчера/.test(key)?':yesterday':/сегодня/.test(key)?':today':'');
     var suffix=/вчера/.test(key)?':yesterday':'';
@@ -9429,11 +9959,17 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var week=topic==='week' || topic==='previousWeek'?spiritWeek(todayStr(),topic==='previousWeek'):null;
     var history=topic==='chronicle'?spiritChronicle(todayStr()):null;
     var report=base==='volume' && ['week','previousWeek','month'].includes(parts[1])?spiritVolumePeriod(parts[1],todayStr()):null;
-    var answer=report?report.text:history?history.text:week?week.message:daily?spiritDaily(topic):spiritFocus?spiritFocus.text:m?mmName(id)+'. '+m[1]+' Пример — '+m[2]+'.':spiritAnswer(topic,reaction);
+    var answer=report?report.text:history?history.text:week?week.message:daily?spiritDaily(topic):spiritFocus?spiritFocus.text:m?mmName(id)+'. '+m[1]+' Пример — '+m[2]+'.':spiritAnswer(topic,reaction,question);
     var nutrition=['food','meals','mealsBefore','usual','meal'].includes(base);
     spiritScene={topic:nutrition?'food':topic,reaction:reaction};
     spiritPose(spiritScene.topic,spiritScene.reaction);
     spiritPanel.querySelector('.spirit-comparison').innerHTML=report?spiritVolumeList(report):history?spiritChronicleHtml(history):week?spiritWeekView(week):spiritComparison(spiritFocus && spiritFocus.compare);
+    var calendarAction=spiritPanel.querySelector('[data-cal-date]');
+    var planned=topic==='tomorrow'?addDays(todayStr(),1):reaction.date;
+    var eligible=topic==='tomorrow'?upcomingSessions(pd(todayStr()),2,null).includes(planned):!!reaction.date;
+    calendarAction.hidden=!window.TappWorkoutCalendar || (!eligible && topic!=='reminder');
+    calendarAction.dataset.calDate=eligible?planned:'';
+    calendarAction.querySelector('span').textContent=eligible?'Напомнить о тренировке':'Выбрать дни и время';
     var lift=spiritPanel.querySelector('.sp-lift-slot');
     lift.innerHTML=base==='exercise' && spiritFocus.ex && !compareOnly?spiritExerciseCard(spiritFocus):'';
     if(!topic && question) {
@@ -9457,6 +9993,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var link=spiritPanel.querySelector('[data-jump]');
     link.hidden=!!report || !(spiritFocus && spiritFocus.date) && !m && !nutrition && !['muscles','today','next','week','last','records','yesterday','tomorrow','awards','previousWeek','stats','time','volume'].includes(base);
     link.textContent=base==='volume'?'Как посчитан объём':spiritFocus?(spiritFocus.compare?'Открыть '+fmtShort(spiritFocus.date):'К записи'):m?'В атлас':topic==='awards'?'К наградам':nutrition?'К питанию':topic==='muscles'?'К карте':'К журналу';
+    if(topic==='next' && !reaction.date)link.textContent='Настроить расписание';
     spiritPanel.querySelector('.spirit-copy').hidden=true;
     scrollSpirit();
   }
@@ -9941,6 +10478,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
 
   function spiritField() {return spiritPanel.querySelector('form input,form textarea');}
+  function voiceIndicator() {
+    var ready=!!(spiritVoice && spiritVoice.started && !spiritVoice.stopping);
+    spiritPanel.classList.toggle('mic-ready',ready);
+    spiritPanel.classList.toggle('mic-speech',ready && !!spiritVoice.speaking);
+  }
   function voiceStatus(message) {
     var status=spiritPanel.querySelector('.sp-listen');
     if(!status) return;
@@ -9948,6 +10490,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     status.hidden=!message;
     var active=!!spiritVoice;
     spiritPanel.classList.toggle('listening',active);
+    voiceIndicator();
     spiritPanel.querySelectorAll('[data-mic]').forEach(function(b){
       b.setAttribute('aria-pressed',String(active));
       b.setAttribute('aria-label',active?'Остановить диктовку':'Продиктовать вопрос');
@@ -9963,6 +10506,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     spiritVoice=null;
     clearTimeout(session.timer);
     if(restore && spiritField()) spiritField().value=session.before;
+    session.rec.onspeechstart=session.rec.onspeechend=null;
     session.rec.onresult=session.rec.onerror=session.rec.onend=session.rec.onstart=null;
     try {session.rec.abort();} catch(e) { /* Already ended. */ }
     voiceStatus('');
@@ -10003,7 +10547,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     rec.lang='ru-RU';
     rec.interimResults=true;
     rec.continuous=false;
-    rec.onstart=function(){if(valid()&&!s.stopping) voiceStatus('Слушаю…');};
+    rec.onstart=function(){
+      if(!valid() || s.stopping) return;
+      s.started=true;
+      voiceStatus('Слушаю…');
+    };
+    rec.onspeechstart=function(){if(valid() && !s.stopping){s.speaking=true;voiceIndicator();}};
+    rec.onspeechend=function(){if(valid()){s.speaking=false;voiceIndicator();}};
     rec.onresult=function(e){
       if(!valid()) return;
       var words=[];
@@ -10037,13 +10587,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
   });
   var spiritGroups=[
-    ['Расписание',['today','tomorrow','next','yesterday','last']],
+    ['Расписание',['today','tomorrow','next','reminder','yesterday','last']],
     ['Тренировки',['week','previousWeek','month','stats','time','volume']],
     ['Прогресс',['path','chronicle','frequent','records','muscles','awards']],
     ['Питание',['meals','mealsBefore','usual','food']],
     ['Боевой дух',['motivate','help']]
   ];
-  var spiritIcons={today:'calendar',tomorrow:'calendar',next:'clock',week:'bars',previousWeek:'bars',month:'calendar',
+  var spiritIcons={today:'calendar',tomorrow:'calendar',next:'clock',reminder:'calendar',week:'bars',previousWeek:'bars',month:'calendar',
     time:'timer',stats:'list',volume:'dumbbell',motivate:'flame',records:'trophy',awards:'star',path:'trend',chronicle:'knight',muscles:'body',
     food:'fork',last:'repeat',yesterday:'calendar',frequent:'dumbbell',meals:'bowl',mealsBefore:'bowl',usual:'basket',help:'help'};
   function spiritButton(topic,label) {
@@ -10198,6 +10748,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       '<div><button data-quiet="later">Через час</button><button data-quiet="skip">Не сегодня</button></div></div>'+
       '<div class="sp-date">Сегодня · '+fmtShort(todayStr())+'</div><div class="sp-log"></div><div class="sp-current"><p class="sp-ask" hidden></p>'+
       '<p class="spirit-answer" role="status"></p><div class="sp-lift-slot"></div><div class="spirit-comparison"></div>'+
+      '<button class="sp-calendar" data-cal-date hidden>'+ic('calendar')+'<span></span>'+ic('right')+'</button>'+
       '<div class="spirit-tools"><button data-pin></button><button data-jump></button></div><div class="spirit-copy" hidden></div></div>'+
       '<div class="sp-starter"></div><div class="sp-voice-center">'+mic+'<span class="sp-voice-label">Продиктовать вопрос</span></div>'+
       '<div class="sp-shortcuts"><div class="sp-suggest"></div><div class="sp-links"><b>Спросить</b><button data-more>Все вопросы '+ic('right')+'</button></div>'+
@@ -10271,7 +10822,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
     if(b.dataset.build && spiritPanel.dataset.pane==='more') spiritPane('');
     if(b.dataset.build){stopSpiritVoice(true);spiritPanel.querySelector('.sp-consent').hidden=true;handleSpiritPlan(b);return;}
-    if(b.hasAttribute('data-cal-settings')){
+    if(b.hasAttribute('data-cal-settings') || b.hasAttribute('data-cal-date')){
+      calDraft=newCalendarDraft(b.dataset.calDate||null,new Date());
       spiritPanel.close();ui.tab='profile';ui.sub='plan';render();
       document.getElementById('cal-export').scrollIntoView({block:'start'});
       return;
@@ -10323,7 +10875,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if(spiritFocus && spiritFocus.date) ui.date=spiritFocus.date;
       if(spiritTopic==='yesterday' || spiritTopic==='tomorrow') ui.date=addDays(ui.date,spiritTopic==='yesterday'?-1:1);
       if(spiritTopic==='last') ui.date=sortedDates().reverse().find(function(d){return d<todayStr() && setCount(state.sessions[d]);})||todayStr();
-      if(spiritTopic==='next') for(var i=1;i<=35;i++){var next=addDays(todayStr(),i);if(dayType(next)==='train'){ui.date=next;break;}}
+      if(spiritTopic==='next'){
+        if(spiritScene.reaction.date)ui.date=spiritScene.reaction.date;
+        else {ui.tab='profile';ui.sub='plan';}
+      }
       if(ui.tab==='food'){ui.foodReport=spiritTopic==='food';ui.foodMonthly=ui.foodRolling=ui.foodClosedOnly=false;foodDate(ui.date);}
       else render();
       if(spiritFocus && spiritFocus.ex) {
@@ -10376,7 +10931,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (today && petOn()) {
       var quote = petHomeQuote();
       var cycle = quote && quote.canCycle ? '<button class="quote-next" data-act="quote-next" aria-label="Следующая фраза боевого духа">' + ic('repeat') + '</button>' : '';
-      if (quote) content = '<div class="pet-home-quote"><span>Боевой дух говорит</span><p aria-live="polite">«' + esc(quote.text) + '»</p>' + cycle + '</div>';
+      if (quote) content = '<div class="pet-home-quote pixel-talk" data-spirit="'+esc(state.pet.id)+'"><span>Боевой дух говорит</span><p aria-live="polite">«' + esc(quote.text) + '»</p>' + cycle + '</div>';
     } else if (today && !rest) {
       content = '<p>' + dayHint() + '</p>';
     }
@@ -10780,7 +11335,12 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
   function portionEditor(e,i) {
     var unit = e.bs === 'ml' ? 'мл' : 'г';
-    return '<div class="portion-editor"><label>Порция, ' + unit + '<input id="portion-size" inputmode="none" data-entry-pad="decimal" aria-label="Порция, ' + unit + '" value="' + portionText(e.g) + '"></label>' +
+    var current = mealById(ui.date, e.m);
+    var options = (current ? '' : '<option value="" selected>Без приёма</option>') + mealList(ui.date).map(function (meal) {
+      return '<option value="' + esc(meal.id) + '"' + (current && current.id === meal.id ? ' selected' : '') + '>' + esc(meal.n) + '</option>';
+    }).join('');
+    return '<div class="portion-editor"><label class="portion-meal">Приём пищи<select id="portion-meal">' + options + '</select></label>' +
+      '<label>Порция, ' + unit + '<input id="portion-size" inputmode="none" data-entry-pad="decimal" aria-label="Порция, ' + unit + '" value="' + portionText(e.g) + '"></label>' +
       '<button class="pri" data-act="portion-save" data-k="' + i + '">Сохранить</button><button class="ib ghost" data-act="portion-close" aria-label="Отмена">' + ic('x') + '</button></div>';
   }
   function changePortion(i) {
@@ -10789,18 +11349,28 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (noSave) { setMsg('Запись приостановлена. Проверь данные дневника.'); return; }
     var g = portionAmount(input.value);
     if (!g) { setMsg('Укажи порцию от 0,01 до 5 000, до двух знаков после запятой.'); return; }
-    if (g !== old.g) {
-      var scaled = mealEntry(trayValue(trayPortion(old,''), g));
+    var picker = document.querySelector('#portion-meal');
+    var target = picker && picker.value ? picker.value : mealId(old.m);
+    var moving = target !== mealId(old.m);
+    if (moving && !mealById(ui.date, target)) { setMsg('Выбери доступный приём пищи.'); return; }
+    if (moving || g !== old.g) {
+      var scaled = g === old.g ? Object.assign({}, old) : mealEntry(trayValue(trayPortion(old,''), g));
       if (!scaled) return;
-      if (old.m === undefined) delete scaled.m;
+      if (moving) scaled.m = target;
+      else if (old.m === undefined) delete scaled.m;
       else scaled.m = old.m;
-      var undo = ui.undo;
-      undoSnap('изменение порции',true);
-      rows[i] = scaled;
-      persistCal();
-      if (!saveInfo.ok) { rows[i] = old; ui.undo = undo; return; }
+      var edited = rows.slice();
+      edited[i] = scaled;
+      var label = !moving ? 'изменение порции' : g === old.g ? 'перенос записи' : 'перенос и изменение порции';
+      if (!replaceFoodRows(edited, state.foodClosed[ui.date], label)) return;
+      if (moving) delete ui.mealCollapsed[target];
     }
     ui.portionEdit = null; hideEntryPad(true); render();
+    if (moving) {
+      var moved = document.querySelector('[data-act="portion-edit"][data-k="' + i + '"]');
+      if (moved) moved.scrollIntoView({block:'center'});
+      setMsg('Запись перенесена в «' + mealById(ui.date, target).n + '».');
+    }
   }
   function mealEntryRow(e, i) {
     var nm = e && e.n ? e.n : 'Запись вручную', macros = { p: eP(e), f: eF(e), c: eC(e) };
@@ -10824,7 +11394,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         return;
       }
       out += '<section class="meal-card meal-log' + (active ? ' active' : '') + '"><header class="meal-card-head">' +
-        '<button class="meal-fold" data-act="meal-fold" data-m="' + m.id + '" aria-expanded="' + expanded + '"' + (active ? ' disabled' : '') + '>' +
+        '<button class="meal-fold'+(m.n.length>12?' named-meal':'')+'" data-act="meal-fold" data-m="' + m.id + '" aria-expanded="' + expanded + '"' + (active ? ' disabled' : '') + '>' +
         title + '<span>' + (rows.length ? rows.length + ' ' + pl(rows.length, 'продукт', 'продукта', 'продуктов') : 'Пока нет еды') + '</span></span>' +
         '<span class="meal-card-total"><b>' + fmtInt(k) + '</b><span>ккал</span></span>' + ic('right') + '</button>' +
         add + ic(active ? 'check' : 'plus') + '</button></header>' +
@@ -10833,7 +11403,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         (active ? foodPanel() : '') + '</section>';
     });
     var other = [];
-    arr.forEach(function (e, i) { if (mealId(e && e.m) === null) other.push(mealEntryRow(e, i)); });
+    arr.forEach(function (e, i) {
+      if (!meals.some(function (m) { return mealId(e && e.m) === m.id; })) other.push(mealEntryRow(e, i));
+    });
     if (other.length) out += '<section class="meal-card meal-unassigned"><header class="meal-card-head"><span class="meal-card-icon">' + ic('fork') + '</span><div class="meal-card-title"><small>ДНЕВНИК</small><h3>Без приёма</h3><span>' + other.length + ' ' + pl(other.length, 'запись', 'записи', 'записей') + '</span></div></header><div class="meal-foods">' + other.join('') + '</div></section>';
     out += '</div>';
     if (ui.mealAdd) out += '<section class="meal-create"><div><b>Новый приём пищи</b><span>Приём появится в дневнике выбранного дня</span></div><input id="meal-name" aria-label="Название приёма" maxlength="40" autocomplete="off" placeholder="Например, После тренировки" value="' + esc(ui.mealDraft || '') + '"><div class="acts"><button class="pri" data-act="mealsave">' + ic('check') + 'Создать приём</button><button class="sec" data-act="mealcancel">Отмена</button></div></section>';
@@ -11037,6 +11609,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if(action==='draft-pain') opt.pain=!opt.pain;
     else opt.rir=b.dataset.v;
     setOptions.set(ex,opt); persistUi();
+    touchSignal(7);
     var root=b.closest('.nextset'), btn=root.parentElement.querySelector('[data-act="addset"]');
     var focusKey='[data-act="'+action+'"][data-v="'+b.dataset.v+'"]';
     root.outerHTML=nextSetControls(ex,i);
@@ -11044,6 +11617,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     btn.parentElement.querySelector(focusKey).focus({preventScroll:true});
   }
 
+  var recentSetTap = new WeakMap();
   function addSet(i) {
     var s = cur(), ex = s && s.exercises[i];
     if (!ex) return;
@@ -11065,19 +11639,16 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       }
       ns.d=1; ns.dk=num(dropKg); ns.dr=+dropReps;
     }
-    var oldUndo=ui.undo, oldDraft=ui.drafts[ex.name];
+    // A mobile double tap can reach the new button after the first commit resets the options.
+    var lastTap=recentSetTap.get(ex);
+    if (lastTap && !setOptions.has(ex) && performance.now()-lastTap.time<300 &&
+        lastTap.list[lastTap.list.length-1]===lastTap.set && lastTap.set.kg===ns.kg && lastTap.set.reps===reps) return;
+    var oldUndo=ui.undo;
     undoSnap(opt.type==='w'?'разминку':'подход');
     if (!s.t0 && ui.date === todayStr()) s.t0 = Date.now();
     function commitSet() {
-      persistSession(ui.date);
-      if (!saveInfo.ok) {
-        state.sessions[ui.date]=JSON.parse(ui.undo.json);
-        var restored=state.sessions[ui.date].exercises[i];
-        if (advOn()) setOptions.set(restored,opt);
-        if (oldDraft) ui.drafts[ex.name]=oldDraft; else delete ui.drafts[ex.name];
-        ui.undo=oldUndo;
-        render(); return false;
-      }
+      if (!persistSession(ui.date)) return rollbackSetChange(oldUndo);
+      recentSetTap.set(ex,{time:performance.now(),list:opt.type==='w'?ex.warm:ex.sets,set:ns});
       setOptions.delete(ex); setPanels.delete(ex);
       ui.postSet=null;
       hideEntryPad(true); persistUi(); actionFeedback();
@@ -11111,9 +11682,27 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (p1 && p1.lvl !== 'ok' && p1.title !== 'Первая запись' && (!p0 || p0.title !== p1.title || p0.lvl !== p1.lvl)) setMsg(p1.title + '! ' + p1.sub.split('.')[0] + '. ' + gained, p1.lvl);
     else if (first && st1.n > st0.n && st1.n > 1) setMsg('Серия: ' + st1.n + '. ' + gained, 'strong');
     else setMsg('Подход записан · ' + gained, 'good');
-    ui.lastExercise = ex; render(); revealWorkoutEntry(ex, ns);
+    var recordNow=p1 && p1.lvl==='beast' && (!p0 || p0.lvl!=='beast');
+    ui.lastExercise = ex; renderSetChange(i,recordNow?'record':''); revealWorkoutEntry(ex, ns);
   }
 
+  // Pending types and RIR are keyed by exercise object, not by exercise name.
+  function restoreWorkoutSnapshot(snapshot) {
+    var current=cur(), restored=JSON.parse(snapshot);
+    if(current) restored.exercises.forEach(function(ex){
+      var source=current.exercises.find(function(item){return item.name===ex.name;});
+      if(setOptions.has(source))setOptions.set(ex,setOptions.get(source));
+      if(setPanels.has(source))setPanels.add(ex);
+      if(ui.workoutTools===source && source)ui.workoutTools=ex;
+    });
+    state.sessions[ui.date]=restored;
+  }
+  function rollbackSetChange(prior) {
+    restoreWorkoutSnapshot(ui.undo.json);
+    ui.drafts=JSON.parse(ui.undo.drafts);
+    ui.undo=prior; ui.postSet=null; ui.setEdit=null;
+    render();return false;
+  }
   function beginSetChange(label) {
     var prior=ui.undo;
     undoSnap(label);
@@ -11121,11 +11710,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return prior;
   }
   function commitSetChange(prior) {
-    if(!persistSession(ui.date)){
-      state.sessions[ui.date]=JSON.parse(ui.undo.json);
-      ui.undo=prior; ui.postSet=null; ui.setEdit=null;
-      render();return false;
-    }
+    if(!persistSession(ui.date))return rollbackSetChange(prior);
     persistUi();return true;
   }
   function postSetType(i, j, wasWarm, type) {
@@ -11141,7 +11726,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       ex.warm.push(warm);
       ui.postSet = { date: ui.date, name: ex.name, j: ex.warm.length - 1, w: true };
       ui.setEdit = null;
-      progAfterSet(ex); if(!commitSetChange(prior))return; render();
+      progAfterSet(ex); if(!commitSetChange(prior))return; renderSetChange(i);
       setMsg('Подход отмечен как разминка. Он исключён из объёма и рекордов.');
       return;
     }
@@ -11151,7 +11736,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (type === 'd') { work.d = 1; work.dk = Math.max(0, work.kg - stepFor(ex.name, work.kg)); work.dr = work.reps; }
       ex.sets.push(work);
       ui.postSet = { date: ui.date, name: ex.name, j: ex.sets.length - 1, w: false };
-      progAfterSet(ex); if(!commitSetChange(prior))return; render();
+      progAfterSet(ex); if(!commitSetChange(prior))return; renderSetChange(i);
       setMsg(type === 'd' ? 'Тип изменён. Укажи вес и повторы после снижения.' : 'Разминочный подход отмечен как рабочий.');
       return;
     }
@@ -11161,7 +11746,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       st.d = 1;
     } else { delete st.d; delete st.dk; delete st.dr; }
     if(!commitSetChange(prior))return;
-    render();
+    renderSetChange(i);
     if (type === 'd') setMsg('Укажи вес и повторы после снижения.');
   }
   function postSetPain(i, j, warm) {
@@ -11216,8 +11801,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (setButton) setButton.innerHTML = weightText(st.kg) + '<i>кг ×</i>' + st.reps + ' <i>→</i> ' + weightText(st.dk) + '<i>кг ×</i>' + st.dr;
     if (row) {
       var previous = lastBefore(ex.name, ui.date), pv = previous ? exTon(ex.name, previous.sets, previous.date) : 0, now = exTon(ex.name, ex.sets, ui.date), nowEl = row.querySelector('[data-ton-now]'), deltaBox = row.querySelector('.tdl');
+      var oldTonnage=tonValues(card);
       if (nowEl) nowEl.textContent = now ? fmtInt(now) + ' кг' : '—';
       if (deltaBox) deltaBox.outerHTML = tonChange(ex, previous, now, pv);
+      animateTon(card,oldTonnage);
     }
     // The drop editor is still focused. Refresh only the summary, leaving its inputs in place.
     var summary=app.querySelector('.day-summary');
@@ -11521,29 +12108,34 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var el = document.getElementById('pg-date'), date = el ? el.value : todayStr(), tm = {};
     if (!DATE_RE.test(date) || Math.abs(dayDiff(todayStr(), date)) > 400) { setMsg('Проверь дату старта.'); return; }
     if (progType(p) === '531') { tm = tmRead('pg-tm'); if (!tm) { setMsg('Впиши тренировочный максимум для всех четырёх движений: число от 1 до 600 кг.'); return; } }
-    state.prog = { id: id, start: date, subs: {}, work: {}, dl: {}, tm: tm };
+    if(!saveJournalField('prog',{id:id,start:date,subs:{},work:{},dl:{},tm:tm}))return;
     ui.progSel = null; ui.progPick = false; ui.progOpen = null; ui.progDate = ''; ui.fold.prog = true;
-    saveLocal(); if (ui.onboard) onboardingDone(); render(); setMsg('Программа «' + p.display_name + '» запущена. Первая тренировка: ' + fmtShort(date) + '.');
+    if (ui.onboard) onboardingDone(); render(); setMsg('Программа «' + p.display_name + '» запущена. Первая тренировка: ' + fmtShort(date) + '.');
   }
   function progRun(w, wi) {
     var act = state.prog, p = act && PD[act.id];
     if (!p || !p.workouts[wi] || progIsRest(p.workouts[wi])) return;
     var date = todayStr(); ui.date = date;
-    var sess = ensure(date), tag = sess.prog, same = tag && tag.id === act.id && tag.s === act.start && tag.w === w && tag.d === wi;
+    var sess=cur(), tag=sess && sess.prog, same=tag && tag.id===act.id && tag.s===act.start && tag.w===w && tag.d===wi;
     if (tag && !same && setCount(sess) > 0) { setMsg('На сегодня уже записана другая тренировка. Заверши её или удали подходы.'); return; }
-    undoSnap('запуск тренировки по программе');
+    var runDay=stageTraining('запуск тренировки по программе');
+    sess=runDay.session;
     if (tag && !same) sess.exercises = sess.exercises.filter(function (x) { return !(x.plan && !x.sets.length); });
     var n = 0, firstWorkoutEx;
     progExList(act, p, wi, w).forEach(function (it) {
       var ex = sess.exercises.filter(function (x) { return x.name === it.name; })[0];
-      if (ex) { firstWorkoutEx = firstWorkoutEx || ex; ex.plan = it.plan; if (it.ss && !ex.ss) ex.ss = it.ss; return; }
+      if(ex){
+        var updated=Object.assign({},ex,{plan:it.plan});
+        if(it.ss && !ex.ss)updated.ss=it.ss;
+        sess.exercises[sess.exercises.indexOf(ex)]=updated;
+        firstWorkoutEx=firstWorkoutEx||updated;return;
+      }
       var nx = { name: it.name, sets: [], plan: it.plan }, cx0 = lineCtx(it.name, date);
       if (it.ss) nx.ss = it.ss; if (cx0) nx.ctx = cx0;
       sess.exercises.push(nx); firstWorkoutEx = firstWorkoutEx || nx; n++;
     });
     sess.prog = { id: act.id, w: w, d: wi, s: act.start };
-    if (dayType(date) === 'rest') { state.plan.days[date] = 'train'; persistPlan(); }
-    persistSession(date);
+    if(!runDay.save())return;
     ui.tab = 'today'; ui.sub = ''; render(); if (firstWorkoutEx) revealWorkoutEntry(firstWorkoutEx);
     setMsg('«' + p.workouts[wi].name + '»: ' + (n ? 'добавлено упражнений ' + n + '. ' : '') + 'Тренировка засчитается после записанных подходов.');
   }
@@ -11553,8 +12145,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var kg = kgEl && kgEl.value.trim() !== '' ? num(kgEl.value) : 0, rp = rpEl && rpEl.value.trim() !== '' ? parseInt(rpEl.value, 10) : 0;
     if (isNaN(kg) || kg < 0 || kg > 1000) { setMsg('Проверь вес: число от 0 до 1000.'); return; }
     if (isNaN(rp) || rp < 0 || rp > 200) { setMsg('Проверь повторы: целое число от 1 до 200.'); return; }
-    act.work[ex.plan.k] = { n: ex.name, kg: Math.round(kg * 100) / 100, reps: rp, d: ui.date };
-    delete ui.drafts[ex.name]; ui.pw = null; saveLocal(); persistUi(); render(); setMsg('Рабочий вес сохранён. Шаблон программы не изменён.');
+    var updatedWork={...act.work,[ex.plan.k]:{n:ex.name,kg:Math.round(kg*100)/100,reps:rp,d:ui.date}};
+    if(!saveJournalField('prog',{...act,work:updatedWork}))return;
+    delete ui.drafts[ex.name]; ui.pw = null; persistUi(); render(); setMsg('Рабочий вес сохранён. Шаблон программы не изменён.');
   }
   function currentProgramSession() {
     var tag=cur() && cur().prog;
@@ -11642,9 +12235,19 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       pgStat('weeks', 'clock', p.duration_weeks ? p.duration_weeks + ' ' + pgPlural(p.duration_weeks, 'неделя', 'недели', 'недель') : 'без срока') +
       pgStat('goal', 'target', pgGoal(p)) + '</div>';
   }
+  function programDateText(date) {
+    return DATE_RE.test(date) ? fmtShort(date) + ' ' + date.slice(0,4) : 'Выбери дату';
+  }
+  function changeProgramDate(e) {
+    if (e.target.id !== 'pg-date') return;
+    ui.progDate=e.target.value;
+    e.target.parentNode.querySelector('span').textContent=programDateText(ui.progDate);
+  }
+  document.addEventListener('input',changeProgramDate);
+  document.addEventListener('change',changeProgramDate);
   function pgCard(p) {
     var open = ui.progOpen === p.id, sel = ui.progSel === p.id, can = progCanStart(p), h;
-    h = '<article class="pgc' + (open || sel ? ' open' : '') + '"><div class="pgc-top">' + pgBadge(p) + '<div class="pgc-t"><h4>' + esc(p.display_name) + '</h4><p>' + esc(p.subtitle) + '</p></div></div>' + pgStatsRow(p) +
+    h = '<article data-program="' + esc(p.id) + '" class="pgc' + (open || sel ? ' open' : '') + '"><div class="pgc-top">' + pgBadge(p) + '<div class="pgc-t"><h4>' + esc(p.display_name) + '</h4><p>' + esc(p.subtitle) + '</p></div></div>' + pgStatsRow(p) +
       '<div class="pgc-foot"><span class="pgc-acts">' +
       (sel ? '' : '<button class="sec" data-act="progopen" data-id="' + esc(p.id) + '" aria-expanded="' + open + '">' + (open ? 'Свернуть' : 'Подробнее') + '</button>' +
         (can ? '<button class="pri" data-act="progsel" data-id="' + esc(p.id) + '">Выбрать</button>' : '')) + '</span></div>';
@@ -11661,7 +12264,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         (p.source_url && /^https:\/\//.test(p.source_url) ? ' <a href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">Ссылка</a>' : '') + '</p>';
     }
     if (sel) {
-      h += '<div class="pgstart"><label class="f"><span>Дата первой тренировки</span><input type="date" id="pg-date" value="' + esc(ui.progDate || todayStr()) + '"></label>' +
+      h += '<div class="pgstart"><label class="f"><span>Дата первой тренировки</span><span class="pg-date-box">' +
+        ic('calendar') + '<span aria-hidden="true">' + programDateText(ui.progDate || todayStr()) + '</span>' + ic('right') +
+        '<input type="date" id="pg-date" value="' + esc(ui.progDate || todayStr()) + '"></span></label>' +
         (progType(p) === '531' ? tmInputs('pg-tm', null) : '') +
         '<p class="fnote">Календарь строится от этой даты. Пропущенные дни остаются пропущенными, их можно сделать позже.</p>' +
         '<div class="acts"><button class="pri" data-act="progbegin" data-id="' + esc(p.id) + '">Начать программу</button><button class="sec" data-act="progsel" data-id="">Отмена</button></div></div>';
@@ -11860,9 +12465,54 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   var FX_KEY = 'trainlog-fx';
   function fxOn(k) { try { var v = localStorage.getItem(FX_KEY); return (v === null ? 'vsh' : v).indexOf(k) >= 0; } catch (e) { return false; } }
   function fxToggle(k) { try { var v = localStorage.getItem(FX_KEY), cur_ = v === null ? 'vsh' : v; cur_ = cur_.indexOf(k) >= 0 ? cur_.replace(k, '') : cur_ + k; localStorage.setItem(FX_KEY, cur_); } catch (e) { /* не сохранилось */ } }
+  // Signal a completed action only once. Long key repeats are silent after the first tick.
+  function touchSignal(pattern) {
+    if (document.hidden || !navigator.vibrate || !fxOn('h')) return;
+    try { navigator.vibrate(pattern); } catch (e) { /* optional */ }
+  }
+  function tonFields(card) {
+    return card ? Array.from(card.querySelectorAll('.tonrow [data-ton-now], .tonrow .tdl b')) : [];
+  }
+  function tonValues(card) {
+    return tonFields(card).map(function(field){return field.textContent;});
+  }
+  function animateTon(card, before) {
+    if(reducedMotion.matches) return;
+    tonFields(card).forEach(function(field,i){
+      if(field.textContent===before[i] || !field.animate) return;
+      field.animate([{opacity:.42,translate:'0 4px'},{opacity:1,translate:'0 0'}],
+        {duration:245,delay:i*40,fill:'backwards',easing:'cubic-bezier(.15,.83,.26,1)'});
+    });
+  }
+  function renderSetChange(i, mode) {
+    function lookup(){
+      var title=app.querySelector('.ex-title[data-i="'+i+'"]');
+      return title && title.closest('.ex');
+    }
+    var before=tonValues(lookup());
+    render();
+    var card=lookup();
+    if(!card) return;
+    animateTon(card,before);
+    if(mode==='repeat') appear(card.querySelector('.sets'),6);
+    if(mode==='record' && !reducedMotion.matches){
+      var badge=card.querySelector('.prog-beast');
+      if (badge) badge.classList.add('new-best');
+    }
+  }
+  function openMuscleDetail() {
+    var panel=app.querySelector('.atlas-detail');
+    if(!panel || reducedMotion.matches) return;
+    appear(panel.querySelector('.plate-title'),6);
+    panel.querySelectorAll('.atlas-track i').forEach(function(bar,i) {
+      if(!bar.animate) return;
+      bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+        {duration:370,delay:35*i,fill:'backwards',easing:'cubic-bezier(.16,.78,.28,1)'});
+    });
+  }
   function actionFeedback() {
     if (document.hidden) return;
-    if (fxOn('h') && navigator.vibrate) try { navigator.vibrate(12); } catch (e) { /* optional */ }
+    touchSignal(12);
     if (!fxOn('a')) return;
     try {
       var AC=window.AudioContext||window.webkitAudioContext;
@@ -11912,6 +12562,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var el = restEl(); el.hidden = false; el.classList.remove('go'); document.getElementById('rest-l').textContent = 'Отдых';
     restSave();
     restTick(); rest.iv = setInterval(restTick, 250);
+    appear(el.querySelector('.rtimer-gauge'),4);
   }
   function resumeRest() {
     try {
@@ -11924,13 +12575,32 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     } catch (e) { /* ok */ }
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden && rest.iv) restTick(); });
-  document.addEventListener('change', function (e) {
-    var t = e.target, sx = cur();
-    if (t && t.dataset && t.dataset.note !== undefined && sx && sx.exercises[+t.dataset.note]) {
-      var v = t.value.trim().slice(0, 200), ex = sx.exercises[+t.dataset.note];
-      if (v) ex.note = v; else delete ex.note;
-      persistSession(ui.date);
+  function saveExerciseNote(field, final) {
+    var session=cur(), ex=session && session.exercises[+field.dataset.note];
+    if(!ex)return;
+    var value=field.value.slice(0,200), old=ex.note;
+    if(final)value=value.trim();
+    var hint=field.parentElement.querySelector('small');
+    function assign(target,text){if(text)target.note=text;else delete target.note;}
+    if(value!==(old||'')){
+      assign(ex,value);
+      if(!persistSession(ui.date)){
+        assign(ex,old);
+        if(hint)hint.textContent='Не сохранено. Проверь свободное место и скопируй текст перед закрытием.';
+        return;
+      }
+      // An earlier change to the set must not undo a later note.
+      var u=ui.undo;
+      if(u && !u.foodOnly && u.date===ui.date && u.json){
+        var saved=JSON.parse(u.json), previous=saved.exercises.find(function(item){return item.name===ex.name;});
+        if(previous){assign(previous,value);u.json=JSON.stringify(saved);}
+      }
     }
+    if(hint)hint.textContent='Сохранено';
+  }
+  document.addEventListener('change', function (e) {
+    var t=e.target;
+    if(t && t.dataset && t.dataset.note!==undefined)saveExerciseNote(t,true);
   });
   function restAdd(n) {
     if (rest.done) { startRest(); return; }
@@ -11974,14 +12644,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
   function startProgram(id) {
     var q = allPrograms().filter(function (x) { return x.id === id; })[0]; if (!q) return;
-    var sess = ensure(ui.date), n = 0;
+    var presetDay=stageTraining('добавление программы'), sess=presetDay.session, n=0;
     q.ex.forEach(function (name) {
       if (sess.exercises.some(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })) return;
       var known = PRESETS.concat(usedNames()).filter(function (z) { return z.toLowerCase() === name.toLowerCase(); })[0];
       sess.exercises.push({ name: known || name, sets: [] }); n++;
     });
-    if (dayType(ui.date) === 'rest') { if ('train' === state.plan.week[wIdx(ui.date)]) delete state.plan.days[ui.date]; else state.plan.days[ui.date] = 'train'; persistPlan(); }
-    persistSession(ui.date);
+    if(!presetDay.save())return;
     ui.fold.prog = false; ui.tab = 'today'; ui.sub = ''; render(); if (n) revealWorkoutEntry(sess.exercises[sess.exercises.length - n]);
     setMsg(n ? 'Программа «' + q.n + '»: добавлено упражнений ' + n + '.' : 'Все упражнения программы уже в тренировке.');
   }
@@ -11990,9 +12659,12 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (!s || !s.exercises.length) { setMsg('Сначала добавь упражнения.'); return; }
     if (!name) { setMsg('Впиши название программы.'); return; }
     var ex = s.exercises.map(function (e) { return e.name; });
-    var old = state.programs.filter(function (q) { return q.n.toLowerCase() === name.toLowerCase(); })[0];
-    if (old) old.ex = ex; else state.programs.push({ id: 'p' + Date.now().toString(36), n: name.slice(0, 40), ex: ex });
-    persistPrograms(); ui.progName = ''; render(); setMsg('Программа сохранена: ' + name + '.');
+    var programs=state.programs.slice();
+    var index=programs.findIndex(function(q){return q.n.toLowerCase()===name.toLowerCase();});
+    if(index>=0)programs[index]=Object.assign({},programs[index],{ex:ex});
+    else programs.push({id:'p'+Date.now().toString(36),n:name.slice(0,40),ex:ex});
+    if(!saveJournalField('programs',programs))return;
+    ui.progName = ''; render(); setMsg('Программа сохранена: ' + name + '.');
   }
 
 
@@ -12567,6 +13239,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       await video.play();
       if(!o.isConnected || o.classList.contains('offline')) return;
       setupScanLight(track,light,caption);
+      frame.classList.add('camera-ready');
       if(!label) { startReader(); return; }
       caption.textContent='Помести в рамку таблицу вместе с заголовками.';
       read.disabled=false;
@@ -12834,13 +13507,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var d = findDup(cand, null);
       if (d) { ui.nfDup = { id: d.f.id, s: d.s }; render(); return; }
     }
-    var f = ex || { id: 'c' + Date.now().toString(36) };
-    var keepSrc = nf.src || (ex && ex.src) || 'user';
-    Object.keys(f).forEach(function (kk) { if (kk !== 'id') delete f[kk]; });
-    Object.keys(cand).forEach(function (kk) { f[kk] = cand[kk]; });
-    f.src = keepSrc; f.dt = todayStr();
-    if (!ex) state.foods.push(f);
-    persistFoods();
+    var f = Object.assign({id:ex ? ex.id : 'c' + Date.now().toString(36)}, cand,
+      {src:nf.src || (ex && ex.src) || 'user', dt:todayStr()});
+    var foods = state.foods.slice();
+    if (ex) foods[foods.indexOf(ex)] = f; else foods.push(f);
+    if (!saveJournalField('foods', foods)) return;
     ui.mealEntryMode = 'database'; ui.foodNew = false; ui.foodSel = f.id; ui.foodG = String(nf.portion || 100).replace('.',','); ui.nf = newNf(''); ui.nfNote = ''; ui.nfDup = null; ui.nfForce = false; ui.nfEditId = null; ui.nfMore = false;
     render();
     setMsg('Продукт сохранён: ' + n + '.' + (val.warn.length ? ' Проверь: ' + val.warn[0] : ''));
@@ -13005,9 +13676,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (cmp >= 2 && same === cmp) sc += 10;
     return Math.min(100, sc);
   }
-  function findDup(cand, skipId) {
+  function findDup(cand, skipId, foods) {
     var best = null;
-    state.foods.forEach(function (f) { if (f.id === skipId) return; var s = dupScore(cand, f); if (!best || s > best.s) best = { s: s, f: f }; });
+    (foods || state.foods).forEach(function (f) { if (f.id === skipId) return; var s = dupScore(cand, f); if (!best || s > best.s) best = { s: s, f: f }; });
     return best && best.s >= 75 ? best : null;
   }
   function validateFood(f) {
@@ -13098,25 +13769,27 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return { f: f };
   }
   function importFoods(rows, fname) {
+    var foods = state.foods.slice();
     var log = { file: fname, ts: Date.now(), add: 0, upd: 0, skip: 0, err: 0, lines: [] };
     function ln(t, s) { if (log.lines.length < 40) log.lines.push({ t: t, s: s }); }
     rows.forEach(function (r, i) {
       var x = rowToFood(r);
       if (x.e) { log.err++; ln('err', 'строка ' + (i + 2) + (x.n ? ' (' + x.n + ')' : '') + ': ' + x.e); return; }
-      var f = x.f, ex = state.foods.filter(function (o) { return (f.bc && o.bc === f.bc) || (normName(o.n) === normName(f.n) && normName(o.br || '') === normName(f.br || '')); })[0];
+      var f = x.f, ex = foods.find(function (o) { return (f.bc && o.bc === f.bc) || (normName(o.n) === normName(f.n) && normName(o.br || '') === normName(f.br || '')); });
       if (ex) {
         if (ex.dt && f.dt && f.dt < ex.dt) { log.skip++; ln('skip', f.n + ': в файле более старая запись, оставил текущую'); return; }
-        var id = ex.id; Object.keys(ex).forEach(function (k) { delete ex[k]; }); Object.keys(f).forEach(function (k) { ex[k] = f[k]; }); ex.id = id;
-        if (!ex.dt) ex.dt = todayStr();
+        f.id = ex.id;
+        if (!f.dt) f.dt = todayStr();
+        foods[foods.indexOf(ex)] = f;
         log.upd++; ln('upd', f.n + ': обновил'); return;
       }
-      var d = findDup(f, null);
-      if (!f.id || state.foods.some(function (o) { return o.id === f.id; })) f.id = 'c' + Date.now().toString(36) + i;
+      var d = findDup(f, null, foods);
+      if (!f.id || foods.some(function (o) { return o.id === f.id; })) f.id = 'c' + Date.now().toString(36) + i;
       if (!f.dt) f.dt = todayStr();
-      state.foods.push(f); log.add++;
+      foods.push(f); log.add++;
       ln(d ? 'dup' : 'add', f.n + (d ? ': добавил, но похож на «' + d.f.n + '» (' + d.s + '/100)' : ': добавил'));
     });
-    if (log.add || log.upd) { state.foods = cleanFoods(state.foods); persistFoods(); }
+    if ((log.add || log.upd) && !saveJournalField('foods', cleanFoods(foods))) return;
     try { var all = JSON.parse(localStorage.getItem('trainlog-implog') || '[]'); all.unshift(log); localStorage.setItem('trainlog-implog', JSON.stringify(all.slice(0, 5))); } catch (e) { /* журнал не сохранился */ }
     ui.impLog = log; render();
     setMsg('Импорт: добавлено ' + log.add + ', обновлено ' + log.upd + ', пропущено ' + log.skip + ', ошибок ' + log.err + '.');
@@ -13190,6 +13863,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
   function parseLabel(text0) {
     var text = lblDigits(String(text0 || '').toLowerCase().replace(/ё/g, 'е')).replace(/(\d)[ \t]*[.,][ \t]*(?=\d)/g, '$1.');
+    text=text.replace(/(\d)[.,][ \t]*\n[ \t]*(?=\d+\s*(?:г|g|ккал|kcal)(?![а-яa-z]))/g,'$1.');
+    // A serving count is not a portion weight. Keep the actual amount for the unit switch.
+    text = text.replace(/(?:на|в)\s*1\s*порци(?:ю|и|я)(?![а-я])/g, 'на порцию')
+      .replace(/порция(?=\s*[:(]?\s*\d)/g, 'на порцию')
+      .replace(/((?:пищев|энергетическ)[а-я]*\s+ценност[ьи][ \t]*:?[ \t]*)(100[ \t]*(?:мл|ml|г|g)(?![а-яa-z]))/g, '$1на $2');
     // A table may omit "на" entirely, or put the headings on adjacent lines.
     text = text.replace(/(^|\n)([^\n]*?)(\d+(?:\.\d+)?)\s*(мл|ml|г|g|r)\s*(?:\n|[ \t|/]+)(?:на\s*|per\s*)?(\d+(?:\.\d+)?)\s*(мл|ml|г|g|r)(?![a-zа-я])/g,
         function (all, br, title, a, ua, b, ub) {
@@ -13198,12 +13876,50 @@ html:has(#spirit-panel[open]) {overflow:hidden}
           return br + 'на '+a+' '+ua+' на '+b+' '+ub;
         });
     text=text.replace(/(^|\n)(?:[^\n]*(?:пищев[а-я]* ценност[ьи]|nutrition facts)[^\n\d]*)?\s*100\s*(г|мл|g|ml|r)\s*(?=\n|$)/g,'$1на 100 $2');
-    var i100 = text.search(/на\s*100\s*(г|мл|g|ml|т|r)|per\s*100/), iSrv = text.search(/на\s*порци|в\s*порци|порци[яи]\s*\(|per\s*serving|serving/);
+    var hundred = /(?:на|per)\s*100\s*(?:г|мл|g|ml|т|r)(?![а-яa-z])|per\s*100(?!\d)/;
+    // A package can carry both a compact table and a separate per-pack summary.
+    // Split complete sections before considering column order within either one.
+    var packHeader=/(?:на\s*(?:1\s*)?(?:упаковку|бутылку|банку|пачку)|per\s+(?:bottle|pack(?:age)?))(?![а-яa-z])/;
+    var serving=/(?:на|в)\s*порци|порци[яи]\s*\(|(?:per\s*)?serving/;
+    var headers=new RegExp('('+hundred.source+')|('+packHeader.source+')|('+serving.source+')','g');
+    var start=0, last=-1, kind='', best=null;
+    function rank(r) {
+      var count=['k','p','f','c'].filter(function(k){return r.f[k];}).length;
+      return count*2+(r.basis==='100'?1:r.servG>0?0:-2);
+    }
+    function consider(end) {
+      var block=parseLabelBlock(text.slice(start,end),hundred,packHeader,serving);
+      if(!best || rank(block)>rank(best)) best=block;
+      start=end;
+    }
+    // A nutrient between headings starts a separate panel. Adjacent headings
+    // are columns. A repeated "100 г" within an energy row keeps the same basis.
+    for (var match of text.matchAll(headers)) {
+      var next=match[1]?'100':match[2]?'pack':'portion';
+      if(last>=0 && kind!==next && /белк|жир|углев|ккал|кдж|protein|kcal|fat|carbohydrat|calories/.test(text.slice(last,match.index))) {
+        consider(match.index);
+      }
+      last=match.index;kind=next;
+    }
+    consider(text.length);
+    return best;
+  }
+  function parseLabelBlock(text,hundred,packHeader,serving) {
+    var pack=packHeader.test(text);
+    if(pack && serving.test(text)) {
+      return {f:{},basis:'serv',basisKnown:false,servG:0,ml:false,notes:['Рядом указаны порция и упаковка. Выдели один столбец.']};
+    }
+    if(pack) text=text.replace(packHeader,'на порцию');
+    var i100 = text.search(hundred), iSrv = text.search(serving);
     var col = 0, both = i100 >= 0 && iSrv >= 0, colKnown = !both;
-    if (both) text.split(/\n+/).some(function (line) {
-      var h100 = line.search(/на\s*100\s*(г|мл|g|ml|т|r)|per\s*100/), hSrv = line.search(/на\s*порци|в\s*порци|порци[яи]\s*\(|per\s*serving|serving/);
-      if (h100 >= 0 && hSrv >= 0) { col = h100 < hSrv ? 0 : 1; colKnown = true; return true; }
-      return false;
+    if (both) text.split(/\n+/).some(function (line, i, lines) {
+      var h100 = line.search(hundred), hSrv = line.search(serving);
+      if (h100 < 0 && hSrv < 0) return false;
+      if (h100 >= 0 && hSrv >= 0) col = h100 < hSrv ? 0 : 1;
+      else if (i + 1 < lines.length && (h100 >= 0 ? serving : hundred).test(lines[i+1])) col = h100 >= 0 ? 0 : 1;
+      else return false;
+      colKnown = true;
+      return true;
     });
     var gramColumns = null;
     text.split(/\n+/).some(function (line) {
@@ -13214,10 +13930,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (index < 0 || !(amounts[1-index] > 0) || amounts[1-index] === 100) return false;
       gramColumns = amounts; i100 = 0; both = colKnown = true; col = index; return true;
     });
-    var res = { f: {}, basis: i100 >= 0 ? '100' : iSrv >= 0 ? 'serv' : '100', basisKnown: i100 >= 0 || iSrv >= 0, ml: /на\s*100\s*мл|per\s*100\s*ml/.test(text), servG: 0, notes: [] };
-    var sm = text.match(/(?:порци[яию]|serving(?: size)?)[^;\n]{0,45}?(\d+(?:\.\d+)?)\s*(мл|ml|г|g)(?![а-яa-z])/);
+    var res = { f: {}, basis: i100 >= 0 ? '100' : iSrv >= 0 ? 'serv' : '100', basisKnown: i100 >= 0 || iSrv >= 0, ml: /(?:на|per)\s*100\s*(?:мл|ml)/.test(text), servG: 0, notes: [] };
+    var sm = text.match(/(?:порци[яию]|serving(?: size)?)(?:(?!(?:на|per)\s*100|белк|жир|углев|ккал|protein|kcal)[^;\n]){0,45}?(\d+(?:\.\d+)?)\s*(мл|ml|г|g)(?![а-яa-z])/);
     if (sm) { res.servG = parseFloat(sm[1]); if (res.basis === 'serv') res.ml = /^(мл|ml)$/.test(sm[2]); }
-    var lines = text.replace(/(?:[;,]\s*|\s+)(?=(?:белки|белок|жиры|углеводы|protein|total fat|carbohydrat)[а-яa-z]*\s*[:–—-]?\s*\d)/g, '\n').split(/[;\n]+/);
+    var lines = text.replace(/(?:[;,|]\s*|\s+)(?=(?:белки|белок|жиры|углеводы|protein|total fat|carbohydrat)[а-яa-z]*\s*(?:[,.:]?\s*(?:г|g)\.?\s*)?[:–—-]?\s*\d)/g, '\n').split(/[;\n]+/);
     lines.forEach(function (ln, li) {
       var best = null;
       LBL_KEYS.forEach(function (kk) { var mm = kk[1].exec(ln); if (mm && (!best || mm.index < best.i)) best = { k: kk[0], i: mm.index }; });
@@ -13258,6 +13974,16 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       res.f[k] = { v: Math.round(v * 100) / 100, conf: conf, raw: raw };
     });
     if (gramColumns) res.servG = gramColumns[1-col];
+    if(pack && res.basis==='serv'){
+      var net=text.match(/(?:нетто|net(?:\s+wt)?)[\s:.;-]*(\d{1,4}(?:\.\d+)?)\s*(мл|ml|г|g)(?![a-zа-я0-9])/);
+      if(net && !res.servG) {res.servG=+net[1];res.ml=/мл|ml/.test(net[2]);}
+      else if(net && res.ml===/мл|ml/.test(net[2]) && res.servG!==+net[1]) {
+        res.servG=0;
+        res.notes.push('На упаковке указаны разные размеры. Сверь количество по этикетке.');
+      }
+      res.pack=true;
+    }
+    if ((both && colKnown) || res.pack || (res.basis==='serv' && res.servG>0)) res.columnBasis = res.basis;
     if (!res.basisKnown) res.notes.push('Не нашёл, на сколько указаны значения (на 100 г или на порцию). Считаю, что на 100 г: проверь.');
     return res;
   }
@@ -13473,11 +14199,27 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var passes = results.map(function(result) {
       // The dense fallback may use a larger canvas than the sparse pass.
       var scale=(results[0].width || 1)/(result.width || 1);
-      return (result.data.words || []).map(function(w) {
+      var tokens=(result.data.words || []).map(function(w) {
         var b=w.bbox;
         return {s:lblDigits(w.text.trim().toLowerCase()), x:(b.x0+b.x1)*scale/2,y:(b.y0+b.y1)*scale/2,
           l:b.x0*scale, r:b.x1*scale, h:(b.y1-b.y0)*scale, conf:w.confidence/100};
-      }).sort(function(a,b){return a.y-b.y;});
+      }).sort(function(a,b){return a.x-b.x;});
+      // OCR sometimes splits a single decimal across adjacent words. Keep the
+      // following digits in the same cell; never count a suffix as a whole value.
+      tokens.forEach(function(w,i){
+        if(!/^\d+[.,]?$/.test(w.s)) return;
+        var line=tokens.slice(i+1).filter(function(u){
+          return u.l>=w.r-w.h*.2 && u.l-w.r<w.h*1.35 && Math.abs(u.y-w.y)<w.h*.65;
+        });
+        var next=line[0], sep='', end=next;
+        if(!next) return;
+        if(/^\d+$/.test(w.s) && /^[.,]$/.test(next.s)){ sep=next.s; end=line[1]; }
+        if(!end || !/^\d+[.,]\d+(?:г|g|r|т)?$/.test(w.s+sep+end.s)) return;
+        w.s+=sep+end.s;w.r=end.r;w.x=(w.l+w.r)/2;w.conf=Math.min(w.conf,end.conf);
+        if(sep) next.s='';
+        end.s='';
+      });
+      return tokens.filter(function(w){return w.s;}).sort(function(a,b){return a.y-b.y;});
     });
     function near(a,b) { return Math.abs(a.y-b.y)<Math.max(6,Math.max(a.h,b.h)*.74); }
     var head;
@@ -13647,6 +14389,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     function progress(text) { if (active()) lblProg(text); }
     try {
       var crop = (job.crop || previous.fullImage) ? lblCropImage() : (lblTable || lblCropImage());
+      var original=job.crop ? crop : lblCanvas;
+      var badges=window.TappLabelBadges && window.TappLabelBadges.locate(original);
       if(job.crop) crop=lblTablePhoto(crop,true)||crop;
       if (!crop.rules) crop.lightInk = lblQuality(crop).mean < 108;
       job.preview = crop;
@@ -13662,10 +14406,20 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         worker = await T.createWorker('rus+eng', 1, {
           workerPath: root + 'worker.min.js', corePath: root + 'tesseract-core-lstm.wasm.js', langPath: root,
           workerBlobURL: false, errorHandler: function (error) { job.fail(error); },
-          logger: function (m) { if (m.status === 'recognizing text') progress('Читаю таблицу · ' + Math.round(m.progress * 100) + '%'); }
+          logger: function (m) { if (!badges && m.status === 'recognizing text') progress('Читаю таблицу · ' + Math.round(m.progress * 100) + '%'); }
         });
         if (!active() || expired) { await worker.terminate(); worker = null; return; }
-        await worker.setParameters({ tessedit_pageseg_mode: '11', user_defined_dpi: '300' });
+        if (badges) {
+          progress('Читаю значки КБЖУ и вес упаковки…');
+          var pack=await window.TappLabelBadges.scan(original,badges,worker,function(){return active() && !expired;});
+          if(!active() || expired) return;
+          if(pack){
+            job.preview=pack.preview; job.weightProof=pack.weight;
+            lblReview('',1,'ocr',null,pack.result); return;
+          }
+        }
+        await worker.setParameters({ tessedit_pageseg_mode: '11', user_defined_dpi: '300',tessedit_char_whitelist:'' });
+        badges=null;
         var sparse=lblLocalInk(crop,true);
         var second=await worker.recognize(sparse);
         second.width=sparse.width; second.height=sparse.height;
@@ -13710,20 +14464,32 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var quality = isFinite(Number(oc)) ? Math.max(0, Math.min(1, Number(oc))) : 1;
     Object.keys(res.f).forEach(function (k) { res.f[k].conf = Math.round(res.f[k].conf * quality * 100) / 100; });
     var conflicts = [];
-    if (alternate && res.basisKnown === alternate.basisKnown && res.basis === alternate.basis && res.ml === alternate.ml && res.servG === alternate.servG) {
+    if (alternate && res.basisKnown === alternate.basisKnown && res.basis === alternate.basis && !!res.pack === !!alternate.pack && res.ml === alternate.ml && res.servG === alternate.servG) {
       ['k','p','f','c'].forEach(function (k) {
         var a = res.f[k], b = alternate.f[k];
         if (a && b && Math.abs(a.v - b.v) > 0.01) { delete res.f[k]; conflicts.push(LBL_NAMES[k]); }
       });
     }
-    var missing = ['k', 'p', 'f', 'c'].filter(function (k) { return !res.f[k]; }).length;
+    var primary=['k','p','f','c'];
+    if(!columns && method==='ocr'){
+      // Suppress isolated weak guesses such as a lost decimal on a curved label.
+      var found=primary.filter(function(k){return res.f[k];});
+      if(found.length===1 && res.f[found[0]].conf<.40) delete res.f[found[0]];
+      if(res.f.k) ['p','f','c'].forEach(function(k){
+        var field=res.f[k];
+        if(field && field.conf<.7 && field.v*(k==='f'?9:4)>res.f.k.v*1.25+10){
+          delete res.f[k]; conflicts.push(LBL_NAMES[k]);
+        }
+      });
+    }
+    var missing = primary.filter(function (k) { return !res.f[k]; }).length;
     if (!missing) {
       var calories=res.f.k.v, implied=4*(res.f.p.v+res.f.c.v)+9*res.f.f.v;
       if (Math.abs(implied-calories)>Math.max(10,calories*.2)) {
         res.notes.push('Калорийность и БЖУ расходятся. Сверь цифры на фото, особенно запятые.');
       }
     }
-    ui.lbl = { stage: 'review', preview:ui.lbl && ui.lbl.preview, text: '', msg: '', res: res, oc: quality, method: method, issues: res.notes.concat(conflicts.length ? ['Разные результаты чтения: ' + conflicts.join(', ') + '. Введи эти значения с упаковки.'] : missing ? ['Заполни пропуски по упаковке.'] : []) }; render();
+    ui.lbl = { stage: 'review', preview:ui.lbl && ui.lbl.preview, weightProof:ui.lbl && ui.lbl.weightProof, text: '', msg: '', res: res, oc: quality, method: method, issues: res.notes.concat(conflicts.length ? ['Сверь с этикеткой: ' + conflicts.join(', ') + '. Введи эти значения с упаковки.'] : missing ? ['Заполни пропуски по упаковке.'] : []) }; render();
   }
   function lblFieldValue(k, R) {
     if (R.edited && R.edited[k] !== undefined) return R.edited[k];
@@ -13761,12 +14527,12 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       return h + '<button class="pri wide" data-act="lblopen">' + ic('camera') + 'Открыть сканер</button>';
     }
     var R = L.res || { f: {}, basis: '100', ml: false, servG: 0 }, basis = R.basis === 'serv' ? 'serv' : R.ml ? 'ml' : 'g';
-    if(lblCanvas) h+='<button type="button" class="label-photo" data-act="lblzoom" aria-expanded="false" aria-label="Увеличить фото этикетки"><canvas id="label-preview"></canvas><span>'+ic('search')+'</span></button>';
+    if(lblCanvas) h+='<button type="button" class="label-photo'+(L.weightProof?' label-evidence':'')+'" data-act="lblzoom" aria-expanded="false" aria-label="Увеличить фото этикетки"><canvas id="label-preview"></canvas>'+(L.weightProof?'<b>На упаковку<canvas id="label-net"></canvas></b>':'')+'<span>'+ic('search')+'</span></button>';
     h += '<section class="lbl-values">' +
       (L.issues && L.issues.length ? '<p>' + L.issues.map(esc).join(' ') + '</p>' : '') +
-      '<span class="lbl-unit-title">Значения на упаковке</span><div class="seg pillseg lbl-basis">' +
-      lblBasisButton('g', 'на 100 г', basis === 'g') + lblBasisButton('ml', 'на 100 мл', basis === 'ml') + lblBasisButton('serv', 'на порцию', basis === 'serv') + '</div>';
-    if (basis === 'serv') h += '<div class="f lbl-serving"><span>Порция, ' + (R.ml ? 'мл' : 'г') + '</span><input id="lbl-g" inputmode="decimal" autocomplete="off" value="' + esc(R.servG || '') + '" placeholder="Например, 250"></div>';
+      '<span class="lbl-unit-title">'+(R.pack?(L.weightProof?'Сверь КБЖУ и вес по фото.':'КБЖУ на всю упаковку. Укажи вес нетто для пересчёта.'):'Значения на упаковке')+'</span><div class="seg pillseg lbl-basis">' +
+      lblBasisButton('g', 'на 100 г', basis === 'g') + lblBasisButton('ml', 'на 100 мл', basis === 'ml') + lblBasisButton('serv', R.pack ? 'упаковка' : 'на порцию', basis === 'serv') + '</div>';
+    if (basis === 'serv') h += '<div class="f lbl-serving"><span>'+(R.pack?'Упаковка':'Порция')+', ' + (R.ml ? 'мл' : 'г') + '</span><input aria-label="Масса или объём порции" id="lbl-g" inputmode="decimal" autocomplete="off" value="' + esc(R.servG || '') + '" placeholder="Например, 250"></div>';
     h += '<div class="entry lbl-macros">' + [['k', 'Калории', 'ккал', '0'], ['p', 'Белки', 'г', '0'], ['f', 'Жиры', 'г', '0'], ['c', 'Углеводы', 'г', '0']].map(function (x) {
       return '<label class="f"><span>' + x[1] + ', ' + x[2] + '</span>' + (!R.f[x[0]] ? '<small>Заполни по этикетке</small>' : R.f[x[0]].conf < 0.7 ? '<small>Сверь с этикеткой</small>' : '') + '<input id="lbl-' + x[0] + '" inputmode="decimal" autocomplete="off" value="' + esc(lblFieldValue(x[0], R)) + '" placeholder="—" aria-label="' + x[1] + '"></label>';
     }).join('') + '</div></section>' +
@@ -13779,7 +14545,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     lblReadFields();
     var L = ui.lbl, R = L && L.res; if (!R) return;
     var fac = 1;
-    if (R.basis === 'serv') { var g = num(R.servG); if (!(g > 0) || !/^\d+(?:[.,]\d+)?$/.test(String(R.servG))) { setMsg('Впиши массу или объём порции, чтобы пересчитать на 100.'); return; } fac = 100 / g; }
+    if (R.pack && ['k','p','f','c'].some(function(k){return !String(R.edited[k] || '').trim();})) {
+      setMsg('Сверь и заполни все четыре значения с упаковки.');return;
+    }
+    if (R.basis === 'serv') { var g = num(R.servG); if (!(g > 0) || (R.pack && g>5000) || !/^\d+(?:[.,]\d+)?$/.test(String(R.servG))) { setMsg('Впиши массу или объём порции, чтобы пересчитать на 100.'); return; } fac = 100 / g; }
     var old = ui.foodNew ? ui.nf : newNf(''), nf = newNf(old.bc); nf.n = old.n; nf.br = old.br; nf.cat = old.cat;
     var values = {}, present = 0;
     ['k', 'p', 'f', 'c'].forEach(function (k) {
@@ -13795,7 +14564,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (R.ml) nf.bs = 'ml';
     lblCanvas = lblTable = null;
     nf.src = 'label';
-    if (R.basis==='serv' && g<=5000) nf.portion=g;
+    var amount=num(R.servG);
+    if ((R.basis==='serv' || R.pack) && amount>0 && amount<=5000) nf.portion=amount;
     if(!ui.foodNew) ui.nfEditId=null;
     ui.nf = nf; ui.nfDup = null; ui.nfForce = false; ui.nfMore = nfHasExtra(nf); ui.foodNew = true; ui.foodSel = null; ui.lbl = null;
     ui.nfNote = 'Проверь КБЖУ по упаковке, впиши название и сохрани.';
@@ -13825,13 +14595,32 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (!ex.var) ex.var = ex.name;
     ex.name = name; ui.swap = null; progAfterSwap(ex, name); persistSession(ui.date); render();
   }
+  // A new exercise and its one-day schedule override must reach storage together.
+  function stageTraining(label) {
+    var date=ui.date, before=cur(), previousUndo=ui.undo;
+    undoSnap(label);
+    ui.undo.keepRest=true;
+    if(dayType(date)==='rest'){
+      ui.undo.planDay=state.plan.days[date]||null;
+      state.plan.days[date]='train';
+    }
+    var session=before?Object.assign({},before,{exercises:before.exercises.slice()}):{date:date,exercises:[]};
+    return {session:session,save:function(){
+      state.sessions[date]=session;
+      if(persistSession(date))return true;
+      if(before)state.sessions[date]=before;else delete state.sessions[date];
+      if(ui.undo.planDay===null)delete state.plan.days[date];
+      else if(ui.undo.planDay)state.plan.days[date]=ui.undo.planDay;
+      ui.undo=previousUndo;
+      return false;
+    }};
+  }
   function addExerciseDirect(name) {
     var nx = { name: name, sets: [] }, cx0 = lineCtx(name, ui.date);
     if (cx0) nx.ctx = cx0;
-    if (dayType(ui.date) === 'rest') { state.plan.days[ui.date] = 'train'; persistPlan(); }
-    ensure(ui.date).exercises.unshift(nx);
-    persistSession(ui.date);
-    return nx;
+    var draft=stageTraining('добавление упражнения');
+    draft.session.exercises.unshift(nx);
+    return draft.save()?nx:null;
   }
   function revealWorkoutEntry(ex, set) {
     var session = cur(), i = session ? session.exercises.indexOf(ex) : -1;
@@ -13853,6 +14642,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var bounds=anchor.getBoundingClientRect();
     var topEdge=document.getElementById('top').getBoundingClientRect().bottom+12;
     var bottomEdge=nav.hidden?window.innerHeight:nav.getBoundingClientRect().top;
+    var restBar=document.getElementById('rest');
+    if(restBar && !restBar.hidden && restBar.offsetHeight) bottomEdge=Math.min(bottomEdge,restBar.getBoundingClientRect().top);
     if(!set || bounds.top<topEdge || bounds.bottom>bottomEdge-12) {
       anchor.scrollIntoView({block:'start', behavior:'instant'});
     }
@@ -13864,10 +14655,14 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function addExercise(raw) {
     var name = String(raw).trim().replace(/\s+/g, ' ');
     if (!name) { setMsg('Впиши название упражнения.'); return false; }
-    var sess = ensure(ui.date);
-    if (sess.exercises.some(function (x) { return exerciseKey(x.name) === exerciseKey(name); })) { setMsg('Это упражнение уже есть в тренировке.'); return false; }
+    var sess = cur();
+    if (sess && sess.exercises.some(function (x) { return exerciseKey(x.name) === exerciseKey(name); })) { setMsg('Это упражнение уже есть в тренировке.'); return false; }
     var known = PRESETS.concat(usedNames()).filter(function (n) { return n.toLowerCase() === name.toLowerCase(); })[0];
-    if (known || state.mmap[name] || catalogExercise(name)) { revealAddedExercise(addExerciseDirect(known || name)); return true; }
+    if (known || state.mmap[name] || catalogExercise(name)) {
+      var added=addExerciseDirect(known || name);
+      if(!added)return false;
+      revealAddedExercise(added);return true;
+    }
     var g = guessMuscles(name);
     hideEntryPad(true);
     ui.pend = { name: name, p: g.p.slice(), s: g.s.slice(), auto: g.known ? g : null, edit: false };
@@ -14045,7 +14840,12 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         applyTheme(theme); render();
       }
     }
-    else if (a === 'tab') { if (b.dataset.t !== 'today' && screenWakeLock) { screenWakeLock.release().catch(function(){}); screenWakeLock=null; ui.wakeOn=false; } ui.tab = b.dataset.t; ui.sub = ''; render(); window.scrollTo(0, 0); }
+    else if (a === 'tab') {
+      var tabChanged=ui.tab!==b.dataset.t;
+      if (b.dataset.t !== 'today' && screenWakeLock) { screenWakeLock.release().catch(function(){}); screenWakeLock=null; ui.wakeOn=false; }
+      ui.tab = b.dataset.t; ui.sub = ''; render(); window.scrollTo(0, 0);
+      if (tabChanged) touchSignal(6);
+    }
     else if (a === 'sub') { if (b.dataset.t) ui.tab = b.dataset.t; ui.sub = b.dataset.s || ''; render(); window.scrollTo(0, 0); if (b.dataset.focus) { var fe = document.getElementById(b.dataset.focus); if (fe) fe.scrollIntoView({ block: 'center' }); } }
     else if (a === 'range') { if(ui.bodyLog) ui.bodyLog.range=b.dataset.r; else ui.range=b.dataset.r; render(); }
     else if (a === 'namesave') {
@@ -14089,10 +14889,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (ml.length >= 12) { setMsg('На один день можно добавить до 8 своих приёмов пищи.'); return; }
       if (ml.some(function (m) { return m.n.toLocaleLowerCase() === mn.toLocaleLowerCase(); })) { setMsg('Такой приём пищи уже есть.'); return; }
       var id = 'm-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
-      if (!state.mealSlots) state.mealSlots = {};
-      (state.mealSlots[ui.date] = state.mealSlots[ui.date] || []).push({ id: id, n: mn });
+      var mealSlots = Object.assign({}, state.mealSlots);
+      mealSlots[ui.date] = (mealSlots[ui.date] || []).concat({ id: id, n: mn });
+      if (!saveJournalField('mealSlots', mealSlots)) return;
       ui.meal = id; ui.mealAdd = false; ui.mealDraft = ''; ui.foodOpen = true; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.mealEntryMode = 'database'; ui.recMode = ''; ui.rec = null;
-      persistCal(); render(); var fp = document.getElementById('food-picker'); if (fp) fp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      render(); var fp = document.getElementById('food-picker'); if (fp) fp.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setMsg('Приём пищи добавлен.');
     }
     else if (a === 'mealsel') {
@@ -14150,12 +14951,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'settype') {
       var ty = b.dataset.t;
       if (ty === 'rest' && setCount(s) > 0) { setMsg('В этот день уже есть подходы. Удали их, чтобы сделать день отдыхом.'); return; }
-      if (ty === state.plan.week[wIdx(ui.date)]) delete state.plan.days[ui.date]; else state.plan.days[ui.date] = ty;
-      persistPlan();
-      render();
+      var updatedPlan=cleanPlan(state.plan);
+      if (ty === (progDayType(ui.date)||updatedPlan.week[wIdx(ui.date)])) delete updatedPlan.days[ui.date]; else updatedPlan.days[ui.date] = ty;
+      if(saveJournalField('plan',updatedPlan))render();
     }
     else if (a === 'cal-span') {
       calDraft.days=Number(b.dataset.n);
+      if(!calDraft.days)calDraft.excluded.delete(calDraft.single);
       b.parentElement.querySelectorAll('button').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn===b));});
       refreshCalendar();
     }
@@ -14163,27 +14965,20 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if(!calDraft.excluded.delete(b.dataset.d))calDraft.excluded.add(b.dataset.d);
       refreshCalendar(b.dataset.d);
     }
-    else if (a === 'cal-save') saveCalendar();
+    else if (a === 'cal-save' || a === 'cal-share') saveCalendar(a==='cal-share');
     else if (a === 'planday') {
       var wi = +b.dataset.w;
-      state.plan.week[wi] = state.plan.week[wi] === 'train' ? 'rest' : 'train';
-      persistPlan();
-      render();
+      var weekPlan=cleanPlan(state.plan);
+      weekPlan.week[wi]=weekPlan.week[wi]==='train'?'rest':'train';
+      if(saveJournalField('plan',weekPlan))render();
     }
     else if (a === 'tech-change') {
       var movement = s && s.exercises[i];
       if (!movement || noSave) return;
-      var wasChanged = movement.techChanged;
-      undoSnap('смену техники');
+      var wasChanged = movement.techChanged, techUndo=beginSetChange('смену техники');
       if (wasChanged) delete movement.techChanged;
       else movement.techChanged = true;
-      persistSession(ui.date);
-      if (!saveInfo.ok) {
-        if (wasChanged) movement.techChanged = true;
-        else delete movement.techChanged;
-        setMsg('Не удалось сохранить отметку. Проверь журнал в профиле.');
-        return;
-      }
+      if(!commitSetChange(techUndo))return;
       render();
       setMsg(wasChanged ? 'Отметка снята. Сравнения пересчитаны.' : 'Новая техника с ' + fmtShort(ui.date) + '.');
     }
@@ -14226,6 +15021,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (expand) setPanels.add(panelEx); else setPanels.delete(panelEx);
       b.setAttribute('aria-expanded',String(expand));
       b.nextElementSibling.hidden = !expand;
+      if(expand) appear(b.nextElementSibling,-4);
+      touchSignal(7);
     }
     else if (a === 'draft-type' || a === 'draft-pain' || a === 'draft-rir') chooseSetOption(b,s && s.exercises[i],i,a);
     else if (a === 'addset') addSet(i);
@@ -14253,6 +15050,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var changed=field.value!==weightText(v);
       field.value = weightText(v);
       updateDraft(i);
+      if(changed && (!heldKey || heldKey.count<=1)) touchSignal(7);
       if(changed && field.animate && !reducedMotion.matches) {
         var pulse=pressAnimations.get(field);
         if(pulse) pulse.cancel();
@@ -14263,15 +15061,18 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'ctxno') { ui.ctxEdit = null; render(); }
     else if (a === 'ctxsave') {
       var cv = (document.getElementById('cx-in').value || '').trim().replace(/\s+/g, ' ').slice(0, 40), exc = s.exercises[i];
-      undoSnap('вариант упражнения');
+      var cxUndo=beginSetChange('вариант упражнения');
       if (cv) exc.ctx = cv; else delete exc.ctx;
-      ui.ctxEdit = null; persistSession(ui.date); setMsg(cv ? 'Вариант «' + cv + '». Сравнение идёт только с такими же занятиями.' : 'Вариант убран.'); render();
+      if(!commitSetChange(cxUndo))return;
+      ui.ctxEdit = null; setMsg(cv ? 'Вариант «' + cv + '». Сравнение идёт только с такими же занятиями.' : 'Вариант убран.'); render();
     }
     else if (a === 'rephide') { ui.repHide[ui.date + '|' + s.exercises[i].name] = 1; render(); }
     else if (a === 'rep') {
       var exr = s.exercises[i], pv = lastBefore(exr.name, ui.date);
       if (pv) {
-        undoSnap('повтор прошлой тренировки');
+        var repeatCount=pv.sets.filter(function(st){return !st.d;}).length;
+        if(!repeatCount) {setMsg('В прошлой тренировке были только дроп-сеты. Заполни подход вручную.');return;}
+        var repeatedSet=beginSetChange('повтор прошлой тренировки');
         var plus = b.dataset.m === 'plus', stp2 = 0;
         pv.sets.forEach(function (st) { if (!st.d) stp2 = Math.max(stp2, st.kg); });
         stp2 = stepFor(exr.name, stp2 || 1);
@@ -14280,9 +15081,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
           exr.sets.push(n2);
         });
         if (!s.t0 && ui.date === todayStr()) s.t0 = Date.now();
-        persistSession(ui.date); setMsg('Записано ' + exr.sets.length + ' подх. по прошлому разу' + (plus ? ' с прибавкой ' + fmtNum(stp2) + ' кг' : '') + '. Поправь, что отличалось: нажми на подход.', 'good');
+        if(!commitSetChange(repeatedSet))return;
+        actionFeedback();
+        setMsg('Записано ' + repeatCount + ' подх. по прошлому разу' + (plus ? ' с прибавкой ' + fmtNum(stp2) + ' кг' : '') + '. Поправь, что отличалось: нажми на подход.', 'good');
       }
-      render();
+      renderSetChange(i, pv?'repeat':'');
     }
     else if (a === 'setedit') { ui.postSet = null; ui.setEdit = s.exercises[i].sets[+b.dataset.j]; render(); var ek = document.getElementById('se-kg'); if (ek) ek.select(); }
     else if (a === 'setsave') {
@@ -14295,15 +15098,20 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var prevUndo=beginSetChange('правку подхода');
       st2.kg=nk; st2.reps=nr; ui.setEdit=null; hideEntryPad(true);
       if (!commitSetChange(prevUndo))return;
-      render(); revealWorkoutEntry(s.exercises[i], st2);
+      renderSetChange(i); revealWorkoutEntry(s.exercises[i], st2); touchSignal(9);
     }
     else if (a === 'delset') {
       var delWarm = b.dataset.w === '1', delJ = +b.dataset.j, delEx = s && s.exercises[i], ps = ui.postSet;
-      undoSnap('удаление подхода'); (delWarm ? delEx.warm : delEx.sets).splice(delJ, 1);
+      var priorDelete=beginSetChange('удаление подхода');
+      (delWarm ? delEx.warm : delEx.sets).splice(delJ, 1);
       if (ps && ps.date === ui.date && ps.name === delEx.name && ps.w === delWarm) { if (ps.j === delJ) ui.postSet = null; else if (ps.j > delJ) ps.j--; }
-      persistSession(ui.date); persistUi(); render();
+      if(commitSetChange(priorDelete)) { renderSetChange(i); touchSignal(8); }
     }
-    else if (a === 'delex') { undoSnap('удаление упражнения'); s.exercises.splice(i, 1); persistSession(ui.date); render(); }
+    else if (a === 'delex') {
+      var removedExercise=beginSetChange('удаление упражнения');
+      s.exercises.splice(i,1);
+      if(commitSetChange(removedExercise))render();
+    }
     else if (a === 'insedit') {
       ui.insEdit = ui.insEdit === b.dataset.v ? null : b.dataset.v;
       render();
@@ -14341,13 +15149,15 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'pendsave' && ui.pend) {
       var pq = ui.pend;
       if (pq.edit && !pq.p.length) { setMsg('Выбери хотя бы одну основную мышцу.'); return; }
-      if (pq.p.length) {
-        state.mmap[pq.name] = { p: pq.p.slice(), s: pq.s.slice() };
-        persistMmap();
-      }
-      if (!pq.edit) {
-        var addedEx = ensure(ui.date).exercises.find(function (x) { return x.name.toLowerCase() === pq.name.toLowerCase(); }) || addExerciseDirect(pq.name);
-        ui.newEx = ''; ui.exercisePanel = false;
+      var oldMap=state.mmap;
+      if(pq.p.length)state.mmap={...oldMap,[pq.name]:{p:pq.p.slice(),s:pq.s.slice()}};
+      var addedEx=cur() && cur().exercises.find(function(x){return exerciseKey(x.name)===exerciseKey(pq.name);});
+      if(pq.edit || addedEx){
+        saveLocal();
+        if(noSave || !saveInfo.ok){state.mmap=oldMap;return;}
+      }else{
+        addedEx=addExerciseDirect(pq.name);
+        if(!addedEx){state.mmap=oldMap;return;}
       }
       ui.pend = null; if (pq.edit) render(); else revealAddedExercise(addedEx);
       setMsg(pq.edit ? 'Мышцы сохранены: ' + pq.name + '.' : 'Добавлено: ' + pq.name + '.');
@@ -14381,10 +15191,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'goalno') { ui.goalEdit = false; render(); }
     else if (a === 'goalreset') {
       askAction({icon:'target', title:'Сбросить цели питания?', body:'Заданные вручную значения КБЖУ будут сброшены. Записи о еде останутся.', label:'Сбросить'}, function () {
-        state.goals = cleanGoals(null);
+        if (!saveJournalField('goals', cleanGoals(null))) return;
         ui.gd = { k: '', p: '', f: '', c: '' };
         ui.goalEdit = false;
-        persistGoals(); render(); setMsg('Цели питания сброшены.');
+        render(); setMsg('Цели питания сброшены.');
       });
     }
     else if (a === 'goalcalc') {
@@ -14420,7 +15230,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         else out[q[1]] = v;
       });
       if (bad) { setMsg(bad); return; }
-      state.goals = cleanGoals(out); ui.goalEdit = false; persistGoals(); render();
+      if (!saveJournalField('goals', cleanGoals(out))) return;
+      ui.goalEdit = false; render();
     }
     else if (a === 'food-date') foodDate(b.dataset.d, !!b.closest('.nw-days'));
     else if (a === 'food-month-day') { ui.foodReport = ui.foodMonthly = false; foodDate(b.dataset.d); window.scrollTo(0, 0); }
@@ -14459,8 +15270,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var recdelItem = state.recipes.find(function (x) { return x.id === b.dataset.id; });
       if (!recdelItem) return;
       askAction({icon:'trash', title:'Удалить рецепт?', body:'«' + recdelItem.n + '» исчезнет из твоего списка. Записи в дневнике останутся.', label:'Удалить', danger:true}, function () {
-        state.recipes = state.recipes.filter(function (x) { return x !== recdelItem; });
-        persistRecipes(); render();
+        if (saveJournalField('recipes', state.recipes.filter(function (x) { return x !== recdelItem; }))) render();
       });
     }
     else if (a === 'recuse') { var ur = findFood(b.dataset.id); if (ur) { ui.recMode = ''; ui.rec = null; ui.foodSel = ur.id; ui.foodG = String(ur.ug); render(); } }
@@ -14484,8 +15294,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (isNaN(rw) || (rw !== 0 && (rw < 10 || rw > 20000))) { setMsg('Вес готового блюда: от 10 до 20000 г, или оставь пустым.'); return; }
       var ro = { id: rc.id || 'r' + Date.now().toString(36), n: rn, portions: rp, w: Math.round(rw), ing: JSON.parse(JSON.stringify(rc.ing)) };
       var ri = -1; state.recipes.forEach(function (x, i) { if (x.id === ro.id) ri = i; });
-      if (ri >= 0) state.recipes[ri] = ro; else state.recipes.push(ro);
-      persistRecipes(); ui.rec = null; ui.recMode = 'list'; render();
+      var recipes = state.recipes.slice();
+      if (ri >= 0) recipes[ri] = ro; else recipes.push(ro);
+      if (!saveJournalField('recipes', recipes)) return;
+      ui.rec = null; ui.recMode = 'list'; render();
       setMsg('Рецепт сохранён: ' + rn + '.');
     }
     else if (a === 'light-session' && s) {
@@ -14571,18 +15383,34 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       saveLocal(); render();
     }
     else if (a === 'exrest') { ui.fold['rest:'+b.dataset.n]=false; var c3 = state.exset[b.dataset.n] || (state.exset[b.dataset.n] = {}); if (b.dataset.v === '') delete c3.rest; else c3.rest = +b.dataset.v; if (exEmpty(c3)) delete state.exset[b.dataset.n]; saveLocal(); render(); }
-    else if (a === 'fxset') { fxToggle(b.dataset.k); render(); }
+    else if (a === 'fxset') { fxToggle(b.dataset.k); render(); if(b.dataset.k==='h') touchSignal(12); }
     else if (a === 'info') { ui.info = ui.info === b.dataset.k ? '' : b.dataset.k; render(); }
+    else if (a === 'pet-armor') {
+      ui.petArmor=!ui.petArmor; render();
+      if(ui.petArmor) appear(app.querySelector('.pet-wardrobe'),7);
+    }
     else if (a === 'pet-tap') { ui.petHint = !ui.petHint; render(); }
     else if (a === 'remind-day') b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
     else if (a === 'remind-plan') document.querySelectorAll('[data-act=remind-day]').forEach(function(day){day.setAttribute('aria-pressed',String(state.plan.week[+day.dataset.d]==='train'));});
     else if (a === 'remind-on' || a === 'remind-off' || a === 'remind-skip' || a === 'remind-test') changeReminder(a,b);
     else if (a === 'spirit-open') openSpirit();
     else if (a === 'spirit-program') {openSpirit();startSpiritPlan();}
-    else if (a === 'petpick') { if (AVATARS.some(function (x) { return x.id === b.dataset.id; })) { state.pet.id = b.dataset.id; saveLocal(); render(); } }
+    else if (a === 'petpick') {
+      if (AVATARS.some(function (x) { return x.id === b.dataset.id; })) {
+        var changedArmor=state.pet.id!==b.dataset.id;
+        state.pet.id=b.dataset.id; saveLocal(); render();
+        var forge=app.querySelector('.pet-scene');
+        if (changedArmor && forge) { forge.classList.add('pet-lit'); touchSignal(11); }
+      }
+    }
     else if (a === 'quote-next') {
       var nextQuote = petHomeQuote(true);
-      if (nextQuote) b.closest('.pet-home-quote').querySelector('p').textContent = '«' + nextQuote.text + '»';
+      if (nextQuote) {
+        var quoteText=b.closest('.pet-home-quote').querySelector('p');
+        quoteText.textContent='«'+nextQuote.text+'»';
+        touchSignal(7);
+        appear(quoteText,3);
+      }
     }
     else if (a === 'petvoice') { if (['short', 'auto', 'off'].indexOf(b.dataset.v) >= 0) { state.pet.voice = b.dataset.v; saveLocal(); render(); } }
     else if (a === 'petset') { state.pet.off = b.dataset.v !== '1'; saveLocal(); render(); }
@@ -14609,8 +15437,17 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       zoomButton.focus({preventScroll:true});
       app.querySelector('.atlas-stage').scrollIntoView({block:'start'});
     }
-    else if (a === 'mmsel') { ui.mmSel = b.dataset.m; if (ui.tab === 'progress') ui.tab = 'muscle'; render(); window.scrollTo(0, 0); }
-    else if (a === 'mmdays') { ui.mmDays = [30, 90].indexOf(+b.dataset.d) >= 0 ? +b.dataset.d : 7; render(); }
+    else if (a === 'mmsel') {
+      ui.mmSel=b.dataset.m;
+      if(ui.tab==='progress') ui.tab='muscle';
+      render(); window.scrollTo(0,0); touchSignal(9); openMuscleDetail();
+    }
+    else if (a === 'mmdays') {
+      var lastPeriod=ui.mmDays || 7;
+      ui.mmDays=[30,90].indexOf(+b.dataset.d)>=0 ? +b.dataset.d : 7;
+      render();
+      if(ui.mmDays!==lastPeriod) { touchSignal(7); openMuscleDetail(); }
+    }
     else if (a === 'waketoggle') toggleWakeLock(!ui.wakeOn);
     else if (a === 'restcycle') cycleRest();
     else if (a === 'restskip') restStop();
@@ -14621,7 +15458,17 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'progday') { ui.progDay = ui.progDay === b.dataset.k ? null : b.dataset.k; render(); }
     else if (a === 'progmanage') { ui.tab = 'profile'; ui.sub = 'programs'; render(); window.scrollTo(0, 0); }
     else if (a === 'progopen') { ui.progOpen = ui.progOpen === b.dataset.id ? null : b.dataset.id; render(); }
-    else if (a === 'progsel') { ui.progSel = b.dataset.id || null; if (ui.progSel) ui.progOpen = ui.progSel; render(); }
+    else if (a === 'progsel') {
+      var pendingId=b.dataset.id || ui.progSel;
+      ui.progSel=b.dataset.id || null;
+      ui.progOpen=ui.progSel;
+      render();
+      var selected=Array.from(app.querySelectorAll('[data-program]')).find(function(card){return card.dataset.program===pendingId;});
+      if (selected) {
+        var anchor=selected.querySelector('.pgstart') || selected;
+        anchor.scrollIntoView({block:'nearest'});
+      }
+    }
     else if (a === 'progbegin') progBegin(b.dataset.id);
     else if (a === 'progrun') progRun(+b.dataset.w, +b.dataset.d);
     else if (a === 'progpick') { ui.progPick = b.dataset.v === '1'; ui.progSel = null; render(); }
@@ -14630,7 +15477,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (!programToStop) return;
       askAction({icon:'dumbbell', title:'Остановить программу?', body:'Записанные тренировки останутся в истории.', label:'Остановить'}, function () {
         if (state.prog !== programToStop) return;
-        state.prog = null; ui.progPick = false; saveLocal(); render(); setMsg('Программа остановлена.');
+        if(!saveJournalField('prog',null))return;
+        ui.progPick = false; render(); setMsg('Программа остановлена.');
       });
     }
     else if (a === 'progdl') {
@@ -14661,8 +15509,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var progdelItem = state.programs.find(function (x) { return x.id === b.dataset.id; });
       if (!progdelItem) return;
       askAction({icon:'trash', title:'Удалить программу?', body:'«' + progdelItem.n + '» исчезнет из твоего списка. Записи в дневнике останутся.', label:'Удалить', danger:true}, function () {
-        state.programs = state.programs.filter(function (x) { return x !== progdelItem; });
-        persistPrograms(); render();
+        if(saveJournalField('programs',state.programs.filter(function(x){return x!==progdelItem;})))render();
       });
     }
     else if (a === 'fold') { var fk = b.dataset.k; ui.fold[fk] = !isOpen(fk, b.dataset.def === '1'); render(); }
@@ -14674,7 +15521,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       startTray(favSlot);
       chooseTrayPortion('portion-'+b.dataset.id);
     }
-    else if (a === 'meal-fav-remove') { state.mealFavorites = (state.mealFavorites || []).filter(function (x) { return x.id !== b.dataset.id; }); saveLocal(); render(); }
+    else if (a === 'meal-fav-remove') {
+      if (saveJournalField('mealFavorites', state.mealFavorites.filter(function (x) { return x.id !== b.dataset.id; }))) render();
+    }
     else if (a === 'kfav') {
       var sourceIndex = +b.dataset.k, sourceEntry = (state.cal[ui.date] || [])[sourceIndex];
       if (sourceEntry) { ui.mealFavDraft = { date: ui.date, index: sourceIndex, name: sourceEntry.n || '' }; ui.foodOpen = true; ui.meal = mealId(sourceEntry.m); ui.kmenu = null; render(); }
@@ -14685,8 +15534,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       favName = favName.trim().replace(/\s+/g, ' ').slice(0, 48);
       if (!draft || !favEntry || !favName) { setMsg('Укажи название быстрого добавления.'); return; }
       if ((state.mealFavorites || []).length >= 24) { setMsg('Список быстрых добавлений заполнен. Удали ненужный вариант и попробуй снова.'); return; }
-      state.mealFavorites = cleanMealFavorites((state.mealFavorites || []).concat([{ id: 'mf' + Date.now().toString(36), n: favName, k: eK(favEntry), p: eP(favEntry), f: eF(favEntry), c: eC(favEntry), g: favEntry.g, bs:favEntry.bs }]));
-      ui.mealFavDraft = null; ui.foodOpen = false; ui.meal = null; saveLocal(); render(); setMsg('Порция добавлена в избранное.');
+      var favs = cleanMealFavorites(state.mealFavorites.concat([{ id: 'mf' + Date.now().toString(36), n: favName, k: eK(favEntry), p: eP(favEntry), f: eF(favEntry), c: eC(favEntry), g: favEntry.g, bs:favEntry.bs }]));
+      if (favs.length <= state.mealFavorites.length) { setMsg('Проверь данные порции.'); return; }
+      if (!saveJournalField('mealFavorites', favs)) return;
+      ui.mealFavDraft = null; ui.foodOpen = false; ui.meal = null; render(); setMsg('Порция добавлена в избранное.');
     }
     else if (a === 'foodtoggle') { ui.foodOpen = !ui.foodOpen; if (!ui.foodOpen) { ui.meal = null; ui.foodSel = null; ui.foodNew = false; ui.foodQ = ''; ui.mealEntryMode = 'database'; ui.lbl = null; lblCanvas = null; ui.recMode = ''; ui.rec = null; } render(); }
     else if (a === 'meal-barcode') { ui.mealEntryMode = 'database'; ui.foodSel = null; ui.foodNew = false; ui.lbl = null; ui.recMode = ''; ui.mealFavDraft = null; render(); foodCameraOpen('barcode'); }
@@ -14701,12 +15552,20 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var product = findFood(ui.foodSel);
       if (!product) return;
       var savedProduct = state.mealFavorites.find(function (m) { return m.productId === product.id; });
-      if (savedProduct) state.mealFavorites = state.mealFavorites.filter(function (m) { return m !== savedProduct; });
+      var productFavorites;
+      if (savedProduct) productFavorites = state.mealFavorites.filter(function (m) { return m !== savedProduct; });
       else {
         if (state.mealFavorites.length >= 24) { setMsg('Избранное заполнено. Удали ненужный продукт или порцию.'); return; }
-        state.mealFavorites = cleanMealFavorites(state.mealFavorites.concat([Object.assign({}, product, {id:'mf' + Date.now().toString(36), productId:product.id})]));
+        productFavorites = cleanMealFavorites(state.mealFavorites.concat([Object.assign({}, product, {id:'mf' + Date.now().toString(36), productId:product.id})]));
       }
-      saveLocal(); render();
+      if (saveJournalField('mealFavorites', productFavorites)) {
+        touchSignal(savedProduct?7:12);
+        render();
+        if (!savedProduct && !reducedMotion.matches) {
+          var favButton = document.querySelector('.portion-title [data-act="food-favorite"][aria-pressed="true"]');
+          if (favButton) favButton.classList.add('just-starred');
+        }
+      }
     }
     else if (a === 'foodpick') { var pf = findFood(b.dataset.id); if (pf) { ui.foodSel = pf.id; ui.foodG = String(pf.ug || 100); render(); } }
     else if (a === 'foodback') { if (tray) trayList(); ui.foodSel = null; ui.foodNew = false; ui.nfNote = ''; ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; render(); }
@@ -14772,6 +15631,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var lr=ui.lbl && ui.lbl.res, newBasis=b.dataset.v==='serv'?'serv':'100';
       if(lr){
         var portion=num(lr.servG);
+        if(lr.pack && newBasis!==lr.basis && (!(portion>0) || portion>5000 || !/^\d+(?:[.,]\d+)?$/.test(String(lr.servG)))) {
+          setMsg('Укажи вес нетто для пересчёта на 100.');return;
+        }
         if(lr.columnBasis && lr.basis!==newBasis && portion>0){
           var multiplier=newBasis==='100'?100/portion:portion/100;
           ['p','f','c','k'].forEach(function(key){
@@ -14802,9 +15664,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var productToDelete = state.foods.find(function (item) {return item.id === b.dataset.id;});
       if (!productToDelete) return;
       askAction({icon:'trash', title:'Удалить продукт?', body:'«' + productToDelete.n + '» исчезнет из твоей базы. Записи в дневнике останутся.', label:'Удалить', danger:true}, function () {
+        if (!saveJournalField('foods', state.foods.filter(function (f) { return f !== productToDelete; }))) return;
         if (tray) { tray.picks.delete(productToDelete.id); trayList(); }
-        state.foods = state.foods.filter(function (f) { return f !== productToDelete; });
-        persistFoods(); render();
+        render();
       });
     }
     else if (a === 'codefind') handleCode(ui.codeIn);
@@ -14863,13 +15725,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       });
       if (!template.length) return;
       ui.date = destination;
-      undoSnap('повтор тренировки');
-      if (dayType(destination) === 'rest') {
-        ui.undo.planDay = state.plan.days[destination] || null;
-        state.plan.days[destination] = 'train';
-      }
-      ensure(destination).exercises = template;
-      persistSession(destination);
+      var copyDay=stageTraining('повтор тренировки');
+      copyDay.session.exercises=template;
+      if(!copyDay.save())return;
       ui.tab = 'today'; ui.exercisePanel = false;
       render(); window.scrollTo(0, 0);
       setMsg('Черновик тренировки готов.');
@@ -14895,7 +15753,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       ui.pgDraft = profDraft();
       if (!t.value && state.prof.g && state.prof.g.date) { state.prof.g.date = ''; saveLocal(); }
     }
-    if (t && t.dataset && t.dataset.mm !== undefined && MM_IDS.indexOf(t.value) >= 0) { state.mmap[t.dataset.mm] = t.value; persistMmap(); render(); }
+    if (t && t.dataset && t.dataset.mm !== undefined && MM_IDS.indexOf(t.value) >= 0) {
+      saveJournalField('mmap',{...state.mmap,[t.dataset.mm]:t.value});render();
+    }
   });
   document.addEventListener('input', function (e) {
     var id = e.target.id || '';
@@ -14934,8 +15794,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (id === 'nf-f') ui.nf.f = e.target.value;
     else if (id === 'nf-c') ui.nf.c = e.target.value;
     else if (e.target.dataset && e.target.dataset.note !== undefined) {
-      var noteSession = cur(), noteExercise = noteSession && noteSession.exercises[+e.target.dataset.note];
-      if (noteExercise) { noteExercise.note = String(e.target.value || '').slice(0, 200); persistSession(ui.date); }
+      saveExerciseNote(e.target,false);
     }
     else if (id === 'lbl-k' || id === 'lbl-p' || id === 'lbl-f' || id === 'lbl-c') { if (ui.lbl && ui.lbl.res) { ui.lbl.res.edited = ui.lbl.res.edited || {}; ui.lbl.res.edited[id.slice(4)] = e.target.value; } }
     else if (id === 'lbl-g' && ui.lbl && ui.lbl.res) ui.lbl.res.servG = e.target.value;

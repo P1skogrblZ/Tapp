@@ -228,7 +228,8 @@ function field(id,value,kind) {
 }
 const fields={'post-dk':field('post-dk','2','decimal'),'post-dr':field('post-dr','5','integer')};
 const summary={};
-Object.assign(ctx,{Event,entryPadInputId:'post-dk',cur:()=>last,app:{querySelector:()=>summary},
+const keySignals=[];
+Object.assign(ctx,{Event,heldKey:null,touchSignal:ms=>keySignals.push(ms),entryPadInputId:'post-dk',cur:()=>last,app:{querySelector:()=>summary},
   document:{getElementById:id=>fields[id]},persistSession:()=>{saved++;return true},persistUi(){}});
 runInNewContext([
   section('  function entryPadKey(', '  // A tap uses'),
@@ -238,6 +239,7 @@ runInNewContext([
   section('  function savePostDrop(', '  /* ---------- каталог программ')
 ].join('\n'),ctx);
 for (const key of '3,5') ctx.entryPadKey(key);
+assert.deepEqual(keySignals,[6,6,6]);
 assert.equal(saved,0);
 ctx.commitPadField();
 ctx.commitPadField();
@@ -257,7 +259,11 @@ for (const invalid of ['10','30','2.001','-1','']) {
   assert.equal(last.exercises[0].sets[0].dk,3.5);
   assert.equal(saved,2);
 }
-for (const key of '99') ctx.entryPadKey(key);
+ctx.heldKey={count:1};
+const initialCount=keySignals.length;
+for (const key of '99') {ctx.entryPadKey(key);ctx.heldKey.count++;}
+ctx.heldKey=null;
+assert.equal(keySignals.length,initialCount+1);
 ctx.commitPadField();
 assert.equal(saved,2);
 assert.equal(fields['post-dr'].value,'6');

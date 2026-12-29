@@ -24,7 +24,7 @@ load('  var spiritTopics=', '  function spiritComparison(');
 load('  var spiritPhrases=', '  function spiritViewport(');
 load('  function workoutClosed(', '  function lightSwitch(');
 load('  function sizeSpiritField()', '  function spiritLayoutApply()');
-assert.equal(Object.keys(env.spiritTopics).length,23);
+assert.equal(Object.keys(env.spiritTopics).length,24);
 assert.equal(env.spiritMemory().layout,'chat');
 storage.set(env.spiritPref,JSON.stringify({style:'bold',pin:'week'}));
 assert.deepEqual({...env.spiritMemory()},{style:'bold',pin:'week',layout:'chat'});
@@ -69,6 +69,9 @@ for (const [q,label] of Object.entries({
   'Когда я последний раз ходил в зал?':'last','Когда я последний раз был в зале?':'last',
   'Когда я была в зале?':'last','Когда я тренировалась?':'last','Когда мне в зал?':'next',
   'Я был в зале вчера?':'yesterday',
+  'Напомни о тренировке':'reminder','Добавь тренировку в календарь':'reminder',
+  'Поставь напоминание на завтра':'reminder','Напомни мой тоннаж за неделю':'volume:week',
+  'Завтра в зал?':'tomorrow','Ближайшая тренировка':'next',
   'Оцени мой прогресс':'path','Оцени прогресс за месяц':'path','Прогресс жим лёжа':'exercise:жим лежа:compare',
   'Тоннаж за неделю':'volume:week','Объём за прошлую неделю':'volume:previousWeek','Объём за 30 дней':'volume:month',
   'Как прошла неделя?':'week','Итоги прошлой недели':'previousWeek','А на предыдущей неделе?':'previousWeek',
@@ -141,14 +144,15 @@ const field={value:'Какой',maxLength:160};
 const controls={'form input,form textarea':field,'.sp-consent':{hidden:true,querySelector:()=>({focus(){}})},
   '.sp-listen':{},'[data-send]':{},'.sp-voice-label':{}};
 let last;
+const indicator=new Set();
 env.window={isSecureContext:true,SpeechRecognition:class {
   constructor(){last=this;}
-  start(){this.onstart();}
+  start(){}
   stop(){this.onend();}
   abort(){this.aborted=true;}
 }};
 Object.assign(env,{document:{hidden:false},setTimeout,clearTimeout,spiritPanel:{
-  open:true,classList:{toggle(){}},querySelector:k=>controls[k],querySelectorAll:()=>[]
+  open:true,classList:{toggle(k,on){if(on)indicator.add(k);else indicator.delete(k);}},querySelector:k=>controls[k],querySelectorAll:()=>[]
 }});
 load('  function spiritField()', "  document.addEventListener('visibilitychange'");
 env.dictateSpirit();
@@ -157,6 +161,14 @@ assert.equal(last,undefined);
 env.speechExplained=true;
 env.dictateSpirit();
 assert.equal(last.lang,'ru-RU');
+assert.deepEqual([...indicator],['listening']);
+last.onstart();
+assert.ok(indicator.has('mic-ready'));
+const oldSpeech=last.onspeechstart;
+oldSpeech();
+assert.ok(indicator.has('mic-speech'));
+last.onspeechend();
+assert.ok(!indicator.has('mic-speech'));
 const notify=last.onresult;
 const event=(transcript,isFinal)=>({results:[{0:{transcript},isFinal}]});
 notify(event('был',false));
@@ -167,10 +179,14 @@ assert.equal(field.value,'Какой был тоннаж?');
 assert.equal(field.readOnly,false);
 assert.ok(last.aborted);
 assert.equal(env.spiritVoice,null);
+assert.equal(indicator.size,0);
 env.dictateSpirit();
+last.onstart();oldSpeech();
+assert.ok(!indicator.has('mic-speech'));
 notify(event('запоздавшее событие',true));
 assert.equal(field.value,'Какой был тоннаж?');
 last.onerror({error:'not-allowed'});
+assert.equal(indicator.size,0);
 assert.match(controls['.sp-listen'].textContent,/микрофону/);
 assert.equal(field.value,'Какой был тоннаж?');
 env.dictateSpirit();

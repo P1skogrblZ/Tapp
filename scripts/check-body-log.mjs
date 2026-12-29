@@ -23,7 +23,7 @@ runInNewContext([
   ...['pad','pd','dstr','addDays','fmtNum','fmtDMY','lastWeight'].map(line),
   section('  var DATE_RE =','\n'),
   section('  function saveLocal()', '  function loadLocal()'),
-  section('  function persistBody(', '  function persistCal('),
+  section('  function saveJournalField(', '  function persistCal('),
   section('  function exVolume(', '  function tonDelta('),
   section('  var RANGES =', '  function hasData('),
   section('  var BODY_FIELDS=', '  function viewProgress('),
