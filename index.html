@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="tapp-build" content="155">
+<meta name="tapp-build" content="158">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Дневник тренировок</title>
 <meta name="theme-color" content="#0A0A0B">
@@ -1224,14 +1224,20 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .hero p .ic { width: 22px; height: 22px; color: #FF6A1A; stroke-width: 2.2; }
 .pet-home-quote .quote-next { position:absolute; inset:0; z-index:2; width:100%; height:100%; background:transparent; color:#80513f; padding:0; border:0; border-radius:inherit; }
 .pet-home-quote .quote-next .ic { position:absolute; top:7px; right:11px; width:14px; height:14px; }
-.pet-home-quote p, .pet-dialog p { overflow-wrap:anywhere; }
+.pet-home-quote p, .pet-dialog p { overflow-wrap:anywhere; text-wrap:balance; line-break:strict; }
 .pet-home-quote > span { display:block; padding-right:18px; margin-bottom:3px; color:#80513f; font-size:9px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
 .hero .pet-home-quote p { position:relative; z-index:1; display:block; margin:0; color:#292124; font-size:13px; font-weight:600; line-height:1.32; }
 .statcard { position: relative; display: block; min-height: 232px; padding: 24px 18px; overflow: visible; border-radius: 26px; background: linear-gradient(180deg, #171719, #0f0f11); border: 1px solid var(--stroke7); box-shadow: none; }
 .statcard.pet-with-perch {min-height:222px}
 .statcard.pet-with-perch .sc-t {padding-top:12px}
-.sc-img {position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
-.sc-img img {position:absolute;right:0;top:0;width:54%;height:100%;object-fit:cover;object-position:50% 12%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48%);mask-image:linear-gradient(90deg,transparent,#000 48%)}
+.sc-img {
+  position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 72%);
+  mask-image:linear-gradient(90deg,transparent 46%,#000 72%)
+}
+.portrait-action {opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce) { .portrait-action {display:none} }
+.sc-img :is(img,.portrait-action) {position:absolute;right:0;top:0;width:54%;height:100%;object-fit:cover;object-position:50% 12%}
 .pet-perch { position:absolute; z-index:3; top:auto; right:auto; bottom:calc(100% - 26px); left:10px; width:78px; height:92px; pointer-events:none; }
 .pet-perch::after { position:absolute; z-index:1; left:24%; bottom:45px; width:52%; height:8px; content:""; border-radius:50%; background:rgba(0,0,0,.82); filter:blur(3px); }
 .pet-perch img { position:relative; z-index:2; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28)); transition:filter .25s ease; }
@@ -1435,8 +1441,14 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .avgroup { margin: 14px 0 8px; color: var(--muted); font-size: 13px; font-weight: 700; }
 .avatar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 .avatar-option { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 6px; min-width: 0; border-radius: 15px; border: 1px solid var(--line); background: #111113; color: var(--ink); text-align: left; }
-.avatar-option img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 22%; border-radius: 10px; background: #080809; }
-.avatar-option span { display: block; font-size: 12px; line-height: 1.25; color: var(--muted); min-height: 27px; }
+.avatar-option .portrait-frame { display:block;position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:11px;background:#090909 }
+.avatar-option .portrait-frame img { display:block;width:100%;height:100%;object-fit:cover;object-position:center 12% }
+.avatar-option .avatar-name { display:block;width:100%;font-size:clamp(11px,3vw,13px);line-height:1.3;letter-spacing:-.02em;color:var(--ink);text-align:center;overflow-wrap:anywhere }
+.avatar-option .portrait-frame img.portrait-action {position:absolute;inset:0}
+.avatar-grid .avatar-option {padding:4px 4px 8px;align-items:center}
+.avatar-grid .avatar-option.selected .avatar-name {font-weight:750;color:var(--red)}
+.avatar-option:not(.selected) i { display:none }
+@media(max-width:365px) { .avatar-grid { gap:6px;grid-template-columns:repeat(2,minmax(0,1fr)) } }
 .avatar-option.selected { border-color: var(--red); box-shadow: 0 0 0 1px rgba(255,106,26,.28), 0 0 18px rgba(255,106,26,.12); }
 .avatar-option.selected span { color: var(--red-hi); }
 .avatar-option i { position: absolute; right: 9px; top: 9px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: var(--on-red); font-style: normal; font-size: 12px; font-weight: 800; }
@@ -1873,6 +1885,8 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
 .meal-food-copy .macro-values .macro-value {font-size:12px}
 .product-code {display:block;margin-top:8px;font-size:12px;color:var(--muted)}
 #food-picker .foodres .macro-values {margin-top:7px}
+#food-res > .num {display:inline-block}
+#food-res .portion-number {font:inherit}
 @media(max-width:365px){.meal-food .meal-food-copy .macro-values {grid-template-columns:auto auto auto;gap:3px;justify-content:space-between}.meal-food-copy .macro-values .macro-value > span {font-size:10px}}
 .nutrition-summary {
   overflow:hidden; border:1px solid var(--line); border-radius:24px; background:var(--surface); color:var(--ink);
@@ -1994,15 +2008,15 @@ button.gcard { font: inherit; cursor: pointer; border: 0; }
   .nav .tab-strip button { transition:color 120ms ease-out; }
 }
 /* Press depth varies with the size of the control. */
-button { --press-scale: .97; --release-ms: 145; }
-button:is(.wide, .arow, .fh, .ex-title, .mi) { --press-scale: .986; }
-button:is(.ib, .chip, #scan-read), .nav button { --press-scale: .94; }
-.entry-pad-grid button, .search-key-row button, .stp button { --press-scale: .93; --release-ms: 95; }
+button, summary { --press-scale:.957; --rebound:1.017; --release-ms:196; }
+button:is(.wide,.arow,.fh,.ex-title,.mi,.path-hit,.knight-portrait), summary { --press-scale:.979; --rebound:1.007; }
+button:is(.ib,.chip,.cell,#scan-read), .nav button, .nw-days button { --press-scale:.924; --rebound:1.031; }
+.entry-pad-grid button, .search-key-row button, .stp button { --press-scale:.91; --rebound:1.013; --release-ms:115; }
 @media (prefers-reduced-motion: no-preference) {
-  button:enabled:not([aria-disabled="true"]):active { scale: var(--press-scale); }
+  button:enabled:not([aria-disabled="true"]):active, summary:active { scale:var(--press-scale); filter:brightness(.93); }
 }
 @media (prefers-reduced-motion: reduce) {
-  button:enabled:not([aria-disabled="true"]):active { filter: brightness(.9); }
+  button:enabled:not([aria-disabled="true"]):active, summary:active { filter:brightness(.9); }
 }
 .meal-portions { display:flex; gap:7px; overflow-x:auto; padding-bottom:4px; }
 .meal-portions button { flex:none; }
@@ -2064,6 +2078,20 @@ body.picking-food { overflow:hidden; }
 .portion-options {display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 .portion-options .chip {min-height:42px;flex:1 0 auto;justify-content:center;white-space:nowrap;font-size:13px;padding:0 12px}
 .portion-options .chip[aria-pressed=true] {font-weight:700}
+[data-entry-pad]::selection {background:var(--red);color:var(--on-red)}
+.portion-options.with-serving {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.portion-options.with-serving .chip {
+  flex-direction:column;gap:2px;white-space:normal;overflow-wrap:anywhere;line-height:1.2;
+  min-width:0;min-height:44px;padding:5px 3px;border-radius:16px;font-variant-numeric:tabular-nums
+}
+.portion-options.with-serving small {font-size:11px;font-weight:500}
+.portion-options.with-serving .chip[aria-pressed=true] {color:var(--red);background:var(--red-soft);border-color:var(--red)}
+@media(max-height:740px) {
+  .pad-open .portion-options.with-serving {
+    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 12px) / 3);scroll-snap-type:x proximity
+  }
+  .pad-open .portion-options.with-serving .chip {scroll-snap-align:start}
+}
 .portion-base summary {cursor:pointer;color:var(--muted);font:500 13px/1.4 var(--text);padding:9px 0}
 #food-picker .foodres {font-size:23px;margin:2px 0 4px}
 #food-picker .foodres .macro-values {width:100%;margin-top:5px}
@@ -2541,7 +2569,41 @@ html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-
 .ex .sets {margin:0 0 8px}
 .ex .sets li .n {color:var(--muted);font-size:13px}
 .ex .sets li:last-child .n {color:var(--red);font-weight:700}
-.ex .sets li:has(.set-more) {grid-template-columns:18px minmax(0,1fr) 40px 40px;gap:4px}
+.ex .sets li:not(.ed) {grid-template-columns:18px minmax(0,1fr) 44px 44px;gap:2px}
+.ex .sets li:not(.ed) .v {
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px;
+  min-width:0; padding-block:3px; font:600 16px/1.3 var(--text); font-variant-numeric:tabular-nums;
+}
+.ex .sets li:not(.ed) .tg {margin:0; white-space:nowrap; padding:3px 6px}
+.ex .sets .setb,.ex .sets .warm-value {
+  margin-inline-end:auto; min-width:0; max-width:100%; overflow-wrap:anywhere; text-align:left; line-height:1.35;
+}
+.ex .sets .setb {box-sizing:border-box;min-height:34px;padding:0}
+.ex .sets .setb:only-child {flex:1}
+.ex .sets .set-tags {display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.ex .sets li.ed {grid-template-columns:18px minmax(0,1fr) 44px;gap:3px;padding-block:5px}
+.ex .sets .edit-drop {grid-column:1/-1;text-align:center;font:600 13px/1.35 var(--text);color:var(--muted)}
+.ex .sets .edv {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:3px}
+.ex .sets .edv i {white-space:nowrap}
+.ex .sets .edv input {min-width:0;width:100%;padding-inline:3px;font-size:16px}
+.ex .sets li:last-child {border-bottom:1px solid var(--line)}
+.ex > .excfg {min-width:0;margin:0;gap:6px}
+.ex > .excfg > .linkbtn {
+  display:flex;align-items:center;gap:6px;min-height:36px;width:100%;border-radius:12px;
+  padding:4px;justify-content:flex-start;text-align:left;font:550 12px/1.3 var(--text);
+  color:var(--muted);text-decoration:none
+}
+.ex > .excfg > .linkbtn .ic {flex:none;width:15px;height:15px;color:var(--red)}
+.ex > .excfg > .linkbtn .ic:last-child {margin-left:auto;transform:rotate(90deg)}
+.ex > .excfg > .linkbtn[aria-expanded=true] {color:var(--red);background:var(--red-soft)}
+.ex > .excfg > .linkbtn[aria-expanded=true] .ic:last-child {transform:rotate(-90deg)}
+.ex .excfg .chiprow {min-width:0}
+.ex .prog-beast > div:last-child > b {display:block;font:750 11px/1.25 var(--text);text-transform:uppercase;letter-spacing:.065em;color:var(--red)}
+.ex .prog-beast .mvq {color:var(--ink);font:italic 500 12px/1.35 var(--text);margin-top:4px}
+.ex .tonrow > div {padding-inline:6px}
+.ex .tonrow > div:first-child {padding-inline-start:0}
+.ex .tonrow > div:last-child {padding-inline-end:0}
+.ex .tonrow b {font-variant-numeric:tabular-nums}
 .ex .goal {padding:9px;gap:6px;margin:3px 0;border-radius:14px;font-size:13px}
 .ex .goal b {font-family:var(--text);font-size:15px;white-space:normal}
 .ex .goal span {max-width:44%}
@@ -2581,7 +2643,11 @@ html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-
 .profile-banner {background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden}
 .profile-identity {position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(164px,46vw,215px);padding:22px 43% 22px 20px;overflow:hidden;background:radial-gradient(ellipse at 38% 100%,#292328,transparent 70%),#0b0a0c;color:#fff4e6}
 .profile-identity .knight-portrait {position:absolute;inset:0 0 0 auto;width:51%;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden}
-.knight-portrait img {width:100%;height:100%;object-fit:cover;object-position:center 6%;mask-image:linear-gradient(to right,transparent,#000 32%);filter:brightness(1.16)}
+.knight-portrait .portrait-frame {position:absolute;inset:0;mask-image:linear-gradient(to right,transparent,#000 32%);filter:brightness(1.16)}
+.knight-portrait img,.portrait-frame .portrait-action {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 6%}
+.portrait-frame svg.portrait-action,.sc-img svg.portrait-action {overflow:hidden}
+.crest-portrait .portrait-frame {position:absolute;inset:0}
+.crest-portrait .portrait-frame img {display:block}
 .knight-portrait .ic {position:absolute;bottom:12px;right:12px;color:#fff1d7;border:1px solid #fff3;border-radius:50%;background:#121015bf;width:34px;height:34px;padding:8px}
 .profile-name {position:relative;pointer-events:none}
 .profile-name {min-width:0;text-shadow:0 1px 5px #000}
@@ -2642,6 +2708,17 @@ html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-
 #rest .rtimer-actions button {min-height:42px;border-radius:22px;font-size:13px;font-weight:650;padding:0 1px}
 #rest .rest-pause {background:var(--red);color:var(--on-red)}
 #rest .t {font:700 14px var(--text);font-variant-numeric:tabular-nums}
+#rest.is-paused .t {color:var(--red)}
+#rest.is-paused .rtimer-gauge {border-radius:50%;background:var(--red-soft)}
+#rest.is-paused .rest-pause {display:inline-flex;justify-content:center;align-items:center;gap:4px}
+#rest.is-paused .rest-pause::before {content:"";display:inline-block;border:5px solid transparent;border-left:7px solid currentColor;border-right:0}
+#app .ex>.entry .stp .ib.key-held {background:var(--red-soft);color:var(--red);border-radius:16px}
+#app .ex>.entry .stp:has(.key-held) {border-color:var(--red);box-shadow:0 1px var(--red)}
+#app .ex>.entry .stp:has(.key-held) input {color:var(--red)}
+@media(prefers-reduced-motion:no-preference) {
+  #rest .rtimer-gauge,#app .ex>.entry .stp {transition:background-color .14s,border-color .14s,box-shadow .14s}
+}
+@media(prefers-reduced-motion:reduce) {#rest .arc {transition:none}}
 body:has(#rest:not([hidden])) #app {padding-bottom:80px}
 body.pad-open #rest {display:none}
 body.pad-open #app {padding-bottom:370px}
@@ -2843,7 +2920,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 #app .next-types .chip {padding:0 2px;white-space:nowrap;min-width:0;font:550 clamp(10px,3vw,13px)/1.2 var(--text)}
 #app .nextset {margin:6px 0}
 #app .sets li:not(.ed) {min-height:40px}
-#app .ex .sets li:has(.set-more) .ib {min-height:40px;height:40px}
+#app .ex .sets li .ib {min-width:44px;width:44px;min-height:40px;height:40px}
 .ex .log-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:9px 0 0}
 #app .log-tools button {display:flex;align-items:center;justify-content:flex-start;gap:6px;min-height:42px;padding:5px 7px;text-align:left;background:none;border:0;border-radius:14px;color:var(--ink);font:550 12px/1.26 var(--text)}
 #app .log-tools button[aria-expanded=true] {color:var(--red);background:var(--red-soft)}
@@ -3858,7 +3935,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (scroll) requestAnimationFrame(function () {
       if (document.activeElement !== input || entryPad.hidden) return;
       if (input.id === 'food-g' || input.id === 'meal-manual-g' || input.id === 'ins-value') input.select();
-      var rect = input.getBoundingClientRect();
+      var rect = (input.closest('.sets .ed') || input).getBoundingClientRect();
       if (panel) {
         var list = input.closest('.tv-scroll');
         if (list) {
@@ -3873,8 +3950,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         }
         return;
       }
-      var top = Math.max(parseFloat(getComputedStyle(document.body).paddingTop) + 10, document.getElementById('top').getBoundingClientRect().bottom + 12);
-      var bottom = entryPad.getBoundingClientRect().top - 14;
+      var visible = journalViewport(), top = visible.top, bottom = visible.bottom;
       var target = search ? top : Math.max(top, (top + bottom - rect.height) / 2);
       if (search || rect.top < top || rect.bottom > bottom) window.scrollBy(0, rect.top - target);
     });
@@ -4240,6 +4316,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (typeof f.br === 'string' && f.br.trim()) o.br = f.br.trim().slice(0, 40);
       if (typeof f.cat === 'string' && f.cat.trim()) o.cat = f.cat.trim().slice(0, 30);
       if (f.bs === 'ml') o.bs = 'ml';
+      var serving = portionAmount(f.ug);
+      if (serving) o.ug = serving;
       if (f.src === 'user' || f.src === 'label' || f.src === 'off' || f.src === 'imp') o.src = f.src;
       if (typeof f.dt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(f.dt)) o.dt = f.dt;
       out.push(o);
@@ -4275,7 +4353,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (!pid && !k && !p && !f && !c) return;
       if (!pid && !k) k = Math.round(4 * p + 9 * f + 4 * c);
       var item = { id: id, n: x.n.trim().replace(/\s+/g, ' ').slice(0, 48), k: k, p: p, f: f, c: c };
-      if (pid) item.productId = pid;
+      if (pid) {
+        item.productId = pid;
+        var serving=portionAmount(x.ug);
+        if (serving) item.ug=serving;
+      }
       if (x.bs === 'ml') item.bs = 'ml';
       if (isFinite(x.g) && +x.g > 0 && +x.g <= 5000) item.g = foodPrecision(+x.g);
       seen[id] = 1; out.push(item);
@@ -4761,7 +4843,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         crestArt(c) + (c === worn ? '<i>✓</i>' : days < c.at ? '<i>' + c.at + '</i>' : '') + '</button>';
     }).join('');
     return '<section class="crest-room"><header><h2>Знаки доспеха</h2><span>Открыто ' + open.length + ' из ' + CRESTS.length + '</span></header>' +
-      '<div class="crest-look"><div class="crest-portrait"><img src="' + selectedAvatar().file + '" alt="">' + crestArt(pick) + '</div>' +
+      '<div class="crest-look"><div class="crest-portrait"><span class="portrait-frame"><img src="' + selectedAvatar().file + '" alt=""></span>' + crestArt(pick) + '</div>' +
       '<div aria-live="polite"><b>' + pick.name + '</b>' +
       (locked ? '<small>Примерка · дней с тренировкой ' + days + ' из ' + pick.at + '</small><div class="bar"><span style="width:' + days / pick.at * 100 + '%"></span></div>'
         : '<small>' + (selected ? 'На доспехе в профиле' : pick.at === 1 ? 'За «Первый шаг»' : 'Можно надеть') + '</small>' +
@@ -4982,7 +5064,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (st.rir !== undefined && st.rir !== null) t += '<b class="tg r">запас ' + (st.rir >= 4 ? '4+' : st.rir) + '</b>';
     if (st.pain) t += '<b class="tg p">дискомфорт</b>';
     if (st.rs) t += '<b class="tg">отдых ' + Math.floor(st.rs / 60) + ':' + pad(st.rs % 60) + '</b>';
-    return t;
+    return t ? '<span class="set-tags">' + t + '</span>' : '';
   }
 
   function techniqueSwitch(ex,i) {
@@ -5018,7 +5100,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function setRow(ex, i, st, j) {
     var ed = ui.setEdit === st;
     if (ed) {
-      return '<li class="ed"><span class="n">' + (j + 1) + '</span><span class="v edv"><input id="se-kg" inputmode="none" data-entry-pad="decimal" aria-label="Вес, кг" value="' + weightText(st.kg) + '"><i>кг ×</i><input id="se-rp" inputmode="none" data-entry-pad="integer" aria-label="Повторы" value="' + st.reps + '">' + (st.d && isFinite(st.dk) && isFinite(st.dr) ? ' <i>→</i> ' + weightText(st.dk) + '<i>кг ×</i>' + st.dr : '') + '</span>' +
+      return '<li class="ed"><span class="n">' + (j + 1) + '</span><span class="v edv"><input id="se-kg" inputmode="none" data-entry-pad="decimal" aria-label="Вес, кг" value="' + weightText(st.kg) + '"><i>кг ×</i><input id="se-rp" inputmode="none" data-entry-pad="integer" aria-label="Повторы" value="' + st.reps + '">' + (st.d && isFinite(st.dk) && isFinite(st.dr) && st.dr > 0 ? '<small class="edit-drop">→ ' + weightText(st.dk) + ' кг × ' + st.dr + '</small>' : '') + '</span>' +
         '<button class="ib ghost" data-act="setsave" data-i="' + i + '" data-j="' + j + '" aria-label="Сохранить подход">OK</button></li>';
     }
     var open = ui.postSet && ui.postSet.date === ui.date && ui.postSet.name === ex.name && ui.postSet.j === j && !ui.postSet.w;
@@ -5029,7 +5111,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function warmRows(ex, i) {
     return (ex.warm || []).map(function (st, j) {
       var open = ui.postSet && ui.postSet.date === ui.date && ui.postSet.name === ex.name && ui.postSet.j === j && ui.postSet.w;
-      return '<li class="w"><span class="n">Р</span><span class="v">' + weightText(st.kg) + '<i>кг ×</i>' + st.reps + '<b class="tg">разминка</b>' + (st.pain ? '<b class="tg p">дискомфорт</b>' : '') + '</span>' +
+      return '<li class="w"><span class="n">Р</span><span class="v"><span class="warm-value">' + weightText(st.kg) + '<i>кг ×</i>' + st.reps + '</span><b class="tg">разминка</b>' + (st.pain ? '<b class="tg p">дискомфорт</b>' : '') + '</span>' +
         '<button class="ib ghost set-more" data-act="postopen" data-w="1" data-i="' + i + '" data-j="' + j + '" aria-expanded="' + !!open + '" aria-label="Параметры разминки ' + (j + 1) + '">' + ic('dots') + '</button>' +
         '<button class="ib ghost" data-act="delset" data-w="1" data-i="' + i + '" data-j="' + j + '" aria-label="Удалить разминочный подход ' + (j + 1) + '">' + ic('trash') + '</button></li>';
     }).join('');
@@ -5059,13 +5141,15 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return h + '<div class="postset-footer"><span class="postset-label">Самочувствие после подхода</span>' + chipBtn('postpain', attrs, 'Дискомфорт', !!st.pain) + '</div></section>';
   }
   var EX_RANGES = [[4, 6], [6, 8], [8, 10], [8, 12], [10, 15], [12, 20]], EX_STEPS = [1, 1.25, 2.5, 5];
+  function inputWeightStep(name) { return (state.exset[name] || {}).step || 2.5; }
   function exCfg(ex) {
-    var rg = rangeFor(ex.name), pv = lastBefore(ex.name, ui.date), top = 0;
-    if (pv) pv.sets.forEach(function (st) { top = Math.max(top, st.kg); });
-    var step = stepFor(ex.name, top), open = ui.exCfg === ex.name, n = esc(ex.name);
+    var rg = rangeFor(ex.name), open = ui.exCfg === ex.name, n = esc(ex.name);
     var rc = state.exset[ex.name], rcv = rc && rc.rest !== undefined ? rc.rest : null;
     var steps = rc && rc.step && EX_STEPS.indexOf(rc.step) < 0 ? EX_STEPS.concat(rc.step) : EX_STEPS;
-    var h = '<div class="excfg"><button class="linkbtn" data-act="excfg" data-n="' + n + '">Диапазон ' + rg.lo + '–' + rg.hi + ' повт. · ' + (rc && rc.hold ? 'вес закреплён' : rc && rc.step ? 'шаг ' + weightText(step) + ' кг' : 'шаг не задан') + (rc && rc.bo ? ' · топ-сет' : '') + (rcv !== null ? ' · отдых ' + (rcv ? rcv + ' с' : 'выкл') : '') + ' ' + (open ? '▴' : '▾') + '</button>';
+    var step = inputWeightStep(ex.name);
+    var detail = rc && rc.hold ? 'вес закреплён' : (rc && rc.step ? 'шаг ' : 'шаг ввода ') + weightText(step) + ' кг';
+    var h = '<div class="excfg"><button class="linkbtn" data-act="excfg" data-n="' + n + '" aria-expanded="' + open + '">' +
+      ic('sliders') + '<span>Диапазон ' + rg.lo + '–' + rg.hi + ' повт. · ' + detail + (rc && rc.bo ? ' · топ-сет' : '') + '</span>' + ic('right') + '</button>';
     if (open) {
       h += '<div class="chiprow">' + EX_RANGES.map(function (r) { return chipBtn('exrange', 'data-n="' + n + '" data-lo="' + r[0] + '" data-hi="' + r[1] + '"', r[0] + '–' + r[1], rg.lo === r[0] && rg.hi === r[1]); }).join('') + '</div>' +
         '<div class="chiprow"><span class="lbl">Шаг</span>' + chipBtn('exhold', 'data-n="' + n + '"', 'Без прибавки', !!(rc && rc.hold)) + steps.map(function (v) { return chipBtn('exstep', 'data-n="' + n + '" data-v="' + v + '"', weightText(v) + ' кг', !!(rc && rc.step && !rc.hold && step === v)); }).join('') + '</div>' +
@@ -5568,7 +5652,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       : markKey
       ? '<img class="prog-mark prog-mark-hero" src="./assets/prog/knight-' + markKey + '-v1.png" alt="" aria-hidden="true">'
       : face(p ? p.lvl : 'ok');
-    return p ? '<div class="prog prog-' + p.lvl + '">' + mark + '<div><b>' + p.title + '</b><span>' + p.sub + '</span></div></div>' : '';
+    var praise=portrait==='victory' && state.pet.voice!=='off' ? motivPick('badgeRecord',ui.date+ex.name) : '';
+    return p ? '<div class="prog prog-' + p.lvl + '">' + mark + '<div><b>' + p.title + '</b><span>' + p.sub + '</span>' +
+      (praise ? '<em class="mvq">«'+esc(praise)+'»</em>' : '')+'</div></div>' : '';
   }
 
 
@@ -5598,14 +5684,14 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return { id: r.id, n: r.n, k: t.k * m, p: t.p * m, f: t.f * m, c: t.c * m, rec: true, u: 'порц.', ug: Math.max(1, Math.round(w / r.portions)) };
   }
   function allFoods() {
-    return state.foods.map(function (f) { var o = Object.assign({}, f); o.own = true; o.u = ''; o.ug = 0; return o; })
+    return state.foods.map(function (f) { var o = Object.assign({}, f); o.own = true; o.u = f.ug ? 'порц.' : ''; return o; })
       .concat(state.recipes.map(recFood)).concat(FOODS).concat(localDb.products || []);
   }
   function findFood(id) {
     var food = allFoods().find(function (f) { return f.id === id; });
     if (food) return food;
     var saved = state.mealFavorites.find(function (f) { return f.productId === id; });
-    return saved && Object.assign({}, saved, {id:id});
+    return saved && Object.assign({}, saved, {id:id, u:saved.ug ? 'порц.' : ''});
   }
   function favoriteProductsHtml() {
     var saved = state.mealFavorites.filter(function (f) { return f.productId; });
@@ -5617,12 +5703,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function nrm(t) { return String(t).toLowerCase().replace(/ё/g, 'е'); }
   function foodMatches(q) { return searchFoods(q, 15); }
   function mv(x, m) { return x === undefined || x === null ? '–' : fmtNum(r1(x * m)); }
-  function macroValues(food, scale) {
+  function macroValues(food, scale, portion) {
     var labels = {p:'Белки', f:'Жиры', c:'Углеводы'};
     return '<span class="macro-values">' + Object.keys(labels).map(function (key) {
       var amount = mv(food[key], scale);
+      var text = amount === '–' ? '–' : amount + ' г';
       return '<span class="macro-value" data-nutrient="' + key + '"><span>' + labels[key] + '</span> ' +
-        (amount === '–' ? '–' : amount + ' г') + '</span>';
+        (portion ? '<b class="portion-number">'+text+'</b>' : text) + '</span>';
     }).join('') + '</span>';
   }
   function macTxt(f) { return fmtInt(f.k) + ' ккал ' + macroValues(f, 1); }
@@ -5650,7 +5737,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
   function foodRes(f) {
     var g = foodGrams(f), m = g / 100;
-    return '<b class="num">' + fmtInt(portionKcal(f,g)) + '</b><i>ккал</i><small class="mm">' + macroValues(f, m) + '</small>' + (NF_EXTRA.some(function (x) { return f[x[0]] !== undefined; }) ? '<small class="mm">' + nutLine(f, m) + '</small>' : '');
+    return '<b class="num">' + fmtInt(portionKcal(f,g)) + '</b><i>ккал</i><small class="mm">' + macroValues(f, m, true) + '</small>' + (NF_EXTRA.some(function (x) { return f[x[0]] !== undefined; }) ? '<small class="mm">' + nutLine(f, m) + '</small>' : '');
   }
   /* ---------- recipes ---------- */
   function recSummary() {
@@ -5871,7 +5958,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var samples = dest.id === '0' ? ['Овсянка на воде','Молоко 2,5%','Банан','Яйцо варёное','Яблоко','Хлеб пшеничный','Сыр твёрдый'] :
       ['Рис варёный','Курица, грудка варёная','Гречка варёная','Яйцо варёное','Хлеб пшеничный','Яблоко','Сыр твёрдый'];
     var saved = state.mealFavorites.filter(function (m) { return m.productId; }).slice(0,6);
-    var foods = saved.map(function (m) { return Object.assign({}, m, {id:m.productId}); });
+    var foods = saved.map(function (m) {
+      return state.foods.find(function(f){return f.id===m.productId;}) || Object.assign({}, m, {id:m.productId});
+    });
     samples.forEach(function (name) {
       var f = FOODS.find(function (x) { return x.n === name; });
       if (f && !foods.some(function (x) { return f.id === x.id; })) foods.push(f);
@@ -6041,37 +6130,56 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var title = f.fixed ? 'Количество порций' : f.bs === 'ml' ? 'Объём порции, мл' : 'Вес порции, г';
     var options = new Map(), editing = tray && tray.picks.has(f.id);
     if (f.u && f.ug && !f.fixed) {
-      for (var n=1; n<=3 && f.ug*n<=5000; n++) options.set(f.ug*n, n+' '+f.u+' · '+portionText(f.ug*n)+' '+unit);
+      for (var n=1; n<=3; n++) {
+        var size=foodPrecision(f.ug*n);
+        if (size>5000) break;
+        var label = f.u==='порц.' ? (n===1?'порция':'порции') : f.u;
+        options.set(size, '<span>'+n+' '+esc(label)+'</span><small>'+portionText(size)+' '+unit+'</small>');
+      }
     }
+    var hasServing = options.size > 0;
     (f.fixed ? [0.5,1,2] : [100,150,200]).forEach(function(value){
       if (!options.has(value)) options.set(value,portionText(value)+' '+unit);
     });
     var buttons = '';
     options.forEach(function(label,value){
-      buttons += '<button class="chip" data-act="foodunit" data-g="'+value+'" aria-pressed="'+(value===portionAmount(ui.foodG))+'">'+esc(label)+'</button>';
+      buttons += '<button class="chip" data-act="foodunit" data-g="'+value+'" aria-pressed="'+(value===portionAmount(ui.foodG))+'">'+label+'</button>';
     });
     return (tray ? '' : '<div><button class="chip" data-act="foodback">'+ic('left')+'К списку</button></div>') +
       '<div class="portion-title"><h3>'+esc(f.n)+'</h3>' +
       (f.portion ? '' : '<button class="chip" data-act="food-favorite" aria-label="В избранное" aria-pressed="'+favorite+'">'+ic('star')+'</button>')+'</div>' +
       '<div class="portion-input"><label for="food-g">'+title+'</label><input id="food-g" inputmode="decimal" aria-label="'+title+'" autocomplete="off" value="'+esc(ui.foodG)+'"></div>' +
-      '<div class="portion-options">'+buttons+'</div>' +
+      '<div class="portion-options'+(hasServing?' with-serving':'')+'">'+buttons+'</div>' +
       '<p class="foodres" id="food-res">'+foodRes(f)+'</p>' +
       '<button class="pri wide" data-act="foodadd">'+ic('check')+(tray ? (editing ? 'Сохранить порцию' : 'Выбрать порцию') : 'Добавить в приём пищи')+'</button>' +
       (f.fixed ? '<p class="fnote">Вес не указан. Одна порция соответствует исходной записи.</p>' :
         '<details class="portion-base"><summary>На '+per(f)+' · '+fmtInt(f.k)+' ккал</summary><div class="fnote">'+macroValues(f,1)+
-          (f.bc ? '<span class="product-code">Штрихкод '+esc(f.bc)+'</span>' : '')+'</div></details>') +
-      (f.own ? '<p class="fnote">'+nutLine(f)+'</p>'+(provLine(f)?'<p class="fnote">'+provLine(f)+'</p>':'')+
+          (f.bc ? '<span class="product-code">Штрихкод '+esc(f.bc)+'</span>' : '')+
+          (f.own ? '<p>'+nutLine(f)+'</p>'+(provLine(f)?'<p>'+provLine(f)+'</p>':'') : '')+'</div></details>') +
+      (f.own ?
         (validateFood(f).warn.length ? '<p class="fnote">'+ic('alert')+validateFood(f).warn.map(esc).join(' ')+'</p>' : '')+
         '<div><button class="linkbtn" data-act="foodedit" data-id="'+esc(f.id)+'">Изменить продукт</button></div>' : '')+
       (tray && f.own ? '<button class="linkbtn" aria-haspopup="dialog" data-act="fooddel" data-id="'+esc(f.id)+'">Удалить свой продукт</button>' : '');
   }
-  function updatePortion(value) {
+  function updatePortion(value, preset) {
+    var previous = portionAmount(ui.foodG), next = portionAmount(value);
     ui.foodG = value;
     var f = chosenFood(), result = document.getElementById('food-res');
     if (!f || !result) return;
+    if (preset && next && next !== previous) touchSignal(7);
+    // Keep numeric input immediate. On a preset change, move only displayed values that changed.
+    var numbers = '.num, .portion-number';
+    var before = preset && next !== previous && !reducedMotion.matches && !document.hidden &&
+      Array.from(result.querySelectorAll(numbers),function(el){return el.textContent;});
     result.innerHTML = foodRes(f);
+    if (before) result.querySelectorAll(numbers).forEach(function(el,i){
+      if (!el.animate || before[i] === el.textContent) return;
+      var offset = next > previous ? 6 : -6;
+      el.animate([{opacity:.55,translate:'0 '+offset+'px'},{opacity:1,translate:'0 0'}],
+        {duration:185,delay:i*14,fill:'backwards',easing:'cubic-bezier(.18,.8,.23,1)'});
+    });
     document.querySelectorAll('[data-act="foodunit"]').forEach(function(button){
-      button.setAttribute('aria-pressed',String(+button.dataset.g===portionAmount(value)));
+      button.setAttribute('aria-pressed',String(+button.dataset.g===next));
     });
   }
   function foodPanel() {
@@ -6730,11 +6838,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }).join('') + '</div><p class="fnote" style="margin-top:12px">Нажми на программу, и упражнения добавятся в выбранный день. Свою программу можно сохранить на вкладке «Сегодня»: собери день и впиши название в блоке «Начать по программе».</p></section>';
   }
   function avatarPicker() {
-    var current = selectedAvatar(), out = '<div class="setg avatar-set"><p class="sub">Образ боевого духа</p><p class="fnote">Выбери материал доспеха. Образ боевого духа можно менять отдельно от аватара профиля.</p>';
+    var current = selectedAvatar(), out = '<div class="setg avatar-set"><p class="sub">Рыцарь профиля</p><p class="fnote">Этот образ появится в профиле, на главной и на карте мышц. Боевой дух настраивается отдельно.</p>';
     ['Мужские образы', 'Женские образы'].forEach(function (group) {
       out += '<p class="avgroup">' + group + '</p><div class="avatar-grid">';
       AVATARS.filter(function (a) { return a.group === group; }).forEach(function (a) {
-        out += '<button type="button" class="avatar-option' + (current.id === a.id ? ' selected' : '') + '" data-act="avatarselect" data-avatar="' + a.id + '" aria-pressed="' + (current.id === a.id) + '"><img src="' + a.file + '" alt=""><span>' + a.name + '</span><small class="avatar-material">Материал: ' + a.material + '</small>' + (current.id === a.id ? '<i>✓</i>' : '') + '</button>';
+        out += '<button type="button" class="avatar-option' + (current.id === a.id ? ' selected' : '') + '" data-act="avatarselect" data-avatar="' + a.id + '" aria-pressed="' + (current.id === a.id) + '"><span class="portrait-frame"><img src="' + a.file + '" alt=""></span><span class="avatar-name">' + a.name + '</span><i aria-hidden="true">✓</i></button>';
       });
       out += '</div>';
     });
@@ -7102,17 +7210,17 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var prev = lastBefore(ex.name, ui.date), dr = ex.plan ? progDraft(ex) : draftFor(ex.name, ui.date), wn = weekCounts[ex.name] || 0;
       var muscleOpen = ui.muscleOpen === ex.name, savedCount = ex.sets.length + (ex.warm ? ex.warm.length : 0);
       var major = musclesFor(ex.name).p.slice(0,2).map(mmShortName).join(', ');
-      var toolsOpen = ui.workoutTools === ex || ui.ctxEdit === i || ui.exCfg === ex.name;
+      var toolsOpen = ui.workoutTools === ex || ui.ctxEdit === i;
       var lastSet = prev && prev.sets[ex.sets.length];
       h += '<article class="card ex"><header class="ex-header"><button class="ex-title" data-act="muscle-toggle" data-i="' + i + '" aria-expanded="' + muscleOpen + '">' + exThumb(ex.name) +
         '<span class="ex-caption"><small>' + esc([ex.techChanged ? 'Новая техника' : ctxOf(ex) || major || 'Мышцы', wn ? wn + ' ' + plural(wn) + ' за неделю' : ''].filter(Boolean).join(' · ')) + '</small><b>' + esc(exerciseLabel(ex.name)) + (ex.ss ? ' <small class="ssb">' + ex.ss + '</small>' : '') + '</b></span><span aria-hidden="true">⌄</span></button>' +
         '<button class="ib ghost" data-act="ex-tools" data-i="' + i + '" aria-label="Настроить упражнение" aria-expanded="' + toolsOpen + '">' + ic(toolsOpen ? 'x' : 'dots') + '</button></header>' +
-        (toolsOpen ? '<div class="ex-tools">' + techniqueSwitch(ex,i) + ctxBlock(ex,i) + (ex.plan ? '' : exCfg(ex)) + '<button class="linkbtn" data-act="delex" data-i="' + i + '">' + ic('trash') + 'Убрать упражнение</button></div>' : '') +
+        (toolsOpen ? '<div class="ex-tools">' + techniqueSwitch(ex,i) + ctxBlock(ex,i) + '<button class="linkbtn" data-act="delex" data-i="' + i + '">' + ic('trash') + 'Убрать упражнение</button></div>' : '') +
         (muscleOpen ? '<p class="purp ex-muscles">' + mmText(musclesFor(ex.name)) + ' <button class="linkbtn" data-act="mmedit" data-n="' + esc(ex.name) + '">изменить</button></p>' : '') + (ex.sets.length || (ex.warm && ex.warm.length) ? '' : '<p class="ex-swap"><button class="linkbtn" data-act="swapex" data-i="' + i + '">Заменить упражнение</button></p>') + (ex.var ? '<p class="fnote">Вместо: ' + esc(ex.var) + '</p>' : '') + swapPanel(ex, i) + repeatBlock(ex, i) +
         tonLine(ex, prev) + (function () { var ln = lastNote(ex.name, ui.date); return ln ? '<p class="fnote">Заметка с ' + fmtShort(ln.date) + ': ' + esc(ln.note) + '</p>' : ''; })() +
-        (ex.plan ? progPlanLine(ex, i) : goalLine(ex, i)) + tipFor(ex.name) + (ex.plan ? '' : progBadge(ex)) + (savedCount ? '<ol class="sets" aria-label="Записанные подходы">' + warmRows(ex, i) + ex.sets.map(function (st, j) { return setRow(ex, i, st, j); }).join('') + '</ol>' + postSetPanel(ex, i) : '') +
+        (ex.plan ? progPlanLine(ex, i) : goalLine(ex, i) + exCfg(ex)) + tipFor(ex.name) + (ex.plan ? '' : progBadge(ex)) + (savedCount ? '<ol class="sets" aria-label="Записанные подходы">' + warmRows(ex, i) + ex.sets.map(function (st, j) { return setRow(ex, i, st, j); }).join('') + '</ol>' + postSetPanel(ex, i) : '') +
         (lastSet && !lastSet.d && !ex.plan ? '<button class="prev-fill" data-act="ex-fill" data-i="' + i + '">' + ic('repeat') + 'Подставить из №' + (ex.sets.length + 1) + ' за ' + fmtShort(prev.date) + '<b>' + weightText(lastSet.kg) + ' кг × ' + lastSet.reps + '</b></button>' : '') +
-        '<div class="entry">' + stepper('kg', i, dr.kg, 'Вес, кг', (state.exset[ex.name] || {}).step || 2.5) + stepper('rp', i, dr.reps, 'Повторы', 1) + '</div>' +
+        '<div class="entry">' + stepper('kg', i, dr.kg, 'Вес, кг', inputWeightStep(ex.name)) + stepper('rp', i, dr.reps, 'Повторы', 1) + '</div>' +
         nextSetControls(ex,i) + '<button class="pri wide" data-act="addset" data-i="' + i + '">' + ic('plus') + nextSetLabel(ex) + '</button>' + exExtras(ex, i) + '</article>';
     });
     if (!rest) h += progFold(exs);
@@ -8359,6 +8467,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     dead: ['Боевой дух лежит в лазарете. Одна тренировка поднимет его.', 'Лазарет ждёт новостей. Одна тренировка вернёт боевого духа в строй.', 'Броня остыла, но не сломана. Одна тренировка оживит боевого духа.', 'Боевой дух отдыхает в лазарете. Один шаг, и он встанет.'],
     done: ['Ещё одно звено в цепи твоей брони.', 'Битва выиграна. Боевой дух может вернуться домой.', 'Сегодня броня стала крепче.', 'Тренировка закончена. Кузнец доволен.', 'Ещё один день в копилку брони.', 'Качалка — долг рыцаря.'],
     record: ['Кузнец перековал клинок: {exercise}, {kg} кг.', 'Новая вершина: {exercise}. Броня стала толще.', 'Рекорд! Об этом сложат песни.', 'Новый рекорд в упражнении «{exercise}». Броня стала плотнее.', 'Качалка — долг рыцаря. Новый рекорд: {exercise}.'],
+    badgeRecord: ['Эту строку впишем золотом.', 'Кузнец ставит новое клеймо.', 'Ещё одна зарубка на щите.', 'Запишу в летопись.', 'Вот он, новый рубеж!', 'Броня стала крепче.'],
     recordBodyweight: ['Новый рекорд в упражнении «{exercise}». Броня стала плотнее.', 'Рекорд! Об этом сложат песни.', 'Качалка — долг рыцаря. Новый рекорд: {exercise}.'],
     s3: ['Третий день в строю. Дух закаляется.', 'Три дня подряд. Броня начинает блестеть.', 'Три дня без пропусков. Так куют привычку.', 'Серия из трёх дней. Дух закаляется с каждым днём.'],
     s7: ['Неделя в строю. Дух закалён.', 'Семь дней подряд. Броня выкована на славу.', 'Неделя без пропусков. Боевой дух гордится тобой.', 'Семь дней в строю. Крепче стали.'],
@@ -8442,30 +8551,36 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   var pressAnimations = new WeakMap();
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.addEventListener('pointerdown', function (event) {
-    var button = event.target.closest && event.target.closest('button');
+    var button = event.target.closest && event.target.closest('button,summary');
     var animation = button && pressAnimations.get(button);
-    if (animation) animation.cancel();
+    if (animation) { animation.cancel(); pressAnimations.delete(button); }
   }, {capture:true, passive:true});
   document.addEventListener('click', function (event) {
-    var button = event.target.closest && event.target.closest('button:enabled:not([aria-disabled="true"])');
-    if (!button || reducedMotion.matches || !button.animate) return;
-    var action = button.dataset.act;
-    var replacement = '';
-    if (['food-report','food-hint','food-filter','food-close-day'].indexOf(action) >= 0) replacement = '[data-act="'+action+'"]';
-    if (action === 'meal-fold') replacement = '[data-act="meal-fold"][data-m="'+CSS.escape(button.dataset.m)+'"]';
-    if (action && action.indexOf('draft-')===0) replacement = '[data-act="'+action+'"][data-i="'+button.dataset.i+'"][data-v="'+button.dataset.v+'"]';
-    if (action === 'tab') replacement = '.nav [data-act="tab"][data-t="' + CSS.escape(button.dataset.t) + '"]';
-    if (action === 'addset') replacement = '[data-act="addset"][data-i="' + CSS.escape(button.dataset.i) + '"]';
-    if (action === 'entrypad-key') replacement = '#entry-pad [data-k="' + CSS.escape(button.dataset.k) + '"]';
+    var button = event.target.closest && event.target.closest('button:enabled:not([aria-disabled="true"]),summary');
+    if (!button || reducedMotion.matches || !button.animate || button.classList.contains('key-held') || button === consumedKey) return;
+    var inNav = !!button.closest('.nav');
     requestAnimationFrame(function () {
-      var target = button.isConnected ? button : replacement && document.querySelector(replacement);
-      if (!target || target.disabled || target.matches(':active') || reducedMotion.matches) return;
+      var target = button;
+      if (!button.isConnected) {
+        if (!button.dataset.act) return;
+        // A redraw can duplicate actions, e.g. two shortcuts to settings. Only rebound the same control.
+        var selector = inNav ? '.nav button' : 'button';
+        Array.from(button.attributes).forEach(function(attr) {
+          if (attr.name.startsWith('data-')) selector += '['+CSS.escape(attr.name)+'="'+CSS.escape(attr.value)+'"]';
+        });
+        var matches = document.querySelectorAll(selector);
+        if (matches.length !== 1) return;
+        target = matches[0];
+      }
+      if (target.matches(':disabled,[aria-disabled="true"],.key-held') || reducedMotion.matches || document.hidden) return;
       var previous = pressAnimations.get(target);
       if (previous) previous.cancel();
       var style = getComputedStyle(target);
-      var animation = target.animate([{scale:style.getPropertyValue('--press-scale').trim()}, {scale:'1'}], {
-        duration: Number(style.getPropertyValue('--release-ms')), easing:'cubic-bezier(.18,.78,.28,1)'
-      });
+      var animation = target.animate([
+        {scale:style.getPropertyValue('--press-scale').trim(),easing:'cubic-bezier(.15,.72,.28,1)'},
+        {scale:style.getPropertyValue('--rebound').trim(),offset:.58,easing:'ease-in-out'},
+        {scale:'1'}
+      ],{duration:Number(style.getPropertyValue('--release-ms'))});
       pressAnimations.set(target, animation);
     });
   }, true);
@@ -8506,6 +8621,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var a = document.activeElement, fid = a && a.id, ss = null, se = null;
     try { ss = a.selectionStart; se = a.selectionEnd; } catch (e) { /* not a text input */ }
     var views = { today: viewToday, body: viewBodyLog, progress: viewOverview, muscle: viewMuscle, dyn: viewProgress, food: viewFood, profile: viewProfile };
+    var enteringPortrait=ui.tab==='profile' && !app.querySelector(ui.sub==='awards' ? '.crest-portrait' : '.knight-portrait');
     var previousSetup=app.querySelector('.onb-card'), setupScroll=previousSetup ? previousSetup.scrollTop : 0;
     var wasChoosingPortion = !!document.getElementById('food-g');
     var previousPanel = document.querySelector('.tavern');
@@ -8522,6 +8638,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       renderMemo={muscles:new Map()};
       try {
         app.innerHTML = ui.onboard ? onboardingHtml() : saveBanner() + (views[ui.tab] || viewToday)();
+        if (enteringPortrait) playPortrait(app.querySelector('.knight-portrait .portrait-frame, .crest-portrait .portrait-frame'));
         var restScene=ui.tab==='today' && app.querySelector('.rest-landscape');
         var restSceneKey=restScene ? ui.date+'|'+currentTheme() : '';
         if(restSceneKey && restSceneKey!==lastRestScene && !reducedMotion.matches) restScene.classList.add('is-lit');
@@ -11037,6 +11154,137 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       '<button class="path-hit" data-act="info" data-k="path" aria-expanded="'+expanded+'">'+body+'</button></section>'+
       (expanded?pathDetails(h):'');
   }
+  // Geometry is in each original portrait's pixel coordinates, before object-fit cropping.
+  // [width, reflected colour, helmet ridge, visor seam, lit facet, pauldron rim]
+  var armorLight = {
+    'k-steel':[382,'#bfdeff','M125 124 Q140 90 172 79 L185 22 L193 79 Q231 87 248 122','M145 151 L181 167 L198 181 L235 153','M127 125 L173 78 L184 48 L192 85 L198 176 L150 133Z','M21 394 Q18 310 106 321 L205 330'],
+    'k-crimson':[383,'#ff624c','M144 26 L130 91 L103 112 L145 119 L175 126 L210 101 L220 124 L222 183','M161 152 L197 171 L220 191 L255 162','M149 112 L192 87 L198 71 L217 111 L221 187 L178 129Z','M26 348 Q37 295 155 330 L218 342'],
+    'k-ember':[383,'#ffa54e','M135 124 L164 102 L187 129 L217 108 L229 149 L228 204','M170 166 L205 184 L226 207 L259 173','M135 124 L171 44 L170 107 L188 130 L221 190 L156 163Z','M18 367 Q34 278 151 329 Q233 349 261 389'],
+    'k-iron':[389,'#ffad86','M142 116 L195 89 L210 77 Q231 87 246 119 L253 185','M188 160 L251 190 L277 176','M146 115 L207 80 Q236 88 250 130 L251 186 L190 158 L183 128Z','M18 357 Q28 278 147 321 L202 335'],
+    'q-steel':[395,'#ffe7ca','M148 145 Q152 106 177 82 L170 115 L190 146 L228 189','M173 150 L209 168 L231 190 L271 158','M151 145 L175 86 L172 114 L199 155 L229 190 L173 151 L187 205Z','M41 367 Q55 270 150 315 L196 327'],
+    'q-crimson':[368,'#ff636a','M85 114 L112 101 L143 130 L169 125 L192 104 L210 132 L214 189','M154 153 L190 171 L211 199 L242 166','M140 112 L167 94 L184 73 L210 118 L212 192 L170 130Z','M43 366 Q55 261 163 320 L199 340'],
+    'q-silver':[363,'#d0ecff','M136 28 L157 99 L180 118 L197 124 L213 99 L222 141 L217 196','M150 154 L193 177 L216 204 L244 170','M157 97 L191 120 L211 100 L219 142 L217 198 L158 143Z','M34 369 Q30 276 134 307 L200 331'],
+    'q-blood':[383,'#ea707a','M134 109 L154 44 L158 87 L186 107 L220 121 L245 142 L242 190','M177 141 L213 163 L242 197 L279 157','M158 87 L226 119 L245 142 L241 192 L177 141 L164 144Z','M51 355 Q61 253 161 305 L209 329'],
+    'q-flame':[393,'#ff9b50','M155 97 L199 117 L236 128 L260 135 L291 125 L298 114','M196 154 L239 176 L257 197 L286 165','M154 99 L203 119 L255 135 L256 196 L193 152 L157 148Z','M70 357 Q81 269 181 314 L215 337']
+  };
+  // Boundary of the gorget. The helmet pivots independently of the rising breastplate.
+  var gorget = {
+    'k-steel':'M0 312 L78 305 L137 256 L158 245 L202 268 L234 240 L284 298 L382 313',
+    'k-crimson':'M0 301 L57 295 L88 264 L132 242 L151 234 L216 274 L248 246 L309 289 L383 314',
+    'k-ember':'M0 314 L76 298 L89 262 L139 244 L163 242 L222 283 L245 258 L303 320 L383 342',
+    'k-iron':'M0 312 L81 291 L133 256 L159 249 L244 288 L257 291 L314 326 L389 334',
+    'q-steel':'M0 299 L96 287 L132 248 L163 249 L186 236 L226 267 L251 247 L298 271 L395 322',
+    'q-crimson':'M0 287 L97 282 L109 248 L146 240 L176 243 L213 268 L241 251 L284 292 L368 311',
+    'q-silver':'M0 288 L94 285 L115 251 L155 245 L209 271 L237 245 L259 293 L363 327',
+    'q-blood':'M0 278 L116 275 L142 236 L181 222 L232 262 L262 228 L288 293 L383 320',
+    'q-flame':'M0 305 L121 289 L159 262 L193 240 L245 270 L257 250 L325 304 L393 351'
+  };
+  var portraitSerial = 0;
+  function lightArmor(holder, avatar, spec, serial) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    var ink = spec[1], uid = 'metal-' + serial, seamPath = gorget[avatar.id];
+    var layer = '<image href="'+avatar.file+'" width="'+spec[0]+'" height="560"/>';
+    svg.setAttribute('class','portrait-action');
+    svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('focusable','false');
+    svg.innerHTML = '<defs><radialGradient id="'+uid+'-glow"><stop stop-color="#fffadf"/><stop offset=".14" stop-color="'+ink+'" stop-opacity=".85"/><stop offset=".46" stop-color="'+ink+'" stop-opacity=".26"/><stop offset="1" stop-color="'+ink+'" stop-opacity="0"/></radialGradient>'+
+      '<linearGradient id="'+uid+'-shine" gradientUnits="userSpaceOnUse" x1="-65" x2="65" y1="0" y2="30"><stop stop-color="'+ink+'" stop-opacity="0"/><stop offset=".48" stop-color="'+ink+'" stop-opacity=".42"/><stop offset=".56" stop-color="#fffce9" stop-opacity=".58"/><stop offset="1" stop-color="'+ink+'" stop-opacity="0"/></linearGradient>'+
+      '<clipPath id="'+uid+'-head"><path d="'+seamPath+' V0 H0Z"/></clipPath>'+
+      '<clipPath id="'+uid+'-body"><path d="'+seamPath+' V560 H0Z"/></clipPath></defs>'+
+      '<g class="armor-head"><g clip-path="url(#'+uid+'-head)">'+layer+'</g></g>'+
+      '<g class="armor-body"><g clip-path="url(#'+uid+'-body)">'+layer+'</g></g>'+
+      '<g class="armor-reflection"><path d="'+spec[4]+'" fill="url(#'+uid+'-shine)"/></g>'+
+      '<g class="armor-edges" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="'+ink+'">'+
+      '<path d="'+spec[2]+'" stroke-width="3"/><path d="'+spec[3]+'" stroke-width="3.5"/><path d="'+spec[5]+'" stroke-width="4"/></g>'+
+      '<g class="armor-point"><circle r="49" fill="url(#'+uid+'-glow)"/><path d="M-26 0L-3 -2 0 -12 3 -2 26 0 3 2 0 12 -3 2Z" fill="#fff9db" transform="rotate(-27)"/></g>';
+    holder.appendChild(svg);
+    var head=svg.querySelector('.armor-head'), body=svg.querySelector('.armor-body'), reflection=svg.querySelector('.armor-reflection');
+    var paths=svg.querySelectorAll('.armor-edges path'), glint=svg.querySelector('.armor-point');
+    var ridge=paths[0], eye=paths[1], rim=paths[2], shine=svg.querySelector('linearGradient');
+    var length=ridge.getTotalLength(), seam=eye.getTotalLength(), shoulder=rim.getTotalLength();
+    function align() {
+      var w=svg.clientWidth, h=svg.clientHeight;
+      if (!w || !h) return;
+      var scale=Math.max(w/spec[0],h/560);
+      var pos=parseFloat(getComputedStyle(holder.querySelector('img')).objectPosition.split(' ')[1])/100;
+      svg.setAttribute('viewBox',[(spec[0]-w/scale)/2,(560-h/scale)*pos,w/scale,h/scale].join(' '));
+    }
+    align();
+    var observer=window.ResizeObserver && new ResizeObserver(align);
+    if (observer) observer.observe(svg);
+    var start=performance.now();
+    function progress(t) { return Math.min(1,Math.max(0,t)); }
+    function streak(path, size, phase, width) {
+      path.setAttribute('stroke-dasharray', width+' '+(size+width));
+      path.setAttribute('stroke-dashoffset', width-(size+width)*phase);
+      path.style.opacity = Math.sin(Math.PI*phase)*.93;
+    }
+    function frame(now) {
+      var t=progress((now-start)/3000);
+      if (t===1 || serial!==portraitSerial || !holder.isConnected || reducedMotion.matches || document.hidden) {
+        if (observer) observer.disconnect();
+        svg.remove();
+        return;
+      }
+      var turn=progress((t-.05)/.64), phase=turn*turn*(3-2*turn);
+      var point=ridge.getPointAtLength(phase*length);
+      var strength=Math.sin(turn*Math.PI);
+      var inhale=Math.pow(Math.sin(Math.PI * Math.pow(t,.83)),2);
+      var lift='translate(0 '+(-8*inhale)+')';
+      var nod='translate(0 '+(-3*inhale)+') rotate('+(-.74*inhale)+' '+(spec[0]/2)+' 268)';
+      head.setAttribute('transform',nod);
+      body.setAttribute('transform',lift);
+      reflection.setAttribute('transform',nod);
+      ridge.setAttribute('transform',nod);
+      eye.setAttribute('transform',nod);
+      rim.setAttribute('transform',lift);
+      glint.setAttribute('transform',nod+' translate('+point.x+' '+point.y+') scale('+(.56+strength*.58)+')');
+      glint.style.opacity=strength;
+      shine.setAttribute('gradientTransform','translate('+(25+phase*350)+' 124)');
+      streak(ridge,length,phase,38);
+      streak(eye,seam,progress((t-.31)/.47),29);
+      streak(rim,shoulder,progress((t-.36)/.64),55);
+      svg.style.opacity=Math.min(1,t*9,(1-t)*7);
+      requestAnimationFrame(frame);
+    }
+    frame(start);
+  }
+  function playPortrait(holder) {
+    if (!holder || document.hidden || reducedMotion.matches || (navigator.connection && navigator.connection.saveData)) return;
+    var avatar=selectedAvatar(), id=avatar.id, serial=++portraitSerial;
+    app.querySelectorAll('.portrait-action').forEach(function(layer) {
+      if (layer.getAnimations) layer.getAnimations().forEach(function(a){a.cancel();});
+      layer.remove();
+    });
+    if (id==='k-orange') return playCopper(holder,serial);
+    else if (armorLight[id]) lightArmor(holder,avatar,armorLight[id],serial);
+  }
+  // A fresh object URL restarts the single-play WebP even after a rapid close/reopen.
+  // Leave the original portrait in place during loading, on failure and between plays.
+  async function playCopper(holder,serial) {
+    if (!holder.animate) return;
+    var overlay = new Image(), url;
+    overlay.alt = '';
+    overlay.className = 'portrait-action';
+    try {
+      var response = await fetch('./assets/avatars/k-orange-breath-v1.webp');
+      if (!response.ok) return;
+      var blob = await response.blob();
+      if (serial!==portraitSerial || !holder.isConnected || document.hidden || reducedMotion.matches) return;
+      url = URL.createObjectURL(blob);
+      overlay.src = url;
+      await overlay.decode();
+      if (serial!==portraitSerial || !holder.isConnected || document.hidden || reducedMotion.matches) return;
+      holder.appendChild(overlay);
+      var fade = overlay.animate([{opacity:0},{opacity:1,offset:.06},{opacity:1,offset:.88},{opacity:0}],
+        {duration:3000,easing:'linear'});
+      await fade.finished;
+    } catch (e) { /* The unanimated portrait is always available. */ }
+    finally {
+      overlay.remove();
+      if (url) URL.revokeObjectURL(url);
+    }
+  }
   function homeStats(s) {
     var vol = sessionVolume(s,ui.date), live = sessRun(s, ui.date);
     function tile(key, icon, label, value, start) {
@@ -11470,7 +11718,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var aw = allStats(), earned = AWARDS.filter(function (x) { return x.v(aw) >= x.g; }).length, lb = hasData() ? lastBackup() : '';
     var level = lvInfo(totalXP());
     var crest = wornCrest(aw.days);
-    return '<section class="profile-banner"><div class="profile-identity"><button class="knight-portrait" data-act="sub" data-t="profile" data-s="settings" aria-label="Изменить профиль' + (crest ? ', на доспехе ' + crest.name : '') + '"><img src="' + selectedAvatar().file + '" alt="">' + (crest ? crestArt(crest) : '') + ic('edit') + '</button>' +
+    return '<section class="profile-banner"><div class="profile-identity"><button class="knight-portrait" data-act="sub" data-t="profile" data-s="settings" aria-label="Изменить профиль' + (crest ? ', на доспехе ' + crest.name : '') + '"><span class="portrait-frame"><img src="' + selectedAvatar().file + '" alt=""></span>' + (crest ? crestArt(crest) : '') + ic('edit') + '</button>' +
       '<div class="profile-name"><span>' + esc(level.rank) + ' · Уровень ' + level.l + '</span><h2 class="pname">' + esc(nm || 'Атлет') + '</h2><p class="pgoal">' + (g && g.t ? 'Цель: ' + GT[g.t][1] : '') + '</p></div></div>' +
       '<div class="profile-experience"><span>' + level.into + ' / ' + level.span + ' XP</span><i><i style="width:' + level.pct + '%"></i></i><b>' + level.pct + '%</b></div>' +
       '<div class="profile-links"><button data-act="sub" data-s="history">' + ic('calendar') + done + ' ' + pluralWork(done) + '</button><button data-act="sub" data-s="awards">' + ic('trophy') + 'Награды · ' + earned + '/' + AWARDS.length + '</button></div></section>' +
@@ -11605,6 +11853,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function chooseSetOption(b,ex,i,action) {
     if (!ex || !advOn()) return;
     var opt=setOptions.get(ex)||{type:'',rir:''};
+    if (action!=='draft-pain' && b.getAttribute('aria-pressed')==='true') return;
     if (action==='draft-type') opt.type=b.dataset.v;
     else if(action==='draft-pain') opt.pain=!opt.pain;
     else opt.rir=b.dataset.v;
@@ -11614,7 +11863,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var focusKey='[data-act="'+action+'"][data-v="'+b.dataset.v+'"]';
     root.outerHTML=nextSetControls(ex,i);
     btn.innerHTML=ic('plus')+nextSetLabel(ex);
-    btn.parentElement.querySelector(focusKey).focus({preventScroll:true});
+    var chosen=btn.parentElement.querySelector(focusKey), panel=chosen.closest('.nextset');
+    chosen.focus({preventScroll:true});
+    appear(panel.querySelector('.set-disclosure'),3);
+    if (action==='draft-type' && opt.type==='d') appear(panel.querySelector('.next-drop'),-4);
+    if (action==='draft-pain' && opt.pain) appear(panel.querySelector('.fnote'),-4);
   }
 
   var recentSetTap = new WeakMap();
@@ -12550,6 +12803,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         buzz(); clearInterval(rest.iv); rest.iv = 0; rest.hide = setTimeout(restStop, 7000);
       }
     } else document.getElementById('rest-t').textContent = mmss(left);
+    el.classList.toggle('is-paused', rest.paused && !rest.done);
     var toggle = el.querySelector('[data-act="resttoggle"]');
     if (toggle) { toggle.textContent = rest.done ? 'Снова' : rest.paused ? 'Пуск' : 'Пауза'; toggle.setAttribute('aria-label', rest.done ? 'Запустить отдых снова' : rest.paused ? 'Продолжить таймер отдыха' : 'Пауза таймера отдыха'); }
   }
@@ -12602,6 +12856,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var t=e.target;
     if(t && t.dataset && t.dataset.note!==undefined)saveExerciseNote(t,true);
   });
+  function adjustRest(seconds) {
+    var before = rest.paused ? rest.remaining : rest.end, wasPaused = rest.paused;
+    if (seconds) restAdd(seconds); else restToggle();
+    if (rest.done || (wasPaused === rest.paused && before === (rest.paused ? rest.remaining : rest.end))) return;
+    touchSignal(7);
+    appear(document.getElementById('rest-t'), seconds > 0 ? 4 : seconds < 0 ? -4 : 0);
+  }
   function restAdd(n) {
     if (rest.done) { startRest(); return; }
     if (rest.paused) { rest.remaining = Math.max(1000, rest.remaining + n * 1000); rest.total = Math.max(1000, rest.total + n * 1000); rest.end = Date.now() + rest.remaining; restSave(); restTick(); return; }
@@ -13447,7 +13708,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var own=state.foods.find(function(f){return f.bc && canonical(f.bc)===canonical(code);});
     ui.lbl = null; lblCanvas = lblTable = null;
     ui.foodOpen = true; ui.codeIn = ''; ui.mealEntryMode = 'database';
-    if (own) { ui.foodNew = false; ui.foodSel = own.id; ui.foodG = '100'; render(); setMsg('Нашёл в твоих продуктах: ' + own.n + '.'); return; }
+    if (own) { ui.foodNew = false; ui.foodSel = own.id; ui.foodG = portionText(own.ug || 100); render(); return; }
     var replaceLookup = ui.foodNew && !ui.nfEditId && ui.nf.src==='off' && ui.nf.bc && ui.nf.bc!==code;
     if (!ui.foodNew || replaceLookup) {
       ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; ui.nfMore = false;
@@ -13460,10 +13721,12 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
   function nfU() { return ui.nf.bs === 'ml' ? '100 мл' : '100 г'; }
   function nfMoreHtml() {
-    var open = ui.nfMore || nfHasExtra(ui.nf);
-    var h = '<div><button class="linkbtn" data-act="nfmore">' + (open ? 'Скрыть подробности' : 'Ещё: клетчатка, сахар, соль, бренд…') + '</button></div>';
+    var open = !!ui.nfMore;
+    var h = '<div><button class="linkbtn" data-act="nfmore" aria-expanded="'+open+'">' + (open ? 'Скрыть подробности' : 'Порция, единицы и другие данные') + '</button></div>';
     if (!open) return h;
     return h + '<div class="chiprow"><span class="lbl">Значения</span>' + chipBtn('nfbs', 'data-v="g"', 'на 100 г', ui.nf.bs !== 'ml') + chipBtn('nfbs', 'data-v="ml"', 'на 100 мл', ui.nf.bs === 'ml') + '</div>' +
+      '<label class="f"><span>Обычная порция, '+(ui.nf.bs==='ml'?'мл':'г')+'</span><input id="nf-portion" inputmode="decimal" autocomplete="off" placeholder="100" value="'+esc(String(ui.nf.portion || '').replace('.',','))+'"></label>' +
+      '<p class="fnote">Будет выбрана при следующем открытии. КБЖУ выше укажи на '+nfU()+'.</p>' +
       '<div class="entry" style="margin:0"><div class="f"><span>Клетчатка, г</span><input id="nf-fi" inputmode="decimal" autocomplete="off" value="' + esc(ui.nf.fi) + '"></div>' +
       '<div class="f"><span>Сахар, г</span><input id="nf-su" inputmode="decimal" autocomplete="off" value="' + esc(ui.nf.su) + '"></div>' +
       '<div class="f"><span>Соль, г</span><input id="nf-sa" inputmode="decimal" autocomplete="off" value="' + esc(ui.nf.sa) + '"></div>' +
@@ -13500,6 +13763,15 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (nf.br.trim()) cand.br = nf.br.trim().slice(0, 40);
     if (nf.cat.trim()) cand.cat = nf.cat.trim().slice(0, 30);
     if (nf.bs === 'ml') cand.bs = 'ml';
+    // Store the serving separately from nutrients normalized to 100 g/ml.
+    if (nf.portion != null && String(nf.portion).trim()) {
+      cand.ug = portionAmount(nf.portion);
+      if (!cand.ug) {
+        ui.nfMore = true; render();
+        setMsg('Проверь порцию. Допустимо от 0,01 до 5 000 '+(nf.bs==='ml'?'мл':'г')+', до двух знаков после запятой.');
+        return;
+      }
+    }
     var val = validateFood(cand);
     if (val.err.length) { setMsg(val.err[0]); return; }
     var ex = ui.nfEditId ? state.foods.filter(function (f) { return f.id === ui.nfEditId; })[0] : state.foods.filter(function (f) { return (bc && f.bc === bc) || f.n.toLowerCase() === n.toLowerCase(); })[0];
@@ -13512,7 +13784,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var foods = state.foods.slice();
     if (ex) foods[foods.indexOf(ex)] = f; else foods.push(f);
     if (!saveJournalField('foods', foods)) return;
-    ui.mealEntryMode = 'database'; ui.foodNew = false; ui.foodSel = f.id; ui.foodG = String(nf.portion || 100).replace('.',','); ui.nf = newNf(''); ui.nfNote = ''; ui.nfDup = null; ui.nfForce = false; ui.nfEditId = null; ui.nfMore = false;
+    ui.mealEntryMode = 'database'; ui.foodNew = false; ui.foodSel = f.id; ui.foodG = portionText(f.ug || 100); ui.nf = newNf(''); ui.nfNote = ''; ui.nfDup = null; ui.nfForce = false; ui.nfEditId = null; ui.nfMore = false;
     render();
     setMsg('Продукт сохранён: ' + n + '.' + (val.warn.length ? ' Проверь: ' + val.warn[0] : ''));
   }
@@ -13522,12 +13794,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function newNf(bc) { return { n: '', k: '', p: '', f: '', c: '', bc: bc || '', fi: '', su: '', sa: '', sf: '', br: '', cat: '', bs: 'g', src: '' }; }
   function nfFrom(f) {
     var o = newNf(f.bc || ''); o.n = f.n;
+    if (f.ug) o.portion = portionText(f.ug);
     ['k','p','f','c'].forEach(function(key){if(f[key]!==undefined) o[key]=String(f[key]).replace('.',',');});
     NF_EXTRA.forEach(function (x) { if (f[x[0]] !== undefined) o[x[0]] = String(f[x[0]]).replace('.', ','); });
     o.br = f.br || ''; o.cat = f.cat || ''; o.bs = f.bs === 'ml' ? 'ml' : 'g'; o.src = f.src || '';
     return o;
   }
-  function nfHasExtra(o) { return !!(o.fi || o.su || o.sa || o.sf || o.br || o.cat || o.bs === 'ml'); }
+  function nfHasExtra(o) { return !!(o.portion || o.fi || o.su || o.sa || o.sf || o.br || o.cat || o.bs === 'ml'); }
   function per(f) { return f && f.bs === 'ml' ? '100 мл' : '100 г'; }
   function normName(s) { return nrm(s).replace(/[^a-zа-я0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
   var TR_DI = [['shch', 'щ'], ['sch', 'щ'], ['zh', 'ж'], ['kh', 'х'], ['ts', 'ц'], ['ch', 'ч'], ['sh', 'ш'], ['yu', 'ю'], ['ya', 'я'], ['yo', 'е'], ['ye', 'е']];
@@ -13712,7 +13985,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return bits.join(' · ');
   }
   /* catalog export / import */
-  var CAT_COLS = [['id', 'id'], ['n', 'name'], ['br', 'brand'], ['cat', 'category'], ['bc', 'barcode'], ['bs', 'basis'], ['k', 'kcal'], ['p', 'protein'], ['f', 'fat'], ['c', 'carbs'], ['fi', 'fiber'], ['su', 'sugar'], ['sa', 'salt'], ['sf', 'sat_fat'], ['src', 'source'], ['dt', 'updated']];
+  var CAT_COLS = [['id', 'id'], ['n', 'name'], ['br', 'brand'], ['cat', 'category'], ['bc', 'barcode'], ['bs', 'basis'], ['k', 'kcal'], ['p', 'protein'], ['f', 'fat'], ['c', 'carbs'], ['fi', 'fiber'], ['su', 'sugar'], ['sa', 'salt'], ['sf', 'sat_fat'], ['src', 'source'], ['dt', 'updated'], ['ug', 'serving_size']];
   function catRow(f) { var o = {}; CAT_COLS.forEach(function (c) { var v = f[c[0]]; o[c[1]] = v === undefined || v === null || v === '' ? null : (c[0] === 'bs' ? (v === 'ml' ? 'ml' : 'g') : v); if (c[0] === 'bs' && o[c[1]] === null) o[c[1]] = 'g'; }); return o; }
   function csvCell(v) { if (v === null || v === undefined) return ''; v = String(v); return /[",;\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   function catText(kind) {
@@ -13720,7 +13993,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (kind === 'json') return JSON.stringify({ app: 'trainlog-foods', version: 1, exported: new Date().toISOString(), basis: 'per 100 g or 100 ml, null = no data', foods: rows }, null, 1);
     if (kind === 'csv') return '﻿' + CAT_COLS.map(function (c) { return c[1]; }).join(',') + '\r\n' + rows.map(function (r) { return CAT_COLS.map(function (c) { return csvCell(r[c[1]]); }).join(','); }).join('\r\n') + '\r\n';
     var q = function (v) { return v === null ? 'NULL' : typeof v === 'number' ? String(v) : "'" + String(v).replace(/'/g, "''") + "'"; };
-    return '-- Каталог продуктов, значения на 100 г или 100 мл, NULL = нет данных\nCREATE TABLE IF NOT EXISTS foods (id TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT, category TEXT, barcode TEXT, basis TEXT, kcal REAL, protein REAL, fat REAL, carbs REAL, fiber REAL, sugar REAL, salt REAL, sat_fat REAL, source TEXT, updated TEXT);\n' +
+    return '-- Каталог продуктов, значения на 100 г или 100 мл, NULL = нет данных\nCREATE TABLE IF NOT EXISTS foods (id TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT, category TEXT, barcode TEXT, basis TEXT, kcal REAL, protein REAL, fat REAL, carbs REAL, fiber REAL, sugar REAL, salt REAL, sat_fat REAL, source TEXT, updated TEXT, serving_size REAL);\n' +
       rows.map(function (r) { return 'INSERT INTO foods VALUES (' + CAT_COLS.map(function (c) { return q(r[c[1]]); }).join(', ') + ');'; }).join('\n') + '\n';
   }
   function dlText(name, text, mime) {
@@ -13761,6 +14034,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (g('category')) f.cat = String(g('category')).slice(0, 30);
     if (g('barcode')) f.bc = String(g('barcode')).trim().slice(0, 64);
     if (g('basis') === 'ml') f.bs = 'ml';
+    if (g('serving_size')!=null && g('serving_size')!=='') {
+      f.ug=portionAmount(g('serving_size'));
+      if (!f.ug) return {e:'проверь размер порции', n:n};
+    }
     if (g('source') && SRC_NAME[g('source')]) f.src = g('source'); else f.src = 'imp';
     if (g('updated') && DATE_RE.test(String(g('updated')))) f.dt = String(g('updated'));
     if (g('id')) f.id = String(g('id')).slice(0, 30);
@@ -13779,6 +14056,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (ex) {
         if (ex.dt && f.dt && f.dt < ex.dt) { log.skip++; ln('skip', f.n + ': в файле более старая запись, оставил текущую'); return; }
         f.id = ex.id;
+        // An older catalogue has no serving_size column. Keep an existing preference in the same units.
+        if (r.serving_size===undefined && ex.ug && ex.bs===f.bs) f.ug=ex.ug;
         if (!f.dt) f.dt = todayStr();
         foods[foods.indexOf(ex)] = f;
         log.upd++; ln('upd', f.n + ': обновил'); return;
@@ -13921,18 +14200,23 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       colKnown = true;
       return true;
     });
-    var gramColumns = null;
+    var gramColumns = null, columnUnitsMatch = true;
     text.split(/\n+/).some(function (line) {
       var labels = Array.from(line.matchAll(/(?:на|per)\s*(\d+(?:\.\d+)?)\s*(мл|ml|г|g|r)?/g));
       if (labels.length !== 2 || !labels.some(function (m) {return m[2];})) return false;
       var amounts = labels.map(function (m) {return Number(m[1]);});
       var index = amounts.indexOf(100);
       if (index < 0 || !(amounts[1-index] > 0) || amounts[1-index] === 100) return false;
+      columnUnitsMatch = !labels[0][2] || !labels[1][2] || /мл|ml/.test(labels[0][2]) === /мл|ml/.test(labels[1][2]);
       gramColumns = amounts; i100 = 0; both = colKnown = true; col = index; return true;
     });
     var res = { f: {}, basis: i100 >= 0 ? '100' : iSrv >= 0 ? 'serv' : '100', basisKnown: i100 >= 0 || iSrv >= 0, ml: /(?:на|per)\s*100\s*(?:мл|ml)/.test(text), servG: 0, notes: [] };
     var sm = text.match(/(?:порци[яию]|serving(?: size)?)(?:(?!(?:на|per)\s*100|белк|жир|углев|ккал|protein|kcal)[^;\n]){0,45}?(\d+(?:\.\d+)?)\s*(мл|ml|г|g)(?![а-яa-z])/);
-    if (sm) { res.servG = parseFloat(sm[1]); if (res.basis === 'serv') res.ml = /^(мл|ml)$/.test(sm[2]); }
+    if (sm) {
+      var servingMl = /^(мл|ml)$/.test(sm[2]);
+      if (res.basis === 'serv') res.ml = servingMl;
+      if (res.ml === servingMl) res.servG = parseFloat(sm[1]);
+    }
     var lines = text.replace(/(?:[;,|]\s*|\s+)(?=(?:белки|белок|жиры|углеводы|protein|total fat|carbohydrat)[а-яa-z]*\s*(?:[,.:]?\s*(?:г|g)\.?\s*)?[:–—-]?\s*\d)/g, '\n').split(/[;\n]+/);
     lines.forEach(function (ln, li) {
       var best = null;
@@ -13973,7 +14257,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (res.f[k] && res.f[k].conf >= conf) return;
       res.f[k] = { v: Math.round(v * 100) / 100, conf: conf, raw: raw };
     });
-    if (gramColumns) res.servG = gramColumns[1-col];
+    if (gramColumns) res.servG = columnUnitsMatch ? gramColumns[1-col] : 0;
     if(pack && res.basis==='serv'){
       var net=text.match(/(?:нетто|net(?:\s+wt)?)[\s:.;-]*(\d{1,4}(?:\.\d+)?)\s*(мл|ml|г|g)(?![a-zа-я0-9])/);
       if(net && !res.servG) {res.servG=+net[1];res.ml=/мл|ml/.test(net[2]);}
@@ -14565,7 +14849,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     lblCanvas = lblTable = null;
     nf.src = 'label';
     var amount=num(R.servG);
-    if ((R.basis==='serv' || R.pack) && amount>0 && amount<=5000) nf.portion=amount;
+    if ((R.basis==='serv' || R.pack || R.columnBasis) && amount>0 && amount<=5000) nf.portion=amount;
+    else if (old.bs===nf.bs && old.portion) nf.portion=old.portion;
     if(!ui.foodNew) ui.nfEditId=null;
     ui.nf = nf; ui.nfDup = null; ui.nfForce = false; ui.nfMore = nfHasExtra(nf); ui.foodNew = true; ui.foodSel = null; ui.lbl = null;
     ui.nfNote = 'Проверь КБЖУ по упаковке, впиши название и сохрани.';
@@ -14622,6 +14907,24 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     draft.session.exercises.unshift(nx);
     return draft.save()?nx:null;
   }
+  // Only the visible part of the header and floating controls reserve space.
+  function journalViewport() {
+    var top = Math.max(0, parseFloat(getComputedStyle(document.body).paddingTop) || 0,
+      document.getElementById('top').getBoundingClientRect().bottom) + 10;
+    var bottom = window.innerHeight;
+    [nav, document.getElementById('rest')].forEach(function(bar) {
+      if (bar && bar.offsetHeight) bottom = Math.min(bottom, bar.getBoundingClientRect().top);
+    });
+    // The keypad animates up from below. Reserve its final height at once.
+    if (!entryPad.hidden) bottom = Math.min(bottom, window.innerHeight - entryPad.offsetHeight);
+    var toast = document.getElementById('msg');
+    if (toast.offsetHeight) {
+      var rect = toast.getBoundingClientRect();
+      if (rect.top < window.innerHeight / 2) top = Math.max(top, rect.bottom + 8);
+      else bottom = Math.min(bottom, rect.top);
+    }
+    return {top:top, bottom:bottom - 14};
+  }
   function revealWorkoutEntry(ex, set) {
     var session = cur(), i = session ? session.exercises.indexOf(ex) : -1;
     if (ui.tab !== 'today' || i < 0) return;
@@ -14638,15 +14941,12 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         card.addEventListener('animationend',function () {card.classList.remove('highlight');},{once:true});
       }
     }
-    if(set) appear(anchor,5);
-    var bounds=anchor.getBoundingClientRect();
-    var topEdge=document.getElementById('top').getBoundingClientRect().bottom+12;
-    var bottomEdge=nav.hidden?window.innerHeight:nav.getBoundingClientRect().top;
-    var restBar=document.getElementById('rest');
-    if(restBar && !restBar.hidden && restBar.offsetHeight) bottomEdge=Math.min(bottomEdge,restBar.getBoundingClientRect().top);
-    if(!set || bounds.top<topEdge || bounds.bottom>bottomEdge-12) {
-      anchor.scrollIntoView({block:'start', behavior:'instant'});
+    var bounds = anchor.getBoundingClientRect(), visible = journalViewport();
+    if (!set || bounds.top < visible.top || bounds.bottom > visible.bottom) {
+      var target = Math.max(visible.top, Math.min(window.innerHeight * .12, visible.bottom - bounds.height));
+      window.scrollBy({top:bounds.top - target, behavior:'instant'});
     }
+    if (set) appear(anchor,5);
   }
   function revealAddedExercise(ex) {
     ui.lastExercise = ex; ui.exercisePanel = false; ui.newEx = ''; hideEntryPad(true); render();
@@ -14834,10 +15134,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'onboard-profile-skip') { onboardingStep('program'); render(); window.scrollTo(0, 0); }
     else if (a === 'onboard-finish') { onboardingDone(); ui.tab = 'today'; ui.sub = ''; render(); window.scrollTo(0, 0); }
     else if (a === 'theme') {
-      var theme = b.dataset.v;
+      var theme = b.dataset.v, themeChanged = theme !== currentTheme();
       if (THEMES.some(function (x) { return x[0] === theme; })) {
         try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* theme remains active for this session */ }
         applyTheme(theme); render();
+        if (themeChanged) touchSignal(7);
       }
     }
     else if (a === 'tab') {
@@ -14846,7 +15147,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       ui.tab = b.dataset.t; ui.sub = ''; render(); window.scrollTo(0, 0);
       if (tabChanged) touchSignal(6);
     }
-    else if (a === 'sub') { if (b.dataset.t) ui.tab = b.dataset.t; ui.sub = b.dataset.s || ''; render(); window.scrollTo(0, 0); if (b.dataset.focus) { var fe = document.getElementById(b.dataset.focus); if (fe) fe.scrollIntoView({ block: 'center' }); } }
+    else if (a === 'sub') {
+      var nextTab = b.dataset.t || ui.tab, nextSub = b.dataset.s || '';
+      var navigating = ui.tab !== nextTab || ui.sub !== nextSub;
+      ui.tab = nextTab; ui.sub = nextSub; render(); window.scrollTo(0, 0);
+      if (navigating) { touchSignal(6); appear(app.firstElementChild, 7); }
+      if (b.dataset.focus) { var fe = document.getElementById(b.dataset.focus); if (fe) fe.scrollIntoView({ block:'center' }); }
+    }
     else if (a === 'range') { if(ui.bodyLog) ui.bodyLog.range=b.dataset.r; else ui.range=b.dataset.r; render(); }
     else if (a === 'namesave') {
       var ni = document.getElementById('name-in'), nv = ni ? ni.value.trim().replace(/\s+/g, ' ').slice(0, 24) : '';
@@ -14867,10 +15174,17 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'avatarselect') {
       var avatarId = b.dataset.avatar;
       if (AVATARS.some(function (x) { return x.id === avatarId; })) {
-        state.prof.avatar = avatarId;
-        saveLocal();
-        render();
-        setMsg('Персонаж изменён');
+        var avatarChanged = selectedAvatar().id !== avatarId;
+        if (avatarChanged && !saveJournalField('prof', Object.assign({}, state.prof, {avatar:avatarId}))) return;
+        app.querySelectorAll('.avatar-option').forEach(function(option) {
+          option.classList.toggle('selected',option === b);
+          option.setAttribute('aria-pressed',String(option === b));
+        });
+        if (avatarChanged) {
+          touchSignal(10);
+          appear(b.querySelector('i'),-4);
+        }
+        playPortrait(b.querySelector('.portrait-frame'));
       }
     }
     else if (a === 'restset') {
@@ -14947,7 +15261,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var ac = document.querySelector('.addcard');
       if (ac) ac.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    else if (a === 'gotodate') { ui.date = b.dataset.d; render(); }
+    else if (a === 'gotodate') { if (ui.date !== b.dataset.d) touchSignal(6); ui.date = b.dataset.d; render(); }
     else if (a === 'settype') {
       var ty = b.dataset.t;
       if (ty === 'rest' && setCount(s) > 0) { setMsg('В этот день уже есть подходы. Удали их, чтобы сделать день отдыхом.'); return; }
@@ -15000,8 +15314,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
     else if (a === 'journey-move') { ui.moveQuest = ui.moveQuest === todayStr() ? '' : todayStr(); render(); }
     else if (a === 'journey-save') moveJourney();
-    else if (a === 'dayshift') { var dd = pd(ui.date); dd.setDate(dd.getDate() + (+b.dataset.n)); ui.date = dstr(dd); render(); }
-    else if (a === 'weekshift') { var wd = pd(ui.date); wd.setDate(wd.getDate() + (+b.dataset.n) * 7); ui.date = dstr(wd); render(); }
+    else if (a === 'dayshift') { var dd = pd(ui.date); dd.setDate(dd.getDate() + (+b.dataset.n)); ui.date = dstr(dd); render(); touchSignal(6); }
+    else if (a === 'weekshift') { var wd = pd(ui.date); wd.setDate(wd.getDate() + (+b.dataset.n) * 7); ui.date = dstr(wd); render(); touchSignal(6); }
     else if (a === 'native-search-keys') {
       var searchField = document.getElementById(entryPadInputId);
       if (searchField) { nativeSearchKeys = searchField.id; hideEntryPad(true); delete searchField.dataset.entryPad; searchField.readOnly = false; searchField.inputMode = 'text'; searchField.focus(); }
@@ -15051,10 +15365,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       field.value = weightText(v);
       updateDraft(i);
       if(changed && (!heldKey || heldKey.count<=1)) touchSignal(7);
-      if(changed && field.animate && !reducedMotion.matches) {
+      if(changed && field.animate && !reducedMotion.matches && (!heldKey || heldKey.count<=1)) {
         var pulse=pressAnimations.get(field);
         if(pulse) pulse.cancel();
-        pressAnimations.set(field,field.animate([{scale:'1.09'},{scale:'1'}],{duration:145,easing:'ease-out'}));
+        pressAnimations.set(field,field.animate([{scale:'1.09',translate:b.dataset.d>0?'0 3px':'0 -3px',color:'var(--red)'},{scale:'1',translate:'0 0',color:'var(--ink)'}],{duration:145,easing:'ease-out'}));
       }
     }
     else if (a === 'ctxopen') { ui.ctxEdit = i; render(); var ci = document.getElementById('cx-in'); if (ci) ci.focus(); }
@@ -15233,7 +15547,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (!saveJournalField('goals', cleanGoals(out))) return;
       ui.goalEdit = false; render();
     }
-    else if (a === 'food-date') foodDate(b.dataset.d, !!b.closest('.nw-days'));
+    else if (a === 'food-date') {
+      var previousFoodDate=ui.date;
+      foodDate(b.dataset.d, !!b.closest('.nw-days'));
+      if (ui.date !== previousFoodDate) touchSignal(6);
+    }
     else if (a === 'food-month-day') { ui.foodReport = ui.foodMonthly = false; foodDate(b.dataset.d); window.scrollTo(0, 0); }
     else if (a === 'food-report') { ui.foodMonthly = false; ui.foodReport = !ui.foodReport; render(); window.scrollTo(0, 0); if (ui.foodReport) appear(app.querySelector('.nw-body'), 5); }
     else if (a === 'food-hint') { ui.foodHint = !ui.foodHint; render(); if (ui.foodHint) appear(app.querySelector('.diary-hint'), 5); }
@@ -15369,7 +15687,20 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'ciset') { var fv = +b.dataset.v; ui.ci[b.dataset.f] = ui.ci[b.dataset.f] === fv ? null : fv; render(); }
     else if (a === 'cicancel') { ui.ci = null; render(); }
     else if (a === 'cisave') { var tmp = {}; tmp[ui.date] = ui.ci; var cl = cleanCheckins(tmp); if (cl[ui.date]) state.checkins[ui.date] = cl[ui.date]; else delete state.checkins[ui.date]; ui.ci = null; saveLocal(); render(); }
-    else if (a === 'excfg') { ui.exCfg = ui.exCfg === b.dataset.n ? null : b.dataset.n; render(); }
+    else if (a === 'excfg') {
+      ui.exCfg = ui.exCfg === b.dataset.n ? null : b.dataset.n;
+      var cfgTop = b.getBoundingClientRect().top;
+      render();
+      var cfgButton = app.querySelector('[data-act="excfg"][data-n="'+CSS.escape(b.dataset.n)+'"]');
+      if (cfgButton) {
+        cfgButton.focus({preventScroll:true});
+        var cfgY=cfgButton.getBoundingClientRect().top;
+        var cfgAnchor=ui.exCfg ? Math.min(cfgTop,Math.round(window.innerHeight*.22)) : cfgTop;
+        if(Math.abs(cfgY-cfgAnchor)>1) window.scrollBy({top:cfgY-cfgAnchor,behavior:'instant'});
+        if (ui.exCfg) appear(cfgButton.nextElementSibling,-4);
+      }
+      touchSignal(7);
+    }
     else if (a === 'exrange') { var c1 = state.exset[b.dataset.n] || (state.exset[b.dataset.n] = {}); c1.lo = +b.dataset.lo; c1.hi = +b.dataset.hi; saveLocal(); render(); }
     else if (a === 'exbo') { var c4 = state.exset[b.dataset.n] || (state.exset[b.dataset.n] = {}); var bv = +b.dataset.v; if (bv) c4.bo = bv; else delete c4.bo; if (exEmpty(c4)) delete state.exset[b.dataset.n]; saveLocal(); render(); }
     else if (a === 'swapex') { ui.swap = ui.swap === i ? null : i; render(); }
@@ -15384,7 +15715,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
     else if (a === 'exrest') { ui.fold['rest:'+b.dataset.n]=false; var c3 = state.exset[b.dataset.n] || (state.exset[b.dataset.n] = {}); if (b.dataset.v === '') delete c3.rest; else c3.rest = +b.dataset.v; if (exEmpty(c3)) delete state.exset[b.dataset.n]; saveLocal(); render(); }
     else if (a === 'fxset') { fxToggle(b.dataset.k); render(); if(b.dataset.k==='h') touchSignal(12); }
-    else if (a === 'info') { ui.info = ui.info === b.dataset.k ? '' : b.dataset.k; render(); }
+    else if (a === 'info') {
+      ui.info = ui.info === b.dataset.k ? '' : b.dataset.k;
+      render(); touchSignal(6);
+      if (ui.info === 'path') playPortrait(app.querySelector('.path-card .sc-img'));
+    }
     else if (a === 'pet-armor') {
       ui.petArmor=!ui.petArmor; render();
       if(ui.petArmor) appear(app.querySelector('.pet-wardrobe'),7);
@@ -15393,7 +15728,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'remind-day') b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
     else if (a === 'remind-plan') document.querySelectorAll('[data-act=remind-day]').forEach(function(day){day.setAttribute('aria-pressed',String(state.plan.week[+day.dataset.d]==='train'));});
     else if (a === 'remind-on' || a === 'remind-off' || a === 'remind-skip' || a === 'remind-test') changeReminder(a,b);
-    else if (a === 'spirit-open') openSpirit();
+    else if (a === 'spirit-open') { openSpirit(); touchSignal(7); }
     else if (a === 'spirit-program') {openSpirit();startSpiritPlan();}
     else if (a === 'petpick') {
       if (AVATARS.some(function (x) { return x.id === b.dataset.id; })) {
@@ -15451,8 +15786,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'waketoggle') toggleWakeLock(!ui.wakeOn);
     else if (a === 'restcycle') cycleRest();
     else if (a === 'restskip') restStop();
-    else if (a === 'restadd') restAdd(+b.dataset.n);
-    else if (a === 'resttoggle') restToggle();
+    else if (a === 'restadd') adjustRest(+b.dataset.n);
+    else if (a === 'resttoggle') adjustRest(0);
     else if (a === 'startprog') startProgram(b.dataset.id);
     else if (a === 'progsave') saveProgram();
     else if (a === 'progday') { ui.progDay = ui.progDay === b.dataset.k ? null : b.dataset.k; render(); }
@@ -15567,13 +15902,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         }
       }
     }
-    else if (a === 'foodpick') { var pf = findFood(b.dataset.id); if (pf) { ui.foodSel = pf.id; ui.foodG = String(pf.ug || 100); render(); } }
+    else if (a === 'foodpick') { var pf = findFood(b.dataset.id); if (pf) { ui.foodSel = pf.id; ui.foodG = portionText(pf.ug || 100); render(); } }
     else if (a === 'foodback') { if (tray) trayList(); ui.foodSel = null; ui.foodNew = false; ui.nfNote = ''; ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; render(); }
     else if (a === 'foodunit') {
       var gi = document.getElementById('food-g');
       if (gi) {
         gi.value = portionText(b.dataset.g);
-        updatePortion(gi.value);
+        updatePortion(gi.value,true);
         if (entryPadInputId === gi.id) { gi.focus({preventScroll:true}); gi.select(); }
       }
     }
@@ -15603,9 +15938,14 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (!ag) { setMsg(af.fixed ? 'Укажи от 0,01 до 50 порций.' : 'Укажи порцию от 0,01 до 5 000, до двух знаков после запятой.'); return; }
       if (tray) {
         if (traySelect(af, ag)) {
-          trayList(); ui.foodQ = ''; render();
+          trayList(); ui.foodQ = ''; render(); touchSignal(9);
           if (!reducedMotion.matches) {
-            document.querySelectorAll('.tavern [data-id="'+CSS.escape(af.id)+'"] .tv-tick, .tavern .tv-toggle[data-id="'+CSS.escape(af.id)+'"] .ic').forEach(function(icon){
+            var picked = '[data-id="'+CSS.escape(af.id)+'"]';
+            var portionLabel = document.querySelector('.tavern .tv-product'+picked+' small');
+            if (portionLabel && portionLabel.animate) portionLabel.animate([
+              {color:'var(--red)',offset:0},{color:'var(--red)',offset:.52},{color:'var(--muted)'}
+            ],{duration:480,easing:'ease-out'});
+            document.querySelectorAll('.tavern '+picked+' .tv-tick, .tavern .tv-toggle'+picked+' .ic').forEach(function(icon){
               if (icon.animate) icon.animate([{scale:'.6',rotate:'-16deg'},{scale:'1.14',rotate:'0deg'},{scale:'1'}], {duration:205,easing:'ease-out'});
             });
           }
@@ -15615,9 +15955,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (addMeal({ k: portionKcal(af,ag), p: af.p * ag / 100, f: (af.f || 0) * ag / 100, c: (af.c || 0) * ag / 100, n: af.n, g: ag, bs:af.bs })) { ui.foodSel = null; ui.foodQ = ''; ui.foodG = ''; render(); }
     }
     else if (a === 'foodnew') { ui.foodNew = true; ui.foodSel = null; ui.nf = newNf(''); ui.nf.n = ui.foodQ.trim(); ui.nfEditId = null; ui.nfDup = null; ui.nfForce = false; ui.nfMore = false; ui.nfNote = ''; render(); }
-    else if (a === 'nfmore') { ui.nfMore = !(ui.nfMore || nfHasExtra(ui.nf)); render(); }
-    else if (a === 'nfbs') { ui.nf.bs = b.dataset.v === 'ml' ? 'ml' : 'g'; ui.nfDup = null; render(); }
-    else if (a === 'dupopen') { ui.foodNew = false; ui.nfDup = null; ui.nfForce = false; ui.foodSel = b.dataset.id; ui.foodG = '100'; render(); }
+    else if (a === 'nfmore') { ui.nfMore = !ui.nfMore; render(); }
+    else if (a === 'nfbs') { if (ui.nf.bs !== b.dataset.v) delete ui.nf.portion; ui.nf.bs = b.dataset.v === 'ml' ? 'ml' : 'g'; ui.nfDup = null; render(); }
+    else if (a === 'dupopen') { ui.foodNew = false; ui.nfDup = null; ui.nfForce = false; ui.foodSel = b.dataset.id; ui.foodG = portionText((findFood(ui.foodSel) || {}).ug || 100); render(); }
     else if (a === 'dupforce') { ui.nfForce = true; saveFood(); }
     else if (a === 'foodedit') { var ef = state.foods.filter(function (x) { return x.id === b.dataset.id; })[0]; if (ef) { if (tray) tray.portion = null; ui.nf = nfFrom(ef); ui.nfEditId = ef.id; ui.nfMore = nfHasExtra(ui.nf); ui.nfDup = null; ui.nfForce = false; ui.foodNew = true; ui.foodSel = null; ui.nfNote = ''; render(); } }
     else if (a === 'catexp') { var kv = b.dataset.v; dlText('trainlog-foods-' + todayStr() + '.' + kv, catText(kv), kv === 'json' ? 'application/json' : kv === 'csv' ? 'text/csv' : 'text/plain'); setMsg('Каталог сохранён: ' + state.foods.length + ' продуктов, формат ' + kv.toUpperCase() + '.'); }
@@ -15650,7 +15990,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
           ui.lbl.issues.push('Пересчитано на '+(newBasis==='100'?'100':fmtNum(portion))+' '+(lr.ml?'мл':'г')+'. Сверь значения.');
         }
         lr.basis=newBasis;
-        if(lr.basis==='100') lr.ml=b.dataset.v==='ml';
+        if (lr.basis==='100') {
+          var asMl = b.dataset.v==='ml';
+          if (asMl !== !!lr.ml) lr.servG=0;
+          lr.ml=asMl;
+        }
         render();
       }
     }
@@ -15788,7 +16132,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (id === 'food-q') { ui.foodQ = e.target.value; if (tray) trayInput(); queueFoodRows(); }
     else if (id === 'food-g') updatePortion(e.target.value);
     else if (id === 'nf-n') { ui.nf.n = e.target.value; ui.nfDup = null; ui.nfForce = false; }
-    else if (id === 'nf-fi' || id === 'nf-su' || id === 'nf-sa' || id === 'nf-sf' || id === 'nf-br' || id === 'nf-cat') { ui.nf[id.slice(3)] = e.target.value; ui.nfDup = null; }
+    else if (id === 'nf-portion' || id === 'nf-fi' || id === 'nf-su' || id === 'nf-sa' || id === 'nf-sf' || id === 'nf-br' || id === 'nf-cat') { ui.nf[id.slice(3)] = e.target.value; ui.nfDup = null; }
     else if (id === 'nf-k') ui.nf.k = e.target.value;
     else if (id === 'nf-p') ui.nf.p = e.target.value;
     else if (id === 'nf-f') ui.nf.f = e.target.value;

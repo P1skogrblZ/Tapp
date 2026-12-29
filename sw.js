@@ -1,11 +1,12 @@
 /* Каждая сборка устанавливает свой набор файлов. Активируем только проверенную копию. */
-const SHELL_CACHE = 'trainlog-shell-v155';
+const SHELL_CACHE = 'trainlog-shell-v158';
 const BUILD = SHELL_CACHE.split('-v')[1];
 const FONT_CACHE = 'trainlog-fonts-v1';
 const CATALOG_CACHE = 'trainlog-exercise-catalog-v1';
 const SHELL = [
   // Один полный каталог для поиска и штрихкодов. Части по префиксу нужны только для сетевого резерва.
   'data/foods/index.json', 'data/foods/products.json.gz',
+  'assets/avatars/k-orange-breath-v1.webp',
   'assets/avatars/k-orange-journal-v1.webp', 'assets/avatars/k-orange-victory-v1.webp',
   'assets/avatars/k-steel-journal-v1.webp', 'assets/avatars/k-steel-victory-v1.webp',
   'assets/avatars/k-crimson-journal-v1.webp', 'assets/avatars/k-crimson-victory-v1.webp',
