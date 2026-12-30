@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="tapp-build" content="158">
+<meta name="tapp-build" content="160">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Дневник тренировок</title>
 <meta name="theme-color" content="#0A0A0B">
@@ -213,21 +213,39 @@ input::placeholder { color: var(--dim); }
 .tile b { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .chartbox { padding: 12px 8px 6px; }
 .chartbox svg { display: block; width: 100%; height: auto; }
-.lcw { position: relative; }
-svg.lc { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
-.lsl { stroke: var(--red-hi); stroke-width: 1; stroke-dasharray: 3 3; opacity: .8; }
-.lsc { fill: var(--red-hi); stroke: var(--surface); stroke-width: 2; }
-.crd { margin: 6px 6px 4px; padding: 9px 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); font-size: 13px; line-height: 1.4; color: var(--muted); min-height: 52px; }
-.crd b { color: var(--ink); font-size: 16px; font-weight: 700; margin-right: 6px; }
-.crd .cd { display: block; color: var(--muted); }
-.crd .cu { color: #6fd08c; } .crd .cn { color: #ff7a6b; }
+.lcw { position:relative; min-width:0 }
+.lcw svg.lc { display:block; width:100%; height:auto; touch-action:pan-y pinch-zoom; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none }
+svg.lc[role="slider"] { cursor:crosshair; border-radius:12px }
+svg.lc:focus-visible { outline:2px solid var(--red); outline-offset:2px }
+.lcw .lsl { stroke:var(--red-hi); stroke-width:1.3; stroke-dasharray:3 3; opacity:.87 }
+.lcw svg.lc .lsc { fill:var(--red-hi); stroke:var(--surface); stroke-width:2.4; transform-box:fill-box; transform-origin:center }
+.chart-head { display:flex; align-items:center; justify-content:space-between; gap:5px; padding:4px 5px 0; min-height:57px }
+.chart-head .crd { display:grid; gap:2px; min-width:0; margin:0; font-variant-numeric:tabular-nums }
+.chart-head .crd b { color:var(--ink); font:720 clamp(21px,5.9vw,26px)/1.14 var(--text); letter-spacing:-.03em; overflow-wrap:anywhere }
+.chart-head .cd { font-size:13px; color:var(--muted) }
+.chart-steps { display:flex; gap:3px; flex:none; background:var(--raise); border-radius:24px; padding:2px }
+#app .chart-step { display:grid; place-items:center; width:44px; height:44px; min-height:44px; border:0; padding:0; color:var(--red); border-radius:50%; background:transparent }
+#app .chart-step[aria-disabled=true] { color:var(--muted); opacity:.44; cursor:default }
+#app .chart-step .ic { width:20px; height:20px }
+#app .chart-step[aria-disabled=false]:active { background:var(--red-soft) }
+.chart-notes { font:500 13px/1.45 var(--text); color:var(--muted); padding:4px 5px; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.chart-notes:empty { padding:0 }
+.chart-delta span { font-weight:700; color:var(--ink); white-space:nowrap }
+.chart-detail { margin-top:3px }
+.chart-delta .cu { color:#74d998 }
+.chart-delta .cn { color:#ff9087 }
+.lc [data-bar] { fill:var(--red); opacity:.45 }
+.lc [data-bar].picked { opacity:1 }
+@media(max-width:350px) {
+  #app .chart-step { width:42px }
+  .chart-head { padding-inline:1px }
+}
 .tline { margin: 4px 0 0; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tline .ic { width: 16px; height: 16px; color: var(--red-hi); }
 .tline b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .tline .liv { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6fd08c; animation: lvp 1.4s ease-in-out infinite; }
 @keyframes lvp { 50% { opacity: .25; } }
 .ax { fill: var(--muted); font:12px var(--text); }
-.axv { fill: var(--ink); font: 600 12px var(--text); }
 .note { margin: 6px 8px 8px; font-size: 12px; color: var(--muted); }
 .sect { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .sect > span { font-size: 13px; color: var(--muted); text-align: right; }
@@ -1263,8 +1281,6 @@ body { background: radial-gradient(560px 440px at 106% -3%, rgba(255, 106, 26, .
 .tchart .tg7 line { stroke: rgba(255, 255, 255, .055); stroke-width: 1; }
 .tchart .tl { fill: none; stroke: #FF6A1A; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .tchart .td circle { fill: #FF6A1A; stroke: #17171a; stroke-width: 2; }
-.tchart .tb { fill: #2b2b2e; }
-.tchart .tbt { fill: #fff; font: 600 15px var(--text); }
 
 /* Прогресс */
 .pseg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .04); border: 1px solid var(--stroke7); }
@@ -1519,8 +1535,6 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 :root[data-theme] .hero p .ic, :root[data-theme] .stile .ic, :root[data-theme] .pt .ic,
 :root[data-theme] .more .ic, :root[data-theme] .tchart .tl, :root[data-theme] .tchart .td circle { color: var(--red); stroke: var(--red); }
 :root[data-theme] .tchart .td circle { fill: var(--red); }
-:root[data-theme] .tchart .tb { fill: var(--raise); }
-:root[data-theme] .tchart .tbt { fill: var(--ink); }
 :root[data-theme] .tchart .tg7 line { stroke: var(--line); }
 :root[data-theme] .nav {
   background: color-mix(in srgb, var(--surface) 94%, transparent); border-color: var(--line);
@@ -1752,9 +1766,7 @@ button.stile[aria-expanded="true"], .statcard[aria-expanded="true"] { box-shadow
 /* нижнее меню: без квадратной подложки за скруглённой плашкой */
 .nav > div, :root[data-theme] .nav > div, :root:not([data-theme]) .nav > div { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: inherit; }
 .nav button { -webkit-appearance: none; appearance: none; outline: none; -webkit-tap-highlight-color: transparent; }
-.tchart .lsl { stroke: #FF6A1A; stroke-width: 1; stroke-dasharray: 3 3; }
-.tchart .lsc { fill: #FF6A1A; stroke: var(--surface); stroke-width: 2; }
-.lc { touch-action: pan-y; cursor: pointer; }
+
 .fgoal .fgedit { margin-left: auto; font-style: normal; font-size: 13px; color: var(--red-hi, #FF6A1A); }
 button.fgoal { width: 100%; background: transparent; border: 0; text-align: left; cursor: pointer; }
 button.gcard { font: inherit; cursor: pointer; border: 0; }
@@ -2116,8 +2128,6 @@ body.picking-food { overflow:hidden; }
 .tv-quick button { --press-scale:.91; flex:none; width:clamp(48px,15.2vw,68px); flex-direction:column; border:0; padding:0; gap:6px; }
 .tv-quick small { width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:550 12px/1.3 var(--text); }
 .tv-quick span { width:100%; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; position:relative; background:color-mix(in srgb,var(--tv-trim),var(--red) 6%); }
-.tv-quick span>.ic:not(.tv-tick) { width:50%; height:50%; color:var(--red); }
-.tv-quick i { position:absolute; inset:3px; background:url("./assets/meal-quick.webp") no-repeat; background-size:300% 300%; clip-path:inset(2%); }
 .tavern .tv-usual[hidden] { display:none; }
 .tavern .tv-usual { gap:8px; scroll-snap-type:x proximity; }
 .tavern .tv-usual button { width:clamp(124px,38vw,155px); min-height:72px; border-radius:18px; padding:10px 12px; align-items:flex-start; justify-content:space-between; text-align:left; background:var(--tv-trim); scroll-snap-align:start; }
@@ -2322,7 +2332,12 @@ body.picking-food.pad-open .entry-pad {box-shadow:0 -4px 14px #0001}
 .atlas-model .load-1 {fill:#ffd69d}
 .atlas-model .load-2 {fill:#ff8676}
 .atlas-model .load-3 {fill:#cb506c}
-.atlas-model .zone:active,.atlas-model .zone.pressed {fill:#ffdea3;stroke:white;stroke-opacity:1;stroke-width:7}
+.atlas-model .atlas-focus {pointer-events:none;fill:none;stroke:#fff1d2;stroke-linejoin:round;stroke-width:1.55;vector-effect:non-scaling-stroke}
+.atlas-row.atlas-recent {background:color-mix(in srgb,var(--red) 9%,transparent)}
+@media(max-width:365px) {
+  .atlas-stage:has(.pressed) .atlas-head h2 {display:none}
+  .atlas-stage:has(.pressed) .zone-name {text-align:center;line-height:20px}
+}
 .atlas-key {display:flex;justify-content:space-evenly;gap:6px;padding:12px 4px;background:#0c0d113f;border-top:1px solid #fff2;font-size:13px}
 .atlas-key span,.atlas-tip {display:flex;gap:6px;align-items:center}
 .atlas-key span:before,.atlas-row i {content:"";display:block;width:11px;height:11px;border-radius:4px;background:var(--armour,#656670);box-shadow:inset 0 0 0 1px #fff3}
@@ -2358,15 +2373,14 @@ body.picking-food.pad-open .entry-pad {box-shadow:0 -4px 14px #0001}
 .atlas-ex>.ic,.atlas-row>.ic{width:16px;color:var(--muted)}
 .atlas-dyn {display:flex;flex-direction:column;gap:12px;min-width:0}
 .atlas-dyn .card {border:1px solid var(--rim);border-radius:24px;background:var(--surface)}
-.atlas-latest {display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:14px 0 2px;font-size:13px;color:var(--muted)}
-.atlas-latest b {font:700 26px/1.2 var(--text);color:var(--ink);letter-spacing:-.03em}
 .atlas-select {font-weight:600;display:grid;gap:6px;font-size:13px;color:var(--muted)}
 .atlas-select select {border-radius:16px;min-width:0;width:100%;padding:12px;font:600 17px var(--text);color:var(--ink);background:var(--surface);border:1px solid var(--rim)}
 #app .atlas-dyn :is(.seg,.rng) {border:1px solid var(--rim);border-radius:24px;padding:4px;gap:2px;background:var(--raise)}
 #app .atlas-dyn :is(.seg,.rng) button {min-width:0;min-height:40px;padding:4px 2px;font-size:13px;color:var(--ink);border-radius:20px;outline:none}
 #app .atlas-dyn :is(.seg,.rng) button[aria-pressed=true] {background:var(--red);color:var(--on-red);box-shadow:none}
 #app .atlas-dyn :is(.seg,.rng) button:focus-visible {outline:2px solid var(--ink);outline-offset:1px}
-.atlas-dyn .axv {display:none}
+:is([data-theme=stone],[data-theme=beige]) .chart-delta .cu {color:#20613e}
+:is([data-theme=stone],[data-theme=beige]) .chart-delta .cn {color:#982333}
 #app .body-link {display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;padding:10px 14px;text-align:left;border-radius:22px;font-size:15px;color:var(--ink)}
 .body-link i {display:grid;place-items:center;width:36px;height:36px;background:var(--raise);border-radius:14px;color:var(--red)}
 .body-link span {flex:1;font-weight:650}
@@ -2398,7 +2412,7 @@ body.picking-food.pad-open .entry-pad {box-shadow:0 -4px 14px #0001}
 #app .reading-form .pri {height:50px;font-size:15px;padding:8px;gap:5px}
 .reading-form .pri .ic {width:17px}
 .reading-card .fnote {font-size:13px;margin:12px 0 0}
-#app .body-log .crd :is(.cn,.cu) {color:var(--muted)}
+#app .body-log .chart-delta span {color:var(--ink)}
 .body-log .reading-empty {text-align:center}
 .reading-empty .ic {color:var(--red);width:30px;height:30px;margin:7px auto 4px}
 .reading-empty h2 {justify-content:center;margin:4px 0;font-size:17px}
@@ -2523,8 +2537,8 @@ body:has(#scan) {overflow:hidden}
 .finish-flag .ic {width:25px;height:25px;stroke-width:1.55}
 /* Confirmations stay above the keyboard, navigation and active rest timer. */
 html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-behavior:none}
-#decision {position:fixed;inset:0;margin:auto;padding:0;width:min(352px,calc(100% - 36px));max-width:none;max-height:calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;border:1px solid var(--rim);border-radius:30px;background:var(--surface);color:var(--ink);box-shadow:0 20px 70px #0005,0 2px 6px #0002}
-#decision::backdrop {background:rgba(9,8,11,.50);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#decision,#food-art-dialog {position:fixed;inset:0;margin:auto;padding:0;width:min(352px,calc(100% - 36px));max-width:none;max-height:calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;border:1px solid var(--rim);border-radius:30px;background:var(--surface);color:var(--ink);box-shadow:0 20px 70px #0005,0 2px 6px #0002}
+#decision::backdrop,#food-art-dialog::backdrop {background:rgba(9,8,11,.50);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 #decision .decision-panel {padding:24px 18px 18px;text-align:center;background:radial-gradient(ellipse at 50% -24%,var(--red-soft),transparent 65%)}
 #decision .decision-icon {display:grid;place-items:center;width:60px;height:60px;border-radius:50%;margin:0 auto 15px;background:var(--red-soft);color:var(--red-hi);box-shadow:inset 0 0 0 1px var(--rim)}
 #decision button .ic {display:none}
@@ -2666,7 +2680,7 @@ html:has(#decision[open]),body:has(#decision[open]) {overflow:hidden;overscroll-
 #app .ptl b {font-size:21px}
 #app .ptl span,#app .ptl small {color:var(--muted);font-size:13px}
 #app .profile-start {border-radius:24px}
-.meal-food-icon img {width:100%;height:100%;object-fit:contain;overflow:hidden;border-radius:inherit}
+
 .tv-order[hidden] {display:none}
 .meal-food .portion-link {border-radius:24px;min-height:31px;padding:4px 9px;border:0;background:var(--red-soft);color:var(--red);font-size:12px;vertical-align:middle}
 .portion-editor {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:7px;align-items:end;background:var(--raise);padding:10px;border-radius:16px}
@@ -2827,7 +2841,7 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 .meal-list .meal-log {padding:8px 12px}
 .meal-log .meal-card-head {gap:8px}
 .meal-fold {flex:1;min-width:0;padding:0;text-align:left;border:none}
-.meal-list .meal-card-icon {width:36px;height:36px}
+
 .meal-log .meal-add {flex:none;width:40px;height:40px;min-height:40px;border:none;border-radius:50%;padding:0;margin:0;background:var(--red-soft);color:var(--red)}
 .meal-log .meal-foods {margin-top:8px}
 .meal-log .meal-card-total b {font-size:17px}
@@ -2854,6 +2868,77 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
   .meal-fold {gap:5px}
   .meal-log .meal-card-title b {font-size:14px}
 }
+/* Every food view uses the same local, transparent artwork. */
+.food-art {
+  display:inline-block;vertical-align:middle;flex:none;width:var(--food-size,30px);height:var(--food-size,30px);
+  background-repeat:no-repeat;pointer-events:none;
+}
+.art-meals {background-image:url("./assets/meals-v1.webp");background-size:200% 200%}
+.art-foods {background-image:url("./assets/foods-v1.webp");background-size:600% 600%}
+.art-market {background-image:url("./assets/market-v1.webp");background-size:500% 500%}
+.art-pantry {background-image:url("./assets/pantry-v1.webp");background-size:500% 500%}
+.meal-list .meal-card-icon {
+  --food-size:clamp(39px,12vw,50px);width:var(--food-size);height:var(--food-size);background:none;
+  filter:drop-shadow(0 2px 2px #24100230);
+}
+.meal-list .empty-meal .meal-add {gap:12px;padding-block:7px}
+.meal-list .meal-fold {column-gap:9px}
+.meal-list .named-meal .meal-card-icon {--food-size:36px}
+.meal-food {grid-template-columns:42px minmax(0,1fr) 30px}
+.meal-food .meal-food-icon {
+  --food-size:37px;width:44px;height:44px;border:0;border-radius:14px;padding:0;
+  background:color-mix(in srgb,var(--raise) 72%,transparent);
+}
+.meal-food .meal-food-icon:focus-visible {outline:2px solid var(--red)}
+.tv-quick:not(.tv-usual) .food-art {--food-size:80%}
+.tavern .tv-usual button {
+  display:grid;grid-template-columns:34px minmax(0,1fr);align-content:center;align-items:center;
+  gap:4px 7px;padding:8px 10px;width:clamp(154px,45vw,198px)
+}
+.tv-usual .food-art {--food-size:34px;grid-row:1/3}
+.tv-usual small {grid-column:2}
+.tv-row .tv-product {position:relative;padding-left:52px;align-items:baseline}
+.tv-product .food-art {--food-size:42px;position:absolute;left:0;top:calc(50% - var(--food-size)/2)}
+.portion-title {column-gap:10px}
+.portion-title h3 {min-width:0;flex:1}
+.portion-title .food-art {--food-size:44px}
+.fpick:has(.food-art) {position:relative;padding-left:52px;min-width:0;overflow-wrap:anywhere}
+.fpick .food-art {--food-size:34px;position:absolute;left:10px;top:calc(50% - var(--food-size)/2)}
+.product-name .food-art {margin-right:6px}
+@media(max-width:500px) {
+  .tv-row .tv-product {display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 8px;padding-left:0;align-items:center}
+  .tv-product .food-art {--food-size:39px;position:static;grid-row:1/3}
+  .tv-product b,.tv-product small {grid-column:2;min-width:0}
+  .tv-product .tv-origin {grid-column:2}
+}
+@media(max-width:365px) {
+  .meal-list .meal-fold {column-gap:5px}
+  .meal-log .meal-card-icon,.meal-food .meal-food-icon {--food-size:34px}
+  .meal-log .meal-card-title>span {font-size:11px}
+  .meal-food {grid-template-columns:38px minmax(0,1fr) 30px}
+  .meal-food .meal-food-icon {width:40px}
+  .portion-title .food-art {--food-size:36px}
+}
+#food-art-dialog {width:min(394px,calc(100% - 24px))}
+#food-art-dialog section {
+  display:flex;flex-direction:column;max-height:calc(100dvh - 52px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding:15px;gap:10px
+}
+#food-art-dialog header {display:flex;align-items:center;gap:12px}
+#food-art-dialog h2 {
+  flex:1;margin:0;font:700 20px/1.2 var(--text);overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
+}
+#food-art-dialog p {font:450 13px/1.35 var(--text);color:var(--muted);margin:0}
+#food-art-dialog .art-close {border:0;border-radius:50%;width:44px;height:44px;padding:0;background:var(--raise)}
+#food-art-dialog .art-options {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:6px;
+  min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px;scrollbar-width:thin
+}
+.art-options button {--food-size:39px;padding:0;border-radius:16px;min-height:48px;min-width:0;border:0;background:var(--raise)}
+.art-options button[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--red);background:var(--red-soft)}
+#food-art-dialog button:focus-visible {outline:2px solid var(--ink);outline-offset:0}
+#food-art-dialog .art-reset {border-radius:24px;min-height:46px;gap:8px;font-size:14px;background:var(--red-soft);color:var(--red)}
 .diary-knight {position:relative;padding:0;align-self:flex-end;max-width:27%;border:0}
 .diary-knight .nutrition-companion {max-width:100%}
 .diary-knight span {position:absolute;top:3%;left:-6px;background:var(--surface);color:var(--red);font:800 16px/17px var(--text);border-radius:10px 10px 2px 10px;padding:0 6px 2px;box-shadow:0 2px 6px #0003}
@@ -3216,7 +3301,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 @media(max-width:600px) {
   #spirit-panel[data-look=chat]:not(.planning):not(.sp-keyboard) {margin-bottom:max(12px,env(safe-area-inset-bottom))}
 }
-#spirit-panel[data-look=chat]:not(.planning) .spirit-scene {aspect-ratio:4;position:relative}
+#spirit-panel[data-look=chat]:not(.planning) .spirit-scene {width:100%;aspect-ratio:4;position:relative}
 #spirit-panel[data-look=chat]:not(.planning) .spirit-scene::before {background:linear-gradient(90deg,transparent 4%,#120c0880 24%,#120c08db 40%,#180f09aa 72%,#100d0b40),linear-gradient(0deg,#120d0b66,transparent 50%)}
 #spirit-panel[data-look=chat]:not(.planning) .spirit-scene img {left:0;width:25%}
 #spirit-panel[data-look=chat]:not(.planning) .spirit-scene[data-place="rest"]::after {left:3%;width:19%}
@@ -3227,6 +3312,14 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 #spirit-panel[data-look=chat][data-pane=""]:not(.planning) .sp-controls {top:min(calc((100vw - 20px)/8),58px);transform:translateY(-50%)}
 #spirit-panel[data-look=chat] .sp-feed {padding:8px 14px 12px;scrollbar-width:none;overflow-anchor:none}
 #spirit-panel[data-look=chat] .sp-log {display:block}
+#spirit-panel[data-look=chat] .sp-nav {display:flex;flex:none;position:relative}
+#spirit-panel[data-look=chat] .sp-nav .sp-shortcuts {flex:1;min-width:0}
+.sp-latest {flex:none;align-self:flex-end;margin:4px 0 0 12px;padding:0 10px;min-width:44px;min-height:44px;border-radius:24px;background:var(--red-soft);color:var(--red);font-size:13px;font-weight:650}
+.sp-keyboard .sp-latest {position:absolute;right:10px;bottom:6px;background:var(--surface);border-color:var(--line);box-shadow:0 3px 14px #0002}
+.sp-keyboard .sp-latest span {display:none}
+.sp-latest .ic {transform:rotate(135deg);width:20px;height:20px}
+#spirit-panel .sp-latest:has(span:not(:empty)) {background:var(--red);color:var(--on-red);gap:5px}
+.sp-latest span:empty,#spirit-panel:not([data-look=chat]) .sp-latest {display:none}
 #spirit-panel[data-look=chat] .sp-date {display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;font-weight:580;color:var(--muted);margin:7px 0 15px}
 .sp-date::before,.sp-date::after {content:"";width:12%;height:1px;background:var(--line)}
 #spirit-panel[data-look=chat] .sp-current {margin:0}
@@ -3681,7 +3774,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="g-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA24D"/><stop offset="1" stop-color="#FF5A0A"/></linearGradient>
-    <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A1A" stop-opacity=".38"/><stop offset="1" stop-color="#FF6A1A" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--red)" stop-opacity=".28"/><stop offset="1" stop-color="var(--red)" stop-opacity="0"/></linearGradient>
     <filter id="knight-cutout" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
       <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lum"/>
       <feComponentTransfer in="lum" result="mask"><feFuncA type="linear" slope="12" intercept="-.52"/></feComponentTransfer>
@@ -3832,6 +3925,14 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 <div class="toast" id="msg" role="status" aria-live="polite" hidden></div>
 <div class="qasheet" id="qa" hidden></div>
 <dialog id="spirit-panel" aria-labelledby="spirit-title"></dialog>
+<dialog id="food-art-dialog" aria-labelledby="art-heading" aria-describedby="art-help">
+  <section>
+    <header><h2 id="art-heading"></h2><button class="art-close" aria-label="Закрыть" autofocus><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button></header>
+    <p id="art-help">Выбери картинку для этого названия. Она сохранится на этом устройстве.</p>
+    <div class="art-options"></div>
+    <button class="art-reset"></button>
+  </section>
+</dialog>
 <dialog id="decision" aria-labelledby="decision-title" aria-describedby="decision-body">
   <div class="decision-panel">
     <div class="decision-icon" aria-hidden="true"></div>
@@ -4746,7 +4847,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (!favs.length && !ui.mealFavDraft) return '';
     h = '<details class="meal-quicks"' + (ui.mealFavDraft ? ' open' : '') + '><summary>Сохранённые порции</summary>';
     if (favs.length) h += '<div class="meal-quick-list">' + favs.map(function (m) {
-      var label = esc(m.n) + ' · ' + fmtInt(m.k) + ' ккал';
+      var label = foodArt(m.n) + esc(m.n) + ' · ' + fmtInt(m.k) + ' ккал';
       var pick = ui.meal !== null ? '<button class="chip" data-act="meal-fav-add" data-id="' + esc(m.id) + '">' + ic('plus') + label + '</button>' : '<span>' + label + '</span>';
       return '<div class="meal-quick-row">' + pick + '<button class="ib ghost" data-act="meal-fav-remove" data-id="' + esc(m.id) + '" aria-label="Убрать ' + esc(m.n) + ' из быстрых добавлений">' + ic('x') + '</button></div>';
     }).join('') + '</div>';
@@ -4975,14 +5076,58 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var f = raw / p;
     return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
   }
-  function lineChart(pts, label, unit) {
+  // Remember deliberate selections by date, never by index. The latest point follows new entries.
+  var chartDates = new Map(), chartData = new WeakMap();
+  function chartIndex(points, key) {
+    var date = chartDates.get(key);
+    var index = date ? points.findIndex(function(p){return p.date===date;}) : -1;
+    return index < 0 ? points.length-1 : index;
+  }
+  function chartDelta(diff, unit, reference, neutral) {
+    var n = Math.round(diff * 100) / 100;
+    return '<span class="'+(neutral || !n ? '' : n>0 ? 'cu' : 'cn')+'">'+
+      sgn(n)+weightText(Math.abs(n))+(unit ? ' '+unit : '')+'</span> '+reference;
+  }
+  function pointDate(p) { return (p.week ? 'Неделя с ' : '') + fmtDMY(p.date); }
+  function pointLabel(p) { return pointDate(p)+', '+p.value+(p.detail ? ', '+p.detail : ''); }
+  function chartReadout(p) {
+    return '<b class="num">'+esc(p.value)+'</b><span class="cd">'+pointDate(p)+'</span>';
+  }
+  function chartNotes(p) {
+    function day(date) { return fmtShort(date).replace(' ','\u00a0'); }
+    var change=p.delta==null ? '' : chartDelta(p.delta,p.unit,p.week?'к прошлой неделе':p.previous?'к\u00a0'+day(p.previous):'к прошлой точке',p.neutral);
+    var baseline=p.baseline ? chartDelta(p.baseline.diff,p.unit,'с\u00a0'+day(p.baseline.date)) : '';
+    return (change || baseline ? '<div class="chart-delta">'+change+(baseline && change?' · ':'')+baseline+'</div>' : '')+
+      (p.detail ? '<div class="chart-detail">'+esc(p.detail)+'</div>' : '');
+  }
+  function chartView(points,key,label,drawing,w,h,top,bottom,kind) {
+    var index=chartIndex(points,key), p=points[index], n=points.length;
+    function control(dir,title,icon) {
+      return '<button type="button" class="chart-step" data-dir="'+dir+'" aria-label="'+title+
+        '" aria-disabled="'+(index+dir<0 || index+dir>=n)+'">'+ic(icon)+'</button>';
+    }
+    var chooser = n===1 ? '' : '<div class="chart-steps">'+control(-1,'Предыдущая точка','left')+control(1,'Следующая точка','right')+'</div>';
+    var attrs = n===1 ? 'role="img" aria-label="'+esc(label+', '+pointLabel(p))+'"' :
+      'role="slider" tabindex="0" aria-label="'+esc(label)+'" aria-valuemin="1" aria-valuemax="'+n+
+      '" aria-valuenow="'+(index+1)+'" aria-valuetext="'+esc(pointLabel(p))+'"';
+    return '<div class="lcw"><div class="chart-head"><div class="crd atlas-latest" aria-live="polite" aria-atomic="true">'+
+      chartReadout(p)+'</div>'+chooser+'</div>'+
+      '<svg class="lc'+(kind==='trend'?' tchart':'')+'" viewBox="0 0 '+w+' '+h+'" data-w="'+w+
+      '" data-chart="'+esc(key)+'" data-pts="'+esc(JSON.stringify(points))+'" data-index="'+index+'" '+attrs+'>'+
+      drawing+'<line class="lsl" x1="'+p.x+'" x2="'+p.x+'" y1="'+top+'" y2="'+bottom+'"/>'+
+      '<circle class="lsc" r="6" cx="'+p.x+'" cy="'+p.y+'"/></svg>'+
+      '<div class="chart-notes">'+chartNotes(p)+'</div></div>';
+  }
+  function lineChart(pts, label, unit, key) {
     if (!pts.length) return '';
     var W = 360, H = 200, L = 42, R = 18, T = 20, B = 28;
     var mn = Math.min.apply(null, pts.map(function (p) { return p.v; }));
     var mx = Math.max.apply(null, pts.map(function (p) { return p.v; }));
     if (mx === mn) { var pad2 = Math.max(1, Math.abs(mx) * 0.1); mn -= pad2; mx += pad2; }
-    var step = niceStep((mx - mn) / 3);
+    // Prevent duplicate grid labels for tiny fractional changes. Reserve space for large tonnages.
+    var step = Math.max(.01,niceStep((mx - mn) / 3));
     var lo = Math.floor(mn / step) * step, hi = Math.ceil(mx / step) * step;
+    L = Math.max(L,Math.max(weightText(lo).length,weightText(hi).length)*7.5+12);
     var t0 = pts[0].t, t1 = pts[pts.length - 1].t;
     function X(t) { return t1 === t0 ? L + (W - L - R) / 2 : L + (t - t0) / (t1 - t0) * (W - L - R); }
     function Y(v) { return T + (hi - v) / (hi - lo) * (H - T - B); }
@@ -4990,50 +5135,52 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     for (var v = lo; v <= hi + step / 2; v += step) {
       var vv = Math.round(v * 100) / 100;
       g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(vv) + '" y2="' + Y(vv) + '" stroke="var(--line)" stroke-width="1"/>' +
-        '<text class="ax" x="' + (L - 6) + '" y="' + (Y(vv) + 4) + '" text-anchor="end">' + fmtNum(vv) + '</text>';
+        '<text class="ax" x="' + (L - 6) + '" y="' + (Y(vv) + 4) + '" text-anchor="end">' + weightText(vv) + '</text>';
     }
     var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p.v).toFixed(1); }).join(' ');
     var area = pts.length > 1 ? '<path d="' + d + ' L' + X(t1).toFixed(1) + ' ' + Y(lo) + ' L' + X(t0).toFixed(1) + ' ' + Y(lo) + ' Z" fill="var(--red)" fill-opacity="0.16" stroke="none"/>' : '';
     var line = pts.length > 1 ? '<path d="' + d + '" fill="none" stroke="var(--red-hi)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' : '';
-    var dots = pts.map(function (p, i) {
-      var last = i === pts.length - 1;
-      return '<circle cx="' + X(p.t).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="' + (last ? 5 : 3.5) + '" fill="' + (last ? 'var(--red-hi)' : 'var(--surface)') + '" stroke="var(--red-hi)" stroke-width="2"/>';
+    var dots = pts.length>70 ? '' : pts.map(function (p) {
+      return '<circle cx="'+X(p.t).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(pts.length>30?2:3.3)+'" fill="var(--surface)" stroke="var(--red-hi)" stroke-width="2"/>';
     }).join('');
-    var lp = pts[pts.length - 1], lx = X(lp.t);
-    var lab = '<text class="axv" x="' + lx.toFixed(1) + '" y="' + (Y(lp.v) - 10).toFixed(1) + '" text-anchor="' + (lx > W - 44 ? 'end' : 'middle') + '">' + fmtNum(lp.v) + '</text>';
     var xl = t0 === t1
-      ? '<text class="ax" x="' + X(t0) + '" y="' + (H - 8) + '" text-anchor="middle">' + fmtShort(pts[0].date) + '</text>'
-      : '<text class="ax" x="' + X(t0) + '" y="' + (H - 8) + '" text-anchor="start">' + fmtShort(pts[0].date) + '</text>' +
-        '<text class="ax" x="' + X(t1) + '" y="' + (H - 8) + '" text-anchor="end">' + fmtShort(lp.date) + '</text>';
-    var pj = pts.map(function (p, i) {
-      var prev = i ? pts[i - 1] : null, dl = '';
-      if (prev && p.technique === prev.technique) { var dd = Math.round((p.v - prev.v) * 10) / 10; dl = '<span class="' + (dd > 0 ? 'cu' : dd < 0 ? 'cn' : '') + '">' + (dd > 0 ? '+' : dd < 0 ? '−' : '') + fmtNum(Math.abs(dd)) + (unit ? ' ' + unit : '') + ' к прошлой точке</span>'; }
-      return { x: +X(p.t).toFixed(1), y: +Y(p.v).toFixed(1), h: '<b class="num">' + fmtNum(Math.round(p.v * 10) / 10) + (unit ? ' ' + unit : '') + '</b>' + dl + '<span class="cd">' + fmtDMY(p.date) + (p.x ? ' · ' + esc(p.x) : '') + '</span>' };
+      ? '<text class="ax" x="'+X(t0)+'" y="'+(H-8)+'" text-anchor="middle">'+fmtShort(pts[0].date)+'</text>'
+      : '<text class="ax" x="'+X(t0)+'" y="'+(H-8)+'" text-anchor="start">'+fmtShort(pts[0].date)+'</text>'+
+        '<text class="ax" x="'+X(t1)+'" y="'+(H-8)+'" text-anchor="end">'+fmtShort(pts[pts.length-1].date)+'</text>';
+    var base=null;
+    var pj=pts.map(function (p, i) {
+      var prev=pts[i-1], same=prev && p.technique===prev.technique, light=p.light || (same && prev.light);
+      if (!same) base=null;
+      if (!p.light && !base) base=p;
+      var baseline=null;
+      if (p.exercise && base && base!==p && base!==prev && !p.light) {
+        baseline={diff:p.v-base.v,date:base.date};
+      }
+      return {x:+X(p.t).toFixed(1),y:+Y(p.v).toFixed(1),date:p.date,
+        value:weightText(p.v)+(unit?' '+unit:''),detail:p.x,unit:unit,
+        delta:same ? p.v-prev.v : null,previous:same ? prev.date : '',neutral:!!light,baseline:baseline};
     });
-    var sel = '<line class="lsl" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" style="display:none"/><circle class="lsc" r="6.5" cx="0" cy="0" style="display:none"/>';
-    return '<div class="lcw"><svg class="lc" viewBox="0 0 ' + W + ' ' + H + '" data-w="' + W + '" data-pts="' + esc(JSON.stringify(pj)) + '" role="img" aria-label="' + esc(label) + '. Нажми на график, чтобы увидеть цифры">' + g + area + line + sel + dots + lab + xl + '</svg>' +
-      '<div class="crd" aria-live="polite">' + pj[pj.length - 1].h + '</div></div>';
+    return chartView(pj,key || label,label,g+area+line+dots+xl,W,H,T,H-B,'line');
   }
   function barChart(items, label, unit) {
     var W = 360, H = 190, L = 12, R = 12, T = 24, B = 30;
+    if (!items.length) return '';
+    var chosen=chartIndex(items,label);
     var mx = Math.max.apply(null, items.map(function (b) { return b.v; }));
     if (!(mx > 0)) mx = 1;
     var n = items.length, slot = (W - L - R) / n, bw = Math.min(30, slot * 0.62);
     var g = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="var(--line)" stroke-width="1"/>', pj = [];
     items.forEach(function (b, i) {
-      var cx = L + slot * i + slot / 2, h = b.v / mx * (H - T - B), last = i === n - 1, y = H - B - h;
-      var pv = i ? items[i - 1].v : null, dl = '';
-      if (pv !== null) { var dd = b.v - pv; dl = '<span class="' + (dd > 0 ? 'cu' : dd < 0 ? 'cn' : '') + '">' + (dd > 0 ? '+' : dd < 0 ? '−' : '') + fmtInt(Math.abs(dd)) + (unit ? ' ' + unit : '') + ' к прошлой неделе</span>'; }
-      pj.push({ x: +cx.toFixed(1), y: +y.toFixed(1), h: '<b class="num">' + fmtInt(b.v) + (unit ? ' ' + unit : '') + '</b>' + dl + '<span class="cd">неделя с ' + b.l + '</span>' });
+      var cx = L + slot * i + slot / 2, h = b.v / mx * (H - T - B), y = H - B - h;
+      pj.push({x:+cx.toFixed(1),y:+y.toFixed(1),date:b.date,week:true,value:fmtInt(b.v)+' '+unit,unit:unit,
+        delta:i ? Math.round(b.v)-Math.round(items[i-1].v) : null});
       if (b.v > 0) {
-        g += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="var(--red)" fill-opacity="' + (last ? 1 : 0.5) + '"/>' +
-          '<text class="' + (last ? 'axv' : 'ax') + '" x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle">' + fmtK(b.v) + '</text>';
+        g+='<rect data-bar="'+i+'" class="'+(chosen===i?'picked':'')+'" x="'+(cx-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="5"/>'+
+          '<text class="ax" x="'+cx.toFixed(1)+'" y="'+(y-10).toFixed(1)+'" text-anchor="middle">'+fmtK(b.v)+'</text>';
       }
       g += '<text class="ax" x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + b.l + '</text>';
     });
-    var sel = '<line class="lsl" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" style="display:none"/><circle class="lsc" r="5" cx="0" cy="0" style="display:none"/>';
-    return '<div class="lcw"><svg class="lc" viewBox="0 0 ' + W + ' ' + H + '" data-w="' + W + '" data-pts="' + esc(JSON.stringify(pj)) + '" role="img" aria-label="' + esc(label) + '. Нажми на столбец, чтобы увидеть цифры">' + g + sel + '</svg>' +
-      '<div class="crd" aria-live="polite">' + pj[pj.length - 1].h + '</div></div>';
+    return chartView(pj,label,label,g,W,H,T,H-B,'bars');
   }
 
   /* ---------- views ---------- */
@@ -5697,7 +5844,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var saved = state.mealFavorites.filter(function (f) { return f.productId; });
     return '<details class="meal-quicks"><summary>' + ic('bookmark') + ' Избранные продукты' + (saved.length ? ' · ' + saved.length : '') + '</summary>' +
       (saved.length ? '<div class="meal-portions">' + saved.map(function (f) {
-        return '<button class="chip" data-act="foodpick" data-id="' + esc(f.productId) + '">' + esc(f.n) + '</button>';
+        return '<button class="chip" data-act="foodpick" data-id="' + esc(f.productId) + '">' + foodArt(f.n) + esc(f.n) + '</button>';
       }).join('') + '</div>' : '<p class="fnote">Открой продукт и нажми «В избранное».</p>') + '</details>';
   }
   function nrm(t) { return String(t).toLowerCase().replace(/ё/g, 'е'); }
@@ -5722,7 +5869,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var unit = f.rec ? 'порция ' + fmtInt(portion) + ' г' : per(f);
       var origin = [f.own ? 'Мой продукт' : f.rec ? 'Мой рецепт' : '', f.br].filter(Boolean).join(' · ');
       return '<div class="frow"><button class="product-item" data-act="foodpick" data-id="' + esc(f.id) + '">' +
-        '<strong class="product-name">' + esc(f.n) + '</strong><span class="product-unit">' + unit + '</span>' +
+        '<strong class="product-name">' + foodArt(f.n) + esc(f.n) + '</strong><span class="product-unit">' + unit + '</span>' +
         (origin ? '<span class="product-origin">' + esc(origin) + '</span>' : '') +
         macroValues(f, scale) + '<span class="product-energy">' + fmtInt(f.k * scale) + ' ккал</span></button>' +
         (f.own ? '<button class="ib ghost" aria-haspopup="dialog" data-act="fooddel" data-id="' + esc(f.id) + '" aria-label="Удалить продукт ' + esc(f.n) + '">' + ic('trash') + '</button>' : '') + '</div>';
@@ -5758,7 +5905,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var m = recMatches(ui.rec.q);
     if (!m.length) return '<p class="fnote">Ничего не нашлось. Свой продукт можно добавить в базе продуктов, он появится здесь.</p>';
     return m.map(function (f) {
-      return '<div class="frow"><button class="fpick" data-act="ringpick" data-id="' + esc(f.id) + '">' + esc(f.n) + '<span>на 100 г: ' + macTxt(f) + '</span></button></div>';
+      return '<div class="frow"><button class="fpick" data-act="ringpick" data-id="' + esc(f.id) + '">' + foodArt(f.n) + esc(f.n) + '<span>на 100 г: ' + macTxt(f) + '</span></button></div>';
     }).join('');
   }
   function recipeList() {
@@ -5766,7 +5913,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (!state.recipes.length) h += '<p class="fnote">Рецептов пока нет. Собери блюдо из ингредиентов, и приложение посчитает калории и БЖУ на порцию.</p>';
     else h += '<div class="fl">' + state.recipes.map(function (r) {
       var t = recTotals(r), por = r.portions;
-      return '<div class="frow"><button class="fpick" data-act="recuse" data-id="' + esc(r.id) + '">' + esc(r.n) +
+      return '<div class="frow"><button class="fpick" data-act="recuse" data-id="' + esc(r.id) + '">' + foodArt(r.n) + esc(r.n) +
         '<span>порция: ' + fmtInt(t.k / por) + ' ккал · ' + macroValues(t, 1 / por) + '</span></button>' +
         '<div class="fbtns"><button class="ib ghost" data-act="recedit" data-id="' + esc(r.id) + '" aria-label="Изменить рецепт ' + esc(r.n) + '">' + ic('edit') + '</button>' +
         '<button class="ib ghost" aria-haspopup="dialog" data-act="recdel" data-id="' + esc(r.id) + '" aria-label="Удалить рецепт ' + esc(r.n) + '">' + ic('trash') + '</button></div></div>';
@@ -5951,7 +6098,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var frequent=tray.history.frequent;
       return '<div class="tv-quick tv-usual"'+(frequent.length?'':' hidden')+'>' + frequent.map(function(f){
         var on=tray.picks.has(f.id);
-        return '<button data-act="tv-portion" data-id="'+f.id+'" aria-pressed="'+on+'"><b>'+esc(f.n)+'</b><small>'+
+        return '<button data-act="tv-portion" data-id="'+f.id+'" aria-pressed="'+on+'">'+foodArt(f.n)+'<b>'+esc(f.n)+'</b><small>'+
           (on?ic('check'):ic('repeat'))+f.days+' '+pl(f.days,'день','дня','дней')+' из 30</small></button>';
       }).join('')+'</div>';
     }
@@ -5966,9 +6113,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (f && !foods.some(function (x) { return f.id === x.id; })) foods.push(f);
     });
     return '<div class="tv-quick" aria-label="Быстрый выбор">' + foods.map(function (f) {
-      var art = [/овсян|каша/,/банан/,/молоко/,/яйц/,/хлеб/,/яблок/,/батончик|шоколад/,/греч/,/^сыр( |$)/].findIndex(function (re) { return re.test(nrm(f.n)); });
-      var pic = art < 0 ? ic(/куриц|говядин|мясо/.test(nrm(f.n)) ? 'steak' : f.rec ? 'fork' : 'bowl') :
-        '<i style="background-position:' + (art%3)*50 + '% ' + Math.floor(art/3)*50 + '%"></i>';
+      var pic = foodArt(f.n);
       var on = tray.picks.has(f.id);
       return '<button data-act="tv-portion" data-id="' + esc(f.id) + '" aria-label="' + esc(f.n) + '" aria-pressed="' + on + '"><span>' + pic +
         (on ? ic('check','tv-tick') : '') + '</span><small>' + esc(f.productId ? f.n : f.n.split(' ')[0].replace(',','')) + '</small></button>';
@@ -6006,7 +6151,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         else if(f===tray.history.others[0]) section='Часто за 30 дней';
         else if(f===tray.recent[0]) section='Недавние порции';
       }
-      return (section?'<h3 class="tv-group">'+section+'</h3>':'')+'<div class="tv-row"><button class="tv-product" data-act="tv-portion" data-id="' + id + '"><b>' + n + '</b>' +
+      return (section?'<h3 class="tv-group">'+section+'</h3>':'')+'<div class="tv-row"><button class="tv-product" data-act="tv-portion" data-id="' + id + '">' + foodArt(f.n) + '<b>' + n + '</b>' +
         '<small>' + (f.fixed ? portionText(g/100) + ' порц.' : portionText(g) + (f.bs === 'ml' ? ' мл' : ' г')) + ' · ' + fmtInt(portionKcal(f,g)) + ' ккал</small>' +
         (f.br || f.rec || f.own ? '<span class="tv-origin">' + esc(f.br || (f.rec ? 'Мой рецепт' : 'Мой продукт')) + '</span>' : '') +
         macroValues(f, g/100) + '</button>' +
@@ -6146,7 +6291,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       buttons += '<button class="chip" data-act="foodunit" data-g="'+value+'" aria-pressed="'+(value===portionAmount(ui.foodG))+'">'+label+'</button>';
     });
     return (tray ? '' : '<div><button class="chip" data-act="foodback">'+ic('left')+'К списку</button></div>') +
-      '<div class="portion-title"><h3>'+esc(f.n)+'</h3>' +
+      '<div class="portion-title">'+foodArt(f.n)+'<h3>'+esc(f.n)+'</h3>' +
       (f.portion ? '' : '<button class="chip" data-act="food-favorite" aria-label="В избранное" aria-pressed="'+favorite+'">'+ic('star')+'</button>')+'</div>' +
       '<div class="portion-input"><label for="food-g">'+title+'</label><input id="food-g" inputmode="decimal" aria-label="'+title+'" autocomplete="off" value="'+esc(ui.foodG)+'"></div>' +
       '<div class="portion-options'+(hasServing?' with-serving':'')+'">'+buttons+'</div>' +
@@ -6252,7 +6397,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       '<div class="acts"><button class="pri" data-act="goalsave">Сохранить</button><button class="sec" data-act="goalno">Отмена</button><button class="linkbtn" aria-haspopup="dialog" data-act="goalreset">Сбросить</button></div></div>';
   }
   /* ---------- v3.1: pill style ---------- */
-  var MEALS = [{ id: '0', n: 'Завтрак', i: 'cup' }, { id: '1', n: 'Обед', i: 'bowl' }, { id: '2', n: 'Ужин', i: 'steak' }, { id: '3', n: 'Перекус', i: 'apple' }];
+  var MEALS = [{ id: '0', n: 'Завтрак' }, { id: '1', n: 'Обед' }, { id: '2', n: 'Ужин' }, { id: '3', n: 'Перекус' }];
   function mealId(v) {
     if (typeof v === 'number' && isFinite(v) && Math.floor(v) === v && v >= 0 && v <= 3) return String(v);
     if (typeof v !== 'string') return null;
@@ -6273,7 +6418,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     });
     return out;
   }
-  function mealList(d) { return MEALS.concat(((state.mealSlots || {})[d] || []).map(function (m) { return { id: m.id, n: m.n, i: 'fork' }; })); }
+  function mealList(d) { return MEALS.concat(((state.mealSlots || {})[d] || []).map(function (m) { return { id: m.id, n: m.n }; })); }
   function mealById(d, id) { id = mealId(id); return id === null ? null : mealList(d).filter(function (m) { return m.id === id; })[0] || null; }
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function stripLabel(ds) { var x = pd(ds), w = WD[x.getDay()]; return w.charAt(0).toUpperCase() + w.slice(1) + ', ' + two(x.getDate()) + '.' + two(x.getMonth() + 1); }
@@ -6447,7 +6592,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return '<div class="meals">' + MEALS.map(function (m, i) {
       var sel = ui.meal === i;
       return '<button class="meal' + (sel ? ' sel' : '') + '" data-act="mealsel" data-m="' + i + '" aria-pressed="' + sel + '" aria-label="' + m.n + ': ' + fmtInt(sums[i]) + ' ккал. Добавить">' +
-        '<span class="mi2">' + ic(m.i) + '</span><span class="mp">' + ic('plus') + '</span><b>' + fmtInt(sums[i]) + '<i>ккал</i></b><span class="mn2">' + m.n + '</span></button>';
+        '<span class="mi2">' + mealPicture(m.id) + '</span><span class="mp">' + ic('plus') + '</span><b>' + fmtInt(sums[i]) + '<i>ккал</i></b><span class="mn2">' + m.n + '</span></button>';
     }).join('') + '</div>';
   }
   function entryLi(e, i) {
@@ -7230,7 +7375,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 
   function volSection() {
     var wk = weeklyVolume(8);
-    var items = wk.map(function (w) { var d = pd(w.start); return { v: w.vol, l: pad(d.getDate()) + '.' + pad(d.getMonth() + 1) }; });
+    var items = wk.map(function (w) { var d = pd(w.start); return { date:w.start, v: w.vol, l: pad(d.getDate()) + '.' + pad(d.getMonth() + 1) }; });
     var any = wk.some(function (w) { return w.vol > 0; });
     var pv4 = wk.slice(3, 7), avgS = pv4.reduce(function (a, w) { return a + w.sets; }, 0) / 4, avgV = pv4.reduce(function (a, w) { return a + w.vol; }, 0) / 4;
     function dlt(c, a) { if (!a) return 'сравнивать не с чем'; var d = c - a, pc = Math.round(d / a * 100); return (d >= 0 ? '+' : '') + fmtInt(d) + ' (' + (pc >= 0 ? '+' : '') + pc + '%)'; }
@@ -7242,7 +7387,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var wk = weeklyVolume(8), per = weekPer(todayStr()).per;
     var names = Object.keys(per).sort(function (a, b) { return per[b] - per[a] || (a < b ? -1 : 1); });
     var mx = names.length ? per[names[0]] : 1;
-    var items = wk.map(function (w) { var d = pd(w.start); return { v: w.sets, l: pad(d.getDate()) + '.' + pad(d.getMonth() + 1) }; });
+    var items = wk.map(function (w) { var d = pd(w.start); return { date:w.start, v: w.sets, l: pad(d.getDate()) + '.' + pad(d.getMonth() + 1) }; });
     var any = wk.some(function (w) { return w.sets > 0; });
     return '<h3 class="sub">Подходы: ' + wk[7].sets + ' на этой неделе, ' + wk[6].sets + ' на прошлой</h3>' +
       (names.length ? '<div>' + names.map(function (n) {
@@ -7293,7 +7438,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       return '<button class="chip' + (M === m[0] ? ' on' : '') + '" data-act="nutmetric" data-m="' + m[0] + '" aria-pressed="' + (M === m[0]) + '">' + m[1] + '</button>';
     }).join('') + '</div>';
     return rangeChips() + chips + '<div class="chartbox" data-nutrient="' + M + '">' +
-      (pts.length ? '<p class="note" style="margin-top:0">' + names[M] + (goals[M] ? '. Цель: ' + fmtInt(goals[M]) + (M === 'k' ? ' ккал' : ' г') : '') + '</p>' + lineChart(pts, names[M], M === 'k' ? 'ккал' : 'г')
+      (pts.length ? '<p class="note" style="margin-top:0">' + names[M] + (goals[M] ? '. Цель: ' + fmtInt(goals[M]) + (M === 'k' ? ' ккал' : ' г') : '') + '</p>' + lineChart(pts, names[M], M === 'k' ? 'ккал' : 'г','nutrition')
         : '<p class="note" style="margin-top:0">За этот период нет записей.</p>') + '</div>';
   }
 
@@ -7933,21 +8078,17 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var titles = { top: 'Рабочий вес', e1rm: 'Расч. максимум', vol: 'Тоннаж' };
       var pts = rangePts(ser).filter(function(p) {
         return key !== 'e1rm' || p.e1rm > 0;
-      }).map(function(p,i,points) {
-        var changed = p.technique && (!i || p.technique!==points[i-1].technique);
-        return {t:p.t,date:p.date,v:p[key],technique:p.technique,x:(changed?'Новая техника · ':'') + (p.light ? 'Лёгкая · ' : '') + p.sets}; });
-      var last = pts[pts.length-1], first = pts.find(function(p){return p.technique===last.technique;});
-      var delta = first!==last ? Math.round((last.v-first.v)*100)/100 : null;
-      var reference = first!==pts[0] ? ' с '+fmtShort(first.date)+' · новая техника' : ' к началу периода';
-      var comparison = delta===null ? (first!==pts[0]?'<span>Новая техника</span>':'') : '<span>'+(delta>0?'+':'')+weightText(delta)+' кг'+reference+'</span>';
+      }).map(function(p) {
+        return {t:p.t,date:p.date,v:p[key],technique:p.technique,light:p.light,exercise:true,
+          x:(p.technique===p.date?'Новая техника · ':'') + (p.light ? 'Лёгкая · ' : '') + p.sets};
+      });
       h += '<label class="atlas-select"><span>Упражнение</span><select id="atlas-exercise">' + names.map(function(n){
         return '<option value="'+esc(n)+'"'+(n===ui.exercise?' selected':'')+'>'+esc(exerciseLabel(n))+'</option>';
       }).join('')+'</select></label>' +
         '<div class="seg" role="group" aria-label="Показатель">' +
         ['top', 'e1rm', 'vol'].map(function (m) { return '<button data-act="metric" data-m="' + m + '" aria-pressed="' + (m === key) + '">' + titles[m] + '</button>'; }).join('') + '</div>' +
         '<section class="card chartbox">' + rangeBar() +
-        (last ? '<div class="atlas-latest"><b>'+weightText(last.v)+' кг</b>'+comparison+'</div>'+
-          lineChart(pts, titles[key] + ', ' + ui.exercise + ', кг', 'кг') : '<p class="note">За этот период нет данных для графика.</p>') +
+        (pts.length ? lineChart(pts,titles[key]+', '+ui.exercise+', кг','кг','exercise:'+ui.exercise) : '<p class="note">За этот период нет данных для графика.</p>') +
         '<p class="note">' + (pending ? 'Сегодняшняя точка появится после завершения тренировки. ' : '') + (pts.length===1 ? 'Для сравнения нужно ещё одно занятие. ' : '') +
         (key==='e1rm' ? 'Расчёт по Эпли для подходов до 12 повторений.'+(bwOn(ui.exercise)?' Учитывается вес тела на дату занятия.':'') :
          key==='vol' ? 'Сумма веса × повторы за занятие.' : 'Наибольший вес за занятие.')+'</p></section>';
@@ -8614,6 +8755,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (ui.sub !== 'plan') calDraft=null;
     if (ui.tab !== 'dyn' && ui.tab !== 'body') { ui.fromMuscle = false; ui.targetUndo = null; ui.insReply = null; ui.insEdit = null; }
     if (ui.tab !== 'muscle') ui.openMotion = '';
+    if (ui.tab !== 'muscle' && !(ui.tab === 'dyn' && ui.fromMuscle)) ui.atlasOrigin = null;
     if (['progress','muscle','dyn'].indexOf(ui.tab) < 0) ui.atlasZoom = '';
     if (ui.tab === 'food' && ui.meal !== null && !mealById(ui.date, ui.meal)) ui.meal = null;
     if (ui.sub !== 'settings') { ui.pgT = undefined; ui.pgDraft = null; }
@@ -8850,21 +8992,218 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var symbol = EX_ICON_SYMBOL[key] || EX_ICON_SYMBOL.generic;
     return '<span class="' + cls + '" role="img" aria-label="Упражнение: ' + esc(name) + '"><img class="ex-vicon" src="./assets/exercise-icons/' + symbol + '.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>';
   }
-  var FD_IMG = [[/курин|индейк|грудк|chicken/, 'chicken'], [/лосос|семг|форел|рыб|salmon/, 'salmon'], [/яйц|яичн|омлет|авокадо|egg/, 'eggbowl'], [/овсян|каша|гранол|мюсли|oat/, 'oat'],
-    [/протеин|шейк|коктейл|whey|shake/, 'shaker'], [/батончик|шоколад|bar/, 'bar'], [/яблок|apple/, 'apple'], [/банан|banana/, 'banana'], [/брокколи|овощ|капуст|broccoli/, 'broc']];
-  function fdImg(name) {
-    var n = String(name).toLowerCase().replace(/ё/g, 'е');
-    var refFood = { chicken: 1, eggbowl: 1, oat: 1, shaker: 1, bar: 1, apple: 1, banana: 1, broc: 1 };
-    for (var i = 0; i < FD_IMG.length; i++) if (FD_IMG[i][0].test(n)) return 'assets/fd-' + FD_IMG[i][1] + (refFood[FD_IMG[i][1]] ? '-sheet.png' : '.jpg');
-    return '';
+  // Match dishes before ingredients. Spaces delimit words in both Cyrillic and Latin.
+  var FOOD_ART_RULES = [
+    [/ (запись вручную |вручную |мой рецепт |без названия )/, 'dish'],
+    [/ (батончик|bars? |barre |бомббар|bombbar|proteinbar|questbar|snickers|kitkat|twix |твикс|сникерс)/, 'snackbar'],
+    [/ (пицц|pizza)/, 'pizza'],
+    [/ (чипс|попкорн|chips |popcorn|lays |pringles|принглс)/, 'chips'],
+    [/ (масло (оливк|растит|подсол|льнян|кокос|авокад|рафин|кунжут|кедр|облепих|амарант)|(?:оливк|растит|подсол|льнян|кокос|горчич|кунжут|рафинирован)[а-я]* масло|oil |олія |масло extra)/, 'oil'],
+    [/ (майонез|провансаль |mayonnaise|mayo )/, 'mayo'],
+    [/ (соус|sauce|горчица|аджик|хрен |песто|кетчуп|чили |ketchup|mustard|pesto |соевая заправка)/, 'sauce'],
+    [/ (приправ|специи|паприка|карри |соль |перец (молот|душист|черн)|корица|ванилин|maggi |vegeta |seasoning|spices? |salt |тмин|куркум|кориандр|перец красный молот)/, 'spices'],
+    [/ (мед |варенье|джем |сироп|honey |jam |syrup|повидло)/, 'honey'],
+    [/ (морожен|морозиво|пломбир|эскимо|ice ?cream)/, 'icecream'],
+    [/ (печень[ея]|печиво|пряник|вафл|oreo |cookie|biscuit|waffle|крекер|cracker)/, 'cookies'],
+    [/ (драже|маршмеллоу|marshmallow|gumm(y|ies)|конфет|карамель |мармелад|зефир|халва|леденц|candy|candies)/, 'candy'],
+    [/ (круассан|croissant|слойк|улитка |плюшк|булочк|сдоба|рогалик)/, 'croissant'],
+    [/ (суши |ролл|онигири|sushi|маки |нигири)/, 'sushi'],
+    [/ (шаурм|шаверм|лаваш|тортилья|буррито|бурито|врап |burrito|wrap |tortilla)/, 'wrap'],
+    [/ (пельмен|манты|вареник|хинкали|равиол|pelmeni|dumpling|ravioli)/, 'dumplings'],
+    [/ (брускетт|сэндвич|сендвич|бутерброд|сандвич|sandwich)/, 'sandwich'],
+    [/ (блин[ыа ]|блинчик|оладь|олади|сырник|панкейк|драник|pancake)/, 'pancakes'],
+    [/ (минеральная вода|питьевая вода|вода |минералка |water |aqua |аква |боржоми)/, 'water'],
+    [/ (чай |чайный |tea |earl grey|матча |каркаде|пуэр)/, 'tea'],
+    [/ (уксус|yeast|дрожжи|vinegar)/, 'package'],
+    [/ ((гам|чиз|чикен|биф)?бургер|[a-z]*burger|биг мак |big mac )/, 'burger'],
+    [/ (суп |борщ|щи |бульон|уха |окрошк|солянк|харчо|рассольник|том ям|soup|broth|borsch)/, 'soup'],
+    [/ (салат|цезар|оливье|винегрет|salad|caesar)/, 'salad'],
+    [/ (торт(?:ы | |ик)|пирожн|кекс|сырок |сырки |десерт|штрудель|козинак|суфле|чак чак|рахат|пудинг|бисквит|чизкейк|пончик|маффин|желе |пастила|мусс |тирамису|эклер|рулет |брауни|nutella|[a-z]*cake|dessert|brownie|pudding|donut)/, 'dessert'],
+    [/ (кофе |цикорий|капуч|эспрессо|латте|американо|раф |мокко|coffee|cappuccino|espresso|latte|americano|nescafe)/, 'coffee'],
+    [/ (коктейл|шейк|milkshake|shake |smoothie|смузи)/, 'shaker'],
+    [/ (cream cheese|творожный сыр |сыр творожный )/, 'cheese'],
+    [/ (творог|творожн[а-я]* масса|cottage cheese|curd|tvorog)/, 'curd'],
+    [/ (биойогурт|йогурт|творог|мацони|закваска|творож|tvorog|activia|активия|сметан|скыр|скир |активиа|даниссимо|yogh?urt|quark|skyr|sour cream)/, 'yogurt'],
+    [/ (сахар |sugar )/, 'sugar'],
+    [/ (сок |нектар |juice|fresh juice|jus )/, 'juice'],
+    [/ (шоколад |шоколадн[а-я]* паста|milk chocolate|dark chocolate|milka |twix |bounty |гематоген|alpen gold|шоколадка|баунти|нутс |kit kat|mars |киндер |kinder )/, 'bar'],
+    [/ (молоко|вершки|ацидофилин|ряжанка|снежок |молока |молочко|кефир|сливки|nesquik|молочный напиток|матсони|ряженк|простокваш|айран|сгущен|какао|milk |kefir|cocoa )/, 'milk'],
+    [/ (протеин |протеиновый порошок|сывороточный протеин|гейнер|казеин|изолят|whey|protein |myprotein|casein|gainer)/, 'shaker'],
+    [/ (кисель|вермут|водка |энергетич|енергетич|напиток|лимонад|компот|морс |квас |кола |газиров|энергетик|пиво |вино |сидр |ликер|изотоник|energy |drink|lemonade|cola |coke |pepsi|fanta |sprite |red bull|beer |wine )/, 'drink'],
+    [/ (хлеб|чиабатт|баранк|гренк|сушки |сдоба|пита |тесто |батон |булк|багет|лепеш|тост|пирог|пирож[ое]к|сухар|бейгл|[a-z]*bread|toast|bagel|bun |pita )/, 'bread'],
+    [/ (семеч|семена|льняное семя|seeds? )/, 'seeds'],
+    [/ (арахисов[а-я]* (масло|паста)|peanut butter)/, 'peanut'],
+    [/ (арахис|орех|миндал|фундук|кешью|фисташ|пекан|(?:pea|hazel|wal)?nuts? |almond|cashew|pistachio)/, 'nuts'],
+    [/ (томатн[а-я]* паста|паста томатн|tomato paste)/, 'tomato'],
+    [/ (паста |лапш|макарон|спагетти|вермишел|рожки |фузилли|пенне |лазань|удон |рамен|доширак|pasta |noodle|spaghetti|macaroni|ramen|lasagn)/, 'pasta'],
+    [/ (омлет|яйц|яиц |яичниц|скрэмбл|шакшук|eggs? |omelet|scrambled)/, 'eggbowl'],
+    [/ (масло |butter |гхи |маргарин|спред )/, 'butter'],
+    [/ (сыр |сыры |сир |фета |брынз|моцарел|пармезан|гауда|чеддер|сулугун|тофу |cheese|mozzarella|cheddar|parmesan|feta |tofu )/, 'cheese'],
+    [/ (греч(?:к|их|нев|а )|ядрица|buckwheat)/, 'buckwheat'],
+    [/ (рисовая каша|каша рисовая|rice porridge)/, 'rice'],
+    [/ (каша |овсян|подушечки|гранол|мюсли|геркулес|хлопья|oats? |oatmeal|porridge|muesli|musli|granola|cereal|flakes)/, 'oat'],
+    [/ (рис |рисов|плов|ризотто|rice |risotto)/, 'rice'],
+    [/ (фасол|хумус|бобы |нут |чечевиц|горох|beans? |chickpea|lentil)/, 'beans'],
+    [/ (крупа|пшен|булгур|киноа|перлов|кускус|отруби|ячмен|злак|мука |buckwheat|quinoa|bulgur|barley|couscous|flour|wheat )/, 'grain'],
+    [/ (картофел[ья] фри|картошка фри|фри |fries )/, 'fries'],
+    [/ (кревет|shrimp|prawn|эби )/, 'shrimp'],
+    [/ (тунец|тунца|tuna)/, 'tuna'],
+    [/ (картоф|картош|батат |potato)/, 'potato'],
+    [/ (лосос|семг|форел|горбуш|кета |salmon|trout)/, 'salmon'],
+    [/ (рыб|сайра|ставрид|сашими|треск[аиу] |хек |минта|скумбри|сельд|селед|кильк|шпрот|сардин|кальмар|морепродукт|краб|икра |миди[йия]|судак|окунь|[a-z]*fish|cod |seafood|crab|sardine|herring)/, 'fish'],
+    [/ (котлет|фрикадел|биточ|шницель|meatball|cutlet)/, 'cutlet'],
+    [/ (ветчин|бекон|ham |bacon)/, 'ham'],
+    [/ (?:грудк|куриц|курин|chicken|индей).* (?:сыр(?:ая|ые|ое|ой|ым)|raw) | raw (?:chicken|turkey)/, 'rawbird'],
+    [/ (грудк|куриное филе|филе кури|индейка филе|chicken breast)/, 'breast'],
+    [/ (куриц|курин|курят|куряч|цыпа |poulet |птиц|кура |индей|индюш|цыплен|цыпля|крылыш|наггетс|chicken|turkey|nuggets)/, 'chicken'],
+    [/ (говяд|говяж|beef|телят).* (сыр(?:ая|ые|ое|ой|ым)|raw) | raw (beef|veal)/, 'beef'],
+    [/ (свинин|свин[оыа]|pork)/, 'pork'],
+    [/ (стейк|говяд|говяж|бифштекс|телят|steak|beef|veal)/, 'steak'],
+    [/ (ковбас|сервелат|конин|оленин|мяс|баранин|кролик|колбас|сосиск|фарш|печень |печени |паштет|сало |салями|сардельк|тушенк|meat|lamb|sausage|salami|liver)/, 'meat'],
+    [/ (броккол|broccoli)/, 'broc'],
+    [/ (помидор|томат|tomato)/, 'tomato'],
+    [/ (авокад|avocado)/, 'avocado'],
+    [/ (огур|корнишон|cucumber|pickles|gherkins)/, 'cucumber'],
+    [/ (гриб|шампиньон|опята|грузд|лисичк|вешенк|маслят|mushroom)/, 'mushroom'],
+    [/ (кукуруз[аы ]|початок|corn |maize )/, 'corn'],
+    [/ (зелень|петрушк|укроп|кинза |базилик|сельдерей|эстрагон|пряные травы|шпинат|руккол|parsley|herbs?|dill |spinach)/, 'herbs'],
+    [/ (лук |onion)/, 'onion'],
+    [/ (капуст|cabbage)/, 'cabbage'],
+    [/ (перец|pepper|bell pepper)/, 'pepper'],
+    [/ (чеснок|garlic)/, 'garlic'],
+    [/ (морков|carrot)/, 'veg'],
+    [/ (овощ|брюкв|редьк|eggplant|спарж|водоросл|лечо |имбирь |кабач|свекл|баклаж|тыкв|редис|горош|оливк|маслин|vegetable|vegg|peas )/, 'vegetables'],
+    [/ (яблок|яблоч|apple)/, 'apple'],
+    [/ (банан|banana)/, 'banana'],
+    [/ (лимон|lemon )/, 'lemon'],
+    [/ (персик|нектарин|peach)/, 'peach'],
+    [/ (киви |kiwi)/, 'kiwi'],
+    [/ (ананас|pineapple)/, 'pineapple'],
+    [/ (арбуз|watermelon)/, 'watermelon'],
+    [/ (апельсин|мандарин|грейпфрут|orange|tangerine|grapefruit)/, 'orange'],
+    [/ (виноград|изюм|grape|raisin)/, 'grapes'],
+    [/ (ягод|клубник|малин|черник|голубик|смородин|вишн|черешн|ежевик|клюкв|земляник|[a-z]*berr(y|ies)|cherr(y|ies))/, 'berries'],
+    [/ (фрукт|coconut|груш|манго|алыча|фейхоа|дыня|кокос|слива|абрикос|курага|финик|чернослив|гранат |fruit|pear|mango|melon|apricot|dates? |plum)/, 'fruit'],
+    [/ (молочнокисл|биолакт|актимель|растишка|teos|данон|danone|actimel|yogourt|iaurt)/, 'yogurt'],
+    [/ (кукурузные палочки|завтрак сухой|отруб|мюслі|хрустяш)/, 'oat'],
+    [/ (чіпси|nachos|doritos|снеки)/, 'chips'],
+    [/ (шоколад|choco|карамель|батонч)/, 'bar']
+  ];
+  function foodArtKind(name) {
+    var n = String(name || '').toLowerCase().replace(/ё/g, 'е').replace(/[^а-яіїєa-z]+/g, ' ');
+    var head = ' ' + n.trim().split(/ (?:с|со|в|на|для|без|with|without) /, 1)[0] + ' ';
+    for (var i = 0; i < FOOD_ART_RULES.length; i++) if (FOOD_ART_RULES[i][0].test(head)) return FOOD_ART_RULES[i][1];
+    return 'package';
   }
-  var FD_ICON = [[/говяд|свинин|мяс|стейк|котлет|фарш|бекон|колбас|сосиск|баранин|печен[ьи]/, 'steak'], [/яйц|яичн|омлет|творог|сыр|молок|кефир|йогурт|сметан/, 'egg'],
-    [/рыб|лосос|семг|тунец|форел|креветк|кальмар|треск|сельд|морепродукт/, 'salmon'], [/овощ|салат|огур|помидор|томат|капуст|морков|зелен|шпинат|кабачок|перец|свекл|баклажан|гриб/, 'broccoli'],
-    [/рис|греч|макарон|паста|круп|картоф|пюре|булгур|кускус|лапш|пельмен/, 'rice'], [/хлеб|мук|злак|отруб|печень|булк|батон|тост|вафл|хлопья|пшен/, 'wheat'], [/яблок|банан|груш|апельсин|фрукт|ягод|виноград|мандарин|киви/, 'flame']];
-  function fdIcon(name) {
-    var n = String(name).toLowerCase().replace(/ё/g, 'е');
-    for (var i = 0; i < FD_ICON.length; i++) if (FD_ICON[i][0].test(n)) return 'assets/ic/' + FD_ICON[i][1] + '.png';
-    return '';
+  // Keys follow the row order of each local sprite. Only these values may be stored or rendered.
+  var FOOD_ART = {
+    chicken:'Птица', eggbowl:'Яйца', oat:'Овсянка', shaker:'Шейк', bar:'Шоколад', apple:'Яблоко',
+    banana:'Банан', broc:'Брокколи', avocado:'Авокадо', berries:'Ягоды', steak:'Стейк', tomato:'Помидор',
+    salmon:'Лосось', milk:'Молоко', yogurt:'Йогурт', cheese:'Сыр', bread:'Хлеб', rice:'Рис',
+    pasta:'Макароны', potato:'Картофель', soup:'Суп', salad:'Салат', nuts:'Орехи', orange:'Апельсин',
+    grapes:'Виноград', drink:'Напиток', coffee:'Кофе', dessert:'Десерт', pizza:'Пицца', burger:'Бургер',
+    butter:'Сливочное масло', fish:'Рыба', fruit:'Груши', veg:'Морковь', meat:'Колбаски', grain:'Крупа',
+    oil:'Растительное масло', sauce:'Соус', mayo:'Майонез', spices:'Приправы', chips:'Чипсы',
+    honey:'Мёд', cookies:'Печенье', icecream:'Мороженое', candy:'Конфеты', croissant:'Выпечка',
+    sushi:'Роллы', wrap:'Ролл в лаваше', dumplings:'Пельмени', sandwich:'Сэндвич', pancakes:'Оладьи',
+    cucumber:'Огурец', mushroom:'Грибы', corn:'Кукуруза', herbs:'Зелень', beans:'Бобовые',
+    water:'Вода', tea:'Чай', buckwheat:'Гречка', package:'Упаковка', dish:'Блюдо',
+    onion:'Лук', shrimp:'Креветки', sugar:'Сахар', pork:'Свинина', peanut:'Арахисовая паста',
+    curd:'Творог', breast:'Филе птицы', rawbird:'Сырое филе', tuna:'Тунец', beef:'Говядина',
+    snackbar:'Батончик', cutlet:'Котлеты', ham:'Ветчина', seeds:'Семечки', vegetables:'Овощи',
+    pepper:'Перец', cabbage:'Капуста', garlic:'Чеснок', kiwi:'Киви', pineapple:'Ананас',
+    lemon:'Лимон', peach:'Персик', watermelon:'Арбуз', juice:'Сок', fries:'Картофель фри'
+  };
+  var foodArtKeys = Object.keys(FOOD_ART);
+  // Display related choices together without tying their order to the sprite layout.
+  var foodArtGroups = [
+    'eggbowl milk curd yogurt cheese butter oat rice buckwheat grain pasta beans',
+    'chicken breast rawbird steak beef pork meat cutlet ham salmon tuna fish shrimp',
+    'apple banana berries orange grapes fruit kiwi pineapple peach lemon watermelon avocado',
+    'tomato cucumber broc veg vegetables potato onion pepper cabbage garlic corn herbs mushroom',
+    'soup salad sandwich burger pizza fries wrap sushi dumplings pancakes bread croissant',
+    'coffee tea shaker juice water drink oil sauce spices mayo nuts seeds peanut',
+    'snackbar bar cookies dessert icecream candy honey sugar chips package dish'
+  ].join(' ').split(' ');
+  var foodArtPrefKey = 'tapp-food-art-v1';
+  function loadFoodArt() {
+    try {
+      return new Map(JSON.parse(localStorage.getItem(foodArtPrefKey) || '[]').filter(function (pair) {
+        return Array.isArray(pair) && typeof pair[0] === 'string' && foodArtKeys.indexOf(pair[1]) >= 0;
+      }));
+    } catch (e) { return new Map(); }
+  }
+  var foodArtPrefs = loadFoodArt();
+  // Use the same name length as mealEntry so a saved choice also works for long catalogue titles.
+  function foodArtName(name) { return nrm(name || '').slice(0,60).trim().replace(/\s+/g,' '); }
+  function foodSprite(sheet, index, cols) {
+    var step = 100 / (cols - 1);
+    return '<i class="food-art art-' + sheet + '" aria-hidden="true" style="background-position:' +
+      index % cols * step + '% ' + Math.floor(index / cols) * step + '%"></i>';
+  }
+  function foodPicture(key) {
+    var pos = foodArtKeys.indexOf(key);
+    if (pos < 0) pos = foodArtKeys.indexOf('package');
+    if (pos < 36) return foodSprite('foods',pos,6);
+    return pos < 61 ? foodSprite('pantry',pos-36,5) : foodSprite('market',pos-61,5);
+  }
+  function foodArt(name) {
+    var title = foodArtName(name);
+    return foodPicture(foodArtPrefs.get(title) || foodArtKind(title));
+  }
+  function mealPicture(id) {
+    return /^[0-3]$/.test(id) ? foodSprite('meals',Number(id),2) : foodPicture('dish');
+  }
+  function canChooseFoodArt(name) {
+    var normalized = foodArtName(name);
+    return !!normalized && !/^(вручную|запись вручную|без названия)$/.test(normalized);
+  }
+  function diaryPicture(entry,i) {
+    var name = entry && entry.n;
+    if (!canChooseFoodArt(name))
+      return '<span class="meal-food-icon">' + foodPicture('dish') + '</span>';
+    return '<button class="meal-food-icon" data-act="food-art" data-k="' + i +
+      '" aria-haspopup="dialog" aria-label="Изменить картинку · ' + esc(name) + '">' + foodArt(name) + '</button>';
+  }
+  function chooseFoodPicture(index) {
+    var entry = (state.cal[ui.date] || [])[index];
+    if (!entry || !entry.n) return;
+    var name = foodArtName(entry.n), dialog = document.getElementById('food-art-dialog');
+    if (dialog.open) return;
+    var auto = foodArtKind(name), selected = foodArtPrefs.get(name) || auto;
+    dialog.querySelector('h2').textContent = entry.n;
+    dialog.querySelector('.art-options').innerHTML = foodArtGroups.map(function (key) {
+      return '<button data-kind="' + key + '" aria-pressed="' + (key === selected) + '" aria-label="' +
+        FOOD_ART[key] + '" title="' + FOOD_ART[key] + '">' + foodPicture(key) + '</button>';
+    }).join('');
+    dialog.querySelector('.art-reset').innerHTML = foodPicture(auto) + 'Подбирать автоматически';
+    dialog.onkeydown = function (e) { e.stopPropagation(); };
+    dialog.onclick = function (e) {
+      var btn = e.target.closest('button');
+      if (!btn && e.target !== dialog) return;
+      if (!btn || btn.classList.contains('art-close')) { dialog.close(); return; }
+      var prefs = loadFoodArt();
+      if (btn.classList.contains('art-reset')) prefs.delete(name);
+      else if (foodArtKeys.indexOf(btn.dataset.kind) >= 0) prefs.set(name,btn.dataset.kind);
+      else return;
+      dialog.close();
+      try {
+        localStorage.setItem(foodArtPrefKey, JSON.stringify(Array.from(prefs)));
+        foodArtPrefs = prefs;
+      } catch (err) { setMsg('Не удалось сохранить картинку на устройстве.'); return; }
+      ui.kmenu = null;
+      var menu = document.querySelector('.meal-food-menu');
+      if (menu) menu.remove();
+      // Keep any unsaved portion edits intact, including on another row.
+      document.querySelectorAll('.meal-food-icon[data-k]').forEach(function (node) {
+        var row = (state.cal[ui.date] || [])[+node.dataset.k];
+        if (row && foodArtName(row.n) === name) node.innerHTML = foodArt(name);
+      });
+      var source = document.querySelector('.meal-food-icon[data-act="food-art"][data-k="' + index + '"]');
+      if (source) source.focus({preventScroll:true});
+    };
+    dialog.showModal();
+    dialog.querySelector('.art-options').scrollTop = 0;
   }
   function hms(min) { var s = Math.round(min * 60); return Math.floor(s / 3600) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60); }
   function fmtDMY(s) { var d = pd(s); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); }
@@ -8906,25 +9245,35 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
 
   /* ----- charts ----- */
-  function trendChart(vals, label, compact, dates) {
-    var W = 340, H = compact ? 112 : 150, PL = 12, PR = 12, PT = compact ? 30 : 34, PB = compact ? 14 : 22, n = vals.length;
-    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
-    if (mx === mn) { mn -= 1; mx += 1; }
-    function X(i) { return PL + i / (n - 1) * (W - PL - PR); }
+  function trendChart(vals, compact, dates) {
+    var W=340, H=compact?136:170, PL=44, PR=12, PT=14, PB=28, n=vals.length;
+    // Keep a visible zero reference. A fractional change should not span the entire plot.
+    var spread=Math.max(.02,Math.abs(1-Math.min.apply(null,vals)),Math.abs(Math.max.apply(null,vals)-1));
+    spread = Math.ceil(spread*100-1e-8)/100;
+    var mn=1-spread, mx=1+spread;
+    function X(i) { return n===1 ? W/2 : PL + i / (n - 1) * (W - PL - PR); }
     function Y(v) { return PT + (mx - v) / (mx - mn) * (H - PT - PB); }
+    PL=Math.max(PL,pctTxt(Math.round(spread*100)).length*8+9);
     var d = vals.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' ');
-    var grid = '', dots = '', i;
+    var grid=[mx,1,mn].map(function(v) {
+      var y=Y(v).toFixed(1), pct=Math.round((v-1)*100);
+      return '<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+y+'" y2="'+y+'" stroke-dasharray="'+(pct?'3 3':'none')+'"/>'+
+        '<text class="ax" x="'+(PL-7)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+pctTxt(pct)+'</text>';
+    }).join('');
+    var dots='', i;
     for (i = 0; i < n; i++) {
-      grid += '<line x1="' + X(i).toFixed(1) + '" x2="' + X(i).toFixed(1) + '" y1="6" y2="' + (H - 6) + '"/>';
+      grid += '<line x1="' + X(i).toFixed(1) + '" x2="' + X(i).toFixed(1) + '" y1="'+PT+'" y2="' + (H-PB) + '"/>';
       dots += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(vals[i]).toFixed(1) + '" r="' + (i === n - 1 ? 5 : 4) + '"/>';
     }
-    var pj = vals.map(function (v, k) { var c = Math.round((v - 1) * 100); return { x: +X(k).toFixed(1), y: +Y(v).toFixed(1), h: '<b class="num">' + pctTxt(c) + '</b><span class="cd">' + (dates && dates[k] ? fmtDMY(dates[k]) + ', ' : '') + 'к началу периода</span>' }; });
-    var lx = X(n - 1), ly = Y(vals[n - 1]), bw = 58, bx = Math.min(W - bw - 2, lx - bw / 2 - 4), by = Math.max(2, ly - 40);
-    return '<div class="lcw"><svg class="tchart lc" viewBox="0 0 ' + W + ' ' + H + '" data-w="' + W + '" data-pts="' + esc(JSON.stringify(pj)) + '" role="img" aria-label="' + esc(label) + '. Нажми на график, чтобы увидеть цифры"><g class="tg7">' + grid + '</g>' +
-      '<path d="' + d + ' L' + X(n - 1).toFixed(1) + ' ' + (H - 6) + ' L' + X(0).toFixed(1) + ' ' + (H - 6) + ' Z" fill="url(#g-area)"/>' +
-      '<path class="tl" d="' + d + '"/><g class="td">' + dots + '</g>' +
-      '<rect class="tb" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw + '" height="30" rx="15"/><text class="tbt" x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 20).toFixed(1) + '" text-anchor="middle">' + esc(label) + '</text><line class="lsl" x1="0" x2="0" y1="6" y2="' + (H - 6) + '" style="display:none"/><circle class="lsc" r="6" cx="0" cy="0" style="display:none"/></svg>' +
-      '<div class="crd" aria-live="polite">' + pj[n - 1].h + '</div></div>';
+    var pj=vals.map(function (v,k) {
+      return {x:+X(k).toFixed(1),y:+Y(v).toFixed(1),date:dates[k],value:sgn(Math.round((v-1)*1000))+fmtNum(Math.abs(Math.round((v-1)*1000))/10)+'%',detail:'К началу периода'};
+    });
+    var drawing='<g class="tg7">'+grid+'</g>'+
+      '<text class="ax" x="'+PL+'" y="'+(H-7)+'">'+fmtShort(dates[0])+'</text>'+
+      '<text class="ax" x="'+(W-PR)+'" y="'+(H-7)+'" text-anchor="end">'+fmtShort(dates[n-1])+'</text>'+
+      '<path d="'+d+' L'+X(n-1).toFixed(1)+' '+(H-PB)+' L'+X(0).toFixed(1)+' '+(H-PB)+' Z" fill="url(#g-area)"/>'+
+      '<path class="tl" d="'+d+'"/><g class="td">'+dots+'</g>';
+    return chartView(pj,'strength','Расчётный максимум за 30 дней',drawing,W,H,PT,H-PB,'trend');
   }
   function strengthPts() {
     var si = strengthInfo();
@@ -8945,10 +9294,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   }
   function pctTxt(p) { return sgn(p) + Math.abs(p) + '%'; }
   function dynCard() {
-    var si = strengthPts(), pc = si ? Math.round(si.pct * 100) : 0;
+    var si = strengthPts();
     return '<section class="card pcard dyn"><div class="phead"><span class="pt">Расч. максимум</span><button class="more" data-act="sub" data-t="dyn" data-s="">Подробнее' + ic('right') + '</button></div>' +
       '<p class="fnote">За 30 дней · медиана по упражнениям. Учитываются подходы до 12 повторений.</p>' +
-      (si ? trendChart(si.pts, pctTxt(pc), true, si.dates) : '<p class="fnote pempty">График появится, когда будет достаточно повторных тренировок.</p>') + '</section>';
+      (si ? trendChart(si.pts, true, si.dates) : '<p class="fnote pempty">График появится, когда будет достаточно повторных тренировок.</p>') + '</section>';
   }
 
   /* ----- Главная ----- */
@@ -10029,7 +10378,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
   }
   function revealSpiritReply(){
-    if(spiritLayout!=='chat' || !spiritPanel.classList.contains('sp-keyboard')) return;
+    if(spiritReading || spiritLayout!=='chat' || !spiritPanel.classList.contains('sp-keyboard')) return;
     var feed=spiritPanel.querySelector('.sp-feed');
     if(!feed || !feed.clientHeight) return;
     var reply=feed.querySelector('.sp-lift') || feed.querySelector('.spirit-answer');
@@ -10041,11 +10390,58 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     window.visualViewport.addEventListener('resize',spiritViewport);
     window.visualViewport.addEventListener('scroll',spiritViewport);
   }
+  // Keep the turn itself: the 24-turn log can drop entries and rewrap on rotation.
+  var spiritReading=null, spiritResize;
+  function rememberSpiritReading(){
+    var feed=spiritPanel.querySelector('.sp-feed');
+    if(spiritLayout!=='chat' || !feed || !feed.clientHeight) return;
+    var top=Math.max(0,feed.scrollTop), latest=feed.querySelector('.sp-current');
+    var earlier=top+18<Math.min(latest.offsetTop-8,feed.scrollHeight-feed.clientHeight);
+    var button=spiritPanel.querySelector('.sp-latest');
+    spiritReading=null;
+    if(!earlier) {
+      if(!button.hidden) button.firstElementChild.textContent='';
+      button.hidden=true;
+      return;
+    }
+    button.hidden=false;
+    var replies=feed.querySelectorAll('.sp-log .sp-reply');
+    for(var i=0;i<replies.length;i++){
+      var row=replies[i], ask=row.previousElementSibling;
+      if(row.offsetTop+row.offsetHeight<=top) continue;
+      if(ask && ask.classList.contains('sp-ask') && top<row.offsetTop-6) row=ask;
+      spiritReading={turn:spiritTurns[i],ask:row===ask,offset:top-row.offsetTop};
+      return;
+    }
+  }
+  function restoreSpiritReading(){
+    var feed=spiritPanel.querySelector('.sp-feed');
+    if(spiritLayout!=='chat' || !feed || !feed.clientHeight) return;
+    if(spiritReading){
+      var i=spiritTurns.indexOf(spiritReading.turn);
+      var row=feed.querySelectorAll('.sp-log .sp-reply')[i];
+      if(row && spiritReading.ask) row=row.previousElementSibling;
+      feed.scrollTop=row?row.offsetTop+Math.min(spiritReading.offset,row.offsetHeight-1):0;
+      rememberSpiritReading();
+    } else {
+      var current=feed.querySelector('.sp-current');
+      if(spiritTurns.length>1 && feed.scrollTop<current.offsetTop-8) feed.scrollTop=current.offsetTop-8;
+      revealSpiritReply();
+    }
+  }
   function scrollSpirit() {
     var feed=spiritPanel.querySelector('.sp-feed');
+    if(spiritLayout==='chat' && spiritReading){
+      restoreSpiritReading();
+      return;
+    }
     var current=spiritPanel.querySelector('.sp-current');
     feed.scrollTop=spiritLayout==='chat' && spiritTurns.length>1 ? current.offsetTop-8 : 0;
     spiritPanel.querySelector('.sp-shortcuts').scrollLeft=0;
+    if(spiritLayout==='chat'){
+      rememberSpiritReading();
+      revealSpiritReply();
+    }
   }
   function askSpiritTopic(topic,question,replace) {
     spiritLearn(topic);
@@ -10103,8 +10499,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     out.textContent=(topic && topic!=='motivate' && !m ? intro : '')+answer;
     spiritLog(question,out.textContent,replace);
     spiritPrompts(base);
-    if(spiritLayout==='chat') appear(spiritPanel.querySelector('.sp-current'),6);
-    else appear(out,4);
+
     spiritPanel.querySelectorAll('[data-topic]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.topic===topic));});
     spiritPinState();
     var link=spiritPanel.querySelector('[data-jump]');
@@ -10113,6 +10508,15 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if(topic==='next' && !reaction.date)link.textContent='Настроить расписание';
     spiritPanel.querySelector('.spirit-copy').hidden=true;
     scrollSpirit();
+    if(spiritReading){
+      var button=spiritPanel.querySelector('.sp-latest');
+      button.firstElementChild.textContent='Новый ответ';
+      if(spiritLayout==='chat') appear(button,4);
+    }
+    if(!spiritReading || spiritLayout!=='chat'){
+      var reply=spiritLayout==='chat' && lift.firstElementChild || out;
+      appear(reply,5);
+    }
   }
   async function spiritRequest(route,body) {
     var control=new AbortController(), timer=setTimeout(function(){control.abort();},11000);
@@ -10154,7 +10558,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         options.forEach(function(id){
           choice(spiritTopics[id],function(){if(active())askSpiritTopic(id,question,true);});
         });
-        box.scrollIntoView({block:'nearest'});
+        if(!spiritReading || spiritLayout!=='chat') box.scrollIntoView({block:'nearest'});
       } catch(e){
         if(!active())return;
         box.textContent='Сервер недоступен. Остальные вопросы работают без сети.';
@@ -10798,8 +11202,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     next.placeholder=chat?'Спроси меня…':'Задать вопрос…';
     next.value=field.value;
     field.replaceWith(next);
-    var shortcuts=spiritPanel.querySelector('.sp-shortcuts'), bottom=spiritPanel.querySelector('.sp-bottom');
-    if(chat) bottom.before(shortcuts);
+    var shortcuts=spiritPanel.querySelector('.sp-shortcuts');
+    if(chat) spiritPanel.querySelector('.sp-nav').appendChild(shortcuts);
     else spiritPanel.querySelector('.sp-feed').appendChild(shortcuts);
     spiritPanel.querySelector('[data-send]').disabled=false;
     sizeSpiritField();
@@ -10853,6 +11257,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     spiritPanel.classList.remove('planning');
     var pref=spiritMemory();
     spiritMode=pref.style;
+    spiritReading=null;
     spiritLayout=pref.layout;
     spiritTurns=[];
     var mic='<button type="button" data-mic aria-label="Продиктовать вопрос" aria-pressed="false">'+ic('mic')+'</button>';
@@ -10871,6 +11276,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       '<div class="sp-shortcuts"><div class="sp-suggest"></div><div class="sp-links"><b>Спросить</b><button data-more>Все вопросы '+ic('right')+'</button></div>'+
       '<div class="sp-quick"></div>'+
       '<button class="sp-build" data-build="new">'+ic('dumbbell')+'Подобрать программу'+ic('right')+'</button></div></div>'+
+      '<div class="sp-nav"><button class="sp-latest" type="button" aria-label="К последнему ответу" hidden><span></span>'+ic('arrowup')+'</button></div>'+
       '<div class="sp-bottom"><div class="sp-consent" hidden>Браузер может отправить звук в службу распознавания речи. Перед отправкой вопроса можно исправить текст.'+
       '<div><button data-audio="yes">Начать диктовку</button><button data-audio="no">Отмена</button></div></div>'+
       '<div class="sp-listen" role="status" hidden></div><form><input type="search">'+mic+
@@ -10883,6 +11289,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     spiritPanel.showModal();
     sizeSpiritField();
     scrollSpirit();
+    var feed=spiritPanel.querySelector('.sp-feed');
+    feed.addEventListener('scroll',rememberSpiritReading);
+    if(window.ResizeObserver){
+      if(spiritResize) spiritResize.disconnect();
+      spiritResize=new ResizeObserver(restoreSpiritReading);
+      spiritResize.observe(feed);
+    }
     spiritViewport();
     appear(spiritPanel,10);
   }
@@ -10896,6 +11309,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     e.preventDefault();
     var question=spiritField().value.trim();
     if (!question || spiritVoice) return;
+    touchSignal(7);
     spiritField().blur();
     spiritField().value='';
     sizeSpiritField();
@@ -10908,7 +11322,14 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   spiritPanel.addEventListener('click',function(e) {
     var b=e.target.closest('button');
     if(!b) return;
+    if(b.classList.contains('sp-latest')){
+      spiritReading=null;
+      scrollSpirit();
+      touchSignal(6);
+      return;
+    }
     if(b.hasAttribute('data-resume')) {
+      spiritReading=null;
       var turn=spiritTurns[+b.dataset.resume];
       if(turn) askSpiritTopic(turn.topic,turn.ask || spiritTopics[turn.topic]);
       return;
@@ -10923,6 +11344,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       return;
     }
     if(b.dataset.look) {
+      if (spiritLayout!==b.dataset.look) touchSignal(6);
       spiritLayout=b.dataset.look;
       spiritRemember(spiritMemory().pin);
       spiritLayoutApply();
@@ -10956,6 +11378,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if(b.hasAttribute('data-dismiss')) spiritPanel.close();
     if(b.dataset.topic) {
       var fromMore=spiritPanel.dataset.pane==='more';
+      touchSignal(6);
       spiritPane('');
       askSpiritTopic(b.dataset.topic,b.querySelector('span:not(.sp-lift-icon)')?.textContent || b.textContent);
       if(fromMore) spiritPanel.querySelector('[data-more]').focus({preventScroll:true});
@@ -10965,6 +11388,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       spiritPinState();
     }
     if(b.dataset.style) {
+      if (spiritMode!==b.dataset.style) touchSignal(6);
       spiritMode=b.dataset.style; spiritRemember(spiritMemory().pin);
       spiritPanel.querySelectorAll('[data-style]').forEach(function(el){el.setAttribute('aria-pressed',String(el===b));});
       spiritLayoutApply();
@@ -11011,7 +11435,17 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       else window.scrollTo(0,0);
     }
   });
-  spiritPanel.addEventListener('close',function(){if(!spiritPanel.open){stopSpiritVoice(true);spiritTurns=[];spiritTurn++;spiritFocus=null;spiritDraft=null;spiritPanel.innerHTML='';}});
+  spiritPanel.addEventListener('close',function(){
+    if(spiritPanel.open) return;
+    if(spiritResize) spiritResize.disconnect();
+    spiritReading=null;
+    stopSpiritVoice(true);
+    spiritTurns=[];
+    spiritTurn++;
+    spiritFocus=null;
+    spiritDraft=null;
+    spiritPanel.innerHTML='';
+  });
 
   function petHomeQuote(next) {
     if (state.pet.voice === 'off') return null;
@@ -11623,10 +12057,12 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function mealEntryRow(e, i) {
     var nm = e && e.n ? e.n : 'Запись вручную', macros = { p: eP(e), f: eF(e), c: eC(e) };
     var details = fmtInt(eK(e)) + ' ккал' + (macros.p || macros.f || macros.c ? macroValues(macros, 1) : '');
-    return '<article class="meal-food"><span class="meal-food-icon">' + (fdImg(nm) ? '<img src="./' + fdImg(nm) + '" alt="">' : ic(e && e.n ? 'fork' : 'calc')) + '</span><div class="meal-food-copy"><b>' + esc(nm) + (e && e.g ? ' <button class="portion-link" data-act="portion-edit" data-k="' + i + '" aria-label="Изменить порцию ' + esc(nm) + '">' + portionText(e.g) + (e.bs === 'ml' ? ' мл' : ' г') + '</button>' : '') + '</b><span>' + details + '</span></div>' +
+    return '<article class="meal-food">' + diaryPicture(e,i) + '<div class="meal-food-copy"><b>' + esc(nm) + (e && e.g ? ' <button class="portion-link" data-act="portion-edit" data-k="' + i + '" aria-label="Изменить порцию ' + esc(nm) + '">' + portionText(e.g) + (e.bs === 'ml' ? ' мл' : ' г') + '</button>' : '') + '</b><span>' + details + '</span></div>' +
       '<button class="edots" data-act="kmenu" data-k="' + i + '" aria-label="Действия">' + ic('dots') + '</button>' +
       (ui.portionEdit === e ? portionEditor(e,i) : '') +
-      (ui.kmenu === i ? '<div class="meal-food-menu"><button class="linkbtn" data-act="kfav" data-k="' + i + '">' + ic('bookmark') + 'В быстрые добавления</button><button class="linkbtn" data-act="kdel" data-k="' + i + '">' + ic('trash') + 'Удалить запись</button></div>' : '') + '</article>';
+      (ui.kmenu === i ? '<div class="meal-food-menu"><button class="linkbtn" data-act="kfav" data-k="' + i + '">' + ic('bookmark') + 'В быстрые добавления</button>' +
+        (canChooseFoodArt(e && e.n) ? '<button class="linkbtn" data-act="food-art" data-k="' + i + '" aria-haspopup="dialog">' + ic('edit') + 'Сменить картинку</button>' : '') +
+        '<button class="linkbtn" data-act="kdel" data-k="' + i + '">' + ic('trash') + 'Удалить запись</button></div>' : '') + '</article>';
   }
   function entryCards() {
     var arr = state.cal[ui.date] || [], meals = mealList(ui.date), out = '<div class="meal-list">';
@@ -11636,7 +12072,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var active = ui.meal === m.id, expanded = active || !ui.mealCollapsed[m.id];
       var add = '<button class="meal-add" data-act="mealsel" data-m="' + m.id + '" aria-expanded="' + active +
         '" aria-label="' + (active ? 'Готово' : 'Добавить еду') + ' · ' + esc(m.n) + '">';
-      var title = '<span class="meal-card-icon">' + ic(m.i) + '</span><span class="meal-card-title"><b>' + esc(m.n) + '</b>';
+      var title = '<span class="meal-card-icon">' + mealPicture(m.id) + '</span><span class="meal-card-title"><b>' + esc(m.n) + '</b>';
       if (!rows.length && !active) {
         out += '<section class="meal-card empty-meal">' + add + title + '</span><span class="meal-expand">' + ic('plus') + '</span></button></section>';
         return;
@@ -11654,7 +12090,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     arr.forEach(function (e, i) {
       if (!meals.some(function (m) { return mealId(e && e.m) === m.id; })) other.push(mealEntryRow(e, i));
     });
-    if (other.length) out += '<section class="meal-card meal-unassigned"><header class="meal-card-head"><span class="meal-card-icon">' + ic('fork') + '</span><div class="meal-card-title"><small>ДНЕВНИК</small><h3>Без приёма</h3><span>' + other.length + ' ' + pl(other.length, 'запись', 'записи', 'записей') + '</span></div></header><div class="meal-foods">' + other.join('') + '</div></section>';
+    if (other.length) out += '<section class="meal-card meal-unassigned"><header class="meal-card-head"><span class="meal-card-icon">' + mealPicture(null) + '</span><div class="meal-card-title"><small>ДНЕВНИК</small><h3>Без приёма</h3><span>' + other.length + ' ' + pl(other.length, 'запись', 'записи', 'записей') + '</span></div></header><div class="meal-foods">' + other.join('') + '</div></section>';
     out += '</div>';
     if (ui.mealAdd) out += '<section class="meal-create"><div><b>Новый приём пищи</b><span>Приём появится в дневнике выбранного дня</span></div><input id="meal-name" aria-label="Название приёма" maxlength="40" autocomplete="off" placeholder="Например, После тренировки" value="' + esc(ui.mealDraft || '') + '"><div class="acts"><button class="pri" data-act="mealsave">' + ic('check') + 'Создать приём</button><button class="sec" data-act="mealcancel">Отмена</button></div></section>';
     else if (meals.length < 12) out += '<button class="meal-create-open" data-act="mealnew">' + ic('plus') + '<span>Добавить приём пищи</span></button>';
@@ -13160,7 +13596,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var half=Object.keys(parts).map(function(id){
       return '<path class="zone load-'+lv[id]+'" data-act="mmsel" data-m="'+id+'" d="'+parts[id]+'"/>';
     }).join('');
-    return '<svg viewBox="-192 0 384 856" data-avatar="'+avatar.id+'" aria-label="'+avatar.name+' · вид '+(front?'спереди':'сзади')+'">'+
+    return '<svg viewBox="-192 0 384 856" tabindex="-1" data-avatar="'+avatar.id+'" aria-label="'+avatar.name+' · вид '+(front?'спереди':'сзади')+'">'+
       '<image class="atlas-art" pointer-events="none" href="assets/atlas-knights/'+look[0]+'.png" x="-'+center+'" y="0" width="1774" height="887"/>'+
       '<g class="atlas-tints">'+half+'<g class="atlas-mirror" transform="scale(-1 1)">'+half+'</g></g></svg>';
   }
@@ -15018,24 +15454,53 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return appendMeals([entry]);
   }
   var chartDrag = null;
-  // Highlight the exact linked zones while the finger is down. Let the
-  // native click open the detail so a vertical swipe never opens a card.
-  var pressedZones = null;
+  // Draw above the multiply layer, keeping load colours and touch targets intact.
+  var atlasCue = null, atlasTimer = 0;
   function releaseAtlas() {
-    if (!pressedZones) return;
-    pressedZones.forEach(function (zone) { zone.classList.remove('pressed'); });
-    pressedZones = null;
+    if (!atlasCue) return;
+    clearTimeout(atlasTimer);
+    atlasCue.classList.remove('atlas-recent');
+    atlasCue.querySelectorAll('.pressed').forEach(function (zone) { zone.classList.remove('pressed'); });
+    atlasCue.querySelectorAll('.atlas-focus').forEach(function (line) { line.remove(); });
+    atlasCue = null;
   }
-  document.addEventListener('pointerdown', function (e) {
-    var zone = e.target.closest && e.target.closest('.atlas-model .zone');
-    if (!zone || !e.isPrimary) return;
-    var id = zone.dataset.m, label = MM.find(function (item) {return item.id === id;});
-    if (!label) return;
-    var stage = zone.closest('.atlas-stage');
-    stage.querySelector('.zone-name').textContent = label.s || label.n;
+  function markAtlas(zone) {
     releaseAtlas();
-    pressedZones = stage.querySelectorAll('.zone[data-m="'+id+'"]');
-    pressedZones.forEach(function (part) { part.classList.add('pressed'); });
+    var id = zone.dataset.m, stage = zone.closest('.atlas-stage');
+    atlasCue = stage || zone;
+    if (!stage) { zone.classList.add('atlas-recent'); return; }
+    stage.querySelector('.zone-name').textContent = mmShortName(id);
+    stage.querySelectorAll('.zone[data-m="'+id+'"]').forEach(function (part) {
+      part.classList.add('pressed');
+      var line = document.createElementNS(part.namespaceURI,'path');
+      line.setAttribute('class','atlas-focus');
+      line.setAttribute('aria-hidden','true');
+      line.setAttribute('d',part.getAttribute('d'));
+      var mirror = part.parentNode.getAttribute('transform');
+      if (mirror) line.setAttribute('transform',mirror);
+      part.ownerSVGElement.appendChild(line);
+    });
+  }
+  function returnToAtlas() {
+    var origin = ui.atlasOrigin;
+    ui.tab = 'progress'; ui.sub = ''; render();
+    var selector = origin.view ? '.atlas-model[data-view="'+origin.view+'"] .zone' : '.atlas-row';
+    var target = app.querySelector(selector+'[data-m="'+ui.mmSel+'"]');
+    if (!target) { window.scrollTo(0,0); return; }
+    // A changed period can reorder the list. Anchor to the muscle, not a row number.
+    var rect = target.getBoundingClientRect();
+    var y = Math.max(48,Math.min(origin.y,nav.getBoundingClientRect().top-48));
+    window.scrollBy(0,rect.top+rect.height/2-y);
+    if (!origin.view) target.focus({preventScroll:true});
+    markAtlas(target);
+    atlasTimer = setTimeout(releaseAtlas,1600);
+  }
+  // Keep the native click so scrolling never opens a detail.
+  document.addEventListener('pointerdown', function (e) {
+    if (!e.isPrimary || e.button !== 0) return;
+    var zone = e.target.closest && e.target.closest('.atlas-model .zone');
+    if (zone) markAtlas(zone);
+    else releaseAtlas();
   });
   document.addEventListener('pointerup',releaseAtlas);
   document.addEventListener('pointercancel',releaseAtlas);
@@ -15057,20 +15522,98 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     ui.date = addDays(ui.date, offset);
     render();
   });
-  function chartPick(svg, cx) {
-    var pj; try { pj = JSON.parse(svg.getAttribute('data-pts')); } catch (e) { return; }
-    var r = svg.getBoundingClientRect(); if (!pj || !pj.length || !r.width) return;
-    var x = (cx - r.left) / r.width * (+svg.getAttribute('data-w') || 360), best = 0, bd = 1e9;
-    pj.forEach(function (p, i) { var d = Math.abs(p.x - x); if (d < bd) { bd = d; best = i; } });
-    var p = pj[best], ln = svg.querySelector('.lsl'), c = svg.querySelector('.lsc'), box = svg.parentNode.querySelector('.crd');
-    if (ln) { ln.setAttribute('x1', p.x); ln.setAttribute('x2', p.x); ln.style.display = ''; }
-    if (c) { c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.style.display = ''; }
-    if (box) box.innerHTML = p.h;
+  function chartPoints(svg) {
+    var points = chartData.get(svg);
+    if (!points) {
+      points = JSON.parse(svg.dataset.pts);
+      chartData.set(svg, points);
+    }
+    return points;
   }
-  document.addEventListener('pointerdown', function (e) { var s = e.target.closest && e.target.closest('svg.lc'); if (!s) return; chartDrag = s; chartPick(s, e.clientX); });
-  document.addEventListener('pointermove', function (e) { if (chartDrag) chartPick(chartDrag, e.clientX); });
-  document.addEventListener('pointerup', function () { chartDrag = null; });
-  document.addEventListener('pointercancel', function () { chartDrag = null; });
+  function showPoint(svg,index,dragging) {
+    var points=chartPoints(svg), p=points[index], before=+svg.dataset.index;
+    if (!p || index===before || !svg.isConnected) return;
+    if (index===points.length-1) chartDates.delete(svg.dataset.chart);
+    else chartDates.set(svg.dataset.chart,p.date);
+    svg.dataset.index=String(index);
+    svg.setAttribute('aria-valuenow',index+1);
+    svg.setAttribute('aria-valuetext',pointLabel(p));
+    var group=svg.parentNode, marker=svg.querySelector('.lsc'), line=svg.querySelector('.lsl');
+    line.setAttribute('x1',p.x); line.setAttribute('x2',p.x);
+    marker.setAttribute('cx',p.x); marker.setAttribute('cy',p.y);
+    group.querySelector('.crd').innerHTML=chartReadout(p);
+    group.querySelector('.chart-notes').innerHTML=chartNotes(p);
+    group.querySelectorAll('.chart-step').forEach(function(b){
+      b.setAttribute('aria-disabled',String(!points[index+Number(b.dataset.dir)]));
+    });
+    svg.querySelectorAll('[data-bar]').forEach(function(b){
+      b.classList.toggle('picked', +b.dataset.bar===index);
+    });
+    if (!dragging) {
+      touchSignal(6);
+      if (!reducedMotion.matches && marker.animate) {
+        var old=pressAnimations.get(marker);
+        if (old) old.cancel();
+        pressAnimations.set(marker,marker.animate([{scale:'.74'},{scale:'1.28',offset:.45},{scale:'1'}],{duration:195,easing:'ease-out'}));
+      }
+    }
+  }
+  function chartPick(svg,cx,dragging) {
+    var points=chartPoints(svg), r=svg.getBoundingClientRect();
+    if (!r.width) return;
+    var x=(cx-r.left)/r.width*+svg.dataset.w;
+    // Search sorted coordinates. A long journal may have hundreds of measurements.
+    var lo=0, hi=points.length-1;
+    while(lo<hi) {
+      var mid=(lo+hi)>>1;
+      if (points[mid].x<x) lo=mid+1; else hi=mid;
+    }
+    if (lo>0 && x-points[lo-1].x<=points[lo].x-x) lo--;
+    showPoint(svg,lo,dragging);
+  }
+  document.addEventListener('click',function(e) {
+    var step=e.target.closest && e.target.closest('.chart-step');
+    if (!step || step.getAttribute('aria-disabled')==='true') return;
+    var svg=step.closest('.lcw').querySelector('svg.lc');
+    showPoint(svg,+svg.dataset.index+Number(step.dataset.dir),false);
+  });
+  document.addEventListener('keydown',function(e) {
+    if (!e.target.matches || !e.target.matches('svg.lc[role="slider"]') || e.altKey || e.ctrlKey || e.metaKey) return;
+    var svg=e.target,i=+svg.dataset.index;
+    var targets={ArrowLeft:i-1,ArrowRight:i+1,ArrowDown:i-1,ArrowUp:i+1,Home:0,End:chartPoints(svg).length-1};
+    if (!Object.prototype.hasOwnProperty.call(targets,e.key)) return;
+    e.preventDefault();
+    showPoint(svg,targets[e.key],e.repeat);
+  });
+  document.addEventListener('pointerdown',function(e){
+    var svg=e.target.closest && e.target.closest('svg.lc[role="slider"]');
+    if (!svg || !e.isPrimary || e.button!==0) { chartDrag=null; return; }
+    chartDrag={svg:svg,id:e.pointerId,x:e.clientX,y:e.clientY,moving:false};
+  });
+  document.addEventListener('pointermove',function(e){
+    var drag=chartDrag;
+    if (!drag || drag.id!==e.pointerId) return;
+    if (!drag.moving) {
+      var x=Math.abs(e.clientX-drag.x), y=Math.abs(e.clientY-drag.y);
+      if (Math.max(x,y)<6) return;
+      if (y>x) { chartDrag=null; return; }
+      drag.moving=true;
+    }
+    var point=drag.svg.dataset.index;
+    chartPick(drag.svg,e.clientX,true);
+    if (!drag.pulsed && point!==drag.svg.dataset.index) { drag.pulsed=true; touchSignal(6); }
+  },{passive:true});
+  document.addEventListener('pointerup',function(e){
+    var drag=chartDrag;
+    if (!drag || e.pointerId!==drag.id) return;
+    chartDrag=null;
+    if (!drag.moving && Math.abs(e.clientY-drag.y)>8) return;
+    chartPick(drag.svg,e.clientX,drag.moving);
+  });
+  function cancelChartDrag() { chartDrag=null; }
+  document.addEventListener('pointercancel',cancelChartDrag);
+  window.addEventListener('blur',cancelChartDrag);
+  document.addEventListener('visibilitychange',cancelChartDrag);
   document.addEventListener('pointerdown', function (e) {
     var canvas = e.target.closest && e.target.closest('#lbl-crop'); if (!canvas || !ui.lbl || ui.lbl.stage !== 'crop' || !lblCanvas) return;
     var p = lblCropPoint(canvas, e); lblCropDrag = true; ui.lbl.crop = { x: p.x, y: p.y, w: 0, h: 0 };
@@ -15141,6 +15684,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         if (themeChanged) touchSignal(7);
       }
     }
+    else if (ui.tab === 'muscle' && ui.atlasOrigin &&
+        ((a === 'goback' && b.dataset.to === 'progress') || (a === 'tab' && b.dataset.t === 'progress'))) {
+      returnToAtlas();
+      if (a === 'tab') touchSignal(6);
+    }
     else if (a === 'tab') {
       var tabChanged=ui.tab!==b.dataset.t;
       if (b.dataset.t !== 'today' && screenWakeLock) { screenWakeLock.release().catch(function(){}); screenWakeLock=null; ui.wakeOn=false; }
@@ -15154,7 +15702,10 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (navigating) { touchSignal(6); appear(app.firstElementChild, 7); }
       if (b.dataset.focus) { var fe = document.getElementById(b.dataset.focus); if (fe) fe.scrollIntoView({ block:'center' }); }
     }
-    else if (a === 'range') { if(ui.bodyLog) ui.bodyLog.range=b.dataset.r; else ui.range=b.dataset.r; render(); }
+    else if (a === 'range') {
+      var rangeState=ui.bodyLog || ui;
+      if (rangeState.range!==b.dataset.r) { rangeState.range=b.dataset.r; render(); touchSignal(6); }
+    }
     else if (a === 'namesave') {
       var ni = document.getElementById('name-in'), nv = ni ? ni.value.trim().replace(/\s+/g, ' ').slice(0, 24) : '';
       setUserName(nv); render(); setMsg(nv ? 'Имя сохранено: ' + nv + '.' : 'Имя убрано.');
@@ -15234,6 +15785,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
     else if (a === 'portion-save') changePortion(+b.dataset.k);
     else if (a === 'portion-close') { ui.portionEdit = null; render(); }
+    else if (a === 'food-art') chooseFoodPicture(+b.dataset.k);
     else if (a === 'kmenu') { ui.portionEdit = null; ui.kmenu = ui.kmenu === +b.dataset.k ? null : +b.dataset.k; render(); }
     else if (a === 'nutmore') { ui.fold.nuth = true; render(); var an = document.getElementById('nuth-anchor'); if (an) an.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     else if (a === 'pgt') { ui.pgDraft = profDraft(); ui.pgT = b.dataset.v; render(); }
@@ -15481,7 +16033,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'catalogretry') { catLoad(true); var statusEl = document.getElementById('ex-catalog-status'); if (statusEl) statusEl.textContent = EX_CATALOG_STATUS; }
     else if (a === 'addquick') { addExercise(b.dataset.n); }
     else if (a === 'addex') { addExercise(ui.newEx); }
-    else if (a === 'metric') { ui.metric = b.dataset.m; render(); }
+    else if (a === 'metric' && ui.metric !== b.dataset.m) { ui.metric = b.dataset.m; render(); touchSignal(6); }
     else if (a === 'body-open') openBodyLog(b.dataset.d);
     else if (a === 'body-back') closeBodyLog();
     else if (a === 'body-mode' && b.dataset.mode!==ui.bodyLog.key) selectBodyDay(ui.bodyLog.date,b.dataset.mode);
@@ -15575,7 +16127,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       render();
     }
     else if (a === 'nutrange') { ui.nutRange = [7, 14, 30].indexOf(+b.dataset.r) >= 0 ? +b.dataset.r : 14; render(); }
-    else if (a === 'nutmetric') { ui.nutMetric = b.dataset.m; render(); }
+    else if (a === 'nutmetric' && ui.nutMetric!==b.dataset.m) { ui.nutMetric = b.dataset.m; render(); touchSignal(6); }
     else if (a === 'nutopen') { foodDate(b.dataset.d); window.scrollTo(0, 0); }
     else if (a === 'reclist') { ui.recMode = 'list'; ui.rec = null; render(); }
     else if (a === 'recback') { ui.recMode = ''; ui.rec = null; render(); }
@@ -15774,7 +16326,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
     else if (a === 'mmsel') {
       ui.mmSel=b.dataset.m;
-      if(ui.tab==='progress') ui.tab='muscle';
+      if(ui.tab==='progress') {
+        var model=b.closest('.atlas-model'), bounds=b.getBoundingClientRect();
+        ui.atlasOrigin={view:model ? model.dataset.view : '', y:bounds.top+bounds.height/2};
+        ui.tab='muscle';
+      }
       render(); window.scrollTo(0,0); touchSignal(9); openMuscleDetail();
     }
     else if (a === 'mmdays') {
