@@ -17,6 +17,14 @@ assert.equal(ctx.decodeRow(row.slice().reverse()),'96385074');
 assert.equal(ctx.decodeRow(stripe(bars.slice(0,-10)+'1001110'+'101')),null);
 assert.equal(ctx.decodeRow(row.slice(0,170)),null);
 assert.equal(ctx.decodeRow(Array(400).fill(127)),null);
+for (const reversed of [false,true]) {
+  const asymmetric = row.concat(Array(58).fill(207)), span = {};
+  assert.equal(ctx.decodeRow(reversed ? asymmetric.reverse() : asymmetric,span),'96385074');
+  assert.deepEqual(span,{start:36+(reversed?58:0),end:304+(reversed?58:0)});
+}
+const rejected = {};
+assert.equal(ctx.decodeRow(stripe(bars.slice(0,-10)+'1001110'+'101'), rejected),null);
+assert.deepEqual(rejected,{});
 // No global threshold separates black and white under this gradient.
 const shaded=row.map((v,i)=>Math.round(20+154*i/row.length+(v===45?0:60)));
 assert.equal(ctx.decodeRow(shaded),'96385074');
@@ -41,7 +49,13 @@ row.forEach((value,x)=>{
   }
 });
 assert.equal(ctx.decodeEAN({width:height,height:width,data:upright},false,true),'96385074');
-assert.equal(ctx.decodeEAN({width,height,data:tilted}),'96385074');
+const tiltTrace={}, verticalTrace={};
+assert.equal(ctx.decodeEAN({width,height,data:tilted},false,false,tiltTrace),'96385074');
+assert.equal(ctx.decodeEAN({width:height,height:width,data:upright},false,true,verticalTrace),'96385074');
+assert.deepEqual(Array.from(tiltTrace.points,p=>p.x),[36,304]);
+assert.ok(tiltTrace.points[0].y<tiltTrace.points[1].y);
+assert.deepEqual(Array.from(verticalTrace.points,p=>p.y),[36,304]);
+assert.equal(verticalTrace.points[0].x,verticalTrace.points[1].x);
 assert.equal(ctx.checkOK(Array.from('4620262301323',Number)),true);
 assert.equal(ctx.checkOK(Array.from('4620262301324',Number)),false);
 
@@ -53,7 +67,10 @@ const video = {...rect(0,60,360,540),videoWidth:1920,videoHeight:1080};
 const guide = rect(20,180,320,240);
 let crop;
 const canvas = {getContext:()=>({drawImage:(_video,...args)=>{crop=args.slice(0,4);}})};
-assert.equal(frame(video,guide,canvas,false),true);
+const trace={};
+assert.equal(frame(video,guide,canvas,false,false,trace),true);
+assert.ok(Math.abs(trace.left*360-20)<.01 && Math.abs(trace.top*540-120)<.01);
+assert.ok(Math.abs(trace.width*360-320)<.01 && Math.abs(trace.height*540-240)<.01);
 assert.deepEqual(crop,[640,240,640,480]);
 assert.equal(frame(video,guide,canvas,true),true);
 assert.ok(crop[0]<640 && crop[1]<240 && crop[0]+crop[2]>1280 && crop[1]+crop[3]>720);
@@ -64,7 +81,24 @@ assert.deepEqual(crop,[0,0,720,1080]);
 assert.equal(frame(video,guide,canvas,false,true),true);
 assert.ok(crop[2]>640 && crop[3]>480);
 assert.ok(crop[0]>=0 && crop[1]>=0 && crop[0]+crop[2]<=1920 && crop[1]+crop[3]<=1080);
-console.log('Barcode: shading, angle, rotation, crop, reverse, clipping and checksum passed.');
+const draw={};
+runInNewContext(html.slice(html.indexOf('  function nativeCodePoints('),html.indexOf('  async function barcodePhoto(')),draw);
+const ink=[], appended=[];
+const screen={appendChild:c=>appended.push(c)};
+const pen={beginPath(){},moveTo:(x,y)=>ink.push([x,y]),lineTo:(x,y)=>ink.push([x,y]),closePath:()=>ink.push('close'),stroke(){}};
+const shot={width:500,height:300,style:{},setAttribute(){},getContext:()=>pen};
+const paint=points=>draw.showBarcodeTrace(screen,shot,{...trace,points});
+for (const points of [draw.nativeCodePoints({}),[],[{x:0,y:0},{x:501,y:1}],[null,null],[{x:10,y:15},{x:10,y:15}]]) paint(points);
+assert.deepEqual(appended,[]);
+paint(draw.nativeCodePoints({boundingBox:{x:5,y:8,width:300,height:100}}));
+assert.deepEqual(ink,[[5,8],[305,8],[305,108],[5,108],'close']);
+ink.length=0;
+paint(tiltTrace.points);
+assert.equal(ink.length,2);
+assert.equal(appended.length,2);
+assert.equal(shot.className,'scan-hit');
+assert.equal(shot.style.width,trace.width*100+'%');
+console.log('Barcode: shading, angle, rotation, crop, reverse, clipping, checksum and detected coordinates passed.');
 
 const camera={navigator:{mediaDevices:{}},document:{createElement:()=>({})},
   setTimeout:callback=>callback(),stopScan:()=>{camera.stopped=true;},

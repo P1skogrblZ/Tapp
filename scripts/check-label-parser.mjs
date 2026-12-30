@@ -69,6 +69,38 @@ assert.equal(merged([word('200r',340,60)]).f.p.v,20);
 assert.equal(merged([word('200r',340,100)]).f.p.v,20.07);
 assert.equal(merged([word('20,07г',340,60)]).f.p.v,20.07);
 assert.equal(merged([]).f.p.v,20.07);
+
+// The same digit sequence can lose its unit on a second pass. Only accept
+// a terminal 7 as a Cyrillic г when a separate pass confirms that same cell.
+const oneCarbColumn=words.filter(w=>w.text!=='4,8г');
+const asSeven = (text,confidence) => oneCarbColumn.map(w=>w.text==='16г' ? {...w,text,confidence} : w);
+const readTwice = extra => columns([{data:{words:oneCarbColumn}},{data:{words:extra}}]);
+assert.equal(readTwice(asSeven('167',32)).f.c.v,16);
+assert.equal(readTwice(asSeven('167',90)).f.c,undefined);
+assert.equal(readTwice(asSeven('167г',18)).f.c,undefined);
+const damaged = oneCarbColumn.map(w=>w.text==='(188,5'?{...w,text:'(188;'}:w);
+const retry={};
+const incomplete=columns([{data:{words:damaged}}],retry);
+assert.equal(incomplete.f.k,undefined);
+assert.equal(retry.cell.prefix,'188');
+assert.ok(retry.cell.x>200 && retry.cell.x<340);
+const energy = runInNewContext(html.slice(html.indexOf('  function lblCheckEnergy('),
+  html.indexOf('  async function lblRetryEnergy('))+'\nlblCheckEnergy');
+const confirm = (...readings) => energy(retry.cell,incomplete.f,readings);
+assert.equal(confirm('188.5','188.5').v,188.5);
+assert.ok(confirm('188.5','188.5').conf<.7);
+assert.equal(confirm('188.5'),null);
+assert.equal(confirm('188.7','188.5'),null);
+assert.equal(confirm('188','188'),null);
+assert.equal(confirm('189.5','189.5'),null);
+assert.equal(energy({...retry.cell,kj:[{v:125}]},incomplete.f,['188.5','188.5']),null);
+assert.equal(energy(retry.cell,{...incomplete.f,c:{v:50}},['188.5','188.5']),null);
+const noUnit={};
+columns([{data:{words:damaged.filter(w=>w.text!=='ккал)')}}],noUnit);
+assert.ok(!noUnit.cell);
+const conflicting={};
+columns([{data:{words:damaged.concat(word('179ккал',340,215),word('185ккал',340,215))}}],conflicting);
+assert.ok(!conflicting.cell);
 // Named serving sizes, per-100 units, two-column ordering and compact table rows.
 const portion35 = parse('На 1 порцию (35 г)\nБелки 7 г');
 assert.equal(portion35.basis,'serv');

@@ -33,6 +33,10 @@ assert.equal(ctx.FOOD_TABLE.length, expected.length);
 for (const [i,[name]] of ctx.FOOD_TABLE.entries()) assert.equal(ctx.foodArtKind(name), expected[i], name);
 
 const examples = {
+  'Икра из кабачков':'vegetables', 'Баклажанная икра':'vegetables', 'Икра грибная':'mushroom',
+  'Куриный рулет':'chicken', 'Рулет с индейкой':'chicken', 'Рыбный рулет':'fish',
+  'Рулет с маком':'dessert', 'Цезарь ролл':'wrap', 'Лапша Роллтон':'pasta',
+  'Ролл нори с лососем':'sushi', 'Варенец':'milk', 'Морской коктейль':'fish',
   'Банановый йогурт с шоколадом':'yogurt', 'Молочный шоколад':'bar', 'Йогурт греческий 5%':'yogurt',
   'Батончик протеиновый с клубникой':'snackbar', 'Гречка с курицей':'buckwheat',
   'Борщ с говядиной':'soup', 'Каша рисовая на молоке':'rice', 'Творожный сыр':'cheese',

@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="tapp-build" content="160">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="tapp-build" content="161">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Дневник тренировок</title>
 <meta name="theme-color" content="#0A0A0B">
 <meta name="color-scheme" content="dark">
@@ -23,7 +23,7 @@
 
 <style>
 html { -webkit-text-size-adjust: 100%; background: #0A0A0B; overscroll-behavior-y: none; }
-body { margin: 0; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
 button, [role="button"], a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 input, select, textarea { font-size: 16px !important; }
 [hidden] { display: none !important; }
@@ -1510,7 +1510,9 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
   --spirit-surface: #DED3C5; --spirit-glow: rgba(94,27,21,.14); --spirit-edge: rgba(94,27,21,.46);
   color-scheme: light;
 }
-:root[data-theme] { background: var(--bg); }
+/* The six palettes already define both foreground and surface colors. */
+:root, :root[data-theme] { background: var(--bg); color-scheme: only dark; }
+:root:is([data-theme="beige"],[data-theme="stone"]) { color-scheme: only light; }
 :root[data-theme] body {
   background: radial-gradient(560px 440px at 106% -3%, var(--red-soft), transparent 62%), var(--bg);
   background-attachment: fixed;
@@ -1605,6 +1607,16 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .theme-choice { display: flex; align-items: center; justify-content: flex-start; gap: 9px; width: 100%; min-width: 0; min-height: 48px; height: auto; padding: 7px 9px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-align: left; font: 600 12px/1.2 var(--text); }
 .theme-choice[aria-pressed="true"] { border-color: var(--red); background: var(--red-soft); box-shadow: 0 0 0 1px var(--red-soft); }
 .theme-choice span { min-width: 0; }
+.avatar-option.selected i {width:23px;height:23px;box-shadow:0 0 0 2px var(--surface);font-size:15px;font-weight:800}
+@media(min-width:660px) {
+  .avatar-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap:8px; }
+  .avatar-grid .avatar-name { font-size:12px; }
+  .theme-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .theme-choice {font-size:13px;min-height:54px}
+  #app .hero .pet-home-quote.pixel-talk {max-width:calc(100% - 90px);width:fit-content;min-width:300px;padding:3px 12px}
+  #app .hero .pet-home-quote p {font-size:15px;max-width:40ch}
+  #app .hero .pet-home-quote > span {font-size:10px}
+}
 .theme-swatch { display:block; position:relative; flex:none; width:28px; height:28px; overflow:hidden; border-radius:9px; border:1px solid var(--line); background:linear-gradient(135deg,var(--bg) 50%,var(--surface) 50%); }
 .theme-swatch::after { content:""; position:absolute; right:3px; bottom:3px; width:9px; height:9px; border-radius:50%; background:var(--red); box-shadow:0 0 0 1px var(--surface); }
 
@@ -2225,6 +2237,8 @@ body.picking-food.pad-open .entry-pad {box-shadow:0 -4px 14px #0001}
 #scan label:focus-within { outline:2px solid white; }
 .scan-screen { position:relative;overflow:hidden;flex:1;min-height:145px;background:radial-gradient(ellipse,#38383b,#16171c); }
 .scan-screen video { height:100%;position:absolute;inset:0; }
+#scan .frame:not(.camera-ready) { visibility:hidden }
+#scan .scan-hit { position:absolute;pointer-events:none;max-width:none;box-shadow:0 0 0 150vmax #06080c6e }
 #scan .frame {left:6%;right:6%;top:50%;transform:translateY(-50%);height:min(76%,36vw,245px);border:1px solid #fffa;border-radius:22px;box-shadow:0 0 0 140vmax #06080c78}
 #scan[data-mode=label] .frame {height:min(78%,75vw,460px)}
 #scan .scan-actions {display:flex;align-items:center;gap:10px;padding-top:12px}
@@ -2263,6 +2277,7 @@ body.picking-food.pad-open .entry-pad {box-shadow:0 -4px 14px #0001}
 .label-photo[aria-expanded=true] canvas {height:auto}
 .label-photo span {position:absolute;bottom:10px;right:10px;display:grid;place-items:center;background:#090a0dba;color:white;border-radius:50%;height:36px;width:36px}
 .label-photo.busy canvas {opacity:.68;height:38dvh}
+.label-photo .recognized-area {outline:2px solid #78edb4;outline-offset:-2px}
 #food-picker .label-photo.label-evidence {background:var(--red-soft);color:var(--ink);padding:10px;display:grid;grid-template-columns:38% minmax(0,1fr);gap:14px}
 .label-evidence:before {display:none}
 .label-evidence canvas {display:block;border-radius:12px;width:100%;height:auto}
@@ -2941,7 +2956,12 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 #food-art-dialog .art-reset {border-radius:24px;min-height:46px;gap:8px;font-size:14px;background:var(--red-soft);color:var(--red)}
 .diary-knight {position:relative;padding:0;align-self:flex-end;max-width:27%;border:0}
 .diary-knight .nutrition-companion {max-width:100%}
-.diary-knight span {position:absolute;top:3%;left:-6px;background:var(--surface);color:var(--red);font:800 16px/17px var(--text);border-radius:10px 10px 2px 10px;padding:0 6px 2px;box-shadow:0 2px 6px #0003}
+.diary-knight span {
+  position:absolute;top:12%;right:calc(100% + 3px);display:grid;place-items:center;
+  min-width:28px;height:21px;padding:0 4px 2px;background:var(--surface);color:var(--red);
+  font:800 16px/17px var(--text);letter-spacing:1px;border-radius:12px 12px 2px 12px;
+  box-shadow:0 2px 6px #0005;
+}
 .diary-knight[aria-expanded=true] span {color:var(--on-red);background:var(--red)}
 .diary-hint {padding:12px 16px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
 .diary-hint b {color:var(--red);font-size:13px}
@@ -3453,24 +3473,45 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 /* Dialogue bubbles use a nine-slice pixel border. The tail stays at visor height
    as the speech grows up on Today and down on the profile. */
 #app .pixel-talk {
-  position:relative;min-width:0;color:#242124;background:none;
-  border:12px solid transparent;
-  border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath fill='%23201e22' d='M4 0H20V1H22V2H23V4H24V20H23V22H22V23H20V24H4V23H2V22H1V20H0V4H1V2H2V1H4Z'/%3E%3Cpath fill='%23fffdfa' d='M4 1H20V2H22V4H23V20H22V22H20V23H4V22H2V20H1V4H2V2H4Z'/%3E%3Cpath fill='%23ccc5bf' d='M19 21h1v1h-1zm1-1h1v1h-1zm1-1h1v1h-1z'/%3E%3C/svg%3E") 5 fill / 12px / 0 stretch;
+  position:relative;min-width:0;color:#242124;color-scheme:only light;background:none;
+  isolation:isolate;border:12px solid transparent;box-shadow:none;border-radius:0;padding:0 4px;
   filter:drop-shadow(2px 3px 0 #18111b33);
-  padding:0 4px;box-shadow:none;border-radius:0;
+  --slope:0px;
 }
-#app .pixel-talk::before {
-  content:"";position:absolute;display:block;width:var(--tail);height:21px;right:calc(100% + 8px);pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 21' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='%23201e22' d='M30 0H22V3H15V6H8V9H0V12H8V15H15V18H22V21H30Z'/%3E%3Cpath fill='%23fffdfa' d='M30 3H24V6H17V9H10V12H17V15H24V18H30Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+/* Draw the fill and its outline as CSS surfaces. A browser that darkens
+   text and surfaces together would leave a white SVG speech balloon intact. */
+#app .pixel-talk::before,#app .pixel-talk::after {
+  --x:calc(var(--tail) - 4px);--r:calc(100% - 10px);--b:calc(100% - 10px);
+  --in:0px;--tip:calc(37px - var(--in));--y:calc(var(--tip) - var(--slope));
+  content:"";position:absolute;pointer-events:none;z-index:-2;
+  inset:-12px -12px -12px calc(-12px - var(--x));background:#201e22;
+  clip-path:polygon(
+    calc(var(--x) + 10px) 0,var(--r) 0,var(--r) 3px,calc(100% - 4px) 3px,
+    calc(100% - 4px) 7px,100% 7px,100% var(--b),calc(100% - 3px) var(--b),
+    calc(100% - 3px) calc(100% - 4px),var(--r) calc(100% - 4px),var(--r) 100%,
+    calc(var(--x) + 10px) 100%,calc(var(--x) + 10px) calc(100% - 3px),
+    calc(var(--x) + 4px) calc(100% - 3px),calc(var(--x) + 4px) var(--b),var(--x) var(--b),
+    var(--x) calc(var(--y) + 9px - var(--in)),calc(var(--x) * .66) calc(var(--y) + 9px - var(--in)),
+    calc(var(--x) * .66) calc(var(--y) + 6px + var(--slope) * .5 - var(--in)),calc(var(--x) * .33) calc(var(--y) + 6px + var(--slope) * .5 - var(--in)),
+    calc(var(--x) * .33) calc(var(--tip) + 4px - var(--in)),0 calc(var(--tip) + 4px - var(--in)),
+    0 calc(var(--tip) - 4px + var(--in)),calc(var(--x) * .33) calc(var(--tip) - 4px + var(--in)),
+    calc(var(--x) * .33) calc(var(--y) - 6px + var(--slope) * .5 + var(--in)),calc(var(--x) * .66) calc(var(--y) - 6px + var(--slope) * .5 + var(--in)),
+    calc(var(--x) * .66) calc(var(--y) - 9px + var(--in)),var(--x) calc(var(--y) - 9px + var(--in)),
+    var(--x) 10px,calc(var(--x) + 3px) 10px,calc(var(--x) + 3px) 4px,calc(var(--x) + 10px) 4px);
+}
+#app .pixel-talk::after {
+  --in:2px;inset:-10px -10px -10px calc(-10px - var(--x));z-index:-1;
+  background:#fffdfa;
 }
 #app .hero .pet-home-quote {
-  --tail:30px;position:relative;z-index:4;display:block;margin:10px 0 0 90px;
+  --tail:30px;--tip-offset:8px;--slope:9px;
+  position:relative;z-index:4;display:block;margin:10px 0 0 90px;
   width:min(340px,calc(100% - 90px));min-height:58px;
 }
-#app .hero .pet-home-quote::before {bottom:-12px;height:24px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='%23201e22' d='M30 0H24V3H20V6H16V9H12V12H8V15H4V18H0V24H8V21H16V18H24V15H30Z'/%3E%3Cpath fill='%23fffdfa' d='M30 3H26V6H22V9H18V12H14V15H10V18H16V15H24V12H30Z'/%3E%3C/svg%3E")}
-#app .hero .pet-home-quote[data-spirit="k-iron"]::before {bottom:-6px}
-#app .hero .pet-home-quote[data-spirit="k-steel"]::before {bottom:-13px}
+#app .hero .pet-home-quote[data-spirit="k-iron"] {--tip-offset:14px}
+#app .hero .pet-home-quote[data-spirit="k-steel"] {--tip-offset:7px}
+#app .hero .pet-home-quote::before,
+#app .hero .pet-home-quote::after {--tip:calc(100% - var(--tip-offset) + var(--in))}
 #app .hero .pet-home-quote .quote-next {inset:-9px;width:calc(100% + 18px);height:calc(100% + 18px)}
 #app .hero .pet-home-quote .quote-next .ic {top:7px;right:10px}
 @media (max-width:380px) {
@@ -3496,7 +3537,6 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 .pet-avatar-frame img {position:absolute;width:145px;max-width:none;height:145px;object-fit:contain;filter:drop-shadow(0 3px 4px #0e101955)}
 .pet-avatar:focus-visible {outline:2px solid white;outline-offset:1px;border-radius:16px}
 .pet-dialog {--tail:39px;margin:8px 0 16px;min-height:75px;display:grid;align-content:center}
-.pet-dialog:before {top:16px}
 .pet-dialog p {margin:0;color:#242124;font-size:14px;font-weight:600;line-height:1.42}
 
 /* Keep the profile menu and weekly schedule legible on light surfaces. */
@@ -4979,6 +5019,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return motivPick(sk || 'done', d + 'fin');
   }
   function finishHall(pose) {
+    var artwork=pose==='victory'?'record-thumbs-up':'level-held-proud';
     var branch='<path class="bough" pathLength="1" d="M75 100 Q20 84 39 21"/>';
     [[60,94,-44],[46,83,-25],[37,69,-10],[34,53,4],[35,37,18]].forEach(function(point,i) {
       branch+='<g transform="translate('+point[0]+' '+point[1]+') rotate('+point[2]+')">' +
@@ -4986,7 +5027,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     });
     branch+='<path class="shine" d="M41 6Q42 15 50 16Q42 17 41 26Q40 17 32 16Q40 15 41 6"/>';
     return '<div class="finish-hall" aria-hidden="true"><svg viewBox="0 0 212 112">'+branch+
-      '<g transform="translate(212 0) scale(-1 1)">'+branch+'</g></svg><img class="finish-knight" alt="" src="'+esc(spiritPortrait(pose))+'"></div>';
+      '<g transform="translate(212 0) scale(-1 1)">'+branch+'</g></svg><img class="finish-knight" alt="" src="./assets/prog/knight-'+artwork+'-v1.png"></div>';
   }
   function finishView(celebrate) {
     if (screenWakeLock) { screenWakeLock.release().catch(function(){}); screenWakeLock = null; ui.wakeOn = false; }
@@ -5744,6 +5785,12 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (!prevAll.length) return { lvl: 'good', title: 'Первая запись', sub: 'Это точка отсчёта. Дальше будет с чем сравнивать.' };
     var rec = prevAll.slice(0, 3).map(function (h) { return wsOr(h.sets); }), sets = wsOr(ex.sets), flat = [], i;
     rec.forEach(function (r) { r.forEach(function (st) { flat.push(st); }); });
+    function matchesPast(st) {
+      return !st.d && flat.some(function (q) { return !q.d && Math.abs(q.kg - st.kg) < 0.01 && q.reps === st.reps; });
+    }
+    // The badge describes the whole exercise. Only the latest matching set may trigger its motion.
+    var latest = ex.sets[ex.sets.length - 1];
+    var repeatLast = matchesPast(latest);
     var plain = sets.every(function (st) { return !(st.kg > 0); });
     var maxKg = 0; flat.forEach(function (st) { maxKg = Math.max(maxKg, st.kg); });
     var topKg = 0; sets.forEach(function (st) { topKg = Math.max(topKg, st.kg); });
@@ -5758,7 +5805,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (mxNow > mxAll) return { lvl: 'beast', title: 'Новый рекорд', sub: mxNow + ' повт. в подходе, это +' + (mxNow - mxAll) + ' к лучшему результату.' };
       if (mxNow > mxRec) return { lvl: 'strong', title: 'Больше повторений', sub: '+' + (mxNow - mxRec) + ' повт. в лучшем подходе по сравнению с последними занятиями.' };
       if (repsNow > repsRec) return { lvl: 'good', title: 'Больше повторений', sub: '+' + (repsNow - repsRec) + ' повт. в сумме по сравнению с последними занятиями.' };
-      if (repsNow === repsRec || mxNow === mxRec) return { lvl: 'ok', title: 'Держишь уровень', sub: 'Столько же повторений, как в лучшем из последних занятий.' };
+      if (repsNow === repsRec || mxNow === mxRec) return { lvl: 'ok', repeatLast: repeatLast, title: 'Держишь уровень', sub: 'Столько же повторений, как в лучшем из последних занятий.' };
       return null;
     }
     var best=bestOf(sets,ex.name,date), all=0, pb=0;
@@ -5784,24 +5831,23 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       return exTon(ex.name,r,prevAll[i].date);
     }));
     if (volRec > 0 && volNow > volRec * 1.025) return { lvl: 'good', title: 'Больше объёма', sub: '+' + fmtInt(volNow - volRec) + ' кг объёма в этом упражнении по сравнению с последними занятиями.' };
-    if (best > 0 && Math.abs(best - pb) <= 0.05) return { lvl: 'ok', title: 'Держишь уровень', sub: 'Расчётный максимум на уровне лучших из последних занятий.' };
-    if (sets.some(function (st) { return flat.some(function (q) { return Math.abs(q.kg - st.kg) < 0.01 && q.reps === st.reps; }); })) return { lvl: 'ok', repeat: true, title: 'Повторил подход', sub: 'Такой вес и число повторений уже были в журнале.' };
+    if (best > 0 && Math.abs(best - pb) <= 0.05) return { lvl: 'ok', repeatLast: repeatLast, title: 'Держишь уровень', sub: 'Расчётный максимум на уровне лучших из последних занятий.' };
+    if (repeatLast || sets.some(matchesPast)) return { lvl: 'ok', repeatLast: repeatLast, repeat: true, title: 'Повторил подход', sub: 'Такой вес и число повторений уже были в журнале.' };
     return null;
   }
   function progBadge(ex) {
     var p = exProgress(ex, ui.date);
-    var markKey = p && p.title === 'Больше повторений' ? 'level-held-proud' : p && p.lvl === 'beast' ? 'record-thumbs-up' : p && (p.title === 'Первая запись' || ex.techChanged) ? 'first-entry-thoughtful' : p && p.title === 'Держишь уровень' ? 'level-held-proud' : p && p.lvl !== 'ok' ? 'record-thumbs-up' : '';
-    var portrait=p && petOn() && (p.lvl==='beast'?'victory':ex.techChanged || p.title==='Первая запись'?'journal':'');
-    var mark = portrait
-      ? '<img class="prog-mark prog-mark-hero" src="'+esc(spiritPortrait(portrait))+'" alt="">'
-      : p && p.repeat
+    if (!p) return '';
+    // Exercise milestones share the orange mascot, independently of the companion's armor.
+    var markKey = ex.techChanged || p.title === 'Первая запись' ? 'first-entry-thoughtful'
+      : p.title === 'Держишь уровень' || p.title === 'Больше повторений' ? 'level-held-proud'
+      : 'record-thumbs-up';
+    var mark = p.repeat || p.repeatLast
       ? '<div class="repeat-knight" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path opacity=".2" d="M36 5a31 31 0 1 1 0 62 31 31 0 1 1 0-62"/><path d="M24 7.5A31 31 0 0 0 10 53m-7-3 7 3 2-8M48 64.5A31 31 0 0 0 62 19m7 3-7-3-2 8"/></svg><img src="./assets/prog/knight-level-held-proud-v1.png" alt=""></div>'
-      : markKey
-      ? '<img class="prog-mark prog-mark-hero" src="./assets/prog/knight-' + markKey + '-v1.png" alt="" aria-hidden="true">'
-      : face(p ? p.lvl : 'ok');
-    var praise=portrait==='victory' && state.pet.voice!=='off' ? motivPick('badgeRecord',ui.date+ex.name) : '';
-    return p ? '<div class="prog prog-' + p.lvl + '">' + mark + '<div><b>' + p.title + '</b><span>' + p.sub + '</span>' +
-      (praise ? '<em class="mvq">«'+esc(praise)+'»</em>' : '')+'</div></div>' : '';
+      : '<img class="prog-mark prog-mark-hero" src="./assets/prog/knight-' + markKey + '-v1.png" alt="" aria-hidden="true">';
+    var praise=p.lvl==='beast' && petOn() && state.pet.voice!=='off' ? motivPick('badgeRecord',ui.date+ex.name) : '';
+    return '<div class="prog prog-' + p.lvl + '">' + mark + '<div><b>' + p.title + '</b><span>' + p.sub + '</span>' +
+      (praise ? '<em class="mvq">«'+esc(praise)+'»</em>' : '')+'</div></div>';
   }
 
 
@@ -7006,7 +7052,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
     var scheme = document.querySelector('meta[name="color-scheme"]');
-    if (scheme) scheme.setAttribute('content', t === 'beige' || t === 'stone' ? 'light' : 'dark');
+    if (scheme) scheme.setAttribute('content', t === 'beige' || t === 'stone' ? 'only light' : 'dark');
   }
   function settingsPage() {
     var g = state.goals, opts = [[45, '45 с'], [60, '60 с'], [90, '90 с'], [120, '2 мин'], [180, '3 мин'], [0, 'выкл']];
@@ -8843,13 +8889,30 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if(proof && weight){
       proof.width=weight.width;proof.height=weight.height;
       proof.getContext('2d').drawImage(weight,0,0);
+      proof.classList.add('recognized-area');
     }
     if(preview && source){
       var topY=ui.lbl.res && ui.lbl.res.header ? ui.lbl.res.header*source.height : 0;
       var bottomY=source.rules && topY ? Math.min(source.height,source.rules[source.rules.length-1]+source.width*.31) : source.height;
       if(bottomY-topY<source.width*.2) bottomY=source.height;
       preview.width=Math.min(900,source.width);preview.height=Math.max(1,Math.round((bottomY-topY)*preview.width/source.width));
-      preview.getContext('2d').drawImage(source,0,topY,source.width,bottomY-topY,0,0,preview.width,preview.height);
+      var previewCtx=preview.getContext('2d');
+      previewCtx.drawImage(source,0,topY,source.width,bottomY-topY,0,0,preview.width,preview.height);
+      if(ui.lbl.stage==='review' && ui.lbl.res && Object.keys(ui.lbl.res.f).length) {
+        if(weight) preview.classList.add('recognized-area');
+        else if(source.rules && source.rules.length>=2) {
+          // Use the detected rows in the rectified table, never the whole camera guide.
+          var sy=preview.height/(bottomY-topY);
+          var first=Math.max(0,(source.rules[0]-topY)*sy);
+          var last=Math.min(preview.height,(source.rules[source.rules.length-1]-topY)*sy);
+          if(last>first) {
+            var line=Math.max(2,preview.width/145);
+            previewCtx.lineWidth=line;
+            previewCtx.strokeStyle='#78edb4';
+            previewCtx.strokeRect(line/2,first,preview.width-line,last-first);
+          }
+        }
+      }
     }
   }
 
@@ -9003,39 +9066,41 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     [/ (соус|sauce|горчица|аджик|хрен |песто|кетчуп|чили |ketchup|mustard|pesto |соевая заправка)/, 'sauce'],
     [/ (приправ|специи|паприка|карри |соль |перец (молот|душист|черн)|корица|ванилин|maggi |vegeta |seasoning|spices? |salt |тмин|куркум|кориандр|перец красный молот)/, 'spices'],
     [/ (мед |варенье|джем |сироп|honey |jam |syrup|повидло)/, 'honey'],
-    [/ (морожен|морозиво|пломбир|эскимо|ice ?cream)/, 'icecream'],
+    [/ (морожен(?!н?[ыаиі])|биомороженн?ое |морозиво|пломбир|эскимо|ice ?cream)/, 'icecream'],
     [/ (печень[ея]|печиво|пряник|вафл|oreo |cookie|biscuit|waffle|крекер|cracker)/, 'cookies'],
-    [/ (драже|маршмеллоу|marshmallow|gumm(y|ies)|конфет|карамель |мармелад|зефир|халва|леденц|candy|candies)/, 'candy'],
-    [/ (круассан|croissant|слойк|улитка |плюшк|булочк|сдоба|рогалик)/, 'croissant'],
-    [/ (суши |ролл|онигири|sushi|маки |нигири)/, 'sushi'],
-    [/ (шаурм|шаверм|лаваш|тортилья|буррито|бурито|врап |burrito|wrap |tortilla)/, 'wrap'],
+    [/ (драже|chupa chups|маршмеллоу|marshmallow|gumm(y|ies)|конфет|карамель |мармелад|зефир|халва|halva |леденц|candy|candies)/, 'candy'],
+    [/ (круасс?ан|croissant|слойк|улитка |плюшк|булочк|сдоба|рогалик)/, 'croissant'],
+    [/ (шаурм|шаверм|лаваш|lavash |тортилья|буррито|бурито|врап |burrito|wrap |tortilla)/, 'wrap'],
+    [/ (с[эае]ндвич (?:[а-я]+ )?ролл|(?:снек|цезарь|чикен|биф|фиш) ролл|ролл цезарь) /, 'wrap'],
+    [/ (суши |ролл(?:ы|а|ов)? |онигири|sushi|маки |нигири)/, 'sushi'],
     [/ (пельмен|манты|вареник|хинкали|равиол|pelmeni|dumpling|ravioli)/, 'dumplings'],
     [/ (брускетт|сэндвич|сендвич|бутерброд|сандвич|sandwich)/, 'sandwich'],
     [/ (блин[ыа ]|блинчик|оладь|олади|сырник|панкейк|драник|pancake)/, 'pancakes'],
     [/ (минеральная вода|питьевая вода|вода |минералка |water |aqua |аква |боржоми)/, 'water'],
     [/ (чай |чайный |tea |earl grey|матча |каркаде|пуэр)/, 'tea'],
-    [/ (уксус|yeast|дрожжи|vinegar)/, 'package'],
+    [/ (уксус|yeast|дрожжи|дріжджі|vinegar)/, 'package'],
     [/ ((гам|чиз|чикен|биф)?бургер|[a-z]*burger|биг мак |big mac )/, 'burger'],
     [/ (суп |борщ|щи |бульон|уха |окрошк|солянк|харчо|рассольник|том ям|soup|broth|borsch)/, 'soup'],
-    [/ (салат|цезар|оливье|винегрет|salad|caesar)/, 'salad'],
-    [/ (торт(?:ы | |ик)|пирожн|кекс|сырок |сырки |десерт|штрудель|козинак|суфле|чак чак|рахат|пудинг|бисквит|чизкейк|пончик|маффин|желе |пастила|мусс |тирамису|эклер|рулет |брауни|nutella|[a-z]*cake|dessert|brownie|pudding|donut)/, 'dessert'],
+    [/ (салат|сарада |цезар|оливье|винегрет|salad|caesar)/, 'salad'],
+    [/ (торт(?:ы | |ик)|пирожн|кекс|с[ыи]рок |сырки |десерт|штрудель|козинак|суфле|чак чак|рахат|пудинг|бисквит|чизкейк|пончик|маффин|желе |пастила|мусс |тирамису|эклер|рулет |брауни|nutella|[a-z]*cake|dessert|brownie|pudding|donut)/, 'dessert'],
     [/ (кофе |цикорий|капуч|эспрессо|латте|американо|раф |мокко|coffee|cappuccino|espresso|latte|americano|nescafe)/, 'coffee'],
+    [/ (морской коктейл|коктейл[ья]? (?:морской|из морепродуктов))/, 'fish'],
     [/ (коктейл|шейк|milkshake|shake |smoothie|смузи)/, 'shaker'],
     [/ (cream cheese|творожный сыр |сыр творожный )/, 'cheese'],
-    [/ (творог|творожн[а-я]* масса|cottage cheese|curd|tvorog)/, 'curd'],
+    [/ (биотворог|творог|творожн[а-я]* масса|cottage cheese|curd|tvorog)/, 'curd'],
     [/ (биойогурт|йогурт|творог|мацони|закваска|творож|tvorog|activia|активия|сметан|скыр|скир |активиа|даниссимо|yogh?urt|quark|skyr|sour cream)/, 'yogurt'],
     [/ (сахар |sugar )/, 'sugar'],
     [/ (сок |нектар |juice|fresh juice|jus )/, 'juice'],
     [/ (шоколад |шоколадн[а-я]* паста|milk chocolate|dark chocolate|milka |twix |bounty |гематоген|alpen gold|шоколадка|баунти|нутс |kit kat|mars |киндер |kinder )/, 'bar'],
-    [/ (молоко|вершки|ацидофилин|ряжанка|снежок |молока |молочко|кефир|сливки|nesquik|молочный напиток|матсони|ряженк|простокваш|айран|сгущен|какао|milk |kefir|cocoa )/, 'milk'],
+    [/ (молоко|вершки|ацидофилин|ряжанка|снежок |молока |молочко|(?:био)?кеф[иі]р|варенец |сливки|nesquik|молочный напиток|матсони|ряженк|простокваш|айран|сгущен|какао|milk |kefir|cocoa )/, 'milk'],
     [/ (протеин |протеиновый порошок|сывороточный протеин|гейнер|казеин|изолят|whey|protein |myprotein|casein|gainer)/, 'shaker'],
     [/ (кисель|вермут|водка |энергетич|енергетич|напиток|лимонад|компот|морс |квас |кола |газиров|энергетик|пиво |вино |сидр |ликер|изотоник|energy |drink|lemonade|cola |coke |pepsi|fanta |sprite |red bull|beer |wine )/, 'drink'],
-    [/ (хлеб|чиабатт|баранк|гренк|сушки |сдоба|пита |тесто |батон |булк|багет|лепеш|тост|пирог|пирож[ое]к|сухар|бейгл|[a-z]*bread|toast|bagel|bun |pita )/, 'bread'],
+    [/ (биохлеб|хл[еі]б|чиабатт|баранк|гренк|сушки |сдоба|пита |тесто |батон |булк|багет|лепеш|тост|пирог|пирож[ое]к|сухар|бейгл|[a-z]*bread|toast|bagel|bun |pita )/, 'bread'],
     [/ (семеч|семена|льняное семя|seeds? )/, 'seeds'],
     [/ (арахисов[а-я]* (масло|паста)|peanut butter)/, 'peanut'],
     [/ (арахис|орех|миндал|фундук|кешью|фисташ|пекан|(?:pea|hazel|wal)?nuts? |almond|cashew|pistachio)/, 'nuts'],
     [/ (томатн[а-я]* паста|паста томатн|tomato paste)/, 'tomato'],
-    [/ (паста |лапш|макарон|спагетти|вермишел|рожки |фузилли|пенне |лазань|удон |рамен|доширак|pasta |noodle|spaghetti|macaroni|ramen|lasagn)/, 'pasta'],
+    [/ (паста |роллтон |лапш|макарон|спагетти|вермишел|рожки |фузилли|пенне |лазань|удон |рамен|доширак|pasta |noodle|spaghetti|macaroni|ramen|lasagn)/, 'pasta'],
     [/ (омлет|яйц|яиц |яичниц|скрэмбл|шакшук|eggs? |omelet|scrambled)/, 'eggbowl'],
     [/ (масло |butter |гхи |маргарин|спред )/, 'butter'],
     [/ (сыр |сыры |сир |фета |брынз|моцарел|пармезан|гауда|чеддер|сулугун|тофу |cheese|mozzarella|cheddar|parmesan|feta |tofu )/, 'cheese'],
@@ -9049,12 +9114,13 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     [/ (кревет|shrimp|prawn|эби )/, 'shrimp'],
     [/ (тунец|тунца|tuna)/, 'tuna'],
     [/ (картоф|картош|батат |potato)/, 'potato'],
-    [/ (лосос|семг|форел|горбуш|кета |salmon|trout)/, 'salmon'],
+    [/ (лосос|кижуч|семг|форел|горбуш|кета |salmon|trout)/, 'salmon'],
+    [/ (лещ|мойва|мойвы|кефаль|анчоус[ыа]?|дорадо|камбала|карп|карась|налим|осетр|путассу|сазан|сайда|сибас|хариус|щука|угорь|палтус|сом|тилапия|пангасиус|корюшка|пикша|зубатка|вобла|осьминог[иа]?|морско(?:й|го) гребеш(?:ок|ка)) /, 'fish'],
     [/ (рыб|сайра|ставрид|сашими|треск[аиу] |хек |минта|скумбри|сельд|селед|кильк|шпрот|сардин|кальмар|морепродукт|краб|икра |миди[йия]|судак|окунь|[a-z]*fish|cod |seafood|crab|sardine|herring)/, 'fish'],
     [/ (котлет|фрикадел|биточ|шницель|meatball|cutlet)/, 'cutlet'],
-    [/ (ветчин|бекон|ham |bacon)/, 'ham'],
+    [/ (ветчин|бекон|хамон|jamon |ham |bacon)/, 'ham'],
     [/ (?:грудк|куриц|курин|chicken|индей).* (?:сыр(?:ая|ые|ое|ой|ым)|raw) | raw (?:chicken|turkey)/, 'rawbird'],
-    [/ (грудк|куриное филе|филе кури|индейка филе|chicken breast)/, 'breast'],
+    [/ (грудк|филе грудок|куриное филе|филе кури|индейка филе|chicken breast)/, 'breast'],
     [/ (куриц|курин|курят|куряч|цыпа |poulet |птиц|кура |индей|индюш|цыплен|цыпля|крылыш|наггетс|chicken|turkey|nuggets)/, 'chicken'],
     [/ (говяд|говяж|beef|телят).* (сыр(?:ая|ые|ое|ой|ым)|raw) | raw (beef|veal)/, 'beef'],
     [/ (свинин|свин[оыа]|pork)/, 'pork'],
@@ -9082,8 +9148,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     [/ (арбуз|watermelon)/, 'watermelon'],
     [/ (апельсин|мандарин|грейпфрут|orange|tangerine|grapefruit)/, 'orange'],
     [/ (виноград|изюм|grape|raisin)/, 'grapes'],
-    [/ (ягод|клубник|малин|черник|голубик|смородин|вишн|черешн|ежевик|клюкв|земляник|[a-z]*berr(y|ies)|cherr(y|ies))/, 'berries'],
-    [/ (фрукт|coconut|груш|манго|алыча|фейхоа|дыня|кокос|слива|абрикос|курага|финик|чернослив|гранат |fruit|pear|mango|melon|apricot|dates? |plum)/, 'fruit'],
+    [/ (ягод|брусник|облепих|крыжовник|морошк|жимолость |клубник|малин|черник|голубик|смородин|вишн|черешн|ежевик|клюкв|земляник|[a-z]*berr(y|ies)|cherr(y|ies))/, 'berries'],
+    [/ (фрукт|хурма |coconut|груш|манго|алыча|фейхоа|дыня|кокос|слива|абрикос|курага|финик|чернослив|гранат |fruit|pear|mango|melon|apricot|dates? |plum)/, 'fruit'],
     [/ (молочнокисл|биолакт|актимель|растишка|teos|данон|danone|actimel|yogourt|iaurt)/, 'yogurt'],
     [/ (кукурузные палочки|завтрак сухой|отруб|мюслі|хрустяш)/, 'oat'],
     [/ (чіпси|nachos|doritos|снеки)/, 'chips'],
@@ -9092,6 +9158,17 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   function foodArtKind(name) {
     var n = String(name || '').toLowerCase().replace(/ё/g, 'е').replace(/[^а-яіїєa-z]+/g, ' ');
     var head = ' ' + n.trim().split(/ (?:с|со|в|на|для|без|with|without) /, 1)[0] + ' ';
+    if (head.includes(' икра ')) {
+      if (/ гриб/.test(head)) return 'mushroom';
+      if (/ (кабач|баклаж|овощ|свекл|свекол|патиссон)/.test(head)) return 'vegetables';
+    }
+    // A savory filling may follow «с», as in «Рулет с индейкой».
+    if (/ рулет(?:ы)? /.test(head)) {
+      var full = ' ' + n.trim() + ' ';
+      if (/ (курин|куриц|индей|индюш|утк[аи] |птиц)/.test(full)) return 'chicken';
+      if (/ (рыб|лосос|семг|форел|морского языка )/.test(full)) return 'fish';
+      if (/ (мяс|говяж|говяд|свин|ветчин|бекон|фарш|филейн)/.test(full)) return 'meat';
+    }
     for (var i = 0; i < FOOD_ART_RULES.length; i++) if (FOOD_ART_RULES[i][0].test(head)) return FOOD_ART_RULES[i][1];
     return 'package';
   }
@@ -12372,7 +12449,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (first && st1.n > st0.n && st1.n > 1) setMsg('Серия: ' + st1.n + '. ' + gained, 'strong');
     else setMsg('Подход записан · ' + gained, 'good');
     var recordNow=p1 && p1.lvl==='beast' && (!p0 || p0.lvl!=='beast');
-    ui.lastExercise = ex; renderSetChange(i,recordNow?'record':''); revealWorkoutEntry(ex, ns);
+    ui.lastExercise = ex; renderSetChange(i,recordNow?'record':p1 && p1.repeatLast?'repeat':''); revealWorkoutEntry(ex, ns);
   }
 
   // Pending types and RIR are keyed by exercise object, not by exercise name.
@@ -13183,7 +13260,12 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var card=lookup();
     if(!card) return;
     animateTon(card,before);
-    if(mode==='repeat') appear(card.querySelector('.sets'),6);
+    if(mode==='repeat' && !document.hidden && !reducedMotion.matches){
+      var arrows=card.querySelector('.repeat-knight svg');
+      if(arrows && arrows.animate) arrows.animate(
+        [{transform:'rotate(-28deg)'},{transform:'rotate(5deg)',offset:.7},{transform:'rotate(0deg)'}],
+        {duration:320,easing:'ease-out'});
+    }
     if(mode==='record' && !reducedMotion.matches){
       var badge=card.querySelector('.prog-beast');
       if (badge) badge.classList.add('new-best');
@@ -13650,15 +13732,25 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else { if (par !== 'LLLL') return null; all = digits; }
     return checkOK(all) ? all.join('') : null;
   }
-  function scanRuns(r, firstBlack) {
+  function scanRuns(r, firstBlack, span) {
     for (var j = 0; j < r.length - 40; j++) {
       if (((j % 2) === 0) !== firstBlack) continue;
       var c = eanAt(r, j, 6) || eanAt(r, j, 4);
-      if (c) return c;
+      if (c) {
+        if (span) {
+          // Start, centre and end guards, plus four runs per encoded digit.
+          var stop = j + 11 + (c.length === 13 ? 12 : 8) * 4;
+          span.start = 0;
+          for (var k = 0; k < j; k++) span.start += r[k];
+          span.end = span.start;
+          for (; k < stop; k++) span.end += r[k];
+        }
+        return c;
+      }
     }
     return null;
   }
-  function decodeRow(g) {
+  function decodeRow(g,span) {
     var n = g.length, i, mn = 255, mx = 0, sm = new Array(n);
     for (i = 0; i < n; i++) { sm[i] = (g[Math.max(0, i - 1)] + 2 * g[i] + g[Math.min(n - 1, i + 1)]) / 4; if (sm[i] < mn) mn = sm[i]; if (sm[i] > mx) mx = sm[i]; }
     if (mx - mn < 26) return null;
@@ -13691,25 +13783,37 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var t = q===ths.length ? 0.5 : ths[q], runs = [], cur = sm[0] < t, len = 0, first = cur;
       for (i = 0; i < n; i++) { var b = sm[i] < t; if (b === cur) len++; else { runs.push(len); len = 1; cur = b; } }
       runs.push(len);
-      var res = scanRuns(runs, first);
+      var res = scanRuns(runs, first, span);
       if (res) return res;
       var lastBlack = (runs.length - 1) % 2 === 0 ? first : !first;
-      res = scanRuns(runs.slice().reverse(), lastBlack);
-      if (res) return res;
+      res = scanRuns(runs.slice().reverse(), lastBlack, span);
+      if (res) {
+        if (span) {
+          var end = n - span.start;
+          span.start = n - span.end;
+          span.end = end;
+        }
+        return res;
+      }
     }
     return null;
   }
-  function decodeEAN(img, full, vertical) {
+  function decodeEAN(img, full, vertical, trace) {
     var w=vertical?img.height:img.width, h=vertical?img.width:img.height, d=img.data;
     if(w<67 || !h) return null;
-    var count=full?81:17, g=new Array(w);
+    var count=full?81:17, g=new Array(w), span=trace?{}:null;
     function line(y,slope) {
       for(var x=0;x<w;x++){
         var row=slope?Math.round(y+(x-w/2)*slope):y;
         var o=vertical?(x*img.width+row)*4:(row*w+x)*4;
         g[x]=(d[o]*3+d[o+1]*6+d[o+2])/10;
       }
-      return decodeRow(g);
+      var result=decodeRow(g,span);
+      if(result && trace) trace.points=[span.start,span.end].map(function(col) {
+        var row=Math.round(y+(col-w/2)*slope);
+        return vertical ? {x:row,y:col} : {x:col,y:row};
+      });
+      return result;
     }
     for(var k=0;k<count;k++) {
       var y=Math.round((h-1)*(.5+(k%2?1:-1)*Math.ceil(k/2)*(full ? .96 : .84)/(count-1)));
@@ -13763,18 +13867,25 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if(thorough) hints.set(ZX.DecodeHintType.TRY_HARDER,true);
     var reader=new ZX.MultiFormatReader();
     reader.setHints(hints);
-    return function(canvas){
+    return function(canvas,trace){
       try {
         var src=new ZX.HTMLCanvasElementLuminanceSource(canvas);
-        return reader.decodeWithState(new ZX.BinaryBitmap(new ZX.HybridBinarizer(src))).getText();
+        var result=reader.decodeWithState(new ZX.BinaryBitmap(new ZX.HybridBinarizer(src)));
+        if(trace && result.getResultPoints) {
+          var points=result.getResultPoints();
+          if(points && points.length>=2) trace.points=points.slice(0,2).map(function(pt){
+            return pt && pt.getX && pt.getY ? {x:pt.getX(),y:pt.getY()} : pt;
+          });
+        }
+        return result.getText();
       } catch(e) { return ''; }
     };
   }
-  function scanFrame(video,frame,canvas,label,wide) {
+  function scanFrame(video,frame,canvas,label,wide,trace) {
     // Match object-fit:cover exactly, even when a landscape camera feeds a portrait view.
     var v=video.getBoundingClientRect(), f=frame.getBoundingClientRect();
     var scale=Math.max(v.width/video.videoWidth,v.height/video.videoHeight);
-    if(!video.videoWidth || !video.videoHeight || !scale || !f.width || !f.height) return false;
+    if(!video.videoWidth || !video.videoHeight || !v.width || !v.height || !scale || !f.width || !f.height) return false;
     var x=(video.videoWidth-v.width/scale)/2+(f.left-v.left)/scale;
     var y=(video.videoHeight-v.height/scale)/2+(f.top-v.top)/scale;
     var w=f.width/scale,h=f.height/scale;
@@ -13796,7 +13907,41 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var zoom=label ? Math.min(1,1800/Math.max(w,h)) : Math.min(2,1200/w);
     canvas.width=Math.round(w*zoom); canvas.height=Math.round(h*zoom);
     canvas.getContext('2d',{willReadFrequently:true}).drawImage(video,x,y,w,h,0,0,canvas.width,canvas.height);
+    if(trace) {
+      trace.left=.5+(x-video.videoWidth/2)*scale/v.width;
+      trace.top=.5+(y-video.videoHeight/2)*scale/v.height;
+      trace.width=w*scale/v.width;
+      trace.height=h*scale/v.height;
+      trace.ratio=canvas.width/(w*scale);
+    }
     return true;
+  }
+  function nativeCodePoints(hit) {
+    if(hit.cornerPoints && hit.cornerPoints.length===4) return Array.from(hit.cornerPoints);
+    var b=hit.boundingBox;
+    if(!b || !(b.width>0 && b.height>0)) return null;
+    return [{x:b.x,y:b.y},{x:b.x+b.width,y:b.y},
+            {x:b.x+b.width,y:b.y+b.height},{x:b.x,y:b.y+b.height}];
+  }
+  // Draw only the coordinates the decoder actually read, on that same frame.
+  // A single scanline says nothing about the height of the bars.
+  function showBarcodeTrace(screen,canvas,trace) {
+    var points=trace.points;
+    if(!points || (points.length!==2 && points.length!==4) || !points.every(function(pt){
+      return pt && Number.isFinite(pt.x) && Number.isFinite(pt.y) &&
+        pt.x>=0 && pt.x<=canvas.width && pt.y>=0 && pt.y<=canvas.height;
+    })) return;
+    if(Math.hypot(points[1].x-points[0].x,points[1].y-points[0].y)<1) return;
+    var pen=canvas.getContext('2d');
+    pen.lineCap='round'; pen.lineJoin='round'; pen.beginPath();
+    points.forEach(function(pt,i){if(i)pen.lineTo(pt.x,pt.y);else pen.moveTo(pt.x,pt.y);});
+    if(points.length===4) pen.closePath();
+    pen.strokeStyle='#062721'; pen.lineWidth=5*trace.ratio; pen.stroke();
+    pen.strokeStyle='#7affa9'; pen.lineWidth=2.5*trace.ratio; pen.stroke();
+    canvas.className='scan-hit';
+    canvas.setAttribute('aria-hidden','true');
+    ['left','top','width','height'].forEach(function(prop){canvas.style[prop]=trace[prop]*100+'%';});
+    screen.appendChild(canvas);
   }
   async function barcodePhoto(file) {
     var url=URL.createObjectURL(file), image=new Image(), canvas=document.createElement('canvas');
@@ -13911,6 +14056,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if(!o.isConnected) return;
       releaseCamera();
       o.classList.add('offline');
+      frame.classList.remove('camera-ready');
+      if(read) read.disabled=true;
       light.hidden=true;
       video.srcObject=null;
       var denied=err && err.name==='NotAllowedError';
@@ -13968,11 +14115,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     loadZXing().then(function(ZX){if(o.isConnected) reader=barcodeReader(ZX,false);}).catch(function(){ /* EAN scanlines still work */ });
     async function tick(){
       if(!o.isConnected) return;
-      var code='';
+      var code='', trace={};
       if(!loading && video.readyState>=2 && video.videoWidth && !o.querySelector('#scan-code').value){
         try {
           var wide=attempt%4===3;
-          if(scanFrame(video,frame,canvas,false,wide)){
+          if(scanFrame(video,frame,canvas,false,wide,trace)){
             attempt++;
             if(detector){
               try {
@@ -13986,19 +14133,32 @@ html:has(#spirit-panel[open]) {overflow:hidden}
                   if(item.format==='upc_e') return /^\d{8}$/.test(value);
                   return /^(?:\d{8}|\d{12,13})$/.test(value) && checkOK(Array.from(value,Number));
                 });
-                if(hit) code=hit.rawValue;
+                if(hit) {
+                  code=hit.rawValue;
+                  trace.points=nativeCodePoints(hit);
+                }
               } catch(e){ detector=null; }
             }
             if(!code) {
               var pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
-              code=decodeEAN(pixels) || (wide && decodeEAN(pixels,false,true));
+              code=decodeEAN(pixels,false,false,trace) || (wide && decodeEAN(pixels,false,true,trace));
             }
-            if(!code && reader && attempt%2===0) code=reader(canvas);
+            if(!code && reader && attempt%2===0) code=reader(canvas,trace);
           }
         } catch(e){ /* a frame can disappear on rotation */ }
       }
       if(!o.isConnected || o.classList.contains('offline')) return;
-      if(code && !loading && !o.querySelector('#scan-code').value){finish(code);return;}
+      if(code && !loading && !o.querySelector('#scan-code').value) {
+        loading=true;
+        video.pause();
+        releaseCamera();
+        frame.classList.remove('camera-ready');
+        caption.textContent='Код считан · '+code;
+        o.querySelectorAll('input,form button,#scan-light').forEach(function(el){el.disabled=true;});
+        scan.timer=setTimeout(function(){finish(code);},320);
+        showBarcodeTrace(o.querySelector('.scan-screen'),canvas,trace);
+        return;
+      }
       if(attempt===18 && !loading && !o.querySelector('#scan-code').value){
         caption.textContent='Попробуй чуть отдалить камеру и убрать блик.';
       }
@@ -14915,7 +15075,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     return rows.map(function (row) { return row.words.sort(function (a,b) {return a.bbox.x0-b.bbox.x0;}).map(function (w) {return w.text;}).join(' '); }).join('\n');
   }
   // Pair headings and values spatially. Never combine different serving sizes.
-  function lblColumns(results) {
+  function lblColumns(results,retry) {
     var passes = results.map(function(result) {
       // The dense fallback may use a larger canvas than the sparse pass.
       var scale=(results[0].width || 1)/(result.width || 1);
@@ -14963,7 +15123,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if(!head) return null;
     var spacing=Math.abs(head[0].x-head[1].x), left=Math.min(head[0].x,head[1].x)-spacing*.52;
     var keys=['p','f','c','k'];
-    var columns=head.map(function(col){
+    var energyCells=[];
+    var columns=head.map(function(col,index){
       var res={f:{},basis:col.mass===100?'100':'serv',basisKnown:true,ml:col.ml,servG:head[1].mass,notes:[]};
       var candidates={p:[],f:[],c:[],k:[],kj:[]};
       passes.forEach(function(words){
@@ -14975,7 +15136,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
           if(!m || /^0\d/.test(m[1])) return;
           var v=Number(m[1].replace(',','.'));
           var unit=m[2] || (cells.find(function(u){
-            return /^(ккал|kcal|кдж|kj|г|g|r|т|%)[)]?$/.test(u.s) &&
+            return /^(ккал|kcal|кдж|kj|г|g|r|т|%)[).,]?$/.test(u.s) &&
               ((near(w,u) && u.l>=w.r) || (u.y>w.y && u.y-w.y<w.h*1.95 && Math.abs(u.x-w.x)<spacing*.25));
           })||{}).s;
           var key;
@@ -14985,7 +15146,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
             if(unit==='%' || v>col.mass) return;
             // A final Cyrillic г can look like 7. Require a second reading of the
             // same cell with an explicit unit and the exact preceding digits.
-            if(!unit && w.conf<.6 && /^\d+[.,]\d+7$/.test(m[1])) {
+            if(!unit && w.conf<.6 && /^\d+(?:[.,]\d+)?7$/.test(m[1])) {
               var stem=m[1].slice(0,-1).replace(',','.');
               var corroborated=passes.some(function(other){
                 return other!==words && other.some(function(u){
@@ -15024,6 +15185,25 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         })) return;
         res.f[k]=choices.reduce(function(a,b){return a.conf>b.conf?a:b;});
       });
+      // A damaged decimal may still have a clearly printed unit on the next line.
+      // Keep geometry only for that column. Do not retry conflicting calorie readings.
+      if(retry && !candidates.k.length && candidates.kj.length) {
+        passes.some(function(words){
+          var cells=words.filter(function(w){return w.y>col.y+col.h && Math.abs(w.x-col.x)<spacing*.44;});
+          return cells.some(function(w){
+            var partial=w.s.match(/^[([]?(\d+)[,.;:]$/);
+            if(!partial || w.r-w.l>=spacing || w.h<5) return false;
+            var kcal=cells.some(function(u){
+              return /^(ккал|kcal)[).,]*$/.test(u.s) && u.y>w.y && u.y-w.y<w.h*1.95 && Math.abs(u.x-w.x)<spacing*.25;
+            });
+            if(!kcal) return false;
+            var pad=Math.round(Math.min(w.h/2,(spacing-w.r+w.l)/3));
+            energyCells[index]={x:Math.round(w.l-pad),y:Math.round(w.y-w.h/2)-2,
+              width:Math.round(w.r-w.l)+2*pad,height:Math.round(w.h)+4,prefix:partial[1],kj:candidates.kj};
+            return true;
+          });
+        });
+      }
       return res;
     });
     var standard=columns[0], serving=columns[1], ratio=serving.servG/100;
@@ -15040,8 +15220,35 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var selected=count(serving)>count(standard)?serving:standard;
     if(results[0].height) selected.header=Math.max(0,head[0].y-head[0].h*2.7)/results[0].height;
     selected.columnBasis=selected.basis;
+    if(retry && !selected.f.k && count(selected)===3) retry.cell=energyCells[selected===serving?1:0];
     if(selected===serving) selected.notes.push('Лучше читается столбец на '+fmtNum(serving.servG)+(serving.ml?' мл':' г')+'. При сохранении пересчитаем на 100 '+(serving.ml?'мл':'г')+'.');
     return selected;
+  }
+  function lblCheckEnergy(cell,fields,readings) {
+    // The energy balance is only a check. Never fill a hidden digit by arithmetic.
+    var first=readings[0];
+    if(!first || readings.length<2 || !/^\d+[.]\d{1,2}$/.test(first) ||
+       first.split('.')[0]!==cell.prefix || !readings.every(function(v){return v===first;})) return null;
+    var n=Number(first), macro=(fields.p.v+fields.c.v)*4+fields.f.v*9;
+    if(Math.abs(macro-n)>Math.max(3,n*.09) || !cell.kj.some(function(v){
+      return Math.abs(v.v/4.184-n)<Math.max(3,n*.09);
+    })) return null;
+    return {v:n,conf:.55};
+  }
+  async function lblRetryEnergy(worker,cell,fields,images,active) {
+    var sample=document.createElement('canvas'), readings=[];
+    sample.width=cell.width+30; sample.height=cell.height+24;
+    var ctx=sample.getContext('2d');
+    await worker.setParameters({tessedit_pageseg_mode:'8',tessedit_char_whitelist:'0123456789.,'});
+    for(var i=0;i<images.length && active();i++) {
+      var image=images[i];
+      if(cell.x<0 || cell.y<0 || cell.x+cell.width>image.width || cell.y+cell.height>image.height) return null;
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,sample.width,sample.height);
+      ctx.drawImage(image,cell.x,cell.y,cell.width,cell.height,15,12,cell.width,cell.height);
+      var read=await worker.recognize(sample);
+      readings.push(read.data.text.trim().replace(',','.'));
+    }
+    return lblCheckEnergy(cell,fields,readings);
   }
   function lblOcrScore(result) {
     var data = result && result.data || {}, parsed = parseLabel(data.text || ''), primary = ['k', 'p', 'f', 'c'], found = 0, score = (Number(data.confidence) || 0) / 100;
@@ -15104,7 +15311,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (!previous || !lblCanvas || previous.stage === 'busy') return;
     var job = { stage: 'busy', crop: previous.crop, quality: previous.quality, msg: 'Готовлю фото…' };
     ui.lbl = job; render();
-    var worker, timer;
+    var worker, timer, partialTable;
     function active() { return ui.lbl === job && ui.foodOpen; }
     function progress(text) { if (active()) lblProg(text); }
     try {
@@ -15157,8 +15364,15 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         var first=await worker.recognize(dense);
         first.width=dense.width;
         if (!active() || expired) return;
-        var tableResult=lblColumns([second,first]);
+        var retry={}, tableResult=lblColumns([second,first],retry);
         if (tableResult) {
+          if(retry.cell && crop.rules && sparse.width===dense.width && sparse.height===dense.height) {
+            partialTable=tableResult;
+            progress('Перепроверяю строку калорийности…');
+            var calories=await lblRetryEnergy(worker,retry.cell,tableResult.f,[sparse,dense],active);
+            if(!active() || expired) return;
+            if(calories) tableResult.f.k=calories;
+          }
           lblReview('',1,'ocr',null,tableResult); return;
         }
         [first, second].forEach(function (result) {
@@ -15171,8 +15385,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       await Promise.race([task(), failure]);
     } catch (e) {
       if (active()) {
-        lblReview('', 0, 'ocr');
-        ui.lbl.issues = ['Не удалось прочитать фото. Введи КБЖУ с упаковки или выдели таблицу и повтори.']; render();
+        if(partialTable) lblReview('',1,'ocr',null,partialTable);
+        else {
+          lblReview('', 0, 'ocr');
+          ui.lbl.issues = ['Не удалось прочитать фото. Введи КБЖУ с упаковки или выдели таблицу и повтори.']; render();
+        }
       }
     } finally {
       clearTimeout(timer);
@@ -15950,8 +16167,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         if(!commitSetChange(repeatedSet))return;
         actionFeedback();
         setMsg('Записано ' + repeatCount + ' подх. по прошлому разу' + (plus ? ' с прибавкой ' + fmtNum(stp2) + ' кг' : '') + '. Поправь, что отличалось: нажми на подход.', 'good');
+        renderSetChange(i,plus?'':'repeat');
+        revealWorkoutEntry(exr,exr.sets[exr.sets.length-1]);
       }
-      renderSetChange(i, pv?'repeat':'');
     }
     else if (a === 'setedit') { ui.postSet = null; ui.setEdit = s.exercises[i].sets[+b.dataset.j]; render(); var ek = document.getElementById('se-kg'); if (ek) ek.select(); }
     else if (a === 'setsave') {

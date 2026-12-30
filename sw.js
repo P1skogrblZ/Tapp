@@ -1,5 +1,5 @@
 /* Каждая сборка устанавливает свой набор файлов. Активируем только проверенную копию. */
-const SHELL_CACHE = 'trainlog-shell-v160';
+const SHELL_CACHE = 'trainlog-shell-v161';
 const BUILD = SHELL_CACHE.split('-v')[1];
 const FONT_CACHE = 'trainlog-fonts-v1';
 const CATALOG_CACHE = 'trainlog-exercise-catalog-v1';
