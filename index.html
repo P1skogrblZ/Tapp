@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="tapp-build" content="161">
+<meta name="tapp-build" content="162">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Дневник тренировок</title>
 <meta name="theme-color" content="#0A0A0B">
@@ -2467,15 +2467,19 @@ body.picking-food.pad-open .entry-pad {box-shadow:0 -4px 14px #0001}
   .tonc .tonrow .tdl span {margin:0}
 }
 @media(max-width:365px){.atlas h2{font-size:17px}.atlas-stage .atlas-head span{font-size:10px}.atlas-compare{grid-template-columns:98px 1fr 30px;font-size:12px}.atlas-body{padding:14px}}
-.scan-pick {display:none}
+.scan-fallback {display:none}
+#scan.offline .scan-fallback {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;position:relative}
+#scan-resume[hidden] {display:none}
+#scan-resume {min-height:44px;border-radius:26px;gap:6px}
+#scan.offline .scan-screen video {display:none}
 #scan.offline .scan-screen {display:grid;place-items:center}
-#scan.offline .scan-pick {display:flex;gap:8px;align-items:center;color:#fff;cursor:pointer;background:#ffffff15;border-radius:28px;padding:14px 20px;position:relative}
+#scan.offline .scan-pick {display:flex;gap:8px;align-items:center;color:#fff;cursor:pointer;background:#ffffff15;border-radius:28px;padding:10px 16px;min-height:44px;position:relative}
 body:has(#scan) {overflow:hidden}
 .lbl-macros label>small {order:1}
 .lbl-macros .f {justify-content:flex-start}
 /* Журнал дня */
 #app .hero {margin:0 2px 9px}
-.day-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.day-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-height:34px}
 .day-heading .rest-day {display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:22px;font:650 13px/1.3 var(--text);color:var(--red);background:var(--surface);border:1px solid var(--line)}
 .rest-day .ic {width:17px;height:17px}
 @media(max-width:365px){.hero .day-heading h2 {font-size:24px}.day-heading .rest-day {font-size:12px;padding:6px 9px}}
@@ -3005,10 +3009,9 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 .repeat-knight img {width:75%;height:92%;object-fit:contain;filter:drop-shadow(0 2px 2px #160e0845)}
 .repeat-knight svg {position:absolute;inset:0;width:100%;height:100%;color:var(--red);z-index:-1}
 @media (prefers-reduced-motion:no-preference) {.set-disclosure svg {transition:transform .16s ease}}
-.nextset .next-types {flex-wrap:wrap}
-#app .nextset .chip {flex:1;padding:0 6px;min-height:36px;font-size:12px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:24px}
+#app .nextset .chip {flex:1;padding:0 6px;min-height:40px;font-size:12px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:24px}
 #app .nextset .chip[aria-pressed=true] {border-color:var(--red);background:var(--red-soft);color:var(--red)}
-#app .next-rir .chip {flex:0 1 36px;padding:0;border:0;background:var(--raise)}
+#app .next-rir .chip {flex:0 1 40px;min-width:0;min-height:40px;padding:0;border:0;background:var(--raise);font-size:13px}
 #app .next-rir .chip[aria-pressed=true] {background:var(--red);color:var(--on-red)}
 .next-rir span,.next-drop label {color:var(--muted);font-size:12px}
 .next-rir span {margin-right:auto;white-space:nowrap}
@@ -3016,13 +3019,17 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 .next-drop input {display:block;width:100%;margin-top:4px;text-align:center;padding:6px}
 #app .ex>.entry .stp {background:none;border-width:0 0 1px;border-radius:0;min-height:44px}
 @media(max-width:365px) {
-  #app .next-types .chip {font-size:11px;padding:0 4px}
-  .set-options>div {gap:3px}
-  .next-rir span {font-size:11px}
+  .set-options>div {gap:4px}
 }
 #app .next-types .ic {display:none}
 #app .next-types {display:grid;grid-template-columns:1fr 1.05fr .68fr 1.25fr;gap:4px}
-#app .next-types .chip {padding:0 2px;white-space:nowrap;min-width:0;font:550 clamp(10px,3vw,13px)/1.2 var(--text)}
+#app .next-types .chip {padding:0 2px;white-space:nowrap;min-width:0;font:550 clamp(11px,3vw,13px)/1.2 var(--text)}
+@media(max-width:365px) {
+  #app .next-types {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #app .next-types .chip {font-size:13px}
+  .set-options .next-rir {display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .next-rir span {grid-column:1/-1}
+}
 #app .nextset {margin:6px 0}
 #app .sets li:not(.ed) {min-height:40px}
 #app .ex .sets li .ib {min-width:44px;width:44px;min-height:40px;height:40px}
@@ -3037,6 +3044,14 @@ body.pad-open .toast,body:has(#rest:not([hidden])) .toast {bottom:auto;top:calc(
 #app .ex .sets .setb {font-variant-numeric:tabular-nums}
 .ex .goal.hit {border-color:var(--red);background:var(--red-soft)}
 .ex .goal.hit .ic {color:var(--red)}
+.ex .goal-copy {flex:1;min-width:0;line-height:1.35;text-wrap:pretty}
+.ex .goal-copy b {display:inline-block;font-size:14px;font-variant-numeric:tabular-nums}
+.ex .goal-count {display:grid;gap:4px;flex:none;color:var(--ink);font:650 12px/1.1 var(--text);font-variant-numeric:tabular-nums;text-align:center;min-width:50px}
+.ex .goal-count span {display:flex;gap:3px;max-width:none;margin:0}
+.ex .goal-count i {display:block;height:4px;flex:1;border-radius:4px;background:var(--line)}
+.ex .goal-count i.done {background:var(--red)}
+.ex .goal.hit {min-height:44px}
+:is([data-theme=beige],[data-theme=stone]) .pf li.ok b {color:#23704a}
 #app .path-card {min-height:0;padding:0;container-type:inline-size}
 #app .path-hit {display:block;position:relative;text-align:left;border:none;background:none;min-height:182px;border-radius:inherit;color:var(--ink);width:100%;padding:20px 16px 16px}
 #app .pet-with-perch .path-hit {padding-top:32px}
@@ -3708,7 +3723,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     background:
       radial-gradient(ellipse 7% 21% at 65.6% 24%,#fff8dd8a,transparent),
       radial-gradient(ellipse 4% 18% at 66% 70%,#ffe8c48a,transparent);
-    animation:restLight 2.7s ease-in-out;
+    animation:restLight 2.42s ease-in-out;
   }
   :root[data-theme="blue"] .rest-landscape.is-lit > strong::after {
     background:
@@ -3728,29 +3743,25 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   :root[data-theme="graphite"] .rest-landscape.is-lit::after {
     background:
       radial-gradient(ellipse 1.75% 8% at 93% 67%,#fffbd9,transparent),
-      radial-gradient(ellipse 6% 19% at 93% 68%,#ffac336b,transparent),
-      radial-gradient(ellipse 4% 20% at 87% 63%,#ffb13259,transparent);
+      radial-gradient(ellipse 6% 19% at 93% 68%,#ffac337d,transparent),
+      radial-gradient(ellipse 10% 6% at 89% 84%,#ff9b4070,transparent);
+    animation:restLight 2.38s ease-in-out;
   }
   :root[data-theme="graphite"] .rest-landscape.is-lit > strong::after {
-    background:radial-gradient(ellipse 1.3% 10% at 80% 47%,#fff1c4,transparent);
-    transform-origin:80% 47%;
-    animation:restGlint 1.66s ease-in-out .2s;
-  }
-  @keyframes restGlint {
-    0% {opacity:0;transform:translateX(-1.6%) rotate(18deg)}
-    42% {opacity:.7}
-    100% {opacity:0;transform:translateX(1.9%) rotate(18deg)}
+    /* Warm reflection from the lantern on the helmet's right rim. */
+    background:radial-gradient(ellipse 2.4% 16% at 85.5% 69%,#ffc56792,transparent);
+    animation:restLight 2.06s ease-in-out .22s;
   }
 
   :root[data-theme="stone"] .rest-landscape.is-lit::after {
     background:radial-gradient(ellipse 10% 27% at 65% 28%,#fffbe6bd,transparent);
-    animation:restLight 3s ease-in-out;
+    animation:restLight 2.1s ease-in-out .18s;
   }
   :root[data-theme="stone"] .rest-landscape.is-lit > strong::after {
     background:
       radial-gradient(ellipse 11% 6% at 60% 56%,#fff7e8d4,transparent),
       radial-gradient(ellipse 9% 5% at 66% 64%,#fffdf3b8,transparent);
-    animation:restMist 3.4s ease-in-out;
+    animation:restMist 2.45s ease-in-out;
   }
   @keyframes restMist {
     0% {opacity:0;transform:translate(-3%,1%)}
@@ -3760,26 +3771,32 @@ html:has(#spirit-panel[open]) {overflow:hidden}
 
   :root[data-theme="greyred"] .rest-landscape.is-lit::after {
     background:radial-gradient(ellipse 10% 18% at 63% 46%,#ffc56782,transparent);
-    animation:restLight 2.6s ease-in-out;
+    animation:restLight 2.32s ease-in-out;
   }
   :root[data-theme="beige"] .rest-landscape.is-lit::after {
     background:radial-gradient(ellipse 18% 29% at 66% 17%,#fff6bbc4,transparent);
-    animation:restLight 2.6s ease-in-out;
+    animation:restLight 2.36s ease-in-out;
   }
   @keyframes restLight {
     0%,100% {opacity:0}
     43% {opacity:.78}
   }
-  :root:is([data-theme="greyred"],[data-theme="beige"]) .rest-landscape.is-lit > strong::after {
+  :root[data-theme="greyred"] .rest-landscape.is-lit > strong::after {
     transform-origin:69% 19%;
     background:linear-gradient(114deg,#7f1122 66%,#ce3c2a 66%);
     clip-path:polygon(69% 15%,69.3% 17.8%,70.3% 16.9%,69.9% 19.2%,70.5% 19.6%,
       69.25% 21%,69% 23.2%,68.93% 21%,67.56% 19.6%,68.25% 19.3%,67.8% 17%,68.7% 18%);
-    animation:restLeaf 2.94s linear .08s;
+    animation:restLeaf 2.36s linear .08s;
   }
   :root[data-theme="beige"] .rest-landscape.is-lit > strong::after {
-    clip-path:ellipse(1.2% 1.65% at 69% 19%);
-    background:linear-gradient(0deg,#a76316 81%,#dda12e 81%);
+    /* From the gap in the canopy across the grass and boots. */
+    background:linear-gradient(119deg,transparent 58%,#fff8c868 62%,#fffbdaca 63%,transparent 66%);
+    animation:restSunbeam 2.28s ease-in-out .12s;
+  }
+  @keyframes restSunbeam {
+    0% {opacity:0;transform:translateX(-3%)}
+    40% {opacity:.78}
+    100% {opacity:0;transform:translateX(4%)}
   }
   @keyframes restLeaf {
     0% {opacity:0;transform:translate(2%,-8%) rotate(35deg)}
@@ -4761,16 +4778,31 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var mx = Math.max.apply(null, sets.map(function (st) { return st.reps; }));
     return mk(0, mx + 1, 'Добавь один повтор к лучшему подходу');
   }
+  // Only working sets count towards the suggested target. Warm-ups live in ex.warm.
+  function goalProgress(ex, t) {
+    var cfg = state.exset[ex.name];
+    var need = cfg && cfg.bo ? 1 : Math.max(1, Math.min(t.sets || 1, 2));
+    var count = ex.sets.filter(function (st) {
+      return !st.d && st.kg >= t.kg - 0.01 && st.reps >= t.reps;
+    }).length;
+    return {need:need, done:Math.min(count, need), hit:count >= need};
+  }
+  function goalCounter(progress) {
+    if (progress.need === 1) return '';
+    var text = progress.done + ' из ' + progress.need;
+    var steps = '';
+    for (var i = 0; i < progress.need; i++) steps += '<i' + (i < progress.done ? ' class="done"' : '') + '></i>';
+    return '<span class="goal-count" role="img" aria-label="Подходы по цели: ' + text + '">' + text + '<span aria-hidden="true">' + steps + '</span></span>';
+  }
   function goalLine(ex, i) {
     var t = targetFor(ex.name, ui.date); if (!t) return '';
     var cs = ciStatus(state.checkins[ui.date]), cnote = cs && cs.k !== 'ok' ? '<p class="fnote">Сегодня: ' + cs.t.toLowerCase() + '. Цель можно не гнать.</p>' : '';
-    var need = (state.exset[ex.name] && state.exset[ex.name].bo) ? 1 : Math.max(1, Math.min(t.sets || 1, 2));
-    var hit = ex.sets.filter(function (st) { return !st.d && st.kg >= t.kg - 0.01 && st.reps >= t.reps; }).length >= need;
+    var progress = goalProgress(ex,t);
     var txt = (t.kg > 0 ? weightText(t.kg) + ' кг × ' : '') + t.reps + (t.kg > 0 ? '' : ' повт.');
-    if (ex.rec === 'd' && !hit) return recBar(ex, i, t, false);
-    var label = '<b>' + txt + '</b>' + (need > 1 && !hit ? ' <small>в ' + need + ' подходах</small>' : '');
-    if (hit) return '<div class="goal hit">' + ic('trophy') + '<div>Цель выполнена · ' + label + '</div></div>' + cnote;
-    return '<details class="goal-fold"><summary>' + ic('target') + '<div>Цель · ' + label + '</div>' + ic('right') + '</summary><p class="fnote">' + esc(t.why) + '</p>' + recBar(ex,i,t,false) + '</details>' + cnote;
+    if (ex.rec === 'd' && !progress.hit) return recBar(ex, i, t, false);
+    var label = '<div class="goal-copy">' + (progress.hit ? 'Цель выполнена' : 'Цель') + ' · <b>' + txt + '</b></div>' + goalCounter(progress);
+    if (progress.hit) return '<div class="goal hit">' + ic('trophy') + label + '</div>' + cnote;
+    return '<details class="goal-fold"><summary>' + ic('target') + label + ic('right') + '</summary><p class="fnote">' + esc(t.why) + '</p>' + recBar(ex,i,t,false) + '</details>' + cnote;
   }
   function defaultsFor(name, date) {
     var s = state.sessions[date];
@@ -7256,12 +7288,21 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var rows = [];
     s.exercises.forEach(function (ex) {
       if (!ex.sets.length) return;
-      var t = targetFor(ex.name, ui.date), w = wsOr(ex.sets), fact = w.map(function (st) { return (st.kg > 0 ? weightText(st.kg) + '×' : '') + st.reps; }).join(' / ');
-      if (lightExercise(ui.date,ex)) { rows.push('<li><b>' + esc(exerciseLabel(ex.name)) + '</b><span>лёгкая · ' + fact + '</span></li>'); return; }
-      if (!t) { rows.push('<li><b>' + esc(exerciseLabel(ex.name)) + '</b><span>первый раз: ' + fact + '</span></li>'); return; }
-      var need = (state.exset[ex.name] && state.exset[ex.name].bo) ? 1 : Math.max(1, Math.min(t.sets || 1, 2));
-      var ok = w.filter(function (st) { return st.kg >= t.kg - 0.01 && st.reps >= t.reps; }).length >= need;
-      rows.push('<li class="' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '✓ ' : '· ') + esc(exerciseLabel(ex.name)) + '</b><span>план ' + (t.kg > 0 ? weightText(t.kg) + '×' : '') + t.reps + ', факт ' + fact + '</span></li>');
+      var w = wsOr(ex.sets), fact = w.map(function (st) {
+        return (st.d ? 'дроп ' : '') + (st.kg > 0 ? weightText(st.kg) + '×' : '') + st.reps;
+      }).join(' / ');
+      var name = esc(exerciseLabel(ex.name));
+      if (lightExercise(ui.date,ex)) { rows.push('<li><b>' + name + '</b><span>лёгкая · ' + fact + '</span></li>'); return; }
+      // Program cards track logged sets against the prescribed count, not the general suggestion.
+      if (ex.plan) {
+        rows.push('<li><b>' + name + '</b><span>подходы по программе · ' + ex.sets.length + ' из ' + ex.plan.n + ' · ' + fact + '</span></li>');
+        return;
+      }
+      var t = targetFor(ex.name, ui.date);
+      if (!t) { rows.push('<li><b>' + name + '</b><span>без цели · ' + fact + '</span></li>'); return; }
+      var progress = goalProgress(ex,t), label = (t.kg > 0 ? weightText(t.kg) + '×' : '') + t.reps;
+      rows.push('<li class="' + (progress.hit ? 'ok' : 'no') + '"><b>' + (progress.hit ? '✓ ' : '· ') + name + '</b><span>цель ' + label +
+        (progress.need > 1 ? ' · ' + progress.done + ' из ' + progress.need + ' подходов' : '') + ', факт ' + fact + '</span></li>');
     });
     return rows.length ? '<ul class="pf">' + rows.join('') + '</ul>' : '';
   }
@@ -8792,7 +8833,15 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (order && order.textContent !== oldOrder) appear(oldOrder ? order.querySelector('span') : order, 7);
   }
   var lastRestScene = '';
+  function stopRestScene() {
+    var scene = app.querySelector('.rest-landscape.is-lit');
+    if (scene) scene.classList.remove('is-lit');
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stopRestScene(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stopRestScene(); });
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', stopRestScene);
   function render() {
+    if (releaseWeekSpace) releaseWeekSpace();
     try { petRevive(); } catch (e) { /* не страшно */ }
     insCache = null;
     if (ui.tab !== 'body') ui.bodyLog=null;
@@ -8829,7 +8878,11 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         if (enteringPortrait) playPortrait(app.querySelector('.knight-portrait .portrait-frame, .crest-portrait .portrait-frame'));
         var restScene=ui.tab==='today' && app.querySelector('.rest-landscape');
         var restSceneKey=restScene ? ui.date+'|'+currentTheme() : '';
-        if(restSceneKey && restSceneKey!==lastRestScene && !reducedMotion.matches) restScene.classList.add('is-lit');
+        if (restSceneKey && restSceneKey !== lastRestScene && !document.hidden &&
+            !reducedMotion.matches && !(navigator.connection && navigator.connection.saveData)) {
+          restScene.classList.add('is-lit');
+          restScene.addEventListener('pointerdown', stopRestScene, {once:true});
+        }
         lastRestScene=restSceneKey;
         if (ui.onboard) {
           var setup=app.querySelector('.onb-card');
@@ -11551,13 +11604,24 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     if (!count) return homeQuote('warmup', next);
     return homeQuote('training',next);
   }
+  function calendarQuote(rest) {
+    if (state.pet.voice === 'off') return null;
+    var s = cur(), count = setCount(s), future = ui.date > todayStr();
+    if (count) {
+      var n = s.exercises.filter(function(ex) { return ex.sets.length; }).length;
+      return {text:'В журнале ' + n + ' ' + pl(n,'упражнение','упражнения','упражнений') + ' и ' + count + ' ' + plural(count) + '.'};
+    }
+    if (rest) return {text:future ? 'В этот день даём доспехам отдохнуть.' : 'В расписании был день отдыха.'};
+    if (s && s.exercises.length) return {text:'Список упражнений уже в журнале.'};
+    return {text:future ? 'Можно заранее выбрать упражнения.' : 'Пропустил запись? Добавь подходы за этот день.'};
+  }
   function heroCard() {
     var today = ui.date === todayStr(), rest = dayType(ui.date) === 'rest';
     var title = '<div class="day-heading"><h2>' + (today ? 'Сегодня' : fmtShort(ui.date)) + '</h2>' +
       (rest ? '<span class="rest-day">' + ic('moon') + 'День отдыха</span>' : '') + '</div>';
     var content = '';
-    if (today && petOn()) {
-      var quote = petHomeQuote();
+    if (petOn()) {
+      var quote = today ? petHomeQuote() : calendarQuote(rest);
       var cycle = quote && quote.canCycle ? '<button class="quote-next" data-act="quote-next" aria-label="Следующая фраза боевого духа">' + ic('repeat') + '</button>' : '';
       if (quote) content = '<div class="pet-home-quote pixel-talk" data-spirit="'+esc(state.pet.id)+'"><span>Боевой дух говорит</span><p aria-live="polite">«' + esc(quote.text) + '»</p>' + cycle + '</div>';
     } else if (today && !rest) {
@@ -11640,7 +11704,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       '<button class="sec wide" data-act="sub" data-t="profile" data-s="history">'+ic('calendar')+'История тренировок</button></section>';
   }
   function homePathCard() {
-    var perch = petOn() && ui.date === todayStr() ? '<span class="pet-perch" aria-hidden="true" data-spirit="' + esc(state.pet.id) + '"><img src="./assets/avatars/' + esc(state.pet.id) + '-perch-v1.png" alt=""></span>' : '';
+    var perch = petOn() ? '<span class="pet-perch" aria-hidden="true" data-spirit="' + esc(state.pet.id) + '"><img src="./assets/avatars/' + esc(state.pet.id) + '-perch-v1.png" alt=""></span>' : '';
     var h=pathSummary(ui.date), item=h.gains[0], expanded=ui.info==='path';
     var summary, label, note;
     if(item) {
@@ -12344,7 +12408,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       return choice('type',t[0],t[1],opt.type===t[0]);
     }).join('');
     var rir = ['','0','1','2','3','4'].map(function(v) {
-      return choice('rir',v,v==='4'?'4+':v||'—',opt.rir===v);
+      var text = v==='4' ? '4+' : v || '—';
+      var desc = v==='' ? 'Не указывать запас' : v==='0' ? '0 — до отказа' : v==='4' ? '4 и более повторов в запасе' : v + ' ' + pl(+v,'повтор','повтора','повторов') + ' в запасе';
+      return chipBtn('draft-rir',attrs+'data-v="'+v+'" aria-label="'+desc+'"',text,opt.rir===v);
     }).join('');
     var label = [];
     if (opt.type) label.push(opt.type==='w'?'Разминка':'Дроп-сет');
@@ -12378,6 +12444,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     btn.innerHTML=ic('plus')+nextSetLabel(ex);
     var chosen=btn.parentElement.querySelector(focusKey), panel=chosen.closest('.nextset');
     chosen.focus({preventScroll:true});
+    fitJournalEntry(chosen,false);
     appear(panel.querySelector('.set-disclosure'),3);
     if (action==='draft-type' && opt.type==='d') appear(panel.querySelector('.next-drop'),-4);
     if (action==='draft-pain' && opt.pain) appear(panel.querySelector('.fnote'),-4);
@@ -12424,8 +12491,8 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if(!ex.warm) ex.warm=[];
       ex.warm.push(ns);
       if(!commitSet()) return;
-      ui.lastExercise=ex; render(); revealWorkoutEntry(ex,ns);
-      setMsg('Разминка записана. В рабочий объём не входит.'); return;
+      ui.lastExercise=ex; render();
+      setMsg('Разминка записана. В рабочий объём не входит.'); revealWorkoutEntry(ex,ns); return;
     }
     if (opt.rir!==undefined && opt.rir!=='') ns.rir=+opt.rir;
     var p0 = exProgress(ex, ui.date), xp0 = totalXP(), lv0 = lvInfo(xp0).l, aw0 = earnedIds(), st0 = streakInfo(), first = setCount(s) === 0;
@@ -13829,7 +13896,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
     return null;
   }
-  var scan = { stream: null, timer: 0 };
+  var scan = { stream: null, timer: 0, pause: null };
   function foodCamModesMarkup(active) {
     return '<div class="food-cam-modes" role="group" aria-label="Режим сканера">' +
       [['label', 'camera', 'Этикетка'], ['barcode', 'barcode', 'Штрихкод']].map(function (x) {
@@ -13837,7 +13904,12 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       }).join('') + '</div>';
   }
   window.addEventListener('pagehide', stopScan);
+  // Keep the dialog and file input mounted while the system picker is open.
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden && scan.pause) scan.pause();
+  });
   function releaseCamera() {
+    scan.pause=null;
     clearTimeout(scan.timer); scan.timer = 0;
     if (scan.stream) {
       scan.stream.getTracks().forEach(function (t) { t.onended = null; t.stop(); });
@@ -14001,7 +14073,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
           caption.textContent=next?'Фонарик не включился. Проверь доступ к камере.':'Закрой сканер, чтобы погасить фонарик.';
         } else sync(next);
       } catch(e) {
-        caption.textContent='Не удалось переключить фонарик. Попробуй изменить угол съёмки.';
+        if(light.isConnected && track.readyState!=='ended') caption.textContent='Не удалось переключить фонарик. Попробуй изменить угол съёмки.';
       } finally { light.disabled=false; }
     };
   }
@@ -14043,7 +14115,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Сканер · '+title);
     o.innerHTML='<header><button class="ib" id="scan-x" aria-label="Закрыть">'+ic('x')+'</button><b>'+title+'</b>'+
       '<div class="scan-tools"><button class="ib" id="scan-light" aria-label="Фонарик" aria-pressed="false" disabled>'+ic('bolt')+'</button><label class="ib" aria-label="Фото из галереи">'+ic('upload')+'<input type="file" id="scan-photo" accept="image/*" aria-label="Выбрать фото"></label></div></header>'+
-      '<div class="scan-screen"><video playsinline muted autoplay></video><div class="frame">'+(label?'':'<i></i>')+'</div><label class="scan-pick" for="scan-photo">'+ic('upload')+'Выбрать фото</label></div>'+
+      '<div class="scan-screen"><video playsinline muted autoplay></video><div class="frame">'+(label?'':'<i></i>')+'</div><div class="scan-fallback">'+
+      '<button class="pri" id="scan-resume" type="button">'+ic('camera')+'Включить камеру</button>'+
+      '<label class="scan-pick" for="scan-photo">'+ic('upload')+'Выбрать фото</label></div></div>'+
       '<p class="cap" id="scan-cap" role="status">Подключаю камеру…</p>'+
       '<footer>'+foodCamModesMarkup(mode)+(label ?
         '<div class="scan-actions"><button class="pri" id="scan-read" disabled>'+ic('camera')+'Считать КБЖУ</button></div>' :
@@ -14052,14 +14126,26 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     o.querySelector('#scan-x').onclick=stopScan;
     var video=o.querySelector('video'), frame=o.querySelector('.frame'), caption=o.querySelector('.cap'), md=navigator.mediaDevices;
     var read=o.querySelector('#scan-read'), light=o.querySelector('#scan-light');
-    function offline(err) {
-      if(!o.isConnected) return;
+    var resume=o.querySelector('#scan-resume');
+    resume.onclick=function(){
+      if(document.hidden || !o.isConnected) return;
+      var manual=o.querySelector('#scan-code');
+      foodCameraOpen(mode);
+      if(manual) document.getElementById('scan-code').value=manual.value;
+    };
+    function offline(err,paused) {
+      if(!o.isConnected || o.classList.contains('offline')) return;
       releaseCamera();
       o.classList.add('offline');
       frame.classList.remove('camera-ready');
       if(read) read.disabled=true;
       light.hidden=true;
+      light.setAttribute('aria-pressed','false');
       video.srcObject=null;
+      if(paused){
+        caption.textContent='Камера выключена.';
+        return;
+      }
       var denied=err && err.name==='NotAllowedError';
       caption.textContent=(denied?'Разреши доступ к камере в настройках браузера. ':'Камера недоступна. ')+
         (label?'Можно выбрать фото таблицы или закрыть сканер и ввести данные вручную.':'Выбери фото или введи цифры.');
@@ -14073,9 +14159,14 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       read.onclick=function(){labelCapture(o,video,frame,read,caption);};
     }
     var startReader=label ? null : readBarcodes(o,video,frame,caption);
-    if(!md || !md.getUserMedia){offline();return;}
+    if(!md || !md.getUserMedia){resume.hidden=true;offline();return;}
+    scan.pause=function(){offline(null,true);};
+    if(document.hidden){scan.pause();return;}
     md.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1920},height:{ideal:1080}},audio:false}).then(async function(stream){
-      if(!o.isConnected){stream.getTracks().forEach(function(t){t.stop();});return;}
+      if(!o.isConnected || o.classList.contains('offline')){
+        stream.getTracks().forEach(function(t){t.stop();});
+        return;
+      }
       scan.stream=stream;
       var track=stream.getVideoTracks()[0];
       track.onended=function(){offline();};
@@ -14102,14 +14193,17 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       finish(code);
     };
     o.querySelector('#scan-photo').onchange=async function(){
-      if(!this.files.length || loading) return;
+      if(!this.files.length || loading || !o.isConnected) return;
+      if(scan.pause) scan.pause();
+      var resume=o.querySelector('#scan-resume');
+      resume.disabled=true;
       var file=this.files[0]; this.value=''; loading=true; caption.textContent='Ищу штрихкод на фото…';
       try {
         var code=await barcodePhoto(file);
         if(code){finish(code);return;}
         caption.textContent='Код не виден целиком. Сними ближе или введи цифры.';
       } catch(e){caption.textContent='Фото не открылось. Попробуй другое.';}
-      finally {loading=false;}
+      finally {loading=false;resume.disabled=false;}
     };
     try { if(window.BarcodeDetector) detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']}); } catch(e) { /* use local readers */ }
     loadZXing().then(function(ZX){if(o.isConnected) reader=barcodeReader(ZX,false);}).catch(function(){ /* EAN scanlines still work */ });
@@ -15578,6 +15672,22 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
     return {top:top, bottom:bottom - 14};
   }
+  // Keep the new row as the primary anchor. Bring the submit button above the
+  // timer only if both can fit, using the smallest extra scroll necessary.
+  function fitJournalEntry(anchor, alignStart) {
+    var bounds = anchor.getBoundingClientRect(), visible = journalViewport();
+    var card = anchor.closest('.ex');
+    var submit = card && card.querySelector('[data-act="addset"]');
+    var target = bounds.top;
+    if (alignStart || bounds.top < visible.top || bounds.bottom > visible.bottom) {
+      target = Math.max(visible.top, Math.min(window.innerHeight * .12, visible.bottom - bounds.height));
+    }
+    if (submit && !alignStart) {
+      var height = submit.getBoundingClientRect().bottom - bounds.top;
+      if (height > 0 && height <= visible.bottom - visible.top) target = Math.min(target, visible.bottom - height);
+    }
+    if (Math.abs(bounds.top - target) >= .5) window.scrollBy({top:bounds.top - target, behavior:'instant'});
+  }
   function revealWorkoutEntry(ex, set) {
     var session = cur(), i = session ? session.exercises.indexOf(ex) : -1;
     if (ui.tab !== 'today' || i < 0) return;
@@ -15594,11 +15704,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
         card.addEventListener('animationend',function () {card.classList.remove('highlight');},{once:true});
       }
     }
-    var bounds = anchor.getBoundingClientRect(), visible = journalViewport();
-    if (!set || bounds.top < visible.top || bounds.bottom > visible.bottom) {
-      var target = Math.max(visible.top, Math.min(window.innerHeight * .12, visible.bottom - bounds.height));
-      window.scrollBy({top:bounds.top - target, behavior:'instant'});
-    }
+    fitJournalEntry(anchor,!set);
     if (set) appear(anchor,5);
   }
   function revealAddedExercise(ex) {
@@ -15722,6 +15828,47 @@ html:has(#spirit-panel[open]) {overflow:hidden}
   document.addEventListener('pointerup',releaseAtlas);
   document.addEventListener('pointercancel',releaseAtlas);
   window.addEventListener('blur',releaseAtlas);
+  // A rest day can be shorter than the previous workout. Allow only the space
+  // needed to keep the week in view, and give it back as the user scrolls up.
+  var releaseWeekSpace;
+  function reserveWeekSpace(delta) {
+    var extra = Math.ceil(window.innerHeight + delta - app.getBoundingClientRect().bottom -
+      (parseFloat(getComputedStyle(document.body).paddingBottom) || 0));
+    if (extra <= 0) return;
+    // On tablets the natural content can be shorter than the screen (negative limit).
+    var limit = window.scrollY + delta - extra;
+    app.style.marginBottom = extra + 'px';
+    function trim() {
+      var gap = Math.ceil(window.scrollY - limit);
+      if (window.scrollY <= 0 || gap <= 0) releaseWeekSpace();
+      else if (gap < extra) { extra = gap; app.style.marginBottom = gap + 'px'; }
+    }
+    releaseWeekSpace = function () {
+      window.removeEventListener('scroll',trim);
+      window.removeEventListener('resize',releaseWeekSpace);
+      app.style.marginBottom = '';
+      releaseWeekSpace = null;
+    };
+    window.addEventListener('scroll',trim,{passive:true});
+    window.addEventListener('resize',releaseWeekSpace);
+  }
+  // Preserve the week under the user's finger when the height of the day's summary changes.
+  function selectJournalDate(date, trigger) {
+    var strip = app.querySelector('.day .week');
+    var top = strip && strip.getBoundingClientRect().top;
+    ui.date = date;
+    render();
+    var next = app.querySelector('.day .week');
+    if (!strip || !next) return;
+    var delta = Math.round(next.getBoundingClientRect().top - top);
+    if (delta > 0) reserveWeekSpace(delta);
+    if (delta) window.scrollBy({top:delta,behavior:'instant'});
+    if (trigger) {
+      var dest = trigger.dataset.act === 'weekshift' ? '.day .week-nav[data-n="'+trigger.dataset.n+'"]' : '.day .cell.sel';
+      var key = app.querySelector(dest);
+      if (key) key.focus({preventScroll:true});
+    }
+  }
   var dateDrag = null;
   document.addEventListener('pointerdown', function (e) {
     var strip = e.target.closest && e.target.closest('.day .week, .nw-days, .nw-month');
@@ -15736,8 +15883,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     var offset = dx < 0 ? 7 : -7;
     if (drag.month) { foodDate(foodMonthStep(ui.date, dx < 0 ? 1 : -1)); return; }
     if (drag.food) { foodDate(addDays(ui.foodRolling ? ui.foodEnd : ui.date, offset)); return; }
-    ui.date = addDays(ui.date, offset);
-    render();
+    selectJournalDate(addDays(ui.date, offset));
   });
   function chartPoints(svg) {
     var points = chartData.get(svg);
@@ -15908,6 +16054,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     }
     else if (a === 'tab') {
       var tabChanged=ui.tab!==b.dataset.t;
+      if (tabChanged && document.querySelector('#msg .xp-mark')) setMsg('');
       if (b.dataset.t !== 'today' && screenWakeLock) { screenWakeLock.release().catch(function(){}); screenWakeLock=null; ui.wakeOn=false; }
       ui.tab = b.dataset.t; ui.sub = ''; render(); window.scrollTo(0, 0);
       if (tabChanged) touchSignal(6);
@@ -15961,7 +16108,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (!restSec) restStop();
       render();
     }
-    else if (a === 'today') { ui.date = todayStr(); render(); }
+    else if (a === 'today') { selectJournalDate(todayStr(),b); }
     else if (a === 'mealnew') { ui.mealAdd = true; ui.mealDraft = ''; render(); var mni = document.getElementById('meal-name'); if (mni) { mni.focus(); mni.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
     else if (a === 'mealcancel') { ui.mealAdd = false; ui.mealDraft = ''; render(); }
     else if (a === 'mealsave') {
@@ -16030,7 +16177,9 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       var ac = document.querySelector('.addcard');
       if (ac) ac.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    else if (a === 'gotodate') { if (ui.date !== b.dataset.d) touchSignal(6); ui.date = b.dataset.d; render(); }
+    else if (a === 'gotodate') {
+      if (ui.date !== b.dataset.d) { touchSignal(6); selectJournalDate(b.dataset.d,b); }
+    }
     else if (a === 'settype') {
       var ty = b.dataset.t;
       if (ty === 'rest' && setCount(s) > 0) { setMsg('В этот день уже есть подходы. Удали их, чтобы сделать день отдыхом.'); return; }
@@ -16084,7 +16233,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
     else if (a === 'journey-move') { ui.moveQuest = ui.moveQuest === todayStr() ? '' : todayStr(); render(); }
     else if (a === 'journey-save') moveJourney();
     else if (a === 'dayshift') { var dd = pd(ui.date); dd.setDate(dd.getDate() + (+b.dataset.n)); ui.date = dstr(dd); render(); touchSignal(6); }
-    else if (a === 'weekshift') { var wd = pd(ui.date); wd.setDate(wd.getDate() + (+b.dataset.n) * 7); ui.date = dstr(wd); render(); touchSignal(6); }
+    else if (a === 'weekshift') { selectJournalDate(addDays(ui.date,+b.dataset.n * 7),b); touchSignal(6); }
     else if (a === 'native-search-keys') {
       var searchField = document.getElementById(entryPadInputId);
       if (searchField) { nativeSearchKeys = searchField.id; hideEntryPad(true); delete searchField.dataset.entryPad; searchField.readOnly = false; searchField.inputMode = 'text'; searchField.focus(); }
@@ -16104,6 +16253,7 @@ html:has(#spirit-panel[open]) {overflow:hidden}
       if (expand) setPanels.add(panelEx); else setPanels.delete(panelEx);
       b.setAttribute('aria-expanded',String(expand));
       b.nextElementSibling.hidden = !expand;
+      fitJournalEntry(b,false);
       if(expand) appear(b.nextElementSibling,-4);
       touchSignal(7);
     }

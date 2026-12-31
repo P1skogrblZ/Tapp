@@ -13,9 +13,10 @@ function box(top, height) {
 
 const set = {}, warm = {}, exercise = {sets:[set],warm:[warm]};
 const bars = {top:box(-1200,54), rest:box(488,64), msg:box(10,66)};
-let row, focus, selector, moves;
+let row, focus, selector, moves, submit;
+const card = {querySelector:s=>s.includes('addset')?submit:null,classList:{add(){}},addEventListener(){}};
 const control = {
-  closest:tag=>tag==='li'?row:null,
+  closest:tag=>tag==='li'?row:card,
   focus:options=>{focus=options.preventScroll;},
   getBoundingClientRect:()=>row.getBoundingClientRect()
 };
@@ -30,6 +31,7 @@ const ctx = {
 runInNewContext(source.slice(start,end), ctx);
 function check(top, shouldScroll, target=set) {
   row=box(top,46);
+  row.closest=control.closest;
   moves=[]; focus=false;
   ctx.revealWorkoutEntry(exercise,target);
   assert.equal(focus,true);
@@ -44,6 +46,16 @@ check(-560,true);
 assert.match(selector,/setb.*data-i="1".*data-j="0"/);
 check(40,true);
 check(140,false);
+// A visible row should move just enough to expose the next submit button above rest.
+submit=box(445,52);
+check(140,true);
+assert.equal(moves[0],23);
+submit=box(395,52);
+check(140,false);
+// If both cannot fit on a small phone, leave the new row in view.
+submit=box(568,52);
+check(140,false);
+submit=null;
 check(455,true,warm);
 assert.match(selector,/postopen.*data-w="1".*data-i="1".*data-j="0"/);
 check(1200,true,null);
