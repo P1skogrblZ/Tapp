@@ -268,3 +268,48 @@ ctx.commitPadField();
 assert.equal(saved,2);
 assert.equal(fields['post-dr'].value,'6');
 console.log('Tonnage passed: actual load, date range, complete history, warmup and body weight setting.');
+
+runInNewContext([
+  section('  function bestEst(', '  function prevSessionBefore('),
+  section('  function records(', '  function recList('),
+  section('  function rmRound(', '  function progStep('),
+  section('  function progTarget(', '  function progDraft('),
+  section('  function tmGuess(', '  function tmInputs('),
+  section('  var RM_LIFTS =', '\n')
+].join('\n'), ctx);
+Object.assign(ctx, {PD:{gvt:{}}, currentProgramSession:()=>true, progType:()=> 'gvt', progFacts:()=>null});
+ctx.ui.date=today;
+state.prog={id:'gvt'};
+for (const lift of [pull,'Отжимания на брусьях']) {
+  const ex={name:lift,sets:[],plan:{k:'1',lo:10}};
+  const day=(kg,reps,variant='')=>({exercises:[{name:lift,sets:[{kg,reps}],ctx:variant}]});
+  const earlier='2026-12-05', recent='2026-12-10';
+  state.sessions={[earlier]:day(40,10),[recent]:day(45,5),[today]:{exercises:[ex]}};
+  state.exset={};
+  state.body=[{date:today,kg:81},{date:earlier,kg:80},{date:recent,kg:75}];
+  assert.equal(ctx.bestEst(lift),160);
+  assert.equal(ctx.bestEst(lift),ctx.records()[0].e);
+  assert.equal(ctx.estimatedExtra(lift,0.6,today),15);
+  state.sessions['2026-12-01']=day(95,5,'другая техника');
+  state.sessions['2026-12-22']=day(95,10);
+  assert.equal(ctx.bestEst(lift,today),160);
+  // Existing work takes precedence. Exercise the GVT fallback without prior regular sets.
+  const previous=ctx.lastBefore;
+  ctx.lastBefore=()=>null;
+  assert.equal(ctx.progTarget(ex).kg,15);
+  state.body[0].kg=98;
+  assert.equal(ctx.progTarget(ex).kg,0);
+  state.body=[{date:today,kg:80}];
+  assert.equal(ctx.bestEst(lift,today),0);
+  assert.equal(ctx.progTarget(ex).kg,null);
+  state.body=[];
+  assert.equal(ctx.records().length,0);
+  assert.equal(ctx.estimatedExtra(lift,0.6,today),null);
+  state.exset[lift]={bw:0};
+  assert.equal(ctx.progTarget(ex).kg,32.5);
+  ctx.lastBefore=previous;
+}
+state.sessions={[today]:{exercises:[{name:'Жим лёжа',sets:[{kg:100,reps:1}]}]}};
+assert.equal(ctx.tmGuess(1),90);
+assert.equal(ctx.tmGuess(2),'');
+console.log('Strength estimates passed: dated body weight, external load, GVT and TM.');

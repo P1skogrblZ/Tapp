@@ -35,6 +35,14 @@ function check(done, need = 2) {
   } else assert.doesNotMatch(goal,/goal-count/);
 }
 check(0);
+// One hundredth below the goal must not count, even with an extra rep.
+ex.sets.push({kg:21.99,reps:12});
+check(0);
+ex.sets.push({kg:22,reps:11});
+check(1);
+ex.sets[0].kg=22.01;
+check(2);
+ex.sets=[];
 ex.sets.push({kg:23,reps:15,d:true,dk:11,dr:5});
 check(0);
 assert.match(fact(),/дроп 23×15/);

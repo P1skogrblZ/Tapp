@@ -99,3 +99,103 @@ assert.equal(final.readyState,'ended');
 assert.equal(win.scan.pause,null);
 assert.equal(dialog,null);
 console.log('PASS scanner hide, torch, late grants, manual code, gallery, retry and pagehide');
+
+// A permission response or video.play can settle before the visibility event.
+
+async function openTrack(mode, options={}) {
+  win.foodCameraOpen(mode);
+  const track={
+    readyState:'live',torch:false,
+    getCapabilities(){return {torch:true};},
+    getSettings(){return {torch:this.torch};},
+    async applyConstraints({advanced}){this.torch=advanced.at(-1).torch;},
+    stop(){this.readyState='ended';this.torch=false;},
+    ...options
+  };
+  requests.at(-1).resolve({getTracks:()=>[track],getVideoTracks:()=>[track]});
+  await flush();
+  return track;
+}
+function gate(){
+  let resolve,reject;
+  const promise=new Promise((yes,no)=>{resolve=yes;reject=no;});
+  return {resolve,reject,promise};
+}
+for(const mode of ['barcode','label']){
+  let playing=0;
+  const waiting=openTrack(mode);
+  dialog.querySelector('video').play=async()=>{playing++;};
+  win.document.hidden=true;
+  const track=await waiting;
+  assert.equal(playing,0,'hidden document started video playback');
+  assert.equal(track.readyState,'ended');
+  assert.equal(win.scan.stream,null);
+  assert.equal(win.scan.timer,0);
+  assert.ok(dialog.classList.contains('offline'));
+  visible(true);
+  const playingGate=gate();
+  const next=openTrack(mode);
+  dialog.querySelector('video').play=()=>playingGate.promise;
+  const active=await next;
+  win.document.hidden=true;
+  playingGate.resolve();
+  await flush();
+  assert.equal(active.readyState,'ended');
+  assert.equal(el('light').hidden,true);
+  visible(true);
+  win.stopScan();
+}
+
+// A confirmed barcode stops the stream immediately. A delayed torch response
+// must not reactivate its controls during the 320 ms feedback interval.
+win.scanFrame=()=>true;
+win.showBarcodeTrace=()=>{};
+win.checkOK=()=>true;
+for(const pending of [false,true]){
+  const detection=gate(), lightResponse=gate();
+  win.BarcodeDetector=class {detect(){return detection.promise;}};
+  const scanReady=openTrack('barcode',pending?{applyConstraints:()=>lightResponse.promise}:{});
+  Object.assign(dialog.querySelector('video'),{readyState:2,videoWidth:100,pause(){}});
+  dialog.querySelectorAll=()=>[el('light'),el('code')];
+  const track=await scanReady;
+  const button=el('light'), activation=button.onclick();
+  if(pending) await flush(); else await activation;
+  detection.resolve([{rawValue:'96385074',format:'ean_8'}]);
+  await flush();
+  assert.equal(track.readyState,'ended');
+  assert.equal(button.disabled,true);
+  lightResponse.resolve();
+  await activation;
+  const result={pressed:button.getAttribute('aria-pressed'),disabled:button.disabled};
+  win.stopScan();
+  assert.deepEqual(result,{pressed:'false',disabled:true},'stopped barcode light was reactivated');
+}
+delete win.BarcodeDetector;
+
+// Late failures must not revive the paused scanner or modify the next mode.
+for(const mode of ['barcode','label']){
+  for(const action of ['hide','switch','ended']){
+    const late=gate();
+    let calls=0;
+    const track=await openTrack(mode,{applyConstraints(){calls++;return late.promise;}});
+    const old=el('light'), work=old.onclick();
+    await old.onclick();
+    assert.equal(calls,1);
+    if(action==='hide') visible(false);
+    if(action==='ended'){track.readyState='ended';track.onended();}
+    if(action==='switch') await openTrack(mode==='barcode'?'label':'barcode');
+    const before=dialog.querySelector('.cap').textContent;
+    late.reject(Error('stale constraint'));
+    await work;
+    assert.equal(dialog.querySelector('.cap').textContent,before);
+    assert.equal(old.disabled,true);
+    assert.equal(track.readyState,'ended');
+    if(action==='switch'){
+      await el('light').onclick();
+      assert.equal(el('light').getAttribute('aria-pressed'),'true');
+    } else assert.equal(el('light').hidden,true);
+    visible(true);
+    win.stopScan();
+  }
+}
+console.log('PASS hidden grants, delayed playback, torch during detection, mode switches, ended tracks and late failures');

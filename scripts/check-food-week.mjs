@@ -61,3 +61,37 @@ assert.equal(legacy.missingMacros,true);
 assert.equal(legacy.avg.k,325);
 assert.equal(legacy.avg.p,0.5);
 console.log('Food week passed: dates, averages, empty and future days, closure, rolling windows, legacy entries and local hints.');
+
+Object.assign(ctx,{ic:()=>'', foodMac:()=>'', fmtShort:String, fmtDMY:String, fmtInt:String, esc:String,
+  WDM:Array(7).fill(''), WD:Array(7).fill(''), macroValues:()=>''});
+runInNewContext([
+  html.split('\n').find(line=>line.startsWith('  function wIdx(')),
+  section('dayFat','macroCheck'), section('foodWeekDetails','foodDate'), section('rangeChips','kcalSection')
+].join('\n'),ctx);
+Object.assign(ui,{date:'2026-12-18',foodRolling:false,foodReport:true,nutRange:7});
+state.goals={};
+state.cal={'2026-12-14':[2000], '2026-12-18':[400], '2026-12-19':[9999]};
+state.foodClosed={'2026-12-14':true, '2026-12-19':true};
+for (const filter of [false,true]) {
+  ui.foodClosedOnly=filter;
+  const report=ctx.foodWeek(ctx.foodWeekRange(),filter);
+  const expected=filter ? 2000 : 1200;
+  const count=filter ? 1 : 2;
+  assert.equal(report.count,count);
+  assert.equal(report.avg.k,expected);
+  assert.equal(ctx.foodMonth(ui.date,filter).avg.k,expected);
+  const weekly=ctx.dayStrip(report);
+  assert.ok(weekly.includes(count+'/7'));
+  assert.equal(weekly.match(/учтён в среднем/g).length,count);
+  assert.match(weekly,/14 – 2026-12-20/);
+  const monthly=ctx.foodMonthView();
+  assert.match(monthly,/Декабрь 2026/);
+  const history=ctx.nutHistory();
+  assert.match(history,/2026-12-12 – 2026-12-18/);
+  assert.equal(history.match(/data-act="nutopen"/g).length,count);
+  for (const summary of [weekly,monthly,history]) {
+    assert.ok(summary.includes(String(expected)));
+    assert.match(summary,filter ? /только завершённых дней — 1/ : /дней с записями — 2, из них незавершённых — 1/);
+  }
+}
+console.log('Food average labels passed: week, month, rolling history and closed-only denominators.');

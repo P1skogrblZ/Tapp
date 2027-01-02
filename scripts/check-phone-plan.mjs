@@ -89,3 +89,28 @@ test('revoked notification permission is visible instead of saved time',()=>{
   ctx.Notification.permission='granted';
   assert.match(ctx.notifyTitle({at:'09:00'}),/09:00/);
 });
+test('calendar warns when an advance reminder for the next day has already passed',()=>{
+  const ctx={state:{sessions:{},plan:{week:Array(7).fill('train'),days:{}}},
+    progDayType:()=>null,quietSettings:()=>null,fmtDMY:String,fmtShort:String,
+    WDM:Array(7).fill('День'),ic:()=>'',pluralWork:()=> 'тренировки'};
+  runInNewContext([...['pad','pd','dstr','addDays','setCount','wIdx'].map(single),
+    snippet('dayType','weekDates'),snippet('upcomingSessions','calendarCard')].join('\n'),ctx);
+  const now=new Date(2026,11,31,23,50);
+  ctx.calDraft=ctx.newCalendarDraft('2027-01-01',now);
+  ctx.calDraft.time='00:10';
+  assert.match(ctx.calPreview(now),/Время напоминания уже прошло \(2026-12-31, 23:40\)/);
+  ctx.calDraft.days=7;
+  assert.match(ctx.calPreview(now),/Время напоминания.*прошло/);
+  ctx.calDraft.excluded.add('2027-01-01');
+  assert.doesNotMatch(ctx.calPreview(now),/прошло/);
+  ctx.calDraft.excluded.clear();
+  for(const alarm of [null,0,10]){
+    ctx.calDraft.alarm=alarm;
+    assert.doesNotMatch(ctx.calPreview(now),/прошло/);
+  }
+  ctx.calDraft.alarm=30;
+  const before=new Date(2026,11,31,23,39);
+  assert.doesNotMatch(ctx.calPreview(before),/прошло/);
+  ctx.calDraft.time='23:59';
+  assert.match(ctx.calPreview(now),/Время напоминания.*прошло/);
+});

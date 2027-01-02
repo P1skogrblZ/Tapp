@@ -16,7 +16,7 @@ const state={sessions:{[date]:current}};
 const cur=()=>state.sessions[date], ex=()=>cur().exercises[0];
 let writable=false;
 const ctx={
-  state,ui,cur,noSave:false,cycleLight:()=>false,saveInfo:{},fmtShort:String,
+  state,ui,cur,journalTurn:fn=>fn(),noSave:false,cycleLight:()=>false,saveInfo:{},fmtShort:String,
   saveLocal(){ctx.saveInfo.ok=writable;},persistUi(){},render(){},setMsg(){},
   setOptions:new WeakMap(), setPanels:new WeakSet()
 };

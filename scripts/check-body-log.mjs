@@ -15,13 +15,15 @@ const ui={tab:'progress',sub:'',range:'3m',date:'2026-02-13'};
 let accept, saved, fail=false;
 const ctx={
   state,ui,todayStr:()=>today,renderMemo:null,noSave:false,saveInfo:{},LS_KEY:'test',
-  localStorage:{setItem(key,data){if(fail) throw Error('full'); saved=JSON.parse(data);}},
+  journalInside:true,journalRaw:null, journalRevision:0, journalConflict:null,
+  localStorage:{getItem(){return saved?JSON.stringify(saved):null;},setItem(key,data){if(fail) throw Error('full'); saved=JSON.parse(data);}},
   render(){},setMsg(){},scheduleSnap(){},hideEntryPad(){},window:{scrollY:40,scrollTo(){}},
   askAction(options,yes){accept=yes;}
 };
 runInNewContext([
   ...['pad','pd','dstr','addDays','fmtNum','fmtDMY','lastWeight'].map(line),
   section('  var DATE_RE =','\n'),
+  section('  function writeJournal(', '  var recoveryReady='),
   section('  function saveLocal()', '  function loadLocal()'),
   section('  function saveJournalField(', '  function persistCal('),
   section('  function exVolume(', '  function tonDelta('),

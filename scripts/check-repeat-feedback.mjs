@@ -33,8 +33,8 @@ const ctx = {
   undoSnap(){},persistSession:()=>writable,beginSetChange:()=>ex.sets.length,
   commitSetChange:n=>{if(!writable) ex.sets.length=n;return writable;},
   rollbackSetChange:()=>{ex.sets.pop();return false;},
-  hideEntryPad(){},persistUi(){},totalXP:()=>1,lvInfo:()=>({l:1,xp:1}),
-  earnedIds:()=>[],streakInfo:()=>({n:1}),setCount:()=>ex.sets.length,
+  hideEntryPad(){},persistUi(){},journalEpoch:0,beforeSet:()=>({level:1,xp:0}),
+  afterSet:()=>({level:1,xp:10}),setCount:()=>ex.sets.length,
   weightText:String,fmtNum:String,r1:Number,progAfterSet(){},ssPending:()=>false,
   startRest(){},AWARDS:[],setMsg(){},esc:s=>s,motivPick:()=> 'Отлично',
   render:()=>{badge=ctx.progBadge(ex,ctx.ui.date);},
@@ -42,6 +42,7 @@ const ctx = {
 };
 runInNewContext([
   section('  function wsOr(', '\n'),
+  section('  function weightUnits(', '\n'),
   section('  function finishHall(', '\n  }')+'\n  }',
   section('  function exProgress(', '  /* ---------- food database'),
   section('  function touchSignal(', '  function buzz('),
@@ -108,4 +109,9 @@ assert.match(silent,/prog\/knight-record-thumbs-up-v1.png/);
 assert.doesNotMatch(silent,/Отлично/);
 assert.match(ctx.progBadge({name:'Жим',sets:[{kg:33,reps:9}],techChanged:true}),/prog\/knight-first-entry-thoughtful/);
 assert.doesNotMatch(ctx.progBadge({name:'Жим',sets:[{kg:10,reps:9,d:1}]}),/repeat-knight/);
+assert.doesNotMatch(ctx.progBadge({name:'Жим',sets:[{kg:9.99,reps:9}]}),/repeat-knight/);
+ctx.weightText=n=>String(Math.round(n*100)/100).replace('.',',');
+const heavier=ctx.exProgress({name:'Жим',sets:[{kg:20.01,reps:9}]},ctx.ui.date);
+assert.equal(heavier.title,'Больше вес');
+assert.match(heavier.sub,/\+0,01 кг/);
 console.log('Repeat feedback passed: new matches, copy, last row, failed writes, double taps, redraw, reduced motion, background and missing WAAPI.');

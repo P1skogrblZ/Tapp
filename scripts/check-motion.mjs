@@ -58,7 +58,7 @@ const log={
   undoSnap:()=>{},persistSession:()=>success,rollbackSetChange:()=>{ex.sets.pop();return false;},
   hideEntryPad:()=>{}, persistUi:()=>{},actionFeedback:()=>saveEvents.push('saved'),
   exProgress:()=>ex.sets.length?{lvl:'beast',title:'Рекорд',sub:'Новый'}:null,
-  totalXP:()=>1, lvInfo:()=>({l:1,xp:1}),earnedIds:()=>[],streakInfo:()=>({n:1}),setCount:()=>ex.sets.length,
+  journalEpoch:0,beforeSet:()=>({level:1,xp:0}),afterSet:()=>({level:1,xp:10}),setCount:()=>ex.sets.length,
   weightText:String,progAfterSet:()=>{},ssPending:()=>false,startRest:()=>{},AWARDS:[],setMsg:()=>{},
   renderSetChange:(_,mode)=>saveEvents.push(mode),revealWorkoutEntry:()=>{}
 };

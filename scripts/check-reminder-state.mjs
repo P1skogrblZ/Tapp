@@ -23,7 +23,7 @@ function phone(){
       async unsubscribe(){device.sub=null;return true;}
     };
   }
-  const device={sub:subscription(key),requests,offline:false,result:'missing'};
+  const device={sub:subscription(key),requests,offline:false,result:'missing',zone:'Asia/Tokyo',store};
   const worker=new EventTarget();
   worker.getRegistration=async()=>({active:true,pushManager:{
     getSubscription:async()=>device.sub,
@@ -33,16 +33,22 @@ function phone(){
     const Notification={permission:'granted',requestPermission:async()=>'granted'};
     const env={
       window:{TappServices:{publicKey:key.toString('base64url')},TappCalendar:calendar,Notification,PushManager:{}},
+      Intl:device.noIntl?undefined:{DateTimeFormat:()=>({resolvedOptions:()=>({timeZone:device.zone})})},
       Notification,navigator:{serviceWorker:worker,onLine:!device.offline},document:new EventTarget(),
-      localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},
+      localStorage:{getItem:k=>store.get(k)??null,setItem(k,v){
+        if(device.blockWrite)throw Error('quota');
+        store.set(k,String(v));
+      },removeItem:k=>store.delete(k)},
       WDM:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],esc:String,crypto,atob,btoa,ArrayBuffer,Uint8Array,
       state:{plan:{week:['train','train','rest','rest','rest','rest','rest']}},
       async spiritRequest(route,body){
         requests.push({route,body});
         if(device.offline)throw Error('offline');
+        if(body.action==='skip')return {skip:device.pauseDay};
         return body.action==='test'?{test:device.result}:{};
       }
     };
+    if(device.static)delete env.window.TappServices;
     runInNewContext(source,env);
     const fields={},field=k=>fields[k]??={};
     const rule=JSON.parse(JSON.stringify(env.pushPrefs()));
@@ -54,6 +60,12 @@ function phone(){
     };
     return {
       rule,
+      settings:()=>env.reminderSettings(),
+      resume(){
+        env.document.getElementById=id=>id==='push-setup'?form:null;
+        env.document.dispatchEvent(new Event('visibilitychange'));
+        return {summary:field('summary').textContent,note:field('#notify-zone').textContent};
+      },
       summary:()=>env.reminderSettings().match(/<summary>(.*?)<\/summary>/)[1],
       async click(name){
         const values={time:rule.at,mode:rule.second?'two':'one',second:rule.second,from:rule.quiet?.[0],to:rule.quiet?.[1]};
@@ -85,7 +97,7 @@ for(const result of ['expired','missing','absent']){
     await page.click('on');
     assert.equal(device.requests.at(-1).body.at,saved.at);
     assert.match(device.load().summary(),/09:00.*18:30/);
-    assert.deepEqual(device.load().rule,saved);
+    assert.deepEqual(device.load().rule,{...saved,zone:device.zone});
   });
 }
 
@@ -118,5 +130,81 @@ test('quiet hours and changed workout days are committed only after an acknowled
   const {body}=device.requests.at(-1);
   assert.deepEqual(Array.from(body.days),page.rule.days);
   assert.deepEqual(Array.from(body.quiet),page.rule.quiet);
-  assert.deepEqual(device.load().rule,page.rule);
+  assert.deepEqual(device.load().rule,{...page.rule,zone:device.zone});
+});
+
+test('saved zone survives travel, failed writes and reloads until explicitly updated',async()=>{
+  const device=phone();
+  const page=device.load();
+  assert.match(page.settings(),/пояс старого расписания неизвестен/);
+  await page.click('on');
+  assert.equal(device.requests[0].body.zone,'Asia/Tokyo');
+  assert.equal(JSON.parse(device.store.get('trainlog-remind')).zone,'Asia/Tokyo');
+  device.zone='Europe/Moscow';
+  assert.match(page.resume().summary,/проверь часовой пояс/);
+  assert.match(page.resume().note,/Asia\/Tokyo.*Europe\/Moscow/);
+  const reopened=device.load();
+  assert.doesNotMatch(reopened.summary(),/09:00/);
+  assert.match(reopened.settings(),/Asia\/Tokyo.*Europe\/Moscow/);
+  assert.equal(device.requests.length,1);
+  device.offline=true;
+  assert.match(await reopened.click('on'),/Не удалось/);
+  assert.deepEqual(device.load().rule,{...saved,zone:'Asia/Tokyo'});
+  device.offline=false;
+  await reopened.click('on');
+  assert.deepEqual(device.load().rule,{...saved,zone:'Europe/Moscow'});
+  assert.equal(device.requests.at(-1).body.zone,'Europe/Moscow');
+  assert.match(reopened.resume().summary,/09:00.*18:30/);
+  assert.doesNotMatch(reopened.resume().note,/Asia\/Tokyo/);
+  await reopened.click('off');
+  assert.equal(device.load().rule,null);
+});
+
+test('pause shows the acknowledged calendar date in the saved zone across midnight',async()=>{
+  const device=phone();
+  await device.load().click('on');
+  device.zone='Pacific/Honolulu';
+  const page=device.load();
+  for(const [stamp,expected] of [['2026-12-31','31.12.2026'],['2027-01-01','01.01.2027']]){
+    device.pauseDay=stamp;
+    assert.ok((await page.click('skip')).includes(expected));
+    assert.deepEqual(Object.keys(device.requests.at(-1).body).sort(),['action','sub']);
+    assert.equal(device.load().rule.zone,'Asia/Tokyo');
+  }
+  for(const invalid of [undefined,'2027-02-29','2027-13-01']){
+    device.pauseDay=invalid;
+    assert.match(await page.click('skip'),/Не удалось/);
+  }
+});
+
+test('static mode, a legacy time and missing Intl never guess the device zone',async()=>{
+  const device=phone();
+  device.static=true;
+  assert.equal(device.load().settings(),'');
+  device.static=false;
+  device.store.set('trainlog-remind','09:00');
+  const legacy=device.load();
+  assert.equal(legacy.rule.at,'09:00');
+  device.noIntl=true;
+  const page=device.load();
+  assert.match(page.settings(),/Не удалось определить/);
+  assert.match(await page.click('on'),/часовой пояс/);
+  assert.equal(device.requests.length,0);
+  assert.equal(device.store.get('trainlog-remind'),'09:00');
+  assert.match(await page.click('off'),/отключены/);
+});
+
+test('an acknowledged change stays visible for this session if storage fails',async()=>{
+  const device=phone();
+  await device.load().click('on');
+  device.zone='Europe/Moscow';
+  device.blockWrite=true;
+  const page=device.load();
+  assert.match(await page.click('on'),/Копию настроек/);
+  assert.doesNotMatch(page.settings(),/Asia\/Tokyo/);
+  assert.match(page.resume().summary,/09:00.*18:30/);
+  assert.equal(device.load().rule.zone,'Asia/Tokyo');
+  device.blockWrite=false;
+  await page.click('on');
+  assert.equal(device.load().rule.zone,'Europe/Moscow');
 });

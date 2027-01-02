@@ -12,6 +12,7 @@ const dialog = {
   querySelector(sel){return sel==='.decision-ok'?ok:{};}
 };
 const ctx = {
+  journalTurn:fn=>fn(),
   ui:{date}, todayStr:()=>date, cur:()=>session, Date:{now:()=>clock},
   document:{getElementById:()=>dialog}, ic:()=>'', fmtInt:String, sessionVolume:()=>50, plural:()=>'',
   persistSession:d=>effects.push([d,session.dur,session.finished]),
